@@ -161,6 +161,11 @@ for i in range(8):
     tpad(34.8 + i * 2.54, 30.3, square=(i == 7), ring=1.7, drill=1.0)
 rect(d, X(34.8) - 1.27 * K, Y(30.3) - 1.27 * K, X(34.8 + 7 * 2.54) + 1.27 * K, Y(30.3) + 1.27 * K, outline=(20, 20, 24, 255), width=2)
 silk(43.7, 28.5, "U2  MAX31865 (1x8, pin 1 VIN on the right)", 10)
+# one M2.5 nylon standoff under the module's front-right hole (Adafruit: holes 0.9" apart, 0.1" from the terminal-block edge):
+# non-plated hole, no part within 3 mm (the front-left hole would come within 3 mm of TP3, so it stays unused)
+hole(55.13, 52.86, 2.7, 2.7)
+circ(d, X(55.13), Y(52.86), 3.0 * K, outline=SILK + (255,), width=2)
+silk(55.13, 57.2, "M2.5", 8)
 
 # ---------------------------------------------------------------- J5: socket 2 x 4 for the FPC adapter (board at the left, connector towards the front)
 # measured adapter (photos with a ruler, +/- 0.5 mm): 18.5 x 25.5; seen from above with its connector towards the front,
@@ -170,14 +175,14 @@ for r_ in range(2):
         tpad(8.0 + c_ * 2.54, 33.1 + r_ * 2.54, square=(r_ == 1 and c_ == 3), ring=1.7, drill=1.0)
 rect(d, X(8.0) - 1.5 * K, Y(33.1) - 1.5 * K, X(8.0 + 3 * 2.54) + 1.5 * K, Y(35.64) + 1.5 * K, outline=SILK + (255,), width=2)
 text(d, X(17.4), Y(35.64), "1", 9, SILK, True)
-# the adapter's two 3 mm holes (measured): non-plated holes for M2.5 nylon standoffs, no part within 3 mm of them
-for (cx, cy) in [(5.26, 46.1), (18.36, 46.1)]:
+# one of the adapter's two 3 mm holes (measured, the left one): non-plated hole for one M2.5 nylon standoff, no part within 3 mm of it;
+# with the 2 x 4 header at the back, one standoff at the front is enough to stop the board tipping (the right hole stays unused)
+for (cx, cy) in [(5.26, 46.1)]:
     hole(cx, cy, 2.7, 2.7)
     circ(d, X(cx), Y(cy), 3.0 * K, outline=SILK + (255,), width=2)
 silk(4.4, 50.0, "M2.5", 8)
-silk(19.2, 50.0, "M2.5", 8)
 
-# flow input conditioning under the adapter: R11..R16 (two columns, pitch 7.62) + C3, C4 between the standoffs
+# flow input conditioning under the adapter: R11..R16 (two columns, pitch 7.62) + C3, C4 right of the standoff
 for i, name in enumerate(["R11", "R12", "R13", "R14", "R15", "R16"]):
     cx_ = 6.8 if i < 3 else 17.4
     cy_ = [39.0, 41.6, 52.4][i % 3]

@@ -143,14 +143,14 @@ cuboid(mx + 3.8, my + 1.4, top, 19.0, 2.5, 3.0, BLACK)
 cuboid(mx, my, top + 3.0, 25.4, 27.9, 1.6, (130, 30, 40))
 cuboid(mx + 4.2, my + 20.5, top + 3.0 + 1.6, 17.0, 7.0, 10.4, (46, 120, 190))          # PT100 terminal block
 cuboid(mx + 9.4, my + 9.9, top + 3.0 + 1.6, 7, 7, 1.6, BLACK)                          # the chip
+cuboid(mx + 22.38, my + 23.61, top, 3.5, 3.5, 3.0, (110, 110, 118))                   # one M2.5 nylon standoff under its front-right hole
 # the FPC adapter board (18.5 x 25.5, measured) on a 2 x 4 header, at the left, FPC connector towards the front
 ax0, ay0 = CX0 + 2.56, CY0 + 29.8
 HDR = 8.5
 cuboid(ax0 + 4.17, ay0 + 2.03, top, 10.16, 5.08, HDR, BLACK)
 cuboid(ax0, ay0, top + HDR, 18.5, 25.5, 1.6, (22, 130, 70))
 cuboid(ax0 + 3.74, ay0 + 19.0, top + HDR + 1.6, 11, 5.5, 2.6, WHITE)                    # its FPC connector
-cuboid(ax0 + 0.95, ay0 + 14.55, top, 3.5, 3.5, HDR, (110, 110, 118))                   # M2.5 nylon standoffs under its two holes
-cuboid(ax0 + 14.05, ay0 + 14.55, top, 3.5, 3.5, HDR, (110, 110, 118))
+cuboid(ax0 + 0.95, ay0 + 14.55, top, 3.5, 3.5, HDR, (110, 110, 118))                   # one M2.5 nylon standoff under its left hole
 # D2: 1N5819 standing in the former JP1 pads (corridor): +5 V board to the 5V pin of the ESP32
 cyl(CX0 + 27.2, CY0 + 33.0, 1.35, top, 5.2, (30, 30, 34))
 cuboid(CX0 + 27.2 - 0.3, CY0 + 33.0 - 0.3, top + 5.2, 0.6, 2.54 + 0.6, 0.6, (200, 200, 205))   # lead bent over to the second pad
