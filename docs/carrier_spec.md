@@ -71,6 +71,11 @@ RobotDyn "4 A Dimmer, DimmerLink UART / I2C interface" module (53 x 16 mm): no z
 I2C summary (from the DimmerLink documentation, version 1.0):
 - Address **0x50** (7-bit), changeable through register 0x30 (0x08 to 0x77, saved to EEPROM). Speed **100 kHz**.
 - Pull-ups: 4.7 kΩ to +3.3 V on SDA and SCL (R24, R25); the ESP32 internal ones are too weak. If the module has its own pull-ups, they are now to 3.3 V as well (in parallel, still fine). Keep the cable under 30 cm.
+
+**Tested on the Nano R4 (2026-11-29), without the level shifter:** the module's SCL line gets no pull-up of its own in I2C mode. With
+the Nano's internal pull-ups (weak) the line stayed low and nothing answered. With 10 kΩ pull-ups to 5 V on SDA and SCL the bus worked
+and the module answered at 0x50. The pull-up values of the table above (4.7 kΩ to 3.3 V on the ESP32 side) are not tested on the
+module side. The 0x50 registers must be read TWICE (a single read returns the register asked before).
 - Registers: 0x00 STATUS (bit 0 ready, bit 1 error), 0x01 COMMAND (1 reset, 2 recalibrate, 3 switch to UART), 0x02 ERROR, 0x03 VERSION, **0x10 DIM0_LEVEL (0 to 100 %, read/write)**, 0x11 DIM0_CURVE (0 linear, 1 RMS, 2 log), 0x20 AC_FREQ (50 or 60), 0x21 / 0x22 AC_PERIOD (µs, half-wave), 0x23 CALIBRATION (1 = done).
 - Resolution is 1 % steps, and mains frequency is detected automatically. Use the linear curve for the pump.
 - Not stated in the documentation: power-on delay, EEPROM write time, maximum load, mains isolation. Wait a few hundred ms after power-up and poll STATUS bit 0 (ready) before the first write.
