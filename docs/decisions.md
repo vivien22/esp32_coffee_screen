@@ -31,11 +31,22 @@ A record of the choices made while designing the carrier board (conversation wit
 - SSRs usually fail closed: the machine's safety thermostat / thermal fuse stays in series with the boiler.
 
 ## Interfaces moved to 3.3 V (fewer level shifters)
-- **Dimmer (RobotDyn DimmerLink, I2C) at 3.3 V**: no 2N7000 level shifter; 4.7 kΩ pull-ups to 3.3 V. Ships in UART mode, to be switched to I2C once.
+- **Dimmer (RobotDyn DimmerLink, I2C) at 3.3 V**: no 2N7000 level shifter; 4.7 kΩ pull-ups (to VDIM since 2026-12-01, see "Dimmer power switch"). Ships in UART mode, to be switched to I2C once.
 - **SCL on GPIO 42, not 48**: on this ESP32 board GPIO 48 drives the LED marked G48 (180 Ω), which would hold SCL low. SDA on GPIO 47 (VDD_SPI domain, 3.3 V on the N16R8).
 - **Encoder (CJMCU-111) at 3.3 V**: its GA / GB pull-ups measured at 6.6 kΩ (two 3.3 kΩ); at 5 V with the former 4.7 k / 10 k divider the GPIO would only see about 2.3 V. GA / GB through 1 kΩ series only. The **0 Ω hack** (push resistor bridged) is done and required. No RC filter: the encoder library's interrupt routine wants every edge, bounces included.
 - **MAX31865 at 3.3 V**: SDO is then 3.3 V, nothing to measure.
 - Buttons: dry contacts, 10 kΩ pull-ups to 3.3 V on the board (the internal 45 kΩ is too weak near the pump wiring), debounced in firmware. Series resistors on the buttons and on I2C were judged not useful.
+
+## Dimmer power switch (2026-12-01)
+- **Asked by Vivien** ("coupe 5 V") after the DimmerLink hung several times on the Nano R4: it restarted only with its supply cut **and** its data wires unplugged. The firmware must be able to do the same without anybody touching the machine.
+- **It cuts 3.3 V, not 5 V:** the dimmer stays at 3.3 V on this board (no level shifter); that decision is not reopened.
+- **High side, one PNP (Q6) driven straight from GPIO 40**, low = on. The emitter is at 3.3 V like the GPIO, so no second transistor is needed. Off when the pin floats (R33) and also when the boot ROM drives GPIO 40 high (Espressif hardware design guidelines, read on 2026-12-01): an active-high switch could have switched the dimmer on at every boot. **GPIO 40 was the last free ordinary GPIO.**
+- **The I2C pull-ups R24 / R25 moved from 3.3 V to VDIM** (same place on the board): otherwise they would keep feeding a module that is cut. During the cut the firmware also holds SDA and SCL at 0, which discharges VDIM.
+- **R32 = 4.7 kΩ, not 1 kΩ** (the value of the SSR stages): in a simulation, 1 kΩ lets up to 0.66 A through at switch-on and the 3.3 V of the ESP32 can fall to about 2 V; with 4.7 kΩ it stays above 3.2 V (radio off). The rail of the ESP32 board and the module capacitors were assumed: check on the first board.
+- **BC327-25, not BC327-40:** a higher gain limits the inrush and a short circuit less. **Not the PN2907A**, the PNP counterpart of the PN2222A with the same E-B-C pin order: Reichelt has no TO-92 version (2N2907A in a TO-18 metal can or in SMD only). Price to pay: the BC327 is C-B-E, hence the marks on the silkscreen.
+- **Placed in the open strip between the ESP32 and the FPC adapter board**: no existing part moved; the pad-clearance check still gives 0.40 mm as the smallest gap, as before.
+- **Rejected:** cutting the ground (low side: the data lines would still feed the module); a P-channel MOSFET (no common TO-92 type fully on at 3.3 V, and an abrupt switch-on, so more inrush); feeding the module straight from a GPIO (its current is not published); a relay (no room); the spare output OUT / GPIO 39 (a 5 V output, kept free); GPIO 48 (its LED would pull the base low during the boot: dimmer on by default).
+- **Not added:** a large capacitor on VDIM (more inrush, slower discharge); series resistors on SDA / SCL (still declined, see above).
 
 ## Sensors
 - **Pressure** (0.5 to 4.5 V, ratiometric, 0 to 12 bar): divider 10 k / 12 k to GPIO 1; the **5 V rail is measured on GPIO 2 with the same divider** and the firmware uses the ratio (pressure = (ratio − 0.1) / 0.8 x 12). C5 / C6 (100 nF) right next to GPIO 1 / 2. Pressure regulation below the OPV threshold is planned.

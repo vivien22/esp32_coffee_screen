@@ -2,7 +2,7 @@ import os
 # -*- coding: utf-8 -*-
 from PIL import Image, ImageDraw, ImageFont
 S = 2
-W, H = 1800, 1440
+W, H = 1800, 1740
 im = Image.new('RGB', (W * S, H * S), (248, 248, 244))
 d = ImageDraw.Draw(im)
 
@@ -16,6 +16,7 @@ def T(x, y, s, f, c=(30, 30, 36), a='mm'): d.text((x * S, y * S), s, font=f, fil
 
 INK = (30, 30, 36); GRY = (110, 110, 116); RED = (200, 40, 40); BLU = (30, 90, 170); GRN = (20, 120, 60)
 ORG = (214, 110, 20); BRN = (140, 90, 40); YEL = (200, 160, 0); VIO = (110, 70, 170)
+MAG = (196, 40, 130)                # VDIM, the 3.3 V of the dimmer, switched by Q6
 
 T(W / 2, 36, "ESP32-S3 carrier board: connection schematic (all through-hole, no SMD soldering)", F(30, True))
 T(W / 2, 74, "Concept schematic: validate before manufacturing (display ribbon and dimmer details to confirm).", F(19), GRY)
@@ -35,7 +36,7 @@ def head(x, y, title, sub=None):
 head(60, 118, "J2 + J8: right-angle 3 x 4 male header", "rows A and B: J2 (one 2 x 4 housing; A1, A2 not connected); row C: J8")
 rowA = [("NC", LG), ("NC", LG), ("pump +", BRN), ("pump −", BRN)]
 rowB = [("boiler +", ORG), ("boiler −", ORG), ("valve +", YEL), ("valve −", YEL)]
-rowC = [("+3.3 V", RED), ("GND", DK), ("SDA", VIO), ("SCL", VIO)]
+rowC = [("VCC", MAG), ("GND", DK), ("SDA", VIO), ("SCL", VIO)]
 x0, yA, yB, yC = 60, 186, 232, 278
 for i, (lab, col) in enumerate(rowA):
     pin(x0 + i * 88, yA, lab, col, 14)
@@ -45,7 +46,7 @@ for i, (lab, col) in enumerate(rowC):
     pin(x0 + i * 88, yC, lab, col, 14)
 T(x0 + 370, 196, "row A: pump SSR (ribbon 1, 2 wires)", F(14, True), BRN, 'lm')
 T(x0 + 370, 242, "row B: boiler SSR + valve SSR (ribbon 2)", F(14, True), ORG, 'lm')
-T(x0 + 370, 288, "row C: J8 pump dimmer, RobotDyn (I2C)", F(14, True), VIO, 'lm')
+T(x0 + 370, 288, "row C: J8 pump dimmer (I2C); VCC = VDIM, 3.3 V cut by Q6", F(14, True), VIO, 'lm')
 T(x0 + 370, 312, "5 V supply: 2 wires soldered on the PWR pads (JST SM 2-pin)", F(13, True), RED, 'lm')
 T(x0 + 370, 330, "mark the 2 x 4 housing (paint dot on A1): never one row too low", F(13), GRY, 'lm')
 
@@ -98,11 +99,11 @@ rows = [("5V", "+5 V via D2 (after the fuse)", RED), ("3V3", "display, MAX31865,
         ("GPIO 17", "pump SSR drive", BRN), ("GPIO 18", "boiler SSR drive", ORG), ("GPIO 21", "valve SSR drive", YEL),
         ("GPIO 15", "flow In", BLU), ("GPIO 16", "flow Out", BLU), ("GPIO 1", "pressure sensor (ADC)", BLU), ("GPIO 2", "5 V rail measure (ADC)", RED),
         ("GPIO 4 / 5", "encoder A / B", GRN), ("GPIO 6 / 41", "start / steam buttons (10 k pull-ups)", (90, 90, 96)),
-        ("GPIO 47 / 42", "dimmer I2C: SDA / SCL", VIO),
+        ("GPIO 47 / 42", "dimmer I2C: SDA / SCL", VIO), ("GPIO 40", "dimmer power switch (low = on)", MAG),
         ("GPIO 11 / 12 / 13", "SPI: MOSI / SCK / MISO", VIO), ("GPIO 10", "display CS", VIO), ("GPIO 9 / 8", "display DC / RST", VIO),
         ("GPIO 14", "display BLK (direct, Q4 optional)", VIO), ("GPIO 7", "MAX31865 CS", VIO), ("GPIO 38", "spare input on J7 (5 V divider)", (150, 150, 156)), ("GPIO 39", "spare output on J7 (to 5 V, inverting)", (150, 150, 156))]
 for i, (a, b, col) in enumerate(rows):
-    y = 150 + i * 34
+    y = 150 + i * 32
     RR(gx, y, gx + 180, y + 28, 5, fill=col, outline=(20, 20, 24), width=1)
     T(gx + 90, y + 14, a, F(14, True), (255, 255, 255))
     T(gx + 192, y + 14, b, F(15), INK, 'lm')
@@ -130,9 +131,9 @@ cy = 866
 chain(gx, cy, "Spare IN 38: 5 V to 3.3 V (encoder: 3.3 V, 1 k series)", "5 V in", "4.7 k", "GPIO 38", [(270, "10 k")], GRN)
 chain(gx, cy + 120, "Pressure input: 4.5 V to 2.45 V", "sensor", "10 k", "GPIO 1", [(250, "12 k"), (320, "100 nF")], BLU)
 chain(gx, cy + 240, "5 V rail measure (same ratio: pressure = signal / rail)", "+5 V rail", "10 k", "GPIO 2", [(250, "12 k"), (320, "100 nF")], RED)
-T(gx, cy + 352, "Dimmer I2C: module powered from 3.3 V, no level shifter", F(14, True), VIO, 'lm')
-T(gx, cy + 374, "4.7 k pull-ups to 3V3 (R24, R25); SDA 47, SCL 42, 100 kHz", F(13), GRY, 'lm')
-T(gx, cy + 394, "ships in UART mode: switch it to I2C once", F(13), GRY, 'lm')
+T(gx, cy + 362, "Dimmer I2C: module powered from VDIM (3.3 V), no level shifter", F(14, True), VIO, 'lm')
+T(gx, cy + 384, "4.7 k pull-ups to VDIM (R24, R25); SDA 47, SCL 42, 100 kHz", F(13), GRY, 'lm')
+T(gx, cy + 404, "ships in UART mode: switch it to I2C once", F(13), GRY, 'lm')
 
 # ================================================================ 3. circuits
 cx0 = 1370
@@ -219,6 +220,58 @@ notes = [
 ]
 for i, t in enumerate(notes):
     T(60, 1176 + i * 30, "• " + t, F(16), INK, 'lm')
+
+# ================================================================ 5. dimmer power switch (full width, at the bottom)
+L([(60, 1450), (1740, 1450)], (205, 205, 200), 2)
+head(60, 1482, "Dimmer power switch (Q6, GPIO 40): cuts VDIM, the 3.3 V of J8 and of its pull-ups")
+yr = 1556                       # the 3.3 V rail, then VDIM
+yb, ys, yc = yr + 84, yr + 92, yr + 138       # the base of Q6, SDA, SCL
+def dot(x, y): E(x - 5, y - 5, x + 5, y + 5, fill=INK)
+def vres(x, y, label, name):    # a vertical resistor, 35 px long
+    RR(x - 13, y, x + 13, y + 35, 3, fill=(250, 250, 240), outline=INK, width=2); T(x, y + 17, label, F(11, True))
+    T(x + 20, y + 17, name, F(12), GRY, 'lm')
+# 3.3 V, the emitter of Q6, and R33 from the rail to the base
+T(114, yr, "+3.3 V", F(14, True), RED, 'rm')
+L([(122, yr), (376, yr)], RED, 3)
+L([(250, yr), (250, yr + 18)], INK, 2); vres(250, yr + 18, "10k", "R33"); L([(250, yr + 53), (250, yb)], INK, 2)
+dot(250, yr); dot(250, yb)
+# GPIO 40 -> R32 -> the base
+T(114, yb, "GPIO 40", F(13, True), MAG, 'rm')
+L([(122, yb), (160, yb)], MAG, 3)
+RR(160, yb - 12, 210, yb + 12, 3, fill=(250, 250, 240), outline=INK, width=2); T(185, yb, "4.7 k", F(12, True)); T(185, yb + 24, "R32", F(12), GRY)
+L([(210, yb), (400, yb), (400, yr + 20)], INK, 3)
+# Q6, PNP: emitter on the left (arrow towards the base), collector on the right
+E(366, yr - 24, 434, yr + 44, outline=INK, width=3)
+L([(380, yr + 20), (420, yr + 20)], INK, 5)
+L([(376, yr), (390, yr + 19)], INK, 3); L([(410, yr + 19), (424, yr)], INK, 3)
+d.polygon([(x * S, y * S) for x, y in ((390, yr + 19), (388, yr + 6), (379, yr + 13))], fill=INK)
+T(400, yr - 40, "Q6  BC327-25 (PNP)", F(14, True))
+T(360, yr - 12, "E", F(12, True), GRY); T(440, yr - 12, "C", F(12, True), GRY); T(411, yr + 54, "B", F(12, True), GRY)
+# VDIM: J8 VCC and the two pull-ups
+L([(424, yr), (790, yr)], MAG, 4)
+T(525, yr - 14, "VDIM", F(15, True), MAG)
+for x_, y_, name in ((590, ys, "R24"), (670, yc, "R25")):
+    L([(x_, yr), (x_, yr + 18)], INK, 2); vres(x_, yr + 18, "4.7k", name); L([(x_, yr + 53), (x_, y_)], INK, 2)
+    dot(x_, yr); dot(x_, y_)
+for y_, name in ((ys, "GPIO 47"), (yc, "GPIO 42")):
+    T(540, y_, name, F(13, True), VIO, 'rm'); L([(548, y_), (790, y_)], VIO, 3)
+dot(590, ys); dot(670, yc)
+T(744, yr + 46, "GND", F(12, True), INK, 'rm'); L([(750, yr + 46), (790, yr + 46)], INK, 3)
+T(830, yr - 32, "J8", F(16, True))
+for y_, lab, col in ((yr, "VCC", MAG), (yr + 46, "GND", DK), (ys, "SDA", VIO), (yc, "SCL", VIO)):
+    pin(790, y_ - 15, lab, col, 13, 80, 30)
+T(882, yr + 60, "to the", F(13), GRY, 'lm'); T(882, yr + 78, "dimmer", F(13), GRY, 'lm')
+sw = [
+    ("GPIO 40 low: dimmer on. GPIO 40 high or floating: dimmer off (R33).", True),
+    ("Off at power-up, in reset and while flashing (the ESP32 boot ROM can drive GPIO 40 high).", False),
+    ("R24 / R25 are on VDIM, never on 3.3 V: they would keep feeding a module that is cut.", True),
+    ("To restart a hung dimmer (pump SSR off): Wire.end(), SDA and SCL as outputs at 0,", False),
+    ("GPIO 40 high for 2 s, then SDA and SCL as inputs, GPIO 40 low, wait 1 s, Wire.begin().", False),
+    ("R32 is 4.7 k on purpose: with 1 k the inrush could reset the ESP32.", False),
+    ("Q6: pin order C-B-E (Q1 to Q5: E-B-C). BC327-25, not -40 (gain too high).", False),
+]
+for i, (t, b) in enumerate(sw):
+    T(990, 1524 + i * 28, "• " + t, F(16, b), INK, 'lm')
 
 im = im.resize((W, H), Image.LANCZOS)
 im.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'images', 'board_schematic.png'))

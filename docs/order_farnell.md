@@ -1,14 +1,17 @@
-# Cheapest option found (2026-11-28): Reichelt + Funduino, about 25.8 EUR delivered
+# Cheapest option found (2026-11-28): Reichelt + Funduino, about 26 EUR delivered
 
 Farnell (11.99 EUR excl. VAT delivery below 50 EUR) and Mouser (25 EUR delivery below 75 EUR) were compared: both lose, because delivery dominates a 15 EUR parts list. Reichelt (reichelt.com/fr, delivery 7.90 EUR by DPD, 9.95 DHL) and Funduino (7.90 EUR) are the cheapest pair. Prices include VAT.
 
-**Reichelt cart: 6.08 EUR + 7.90 EUR delivery**
+**Added on 2026-12-01 (dimmer power switch, Q6, R32, R33):** one BC327-25, one 4.7 kΩ and one 10 kΩ, about 0.20 EUR in all. They are included in the cart below (6.08 EUR before). **If the order has already been placed, only these three parts are missing** (a 10 kΩ is spare if the optional Q4 stage is not fitted).
+
+**Reichelt cart: about 6.3 EUR + 7.90 EUR delivery**
 | Article | Qty | Use |
 |---|---|---|
 | LITT RXEF110 | 1 | F1 resettable fuse |
 | PN 2222A CD | 5 | Q1 to Q5 |
+| **BC 327-25 DIO** (Diotec, 0.04 EUR; or BC 327-25, CDIL, 0.06 EUR) | 1 | Q6, PNP. **Pin order C-B-E**, unlike the PN2222A (E-B-C): check it on the part. Take the -25, not the -40. Diotec gives a gain of 160 to 400 (data sheet); the Reichelt page of the CDIL version shows 250 to 600, the range of a -40, so prefer the Diotec one (pages read on 2026-12-01) |
 | 1N 5819 | 1 | D2 |
-| METALL 33,0 / 1,00K / 4,70K / 10,0K / 12,0K / 22,0K | 2 / 7 / 6 / 12 / 2 / 2 | all resistors |
+| METALL 33,0 / 1,00K / 4,70K / 10,0K / 12,0K / 22,0K | 2 / 7 / 7 / 13 / 2 / 2 | all resistors (R1 to R33) |
 | Z5U-2,5 100N (2.5 mm pitch) | 3 | C2, C5, C6 |
 | FIS BL1 20 Z (1 x 20 female, 2.54 mm, tinned) | 2 | ESP32 sockets: check the height against the ESP32 board |
 
@@ -56,12 +59,12 @@ Paste into the cart's quick-paste box ("Saisie rapide" / "Quick Paste"):
 | 1457657 | KEMET C315C104M5U5TA, 100 nF 50 V, 2.54 mm pitch | C2, C5, C6 | minimum order 10 |
 | 9341773 | Multicomp MF25 33R, 1 %, 0.25 W | R28, R29 (x2) | resistors sold by 10 |
 | 9341102 | Multicomp MF25 1K | R1 to R4, R9, R10, R19 (x7) | |
-| 9341951 | Multicomp MF25 4K7 | x6: flow pull-ups (x2), R17, R20, R24, R25 | flow pull-ups, spare IN, spare OUT pull-up, I2C pull-ups |
-| 9341110 | Multicomp MF25 10K | x12: R5 to R8, R18, R21, R22, R26, R30, R31, flow series (x2) | |
+| 9341951 | Multicomp MF25 4K7 | x7: flow pull-ups (x2), R17, R20, R24, R25, R32 | flow pull-ups, spare IN, spare OUT pull-up, I2C pull-ups, base of Q6 |
+| 9341110 | Multicomp MF25 10K | x13: R5 to R8, R18, R21, R22, R26, R30, R31, R33, flow series (x2) | |
 | 9341234 | Multicomp MF25 12K | R23, R27 (x2) | pressure and rail dividers |
 | 9341544 | Multicomp MF25 22K | flow dividers (x2) | code read on element14 (Farnell's parent): check that it is accepted |
 
-Resistor count by value (R1 to R31): 33 Ω x2, 1 kΩ x7, 4.7 kΩ x6, 10 kΩ x12, 12 kΩ x2, 22 kΩ x2.
+Resistor count by value (R1 to R33): 33 Ω x2, 1 kΩ x7, 4.7 kΩ x7, 10 kΩ x13, 12 kΩ x2, 22 kΩ x2.
 
 ## Split with Funduino (cheapest total, 2026-11-28)
 Farnell charges **11.99 EUR excl. VAT delivery below 50 EUR excl. VAT**, and sells some parts by large minimum quantities (JST B3B-XH-A by 100 = 9.27 EUR, Samtec TSW-104-07-F-D by 10 = 4.07 EUR). Those two lines were moved to Funduino (funduino.com/fr), together with the parts Farnell does not list. Farnell cart afterwards: 13 lines, **11.69 EUR excl. VAT, 28.41 EUR incl. VAT and delivery**.
@@ -81,6 +84,7 @@ Funduino does not sell 1N5819, a resettable fuse or single resistors (kits only)
 - **Low 1 x 8 female socket for the MAX31865**: it must take **square 0.64 mm pins**. Turned-pin SIL sockets (Harwin D01 series, 177845) only take round 0.41 to 0.51 mm leads: not suitable.
 - **1 nF ceramic capacitors with 2.54 mm pitch** (C3, C4): none in 50 V at Farnell; take them from an assortment (legs can be bent).
 - **M2.5 nylon screw** (mounting hole under the antenna): hardware shop.
+- **BC327-25 (Q6):** Farnell code not checked (fr.farnell.com did not answer on 2026-12-01), so it is not in the quick paste above. Search for "BC327-25" in TO-92; pin order C-B-E.
 
 ## Before ordering
 - A Farnell product page states that, from 1 July 2026, EU orders need a valid intra-EU VAT number: check that Farnell accepts an order from a private person.

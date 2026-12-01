@@ -150,6 +150,17 @@ for i, name in enumerate(["R26", "R27"]):
     axial(43.7, 53.0 + i * 2.7, pitch=10.16, label=None)
     text(d, X(49.6), Y(53.0 + i * 2.7), name, 8, SILK, True, 'lm')
 
+# dimmer power switch, in the open strip between the ESP32 and the FPC adapter board (y 24.5 to 29.8): Q6, a PNP (BC327-25), cuts VDIM,
+# the 3.3 V of J8 and of its pull-ups R24 / R25. R32 4.7 k: GPIO 40 (right pad) to the base (left pad); R33 10 k: 3V3 (left pad, next to
+# the emitter) to the base (right pad): off when GPIO 40 is high or floating.
+# Same footprint as Q1 to Q5, but the pin order of a BC327 is C-B-E (the PN2222A is E-B-C): collector on the left, emitter on the right
+to92(13.2, 28.7, "")
+text(d, X(10.3), Y(26.2), "Q6", 10, SILK, True, 'rm'); text(d, X(10.3), Y(27.3), "PNP", 7, SILK, True, 'rm')
+text(d, X(10.75), Y(28.75), "C", 7, SILK, True, 'rm'); text(d, X(15.65), Y(28.75), "E", 7, SILK, True, 'lm')
+for name, yc in (("R32", 26.0), ("R33", 28.7)):
+    axial(21.5, yc, pitch=7.62, label=None)
+    text(d, X(21.5), Y(yc), name, 7, INK, True)
+
 # keep-out under the antenna (right end of the ESP32 board)
 for k in range(0, 9):
     line(d, [(X(48.5 + k), Y(3.0)), (X(48.5 + k), Y(25.0))], (170, 30, 30, 160), 1)
@@ -204,7 +215,7 @@ rect(d, X(12.2) - 1.4 * K, Y(ROWS[0]) - 1.4 * K, X(12.2 + 3 * 2.54) + 1.4 * K, Y
 silk(17.3, 55.3, "J2 (A, B) + J8 (C)", 9)
 for c_, lab in enumerate(["NC", "NC", "P+", "P−"]):
     text(d, X(12.2 + c_ * 2.54), Y(ROWS[0]) - 1.9 * K, lab, 7, SILK, True)
-for c_, lab in enumerate(["3V3", "GND", "SDA", "SCL"]):
+for c_, lab in enumerate(["VCC", "GND", "SDA", "SCL"]):   # VCC = VDIM, the 3.3 V switched by Q6
     text(d, X(12.2 + c_ * 2.54), Y(ROWS[2]) + 1.9 * K, lab, 7, SILK, True)
 # J7: 3 x 4 right-angle header. Row A: start button (2) + steam button (2); row B: encoder (GA, GB, VCC, GND); row C: spare I/O (+5 V, IN, OUT, GND). (The pressure sensor is J9, a JST XH under J3.)
 for r_ in range(3):
@@ -235,7 +246,7 @@ tpad(30.0, -3.5, ring=1.6, drill=0.8); tpad(32.5, -3.5, ring=1.6, drill=0.8); te
 # corridor, below D2: R28 / R29, 33 ohm series on the display SCK / MOSI (J5 branch only, 20 cm ribbon), vertical
 for i, name in enumerate(["R28", "R29"]):
     axial_v(25.8 + i * 2.4, 44.1, label=name)
-# back tab: R24 / R25, 4.7 k I2C pull-ups to 3V3 (dimmer powered from 3.3 V: no level shifter), left of C1
+# back tab: R24 / R25, 4.7 k I2C pull-ups to VDIM (the dimmer's own switched 3.3 V, never the permanent 3V3; no level shifter), left of C1
 for i, name in enumerate(["R24", "R25"]):
     axial(13.0, -5.4 + i * 3.8, pitch=7.62, label=None)
     text(d, X(13.0), Y(-5.4 + i * 3.8), name, 7, INK, True)
@@ -325,8 +336,8 @@ comp = [
     "PWR  2 pads: 5 V supply wires (JST SM 2-pin)  ·  D2  1N5819: +5 V to the ESP32 (USB-safe)",
     "Q1 to Q3  SSR drive ; Q4  backlight (optional)",
     "R1 to R4  1 kΩ  ·  R5 to R8  10 kΩ  ·  R9, R10 1 kΩ: GA, GB series (encoder at 3.3 V)  ·  R17, R18: IN divider",
-    "Q5, R19 to R21  spare output stage (3.3 V to 5 V)",
-    "R24, R25  4.7 kΩ I2C pull-ups  ·  R30, R31  10 kΩ button pull-ups (3V3, back tab)",
+    "Q5, R19 to R21  spare output stage (3.3 V to 5 V)  ·  Q6 (PNP), R32, R33  dimmer power switch (GPIO 40)",
+    "R24, R25  4.7 kΩ I2C pull-ups (to VDIM)  ·  R30, R31  10 kΩ button pull-ups (to 3V3): back tab",
     "R11 to R16  flow inputs (4.7 k pull-up, 10 k / 22 k divider)  ·  C3, C4  1 nF",
     "F1  1.1 A fuse (no reverse diode)  ·  R28, R29  33 Ω: display SPI series (20 cm ribbon)",
     "C1  470 µF, C2  100 nF: back tab  ·  C5, C6  100 nF: ADC filters  ·  R22 10 kΩ, R23 12 kΩ: pressure",
@@ -356,7 +367,8 @@ chk = [
     "Dupont housings end at the front wall (the board has a 42 x 7 tab there); cable slot in the wall;",
     "FPC board measured on photos (18.5 x 25.5, 3 mm holes): confirm with a caliper; pin order of J6, J7;",
     "J9 (JST XH under J3): 1.2 mm to J3, 0.6 mm to the tab edge;",
-    "check its plug height against the cable of J3 (about 12 mm).",
+    "check its plug height against the cable of J3 (about 12 mm);",
+    "Q6 is a BC327 (PNP), pin order C-B-E: not the E-B-C order of Q1 to Q5.",
 ]
 for i, t in enumerate(chk):
     text(d, lx, 1092 + i * 26, t, 15, INK, False, 'lm')

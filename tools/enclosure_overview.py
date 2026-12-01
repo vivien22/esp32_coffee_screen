@@ -155,6 +155,11 @@ cuboid(ax0 + 0.95, ay0 + 14.55, top, 3.5, 3.5, HDR, (110, 110, 118))            
 cyl(CX0 + 27.2, CY0 + 33.0, 1.35, top, 5.2, (30, 30, 34))
 cuboid(CX0 + 27.2 - 0.3, CY0 + 33.0 - 0.3, top + 5.2, 0.6, 2.54 + 0.6, 0.6, (200, 200, 205))   # lead bent over to the second pad
 cuboid(CX0 + 27.2 - 0.3, CY0 + 35.54 - 0.3, top, 0.6, 0.6, 5.8, (200, 200, 205))
+# Q6 (TO-92, about 7.5 mm high on its legs), the dimmer power switch, with R32 and R33 (flat), in the strip between the ESP32 and the FPC
+# adapter board: they stay below the 8.5 mm of the two raised boards (in this view Q6 is partly hidden by the adapter)
+cyl(CX0 + 13.2, CY0 + 26.9, 2.1, top, 7.5, (30, 30, 34))
+for yr in (26.0, 28.7):
+    cuboid(CX0 + 21.5 - 2.5, CY0 + yr - 1.2, top, 5.0, 2.4, 2.5, (214, 190, 140))
 # J2 + J8: 3 x 4 right-angle header (3 rows: A and B = J2, C = J8, the lowest), ONE 2 x 4 housing on rows A and B, one more on row C
 cuboid(CX0 + 12.2 - 1.27, CY0 + 57.7, top, 10.16, 7.8, 8.4, BLACK)
 cuboid(CX0 + 12.2 - 1.27 + 0.15, CY0 + 65.6, top + 2.9, 10.0, 8.6, 5.1, WHITE)
