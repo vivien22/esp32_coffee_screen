@@ -124,8 +124,8 @@ def to92(cx, cy, label):
     line(d, [(X(a_), Y(b_)) for a_, b_ in ang], SILK + (255,), 2)
     text(d, X(cx), Y(cy + 2.4), label, 10, SILK, True)
 
-to92(6.5, 16.2, "Q5")                                           # spare output stage, left of the resistors
-# R1..R10 (vertical, between the two socket rows) then Q1..Q4 (SSR drivers, backlight, spare output)
+# (Q5, the spare output stage left of the resistors, was removed on 2026-12-08: GPIO 39 reads the water level sensor)
+# R1..R10 (vertical, between the two socket rows) then Q1..Q4 (SSR drivers, backlight)
 for i, name in enumerate(["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10"]):
     axial_v(10.6 + i * 2.4, 14.0, label=name)
 # Q1..Q4: TO-92 bodies are 4.8 mm wide, so two rows of two (pitch 5.4 mm), clear of R10 and of the antenna zone
@@ -135,12 +135,13 @@ for name, (qx, qy) in zip(["Q1", "Q2", "Q3", "Q4"], [(36.0, 10.0), (41.4, 10.0),
 for yc in (9.85, 18.15):
     tpad(46.4, yc - 1.25, ring=1.6, drill=0.8); tpad(46.4, yc + 1.25, ring=1.6, drill=0.8)
 text(d, X(46.4), Y(7.0), "C5", 7, SILK, True); text(d, X(46.4), Y(21.0), "C6", 7, SILK, True)
-# spare I/O conditioning, flat resistors under the MAX31865 (3 mm clearance): R17 4.7 k + R18 10 k (input divider), R19 1 k base, R20 4.7 k pull-up to 5 V, R21 10 k base to GND
-for i, name in enumerate(["R17", "R18", "R19", "R20", "R21"]):
+# flat resistors under the MAX31865 (3 mm clearance): R17 10 k, pull-up to 3V3 of the select button (GPIO 38), and R18 1 k, series
+# resistor of the water level sensor (GPIO 39). The places of R19 to R21 (the former spare output stage) stay empty.
+for i, name in enumerate(["R17", "R18"]):
     axial(43.7, 34.2 + i * 2.7, pitch=10.16, label=None)
     text(d, X(49.6), Y(34.2 + i * 2.7), name, 8, SILK, True, 'lm')
 
-# pressure divider (J9 -> GPIO 1): R22 10 k (series) and R23 12 k (to GND) flat under the MAX31865, just below the spare-I/O resistors
+# pressure divider (J9 -> GPIO 1): R22 10 k (series) and R23 12 k (to GND) flat under the MAX31865, below R17 / R18
 for i, name in enumerate(["R22", "R23"]):
     axial(43.7, 47.6 + i * 2.7, pitch=10.16, label=None)
     text(d, X(49.6), Y(47.6 + i * 2.7), name, 8, SILK, True, 'lm')
@@ -153,7 +154,7 @@ for i, name in enumerate(["R26", "R27"]):
 # dimmer power switch, in the open strip between the ESP32 and the FPC adapter board (y 24.5 to 29.8): Q6, a PNP (BC327-25), cuts VDIM,
 # the 3.3 V of J8 and of its pull-ups R24 / R25. R32 4.7 k: GPIO 40 (right pad) to the base (left pad); R33 10 k: 3V3 (left pad, next to
 # the emitter) to the base (right pad): off when GPIO 40 is high or floating.
-# Same footprint as Q1 to Q5, but the pin order of a BC327 is C-B-E (the PN2222A is E-B-C): collector on the left, emitter on the right
+# Same footprint as Q1 to Q4, but the pin order of a BC327 is C-B-E (the PN2222A is E-B-C): collector on the left, emitter on the right
 to92(13.2, 28.7, "")
 text(d, X(10.3), Y(26.2), "Q6", 10, SILK, True, 'rm'); text(d, X(10.3), Y(27.3), "PNP", 7, SILK, True, 'rm')
 text(d, X(10.75), Y(28.75), "C", 7, SILK, True, 'rm'); text(d, X(15.65), Y(28.75), "E", 7, SILK, True, 'lm')
@@ -217,15 +218,18 @@ for c_, lab in enumerate(["NC", "NC", "P+", "P−"]):
     text(d, X(12.2 + c_ * 2.54), Y(ROWS[0]) - 1.9 * K, lab, 7, SILK, True)
 for c_, lab in enumerate(["VCC", "GND", "SDA", "SCL"]):   # VCC = VDIM, the 3.3 V switched by Q6
     text(d, X(12.2 + c_ * 2.54), Y(ROWS[2]) + 1.9 * K, lab, 7, SILK, True)
-# J7: 3 x 4 right-angle header. Row A: start button (2) + steam button (2); row B: encoder (GA, GB, VCC, GND); row C: spare I/O (+5 V, IN, OUT, GND). (The pressure sensor is J9, a JST XH under J3.)
+# J7: 3 x 4 right-angle header. Row A: start button, select button, steam switch, common GND (one 4-pin housing); row B: encoder
+# (GA, GB, VCC, GND); row C: water level sensor HC-SR04P, one wire (+3.3 V, I/O, not connected, GND). Pin C3 is pulled out to key the
+# row C housing (its hole 3 is blocked). (The pressure sensor is J9, a JST XH under J3.)
 for r_ in range(3):
     for c_ in range(4):
         tpad(22.4 + c_ * 2.54, ROWS[r_], square=(r_ == 0 and c_ == 0), ring=1.7, drill=1.0)
+circ(d, X(22.4 + 2 * 2.54), Y(ROWS[2]), 1.15 * K, fill=None, outline=SILK + (255,), width=2)   # C3: pad kept, header pin pulled out (key)
 rect(d, X(22.4) - 1.4 * K, Y(ROWS[0]) - 1.4 * K, X(22.4 + 3 * 2.54) + 1.4 * K, Y(ROWS[2]) + 1.4 * K, outline=SILK + (255,), width=2)
 silk(26.2, 55.3, "J7 (A, B, C)", 9)
-for c_, lab in enumerate(["BT", "GND", "BT2", "GND"]):
+for c_, lab in enumerate(["STA", "SEL", "STM", "GND"]):
     text(d, X(22.4 + c_ * 2.54), Y(ROWS[0]) - 1.9 * K, lab, 7, SILK, True)
-for c_, lab in enumerate(["5V", "IN", "OUT", "GND"]):
+for c_, lab in enumerate(["3V3", "LVL", "key", "GND"]):
     text(d, X(22.4 + c_ * 2.54), Y(ROWS[2]) + 1.9 * K, lab, 7, SILK, True)
 # D2: 1N5819 standing in the former JP1 pads (corridor): +5 V board -> 5V pin of the ESP32 (cathode, square pad); keeps USB and board supply apart
 tpad(27.2, 33.0, ring=1.7, drill=1.0); tpad(27.2, 35.54, square=True, ring=1.7, drill=1.0)
@@ -254,7 +258,7 @@ for i, name in enumerate(["R24", "R25"]):
 for i, lab in enumerate(["5V", "3V3", "GND"]):
     tpad(24.6 + i * 2.4, 52.3, ring=1.6, drill=1.0)
     text(d, X(24.6 + i * 2.4), Y(54.0), lab, 6, SILK, True)
-# back tab: R30 / R31, 10 k pull-ups to 3V3 for the start / steam buttons (GPIO 6 / 41), right of C2
+# back tab: R30 / R31, 10 k pull-ups to 3V3 for the start button and the steam switch (GPIO 6 / 41), right of C2
 for i, name in enumerate(["R30", "R31"]):
     axial(41.6, -5.4 + i * 3.8, pitch=7.62, label=None)
     text(d, X(41.6), Y(-5.4 + i * 3.8), name, 7, INK, True)
@@ -332,12 +336,12 @@ comp = [
     "J2  right-angle 3 x 4 header, rows A, B: SSRs (A1, A2 not connected)  ·  row C: J8, pump dimmer (I2C)",
     "J3, J4  JST XH 3-pin: flow sensors In and Out  ·  J9  JST XH 3-pin: pressure sensor (on the tab, under J3)",
     "J5  2 x 4 socket: FPC adapter board",
-    "J7  right-angle 3 x 4 header: A start + steam buttons, B encoder, C spare I/O",
+    "J7  right-angle 3 x 4 header: A start, select, steam (common GND), B encoder, C water level (C3 key)",
     "PWR  2 pads: 5 V supply wires (JST SM 2-pin)  ·  D2  1N5819: +5 V to the ESP32 (USB-safe)",
     "Q1 to Q3  SSR drive ; Q4  backlight (optional)",
-    "R1 to R4  1 kΩ  ·  R5 to R8  10 kΩ  ·  R9, R10 1 kΩ: GA, GB series (encoder at 3.3 V)  ·  R17, R18: IN divider",
-    "Q5, R19 to R21  spare output stage (3.3 V to 5 V)  ·  Q6 (PNP), R32, R33  dimmer power switch (GPIO 40)",
-    "R24, R25  4.7 kΩ I2C pull-ups (to VDIM)  ·  R30, R31  10 kΩ button pull-ups (to 3V3): back tab",
+    "R1 to R4  1 kΩ  ·  R5 to R8  10 kΩ  ·  R9, R10 1 kΩ: GA, GB series (encoder at 3.3 V)",
+    "R17 10 kΩ: select pull-up  ·  R18 1 kΩ: level sensor series  ·  Q6 (PNP), R32, R33  dimmer power switch",
+    "R24, R25  4.7 kΩ I2C pull-ups (to VDIM)  ·  R30, R31  10 kΩ start / steam pull-ups (to 3V3): back tab",
     "R11 to R16  flow inputs (4.7 k pull-up, 10 k / 22 k divider)  ·  C3, C4  1 nF",
     "F1  1.1 A fuse (no reverse diode)  ·  R28, R29  33 Ω: display SPI series (20 cm ribbon)",
     "C1  470 µF, C2  100 nF: back tab  ·  C5, C6  100 nF: ADC filters  ·  R22 10 kΩ, R23 12 kΩ: pressure",
@@ -366,9 +370,10 @@ chk = [
     "PT100 wires leave at the front above J7 / J3 / J4, at about 14 mm;",
     "Dupont housings end at the front wall (the board has a 42 x 7 tab there); cable slot in the wall;",
     "FPC board measured on photos (18.5 x 25.5, 3 mm holes): confirm with a caliper; pin order of J6, J7;",
+    "J7: mark the three housings; pull out pin C3 and block hole 3 of the row C housing (key);",
     "J9 (JST XH under J3): 1.2 mm to J3, 0.6 mm to the tab edge;",
     "check its plug height against the cable of J3 (about 12 mm);",
-    "Q6 is a BC327 (PNP), pin order C-B-E: not the E-B-C order of Q1 to Q5.",
+    "Q6 is a BC327 (PNP), pin order C-B-E: not the E-B-C order of Q1 to Q4.",
 ]
 for i, t in enumerate(chk):
     text(d, lx, 1092 + i * 26, t, 15, INK, False, 'lm')

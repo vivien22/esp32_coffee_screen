@@ -51,18 +51,20 @@ T(x0 + 370, 312, "5 V supply: 2 wires soldered on the PWR pads (JST SM 2-pin)", 
 T(x0 + 370, 330, "mark the 2 x 4 housing (paint dot on A1): never one row too low", F(13), GRY, 'lm')
 
 head(60, 366, "J7: right-angle 3 x 4 male header")
-j7a = [("button", (90, 90, 96)), ("GND", DK), ("steam", (90, 90, 96)), ("GND", DK)]
+j7a = [("start", (90, 90, 96)), ("select", (90, 90, 96)), ("steam", (90, 90, 96)), ("GND", DK)]
 j7b = [("GA", GRN), ("GB", GRN), ("+3.3 V", RED), ("GND", DK)]
-j7c = [("+5 V", RED), ("IN 38", VIO), ("OUT 39", VIO), ("GND", DK)]
+j7c = [("+3.3 V", RED), ("level", VIO), ("key", LG), ("GND", DK)]
 for i, (lab, col) in enumerate(j7a):
     pin(60 + i * 88, 396, lab, col, 14)
 for i, (lab, col) in enumerate(j7b):
     pin(60 + i * 88, 442, lab, col, 14)
 for i, (lab, col) in enumerate(j7c):
     pin(60 + i * 88, 488, lab, col, 14)
-T(440, 418, "row A: start + steam buttons (10 k pull-ups on the board)", F(14), GRY, 'lm')
+T(440, 408, "row A: start, select (flush), steam switch;", F(14), GRY, 'lm')
+T(440, 426, "common GND, 10 k pull-ups on the board", F(14), GRY, 'lm')
 T(440, 464, "row B: encoder (module order)", F(14), GRY, 'lm')
-T(440, 510, "row C: spare I/O (5 V, level-adapted in / out)", F(14), GRY, 'lm')
+T(440, 500, "row C: water level, HC-SR04P one wire,", F(14), GRY, 'lm')
+T(440, 518, "at 3.3 V; pin 3 pulled out (key)", F(14), GRY, 'lm')
 
 # ---- J3 / J4
 head(60, 628, "J3, J4: JST XH 3-pin, flow sensors In and Out", "sensor wire order: often red / yellow / black: check your cable")
@@ -95,19 +97,20 @@ for i, (lab, col) in enumerate(mx):
 # ================================================================ 2. GPIO table
 gx = 860
 T(gx, 118, "ESP32-S3: pins used", F(22, True), INK, 'lm')
-rows = [("5V", "+5 V via D2 (after the fuse)", RED), ("3V3", "display, MAX31865, dimmer, encoder", RED),
+rows = [("5V", "+5 V via D2 (after the fuse)", RED), ("3V3", "display, MAX31865, dimmer, J7", RED),
         ("GPIO 17", "pump SSR drive", BRN), ("GPIO 18", "boiler SSR drive", ORG), ("GPIO 21", "valve SSR drive", YEL),
         ("GPIO 15", "flow In", BLU), ("GPIO 16", "flow Out", BLU), ("GPIO 1", "pressure sensor (ADC)", BLU), ("GPIO 2", "5 V rail measure (ADC)", RED),
-        ("GPIO 4 / 5", "encoder A / B", GRN), ("GPIO 6 / 41", "start / steam buttons (10 k pull-ups)", (90, 90, 96)),
+        ("GPIO 4 / 5", "encoder A / B", GRN), ("GPIO 6 / 38 / 41", "start / select / steam (10 k pull-ups)", (90, 90, 96)),
         ("GPIO 47 / 42", "dimmer I2C: SDA / SCL", VIO), ("GPIO 40", "dimmer power switch (low = on)", MAG),
         ("GPIO 11 / 12 / 13", "SPI: MOSI / SCK / MISO", VIO), ("GPIO 10", "display CS", VIO), ("GPIO 9 / 8", "display DC / RST", VIO),
-        ("GPIO 14", "display BLK (direct, Q4 optional)", VIO), ("GPIO 7", "MAX31865 CS", VIO), ("GPIO 38", "spare input on J7 (5 V divider)", (150, 150, 156)), ("GPIO 39", "spare output on J7 (to 5 V, inverting)", (150, 150, 156))]
+        ("GPIO 14", "display BLK (direct, Q4 optional)", VIO), ("GPIO 7", "MAX31865 CS", VIO), ("GPIO 39", "water level, one wire (1 k series)", BLU)]
 for i, (a, b, col) in enumerate(rows):
     y = 150 + i * 32
     RR(gx, y, gx + 180, y + 28, 5, fill=col, outline=(20, 20, 24), width=1)
     T(gx + 90, y + 14, a, F(14, True), (255, 255, 255))
     T(gx + 192, y + 14, b, F(15), INK, 'lm')
-T(gx, 806, "Avoided: 0, 3, 45, 46 (strapping), 19, 20 (USB), 35-37 (PSRAM), 48 (LED).", F(14), GRY, 'lm')
+T(gx, 782, "Avoided: 0, 3, 45, 46 (strapping), 19, 20 (USB), 35-37 (PSRAM), 48 (LED).", F(14), GRY, 'lm')
+T(gx, 804, "No GPIO left: 48 only as an output (its LED lights with it).", F(14), GRY, 'lm')
 
 # ================================================================ 2b. input circuits (chains)
 def box(x, y, w, h, label, fill=(250, 250, 240), col=INK, size=12):
@@ -128,7 +131,7 @@ def chain(x, y, title, src, res, end, shunts, col):
         L([(x + sx, y), (x + sx, y)], col, 2)
         shunt(x + sx, y, lab)
 cy = 866
-chain(gx, cy, "Spare IN 38: 5 V to 3.3 V (encoder: 3.3 V, 1 k series)", "5 V in", "4.7 k", "GPIO 38", [(270, "10 k")], GRN)
+chain(gx, cy, "Select button (GPIO 38): 10 k pull-up (R17)", "+3.3 V", "10 k", "GPIO 38", [(270, "push")], (90, 90, 96))
 chain(gx, cy + 120, "Pressure input: 4.5 V to 2.45 V", "sensor", "10 k", "GPIO 1", [(250, "12 k"), (320, "100 nF")], BLU)
 chain(gx, cy + 240, "5 V rail measure (same ratio: pressure = signal / rail)", "+5 V rail", "10 k", "GPIO 2", [(250, "12 k"), (320, "100 nF")], RED)
 T(gx, cy + 362, "Dimmer I2C: module powered from VDIM (3.3 V), no level shifter", F(14, True), VIO, 'lm')
@@ -189,21 +192,19 @@ L([(cx0 + 225, 868), (cx0 + 225, 890)], INK, 2); T(cx0 + 225, 904, "1 nF", F(11,
 T(cx0 + 20, 960, "5 V output sensor: 3.4 V at the GPIO", F(13), GRY, 'lm')
 T(cx0 + 20, 982, "open collector (4.7 k pull-up loaded by the divider): 3.0 V", F(13), GRY, 'lm')
 
-# spare output stage (GPIO 39 -> 5 V, inverting), under the flow circuit
-T(cx0, 1040, "Spare output OUT (GPIO 39): 3.3 V to 5 V, inverting", F(16, True), VIO, 'lm')
-L([(cx0 + 20, 1085), (cx0 + 250, 1085)], RED, 3); T(cx0 + 262, 1085, "+5 V", F(13, True), RED, 'lm')
-L([(cx0 + 155, 1085), (cx0 + 155, 1105)], RED, 2)
-RR(cx0 + 143, 1105, cx0 + 167, 1140, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 155, 1122, "4.7k", F(11, True))
-L([(cx0 + 155, 1140), (cx0 + 155, 1175)], VIO, 3)
-L([(cx0 + 155, 1158), (cx0 + 240, 1158)], VIO, 3); T(cx0 + 252, 1158, "OUT (J7)", F(13, True), VIO, 'lm')
-RR(cx0 + 125, 1175, cx0 + 185, 1235, 8, fill=(250, 250, 240), outline=INK, width=3); T(cx0 + 155, 1205, "Q5", F(14, True))
-L([(cx0 + 155, 1235), (cx0 + 155, 1262)], INK, 3); T(cx0 + 155, 1275, "GND", F(12, True))
-L([(cx0 + 60, 1205), (cx0 + 125, 1205)], VIO, 3)
-RR(cx0 + 20, 1193, cx0 + 60, 1217, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 40, 1205, "1 k", F(12, True))
-L([(cx0 - 20, 1205), (cx0 + 20, 1205)], VIO, 3); T(cx0 - 28, 1205, "GPIO 39", F(12, True), VIO, 'rm')
-L([(cx0 + 90, 1205), (cx0 + 90, 1240)], INK, 2)
-RR(cx0 + 78, 1240, cx0 + 102, 1275, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 90, 1257, "10k", F(11, True))
-T(cx0 + 20, 1310, "GPIO high -> OUT low; GPIO low -> OUT 5 V (invert in firmware).", F(13), GRY, 'lm')
+# water level sensor (GPIO 39, HC-SR04P in one wire mode, powered from 3.3 V), under the flow circuit
+T(cx0, 1040, "Water level (GPIO 39): HC-SR04P, one wire", F(16, True), BLU, 'lm')
+L([(cx0 + 20, 1085), (cx0 + 250, 1085)], RED, 3); T(cx0 + 262, 1085, "+3.3 V", F(13, True), RED, 'lm')
+RR(cx0 + 20, 1120, cx0 + 120, 1190, 8, fill=(232, 240, 252), outline=BLU, width=3)
+T(cx0 + 70, 1143, "HC-SR04P", F(13, True), BLU); T(cx0 + 70, 1166, "one wire", F(12), BLU)
+L([(cx0 + 70, 1085), (cx0 + 70, 1120)], RED, 3); T(cx0 + 78, 1103, "J7 C1", F(11), GRY, 'lm')
+L([(cx0 + 70, 1190), (cx0 + 70, 1215)], INK, 3); T(cx0 + 70, 1228, "GND", F(12, True)); T(cx0 + 78, 1203, "J7 C4", F(11), GRY, 'lm')
+L([(cx0 + 120, 1155), (cx0 + 160, 1155)], BLU, 3); T(cx0 + 140, 1142, "J7 C2", F(11), GRY)
+RR(cx0 + 160, 1143, cx0 + 205, 1167, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 182, 1155, "1 k", F(12, True)); T(cx0 + 182, 1180, "R18", F(11), GRY)
+L([(cx0 + 205, 1155), (cx0 + 240, 1155)], BLU, 3); T(cx0 + 248, 1155, "GPIO 39", F(13, True), BLU, 'lm')
+T(cx0 + 20, 1262, "3.3 V levels: no level shifter. Trig and Echo on one line:", F(13), GRY, 'lm')
+T(cx0 + 20, 1282, "10 µs high, then input, time the echo (interrupt / RMT).", F(13), GRY, 'lm')
+T(cx0 + 20, 1302, "1 k: limits the current while the pin turns to input.", F(13), GRY, 'lm')
 
 # ================================================================ 4. notes
 T(60, 1140, "Design notes", F(22, True), INK, 'lm')
@@ -211,12 +212,12 @@ notes = [
     "D2 (former JP1): the ESP32 is fed by the board or by its USB port, the two 5 V sources never tied together.",
     "The three voltage levels: +5 V board (after the fuse, about 5.0 V), 3.3 V from the ESP32-S3 board, common GND.",
     "The display module has its own backlight transistor: BLK is driven directly by GPIO 14 (stage Q4 optional).",
-    "No regulator on the board: the 3.3 V (display, MAX31865, dimmer, encoder) comes from the ESP32-S3.",
+    "No regulator on the board: the 3.3 V of the modules and sensors comes from the ESP32-S3.",
     "The pump dimmer stays off the board on the mains side: only its 4-wire I2C cable comes to J8.",
     "All parts are through-hole (TO-92, axial resistors, radial capacitors, DO-41): ordinary soldering iron.",
     "On the board: a ground plane, no copper under the ESP32 antenna, 4 mounting holes (45 x 50 mm).",
     "Silkscreen: name of each connector, pin 1 mark, and the signal of each pin (+5 V, GND, SSR +, SSR −, signal...).",
-    "Test points TP1 +5 V, TP2 3.3 V, TP3 GND in the corridor; buttons: 10 k pull-ups to 3.3 V (R30, R31).",
+    "Test points TP1 +5 V, TP2 3.3 V, TP3 GND in the corridor; buttons: 10 k pull-ups to 3.3 V (R30, R17, R31).",
 ]
 for i, t in enumerate(notes):
     T(60, 1176 + i * 30, "• " + t, F(16), INK, 'lm')
@@ -268,7 +269,7 @@ sw = [
     ("To restart a hung dimmer (pump SSR off): Wire.end(), SDA and SCL as outputs at 0,", False),
     ("GPIO 40 high for 2 s, then SDA and SCL as inputs, GPIO 40 low, wait 1 s, Wire.begin().", False),
     ("R32 is 4.7 k on purpose: with 1 k the inrush could reset the ESP32.", False),
-    ("Q6: pin order C-B-E (Q1 to Q5: E-B-C). BC327-25, not -40 (gain too high).", False),
+    ("Q6: pin order C-B-E (Q1 to Q4: E-B-C). BC327-25, not -40 (gain too high).", False),
 ]
 for i, (t, b) in enumerate(sw):
     T(990, 1524 + i * 28, "• " + t, F(16, b), INK, 'lm')

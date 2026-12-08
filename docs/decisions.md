@@ -18,13 +18,13 @@ A record of the choices made while designing the carrier board (conversation wit
 - Mounting hole at (6.5, 9): copper ring reduced to 4.6 mm (a 5.6 mm ring came within 0.26 mm of a socket pad). Hole under the antenna: non-plated, **nylon screw**.
 
 ## Connectors
-- **J7 is a 3 x 4 right-angle header**: row A start button + **steam** button (GPIO 41), row B encoder, row C spare I/O (+5 V, level-adapted IN 38 / OUT 39, GND).
+- **J7 is a 3 x 4 right-angle header**: row A start button + **steam** button (GPIO 41), row B encoder, row C spare I/O (+5 V, level-adapted IN 38 / OUT 39, GND). **Changed on 2026-12-08**, see "Select button and water level sensor".
 - **J9** (pressure sensor, JST XH 3-pin) on the tab under J3, same pinout as J3 / J4: plugging a sensor into the wrong one of the three is harmless.
 - **J8** (pump dimmer) stays the lowest row of the J2 strip. Moving it to its own keyed connector, or reordering its pins so that a misplugged J2 housing cannot switch an SSR on, was proposed and **declined**; the risk (J2 housing pushed one row too low) is handled by marking the housing.
 - **Supply**: no longer on J2. Two wires soldered to the **PWR pads** (left end of the tab), ending in a **JST SM 2-pin** latching, polarised plug. J2 A1 / A2 are not connected.
 
 ## Power
-- Supply 5.1 V, 2 A (measured). PWR → 1.1 A resettable fuse → +5 V rail (about 5.0 V).
+- Supply 5.1 V, 2 A (measured). PWR → 1.1 A resettable fuse → +5 V rail (about 5.0 V). **2026-12-08:** the machine now has a Mean Well IRM-30-5ST (5 V, 6 A): the rail is then a little under 5.0 V, to measure on the first board (spec, "Points to confirm", 13).
 - **D1 (reverse-protection 1N5819) removed**: the JST SM plug cannot be reversed, and the diode would bring the rail down to about 4.6 V, below the 5 V minimum of the USN-HS06PD flow sensor. Check the polarity of the plug once with a multimeter when crimping it.
 - **D2 (1N5819) replaces the JP1 jumper** between the board rail and the ESP32 5V pin: the USB cable can be plugged with the machine on (no back-feed); with USB alone, the 5 V side (SSRs, sensors) stays off.
 - 3.3 V from the ESP32 board regulator (SOT-23-5, not an AMS1117, about 500 mA): it feeds the display, MAX31865, dimmer logic, encoder and pull-ups. Its temperature in the hot machine is to be checked.
@@ -48,10 +48,19 @@ A record of the choices made while designing the carrier board (conversation wit
 - **Rejected:** cutting the ground (low side: the data lines would still feed the module); a P-channel MOSFET (no common TO-92 type fully on at 3.3 V, and an abrupt switch-on, so more inrush); feeding the module straight from a GPIO (its current is not published); a relay (no room); the spare output OUT / GPIO 39 (a 5 V output, kept free); GPIO 48 (its LED would pull the base low during the boot: dimmer on by default).
 - **Not added:** a large capacitor on VDIM (more inrush, slower discharge); series resistors on SDA / SCL (still declined, see above).
 
+## Select button and water level sensor (2026-12-08)
+- **Why:** the Nano R4 firmware got a **select button** on the front panel (A5, 2026-12-04: flush, cup warming, edit in the settings mode) and reserves A4 for a **water level sensor**, an HC-SR04P ultrasonic module in **one wire** mode (Trig and Echo on one line), chosen by Vivien over its I2C mode. The steaming mode button became a **two-position switch** (same circuit). Vivien asked to carry these over to the board.
+- **They take the two spare I/O of J7**, the only GPIO left: GPIO 38 = select button, with a 10 kΩ pull-up to 3.3 V (R17), like the other buttons (the 5 V divider R17 / R18 of the spare input could not read a contact to GND); GPIO 39 = level sensor, through 1 kΩ in series (R18). The spare output stage (Q5, R19 to R21) is removed; its numbers are left unused rather than renumbering R22 to R33 everywhere. **No GPIO is left**; last resort: GPIO 48 as an output (its LED lights with it).
+- **The level sensor is powered from 3.3 V** (the HC-SR04P accepts 3 to 5.5 V): its one wire line is then at 3.3 V, straight to the ESP32. At 5 V the line, driven in turn by the ESP32 and by the module, would need a bidirectional level shifter. Not tested at 3.3 V in one wire mode: Vivien will test it or accepts the risk (a 2 € module).
+- **Its I2C mode was not kept:** the only I2C bus of the board is the dimmer's, on VDIM that Q6 cuts to restart the dimmer; and Vivien chose one wire on the R4.
+- **J7 needed 13 contacts for 12** (start 2, steam 2, select 2, encoder 4, level sensor 3). Row A became one 4-pin housing with a **common GND** (start, select, steam, GND: the three controls are on the front panel, one 4-wire ribbon); row C = level sensor in the module's order (+3.3 V, I/O, not connected, GND). **No +5 V on J7 any more:** next to a 3.3 V signal, a 5 V pin could kill GPIO 39 in a mis-plug.
+- **Mis-plugging:** with three 4-pin housings, the row A housing one row too low shorts the 3.3 V when a control closes, and the row C housing the wrong way round feeds the sensor in reverse. Row C is keyed (pin C3, not connected, pulled out; hole 3 of its housing blocked) and every housing is marked. Considered and not done: a series resistor in the 3.3 V of rows B and C (it would starve the sensor, 3.0 V minimum).
+- **Rejected:** a JST XH for the sensor (no room left on the front tab, which is at most 44 mm wide between the end posts); a 3 x 5 J7 (a fifth column would reach x 33.8, over J9, which starts at x 33.55); sharing an ADC pin between buttons with a resistor ladder (the steam switch is held closed, and the wires run near the 230 V).
+
 ## Sensors
 - **Pressure** (0.5 to 4.5 V, ratiometric, 0 to 12 bar): divider 10 k / 12 k to GPIO 1; the **5 V rail is measured on GPIO 2 with the same divider** and the firmware uses the ratio (pressure = (ratio − 0.1) / 0.8 x 12). C5 / C6 (100 nF) right next to GPIO 1 / 2. Pressure regulation below the OPV threshold is planned.
 - **Flow In**: USN-HS06PD (12,000 pulses / l, 5 to 24 V, 8 bar max: low-pressure side only, between tank and pump).
-- **Flow Out**: Digmesa Nano brass 1.2 mm (31,100 pulses / l, 100 °C, 20 bar), on the boiler side; its turbine counts both directions, so the firmware ignores its pulses while the pump is stopped.
+- **Flow Out**: Digmesa Nano brass 1.2 mm (31,100 pulses / l, 100 °C, 20 bar), on the OPV return just before the valve (2026-12-02). The earlier note "its turbine counts both directions, so the firmware ignores its pulses while the pump is stopped" was **wrong**: tested on the Nano R4 on 2026-12-02, it gives no pulse at all on a reverse flow. Weighed: 30.68 pulses / ml (Digmesa), 11.81 (USN-HS06PD).
 - Flow input circuit: 4.7 kΩ pull-up to 5 V, 10 kΩ series, 22 kΩ to GND, 1 nF (works with push-pull, open-collector and internal pull-up outputs; the former 10 k / 4.7 k / 10 k values gave only 2.0 V with an open collector).
 - Flow sensors counted by the ESP32-S3 **PCNT** hardware counter; the encoder stays on its interrupt library (its push shares the GA line).
 

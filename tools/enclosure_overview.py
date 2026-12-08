@@ -164,10 +164,9 @@ for yr in (26.0, 28.7):
 cuboid(CX0 + 12.2 - 1.27, CY0 + 57.7, top, 10.16, 7.8, 8.4, BLACK)
 cuboid(CX0 + 12.2 - 1.27 + 0.15, CY0 + 65.6, top + 2.9, 10.0, 8.6, 5.1, WHITE)
 cuboid(CX0 + 12.2 - 1.27 + 0.15, CY0 + 65.6, top + 0.1, 10.0, 8.6, 2.3, (225, 222, 205))   # J8 housing (row C, the lowest)
-# J7: 3 x 4 right-angle header (A: start button + steam button, B: encoder, C: spare I/O)
+# J7: 3 x 4 right-angle header (A: start, select, steam, common GND; B: encoder; C: water level sensor), one 4-pin housing per row
 cuboid(CX0 + 22.4 - 1.27, CY0 + 57.7, top, 10.16, 7.8, 8.4, BLACK)
-cuboid(CX0 + 22.4 - 1.27 + 0.15, CY0 + 65.6, top + 5.5, 4.9, 8.6, 2.3, WHITE)
-cuboid(CX0 + 22.4 - 1.27 + 5.23, CY0 + 65.6, top + 5.5, 4.9, 8.6, 2.3, (235, 235, 235))
+cuboid(CX0 + 22.4 - 1.27 + 0.15, CY0 + 65.6, top + 5.5, 10.0, 8.6, 2.3, (235, 235, 235))
 cuboid(CX0 + 22.4 - 1.27 + 0.15, CY0 + 65.6, top + 2.95, 10.0, 8.6, 2.3, WHITE)
 cuboid(CX0 + 22.4 - 1.27 + 0.15, CY0 + 65.6, top + 0.1, 10.0, 8.6, 2.3, (225, 222, 205))
 # polyfuse, standing diode, electrolytic, 100 nF, and the two JST XH (vertical headers with their plugs)
@@ -233,12 +232,12 @@ xa = CX0 + 12.2 + 2.5 * 2.54
 cA, cB = (150, 90, 40), (232, 130, 30)
 run_x(xa, Y0, Y_END, top + 2.9 + 3.82, 2, cA); cable("row A: pump", "J2", 2, cA, (xa, Y_END, top + 2.9 + 3.82))
 run_x(xj2, Y0, Y_END, top + 2.9 + 1.28, 4, cB); cable("row B: boiler, valve", "J2", 4, cB, (xj2, Y_END, top + 2.9 + 1.28))
-# J7: start button (2 wires), steam button (2 wires), encoder (4 wires, middle row), spare I/O (4 wires, lowest row)
-xb, xb2, xe, xs = CX0 + 22.4 + 1.27, CX0 + 22.4 + 6.35, CX0 + 22.4 + 3.81, CX0 + 22.4 + 3.81
-run_x(xb, Y0, Y_END, top + 6.65, 2, (240, 240, 240)); cable("button", "J7", 2, (240, 240, 240), (xb, Y_END, top + 6.65))
+# J7: front panel controls (4 wires: start, select, steam, common GND; upper row), encoder (4 wires, middle row), water level sensor
+# (4 wires, lowest row, the module's order; the wire of pin 3 is not crimped: the row is keyed there)
+xe = CX0 + 22.4 + 3.81
+run_x(xe, Y0, Y_END, top + 6.65, 4, (240, 240, 240)); cable("start, select, steam", "J7", 4, (240, 240, 240), (xe, Y_END, top + 6.65))
 run_x(xe, Y0, Y_END, top + 4.1, 4, (40, 150, 70)); cable("encoder", "J7", 4, (40, 150, 70), (xe, Y_END, top + 4.1))
-run_x(xb2, Y0, Y_END, top + 6.65, 2, (120, 190, 240)); cable("steam button", "J7", 2, (120, 190, 240), (xb2, Y_END, top + 6.65))
-run_x(xs, Y0, Y_END, top + 1.27, 4, (150, 90, 200)); cable("spare I/O", "J7", 4, (150, 90, 200), (xs, Y_END, top + 1.27))
+run_x(xe, Y0, Y_END, top + 1.27, 4, (60, 170, 220)); cable("water level (HC-SR04P)", "J7", 4, (60, 170, 220), (xe, Y_END, top + 1.27))
 # J8: pump dimmer (I2C), 4 wires, lowest row of the J2 header
 c8 = (225, 60, 150)
 run_x(xj2, Y0, Y_END, top + 1.27, 4, c8); cable("pump dimmer (I2C)", "J8", 4, c8, (xj2, Y_END, top + 1.27))
@@ -326,7 +325,7 @@ ends.append((RIBBON_NUMBER, (ax0 + 9.25, Y_END, RZ0), (232, 160, 48)))
 order = sorted(ends, key=lambda e: e[1][0])
 for rank, (n, p, col) in enumerate(order):
     u, v = P2(*p)
-    off = (rank % 4) * 30
+    off = (rank % 4) * 30 + (45 if n in SIZE_LABEL else 0)     # the PT100 tag further out: it fell on the tag of J9
     tx, ty = u - 0.866 * off * 0 + (-0.866) * (14 + off) * 1.0 * 0, v
     # direction of the cables on screen (towards +y): (-C30, +S30)
     ux, uy = -C30, S30
