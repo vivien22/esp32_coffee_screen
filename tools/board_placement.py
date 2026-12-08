@@ -124,7 +124,7 @@ def to92(cx, cy, label):
     line(d, [(X(a_), Y(b_)) for a_, b_ in ang], SILK + (255,), 2)
     text(d, X(cx), Y(cy + 2.4), label, 10, SILK, True)
 
-# (Q5, the spare output stage left of the resistors, was removed on 2026-12-08: GPIO 39 reads the water level sensor)
+# (The spare output stage left of the resistors was removed on 2026-12-08: GPIO 39 reads the water level sensor)
 # R1..R10 (vertical, between the two socket rows) then Q1..Q4 (SSR drivers, backlight)
 for i, name in enumerate(["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10"]):
     axial_v(10.6 + i * 2.4, 14.0, label=name)
@@ -151,12 +151,12 @@ for i, name in enumerate(["R23", "R24"]):
     axial(43.7, 53.0 + i * 2.7, pitch=10.16, label=None)
     text(d, X(49.6), Y(53.0 + i * 2.7), name, 8, SILK, True, 'lm')
 
-# dimmer power switch, in the open strip between the ESP32 and the FPC adapter board (y 24.5 to 29.8): Q6, a PNP (BC327-25), cuts VDIM,
+# dimmer power switch, in the open strip between the ESP32 and the FPC adapter board (y 24.5 to 29.8): Q5, a PNP (BC327-25), cuts VDIM,
 # the 3.3 V of J8 and of its pull-ups R21 / R22. R29 4.7 k: GPIO 40 (right pad) to the base (left pad); R30 10 k: 3V3 (left pad, next to
 # the emitter) to the base (right pad): off when GPIO 40 is high or floating.
 # Same footprint as Q1 to Q4, but the pin order of a BC327 is C-B-E (the PN2222A is E-B-C): collector on the left, emitter on the right
 to92(13.2, 28.7, "")
-text(d, X(10.3), Y(26.2), "Q6", 10, SILK, True, 'rm'); text(d, X(10.3), Y(27.3), "PNP", 7, SILK, True, 'rm')
+text(d, X(10.3), Y(26.2), "Q5", 10, SILK, True, 'rm'); text(d, X(10.3), Y(27.3), "PNP", 7, SILK, True, 'rm')
 text(d, X(10.75), Y(28.75), "C", 7, SILK, True, 'rm'); text(d, X(15.65), Y(28.75), "E", 7, SILK, True, 'lm')
 for name, yc in (("R29", 26.0), ("R30", 28.7)):
     axial(21.5, yc, pitch=7.62, label=None)
@@ -216,7 +216,7 @@ rect(d, X(12.2) - 1.4 * K, Y(ROWS[0]) - 1.4 * K, X(12.2 + 3 * 2.54) + 1.4 * K, Y
 silk(17.3, 55.3, "J2 (A, B) + J8 (C)", 9)
 for c_, lab in enumerate(["NC", "NC", "P+", "P−"]):
     text(d, X(12.2 + c_ * 2.54), Y(ROWS[0]) - 1.9 * K, lab, 7, SILK, True)
-for c_, lab in enumerate(["VCC", "GND", "SDA", "SCL"]):   # VCC = VDIM, the 3.3 V switched by Q6
+for c_, lab in enumerate(["VCC", "GND", "SDA", "SCL"]):   # VCC = VDIM, the 3.3 V switched by Q5
     text(d, X(12.2 + c_ * 2.54), Y(ROWS[2]) + 1.9 * K, lab, 7, SILK, True)
 # J7: 3 x 4 right-angle header. Row A: start button, select button, steam switch, common GND (one 4-pin housing); row B: encoder
 # (GA, GB, VCC, GND); row C: water level sensor HC-SR04P, one wire (+3.3 V, I/O, not connected, GND). Pin C3 is pulled out to key the
@@ -340,7 +340,7 @@ comp = [
     "PWR  2 pads: 5 V supply wires (JST SM 2-pin)  ·  D2  1N5819: +5 V to the ESP32 (USB-safe)",
     "Q1 to Q3  SSR drive ; Q4  backlight (optional)",
     "R1 to R4  1 kΩ  ·  R5 to R8  10 kΩ  ·  R9, R10 1 kΩ: GA, GB series (encoder at 3.3 V)",
-    "R17 10 kΩ: select pull-up  ·  R18 1 kΩ: level sensor series  ·  Q6 (PNP), R29, R30  dimmer power switch",
+    "R17 10 kΩ: select pull-up  ·  R18 1 kΩ: level sensor series  ·  Q5 (PNP), R29, R30  dimmer power switch",
     "R21, R22  4.7 kΩ I2C pull-ups (to VDIM)  ·  R27, R28  10 kΩ start / steam pull-ups (to 3V3): back tab",
     "R11 to R16  flow inputs (4.7 k pull-up, 10 k / 22 k divider)  ·  C3, C4  1 nF",
     "F1  1.1 A fuse (no reverse diode)  ·  R25, R26  33 Ω: display SPI series (20 cm ribbon)",
@@ -373,7 +373,7 @@ chk = [
     "J7: mark the three housings; pull out pin C3 and block hole 3 of the row C housing (key);",
     "J9 (JST XH under J3): 1.2 mm to J3, 0.6 mm to the tab edge;",
     "check its plug height against the cable of J3 (about 12 mm);",
-    "Q6 is a BC327 (PNP), pin order C-B-E: not the E-B-C order of Q1 to Q4.",
+    "Q5 is a BC327 (PNP), pin order C-B-E: not the E-B-C order of Q1 to Q4.",
 ]
 for i, t in enumerate(chk):
     text(d, lx, 1092 + i * 26, t, 15, INK, False, 'lm')

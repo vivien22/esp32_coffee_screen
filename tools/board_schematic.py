@@ -16,7 +16,7 @@ def T(x, y, s, f, c=(30, 30, 36), a='mm'): d.text((x * S, y * S), s, font=f, fil
 
 INK = (30, 30, 36); GRY = (110, 110, 116); RED = (200, 40, 40); BLU = (30, 90, 170); GRN = (20, 120, 60)
 ORG = (214, 110, 20); BRN = (140, 90, 40); YEL = (200, 160, 0); VIO = (110, 70, 170)
-MAG = (196, 40, 130)                # VDIM, the 3.3 V of the dimmer, switched by Q6
+MAG = (196, 40, 130)                # VDIM, the 3.3 V of the dimmer, switched by Q5
 
 T(W / 2, 36, "ESP32-S3 carrier board: connection schematic (all through-hole, no SMD soldering)", F(30, True))
 T(W / 2, 74, "Concept schematic: validate before manufacturing (display ribbon and dimmer details to confirm).", F(19), GRY)
@@ -46,7 +46,7 @@ for i, (lab, col) in enumerate(rowC):
     pin(x0 + i * 88, yC, lab, col, 14)
 T(x0 + 370, 196, "row A: pump SSR (ribbon 1, 2 wires)", F(14, True), BRN, 'lm')
 T(x0 + 370, 242, "row B: boiler SSR + valve SSR (ribbon 2)", F(14, True), ORG, 'lm')
-T(x0 + 370, 288, "row C: J8 pump dimmer (I2C); VCC = VDIM, 3.3 V cut by Q6", F(14, True), VIO, 'lm')
+T(x0 + 370, 288, "row C: J8 pump dimmer (I2C); VCC = VDIM, 3.3 V cut by Q5", F(14, True), VIO, 'lm')
 T(x0 + 370, 312, "5 V supply: 2 wires soldered on the PWR pads (JST SM 2-pin)", F(13, True), RED, 'lm')
 T(x0 + 370, 330, "mark the 2 x 4 housing (paint dot on A1): never one row too low", F(13), GRY, 'lm')
 
@@ -224,14 +224,14 @@ for i, t in enumerate(notes):
 
 # ================================================================ 5. dimmer power switch (full width, at the bottom)
 L([(60, 1450), (1740, 1450)], (205, 205, 200), 2)
-head(60, 1482, "Dimmer power switch (Q6, GPIO 40): cuts VDIM, the 3.3 V of J8 and of its pull-ups")
+head(60, 1482, "Dimmer power switch (Q5, GPIO 40): cuts VDIM, the 3.3 V of J8 and of its pull-ups")
 yr = 1556                       # the 3.3 V rail, then VDIM
-yb, ys, yc = yr + 84, yr + 92, yr + 138       # the base of Q6, SDA, SCL
+yb, ys, yc = yr + 84, yr + 92, yr + 138       # the base of Q5, SDA, SCL
 def dot(x, y): E(x - 5, y - 5, x + 5, y + 5, fill=INK)
 def vres(x, y, label, name):    # a vertical resistor, 35 px long
     RR(x - 13, y, x + 13, y + 35, 3, fill=(250, 250, 240), outline=INK, width=2); T(x, y + 17, label, F(11, True))
     T(x + 20, y + 17, name, F(12), GRY, 'lm')
-# 3.3 V, the emitter of Q6, and R30 from the rail to the base
+# 3.3 V, the emitter of Q5, and R30 from the rail to the base
 T(114, yr, "+3.3 V", F(14, True), RED, 'rm')
 L([(122, yr), (376, yr)], RED, 3)
 L([(250, yr), (250, yr + 18)], INK, 2); vres(250, yr + 18, "10k", "R30"); L([(250, yr + 53), (250, yb)], INK, 2)
@@ -241,12 +241,12 @@ T(114, yb, "GPIO 40", F(13, True), MAG, 'rm')
 L([(122, yb), (160, yb)], MAG, 3)
 RR(160, yb - 12, 210, yb + 12, 3, fill=(250, 250, 240), outline=INK, width=2); T(185, yb, "4.7 k", F(12, True)); T(185, yb + 24, "R29", F(12), GRY)
 L([(210, yb), (400, yb), (400, yr + 20)], INK, 3)
-# Q6, PNP: emitter on the left (arrow towards the base), collector on the right
+# Q5, PNP: emitter on the left (arrow towards the base), collector on the right
 E(366, yr - 24, 434, yr + 44, outline=INK, width=3)
 L([(380, yr + 20), (420, yr + 20)], INK, 5)
 L([(376, yr), (390, yr + 19)], INK, 3); L([(410, yr + 19), (424, yr)], INK, 3)
 d.polygon([(x * S, y * S) for x, y in ((390, yr + 19), (388, yr + 6), (379, yr + 13))], fill=INK)
-T(400, yr - 40, "Q6  BC327-25 (PNP)", F(14, True))
+T(400, yr - 40, "Q5  BC327-25 (PNP)", F(14, True))
 T(360, yr - 12, "E", F(12, True), GRY); T(440, yr - 12, "C", F(12, True), GRY); T(411, yr + 54, "B", F(12, True), GRY)
 # VDIM: J8 VCC and the two pull-ups
 L([(424, yr), (790, yr)], MAG, 4)
@@ -269,7 +269,7 @@ sw = [
     ("To restart a hung dimmer (pump SSR off): Wire.end(), SDA and SCL as outputs at 0,", False),
     ("GPIO 40 high for 2 s, then SDA and SCL as inputs, GPIO 40 low, wait 1 s, Wire.begin().", False),
     ("R29 is 4.7 k on purpose: with 1 k the inrush could reset the ESP32.", False),
-    ("Q6: pin order C-B-E (Q1 to Q4: E-B-C). BC327-25, not -40 (gain too high).", False),
+    ("Q5: pin order C-B-E (Q1 to Q4: E-B-C). BC327-25, not -40 (gain too high).", False),
 ]
 for i, (t, b) in enumerate(sw):
     T(990, 1524 + i * 28, "• " + t, F(16, b), INK, 'lm')
