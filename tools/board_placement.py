@@ -136,29 +136,29 @@ for yc in (9.85, 18.15):
     tpad(46.4, yc - 1.25, ring=1.6, drill=0.8); tpad(46.4, yc + 1.25, ring=1.6, drill=0.8)
 text(d, X(46.4), Y(7.0), "C5", 7, SILK, True); text(d, X(46.4), Y(21.0), "C6", 7, SILK, True)
 # flat resistors under the MAX31865 (3 mm clearance): R17 10 k, pull-up to 3V3 of the select button (GPIO 38), and R18 1 k, series
-# resistor of the water level sensor (GPIO 39). The places of R19 to R21 (the former spare output stage) stay empty.
+# resistor of the water level sensor (GPIO 39). The places of the former spare output stage stay empty.
 for i, name in enumerate(["R17", "R18"]):
     axial(43.7, 34.2 + i * 2.7, pitch=10.16, label=None)
     text(d, X(49.6), Y(34.2 + i * 2.7), name, 8, SILK, True, 'lm')
 
-# pressure divider (J9 -> GPIO 1): R22 10 k (series) and R23 12 k (to GND) flat under the MAX31865, below R17 / R18
-for i, name in enumerate(["R22", "R23"]):
+# pressure divider (J9 -> GPIO 1): R19 10 k (series) and R20 12 k (to GND) flat under the MAX31865, below R17 / R18
+for i, name in enumerate(["R19", "R20"]):
     axial(43.7, 47.6 + i * 2.7, pitch=10.16, label=None)
     text(d, X(49.6), Y(47.6 + i * 2.7), name, 8, SILK, True, 'lm')
 
-# 5 V rail measure (GPIO 2), same 10 k / 12 k ratio as the pressure divider: R26 (series) and R27 (to GND), below R23
-for i, name in enumerate(["R26", "R27"]):
+# 5 V rail measure (GPIO 2), same 10 k / 12 k ratio as the pressure divider: R23 (series) and R24 (to GND), below R20
+for i, name in enumerate(["R23", "R24"]):
     axial(43.7, 53.0 + i * 2.7, pitch=10.16, label=None)
     text(d, X(49.6), Y(53.0 + i * 2.7), name, 8, SILK, True, 'lm')
 
 # dimmer power switch, in the open strip between the ESP32 and the FPC adapter board (y 24.5 to 29.8): Q6, a PNP (BC327-25), cuts VDIM,
-# the 3.3 V of J8 and of its pull-ups R24 / R25. R32 4.7 k: GPIO 40 (right pad) to the base (left pad); R33 10 k: 3V3 (left pad, next to
+# the 3.3 V of J8 and of its pull-ups R21 / R22. R29 4.7 k: GPIO 40 (right pad) to the base (left pad); R30 10 k: 3V3 (left pad, next to
 # the emitter) to the base (right pad): off when GPIO 40 is high or floating.
 # Same footprint as Q1 to Q4, but the pin order of a BC327 is C-B-E (the PN2222A is E-B-C): collector on the left, emitter on the right
 to92(13.2, 28.7, "")
 text(d, X(10.3), Y(26.2), "Q6", 10, SILK, True, 'rm'); text(d, X(10.3), Y(27.3), "PNP", 7, SILK, True, 'rm')
 text(d, X(10.75), Y(28.75), "C", 7, SILK, True, 'rm'); text(d, X(15.65), Y(28.75), "E", 7, SILK, True, 'lm')
-for name, yc in (("R32", 26.0), ("R33", 28.7)):
+for name, yc in (("R29", 26.0), ("R30", 28.7)):
     axial(21.5, yc, pitch=7.62, label=None)
     text(d, X(21.5), Y(yc), name, 7, INK, True)
 
@@ -247,19 +247,19 @@ text(d, X(10.5), Y(70.6), "+", 8, SILK, True, 'lm'); text(d, X(10.5), Y(73.14), 
 circ(d, X(22.0), Y(-3.5), 3.15 * K, fill=None, outline=SILK + (255,), width=2)
 tpad(20.75, -3.5, ring=1.8, drill=0.8); tpad(23.25, -3.5, ring=1.8, drill=0.8); text(d, X(25.4), Y(-3.5), "C1", 9, SILK, True, 'lm')
 tpad(30.0, -3.5, ring=1.6, drill=0.8); tpad(32.5, -3.5, ring=1.6, drill=0.8); text(d, X(33.8), Y(-3.5), "C2", 8, SILK, True, 'lm')
-# corridor, below D2: R28 / R29, 33 ohm series on the display SCK / MOSI (J5 branch only, 20 cm ribbon), vertical
-for i, name in enumerate(["R28", "R29"]):
+# corridor, below D2: R25 / R26, 33 ohm series on the display SCK / MOSI (J5 branch only, 20 cm ribbon), vertical
+for i, name in enumerate(["R25", "R26"]):
     axial_v(25.8 + i * 2.4, 44.1, label=name)
-# back tab: R24 / R25, 4.7 k I2C pull-ups to VDIM (the dimmer's own switched 3.3 V, never the permanent 3V3; no level shifter), left of C1
-for i, name in enumerate(["R24", "R25"]):
+# back tab: R21 / R22, 4.7 k I2C pull-ups to VDIM (the dimmer's own switched 3.3 V, never the permanent 3V3; no level shifter), left of C1
+for i, name in enumerate(["R21", "R22"]):
     axial(13.0, -5.4 + i * 3.8, pitch=7.62, label=None)
     text(d, X(13.0), Y(-5.4 + i * 3.8), name, 7, INK, True)
-# test points in the corridor, below R28 / R29: TP1 +5 V, TP2 3V3, TP3 GND (bare pads, 1 mm holes)
+# test points in the corridor, below R25 / R26: TP1 +5 V, TP2 3V3, TP3 GND (bare pads, 1 mm holes)
 for i, lab in enumerate(["5V", "3V3", "GND"]):
     tpad(24.6 + i * 2.4, 52.3, ring=1.6, drill=1.0)
     text(d, X(24.6 + i * 2.4), Y(54.0), lab, 6, SILK, True)
-# back tab: R30 / R31, 10 k pull-ups to 3V3 for the start button and the steam switch (GPIO 6 / 41), right of C2
-for i, name in enumerate(["R30", "R31"]):
+# back tab: R27 / R28, 10 k pull-ups to 3V3 for the start button and the steam switch (GPIO 6 / 41), right of C2
+for i, name in enumerate(["R27", "R28"]):
     axial(41.6, -5.4 + i * 3.8, pitch=7.62, label=None)
     text(d, X(41.6), Y(-5.4 + i * 3.8), name, 7, INK, True)
 # JST XH x2: vertical headers, pins along x, the plugs come out upwards: no keep-out towards the front, away from the ribbon path (x 7 to 18)
@@ -340,12 +340,12 @@ comp = [
     "PWR  2 pads: 5 V supply wires (JST SM 2-pin)  ·  D2  1N5819: +5 V to the ESP32 (USB-safe)",
     "Q1 to Q3  SSR drive ; Q4  backlight (optional)",
     "R1 to R4  1 kΩ  ·  R5 to R8  10 kΩ  ·  R9, R10 1 kΩ: GA, GB series (encoder at 3.3 V)",
-    "R17 10 kΩ: select pull-up  ·  R18 1 kΩ: level sensor series  ·  Q6 (PNP), R32, R33  dimmer power switch",
-    "R24, R25  4.7 kΩ I2C pull-ups (to VDIM)  ·  R30, R31  10 kΩ start / steam pull-ups (to 3V3): back tab",
+    "R17 10 kΩ: select pull-up  ·  R18 1 kΩ: level sensor series  ·  Q6 (PNP), R29, R30  dimmer power switch",
+    "R21, R22  4.7 kΩ I2C pull-ups (to VDIM)  ·  R27, R28  10 kΩ start / steam pull-ups (to 3V3): back tab",
     "R11 to R16  flow inputs (4.7 k pull-up, 10 k / 22 k divider)  ·  C3, C4  1 nF",
-    "F1  1.1 A fuse (no reverse diode)  ·  R28, R29  33 Ω: display SPI series (20 cm ribbon)",
-    "C1  470 µF, C2  100 nF: back tab  ·  C5, C6  100 nF: ADC filters  ·  R22 10 kΩ, R23 12 kΩ: pressure",
-    "R26 10 kΩ, R27 12 kΩ: 5 V rail measure on GPIO 2 (pressure sensor is ratiometric)",
+    "F1  1.1 A fuse (no reverse diode)  ·  R25, R26  33 Ω: display SPI series (20 cm ribbon)",
+    "C1  470 µF, C2  100 nF: back tab  ·  C5, C6  100 nF: ADC filters  ·  R19 10 kΩ, R20 12 kΩ: pressure",
+    "R23 10 kΩ, R24 12 kΩ: 5 V rail measure on GPIO 2 (pressure sensor is ratiometric)",
     "TP1, TP2, TP3  test points +5 V, 3V3, GND (corridor)",
 ]
 for i, t in enumerate(comp):

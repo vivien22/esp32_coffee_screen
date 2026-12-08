@@ -2,9 +2,9 @@
 
 Farnell (11.99 EUR excl. VAT delivery below 50 EUR) and Mouser (25 EUR delivery below 75 EUR) were compared: both lose, because delivery dominates a 15 EUR parts list. Reichelt (reichelt.com/fr, delivery 7.90 EUR by DPD, 9.95 DHL) and Funduino (7.90 EUR) are the cheapest pair. Prices include VAT.
 
-**Added on 2026-12-01 (dimmer power switch, Q6, R32, R33):** one BC327-25, one 4.7 kΩ and one 10 kΩ, about 0.20 EUR in all. They are included in the cart below (6.08 EUR before). **If the order has already been placed, only these three parts are missing** (a 10 kΩ is spare if the optional Q4 stage is not fitted).
+**Added on 2026-12-01 (dimmer power switch, Q6, R29, R30):** one BC327-25, one 4.7 kΩ and one 10 kΩ, about 0.20 EUR in all. They are included in the cart below (6.08 EUR before). **If the order has already been placed, only these three parts are missing** (a 10 kΩ is spare if the optional Q4 stage is not fitted).
 
-**Changed on 2026-12-08 (select button and water level sensor on the former spare I/O):** Q5 and R19 to R21 are removed, R17 becomes 10 kΩ and R18 1 kΩ. The cart below is updated: one PN2222A, two 4.7 kΩ and one 10 kΩ fewer (about 0.15 EUR less). **If the order has already been placed, nothing is missing** (the extra parts are spares).
+**Changed on 2026-12-08 (select button and water level sensor on the former spare I/O):** Q5 and the three resistors of the spare output stage are removed, R17 becomes 10 kΩ and R18 1 kΩ, and the resistors after the gap are renumbered (the former R22 to R33 are now R19 to R30). The cart below is updated: one PN2222A, two 4.7 kΩ and one 10 kΩ fewer (about 0.15 EUR less). **If the order has already been placed, nothing is missing** (the extra parts are spares).
 
 **Reichelt cart: about 6.2 EUR + 7.90 EUR delivery**
 | Article | Qty | Use |
@@ -13,7 +13,7 @@ Farnell (11.99 EUR excl. VAT delivery below 50 EUR) and Mouser (25 EUR delivery 
 | PN 2222A CD | 4 | Q1 to Q4 (Q4 optional) |
 | **BC 327-25 DIO** (Diotec, 0.04 EUR; or BC 327-25, CDIL, 0.06 EUR) | 1 | Q6, PNP. **Pin order C-B-E**, unlike the PN2222A (E-B-C): check it on the part. Take the -25, not the -40. Diotec gives a gain of 160 to 400 (data sheet); the Reichelt page of the CDIL version shows 250 to 600, the range of a -40, so prefer the Diotec one (pages read on 2026-12-01) |
 | 1N 5819 | 1 | D2 |
-| METALL 33,0 / 1,00K / 4,70K / 10,0K / 12,0K / 22,0K | 2 / 7 / 5 / 12 / 2 / 2 | all resistors (R1 to R33, R19 to R21 not used) |
+| METALL 33,0 / 1,00K / 4,70K / 10,0K / 12,0K / 22,0K | 2 / 7 / 5 / 12 / 2 / 2 | all resistors (R1 to R30) |
 | Z5U-2,5 100N (2.5 mm pitch) | 3 | C2, C5, C6 |
 | FIS BL1 20 Z (1 x 20 female, 2.54 mm, tinned) | 2 | ESP32 sockets: check the height against the ESP32 board |
 
@@ -59,14 +59,14 @@ Paste into the cart's quick-paste box ("Saisie rapide" / "Quick Paste"):
 | 1345960 | Littelfuse RXEF110, resettable fuse 1.1 A hold, 72 V, radial | F1 | |
 | 1907187 | Panasonic ECA1AHG331, 330 µF 10 V, 6.3 x 11.2 mm, 2.5 mm pitch, 105 °C | C1 | fits the 6.3 mm footprint; a 470 µF 10 V is usually 8 mm wide |
 | 1457657 | KEMET C315C104M5U5TA, 100 nF 50 V, 2.54 mm pitch | C2, C5, C6 | minimum order 10 |
-| 9341773 | Multicomp MF25 33R, 1 %, 0.25 W | R28, R29 (x2) | resistors sold by 10 |
+| 9341773 | Multicomp MF25 33R, 1 %, 0.25 W | R25, R26 (x2) | resistors sold by 10 |
 | 9341102 | Multicomp MF25 1K | R1 to R4, R9, R10, R18 (x7) | R18: series resistor of the water level sensor |
-| 9341951 | Multicomp MF25 4K7 | x5: flow pull-ups (x2), R24, R25, R32 | flow pull-ups, I2C pull-ups, base of Q6 |
-| 9341110 | Multicomp MF25 10K | x12: R5 to R8, R17, R22, R26, R30, R31, R33, flow series (x2) | R17: pull-up of the select button |
-| 9341234 | Multicomp MF25 12K | R23, R27 (x2) | pressure and rail dividers |
+| 9341951 | Multicomp MF25 4K7 | x5: flow pull-ups (x2), R21, R22, R29 | flow pull-ups, I2C pull-ups, base of Q6 |
+| 9341110 | Multicomp MF25 10K | x12: R5 to R8, R17, R19, R23, R27, R28, R30, flow series (x2) | R17: pull-up of the select button |
+| 9341234 | Multicomp MF25 12K | R20, R24 (x2) | pressure and rail dividers |
 | 9341544 | Multicomp MF25 22K | flow dividers (x2) | code read on element14 (Farnell's parent): check that it is accepted |
 
-Resistor count by value (R1 to R33, R19 to R21 not used): 33 Ω x2, 1 kΩ x7, 4.7 kΩ x5, 10 kΩ x12, 12 kΩ x2, 22 kΩ x2.
+Resistor count by value (R1 to R30): 33 Ω x2, 1 kΩ x7, 4.7 kΩ x5, 10 kΩ x12, 12 kΩ x2, 22 kΩ x2.
 
 ## Split with Funduino (cheapest total, 2026-11-28)
 Farnell charges **11.99 EUR excl. VAT delivery below 50 EUR excl. VAT**, and sells some parts by large minimum quantities (JST B3B-XH-A by 100 = 9.27 EUR, Samtec TSW-104-07-F-D by 10 = 4.07 EUR). Those two lines were moved to Funduino (funduino.com/fr), together with the parts Farnell does not list. Farnell cart afterwards: 13 lines, **11.69 EUR excl. VAT, 28.41 EUR incl. VAT and delivery**.

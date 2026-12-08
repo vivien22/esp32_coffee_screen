@@ -86,7 +86,7 @@ for i, (n, sg) in enumerate(fpc_top):
 for i, (n, sg) in enumerate(fpc_bot):
     pin(60 + i * 96, 900, "%s  %s" % (n, sg), (60, 110, 170), 14, 90)
 T(60, 950, "Display module order BLK, CS, DC, RES, SDA, SCL, VCC, GND (photo); straight ribbon assumed.", F(14), RED, 'lm')
-T(60, 972, "SDA (GPIO 11) and SCL (GPIO 12) through 33 Ω (R28, R29) on the J5 branch only: 20 cm ribbon.", F(14), BLU, 'lm')
+T(60, 972, "SDA (GPIO 11) and SCL (GPIO 12) through 33 Ω (R25, R26) on the J5 branch only: 20 cm ribbon.", F(14), BLU, 'lm')
 
 # ---- J6
 head(60, 1000, "J6: 1 x 8 socket for the MAX31865 module", "Adafruit order; VIN = +3.3 V (accepts 3 to 5 V): all levels 3.3 V; 3Vo, RDY unused")
@@ -135,7 +135,7 @@ chain(gx, cy, "Select button (GPIO 38): 10 k pull-up (R17)", "+3.3 V", "10 k", "
 chain(gx, cy + 120, "Pressure input: 4.5 V to 2.45 V", "sensor", "10 k", "GPIO 1", [(250, "12 k"), (320, "100 nF")], BLU)
 chain(gx, cy + 240, "5 V rail measure (same ratio: pressure = signal / rail)", "+5 V rail", "10 k", "GPIO 2", [(250, "12 k"), (320, "100 nF")], RED)
 T(gx, cy + 362, "Dimmer I2C: module powered from VDIM (3.3 V), no level shifter", F(14, True), VIO, 'lm')
-T(gx, cy + 384, "4.7 k pull-ups to VDIM (R24, R25); SDA 47, SCL 42, 100 kHz", F(13), GRY, 'lm')
+T(gx, cy + 384, "4.7 k pull-ups to VDIM (R21, R22); SDA 47, SCL 42, 100 kHz", F(13), GRY, 'lm')
 T(gx, cy + 404, "ships in UART mode: switch it to I2C once", F(13), GRY, 'lm')
 
 # ================================================================ 3. circuits
@@ -217,7 +217,7 @@ notes = [
     "All parts are through-hole (TO-92, axial resistors, radial capacitors, DO-41): ordinary soldering iron.",
     "On the board: a ground plane, no copper under the ESP32 antenna, 4 mounting holes (45 x 50 mm).",
     "Silkscreen: name of each connector, pin 1 mark, and the signal of each pin (+5 V, GND, SSR +, SSR −, signal...).",
-    "Test points TP1 +5 V, TP2 3.3 V, TP3 GND in the corridor; buttons: 10 k pull-ups to 3.3 V (R30, R17, R31).",
+    "Test points TP1 +5 V, TP2 3.3 V, TP3 GND in the corridor; buttons: 10 k pull-ups to 3.3 V (R27, R17, R28).",
 ]
 for i, t in enumerate(notes):
     T(60, 1176 + i * 30, "• " + t, F(16), INK, 'lm')
@@ -231,15 +231,15 @@ def dot(x, y): E(x - 5, y - 5, x + 5, y + 5, fill=INK)
 def vres(x, y, label, name):    # a vertical resistor, 35 px long
     RR(x - 13, y, x + 13, y + 35, 3, fill=(250, 250, 240), outline=INK, width=2); T(x, y + 17, label, F(11, True))
     T(x + 20, y + 17, name, F(12), GRY, 'lm')
-# 3.3 V, the emitter of Q6, and R33 from the rail to the base
+# 3.3 V, the emitter of Q6, and R30 from the rail to the base
 T(114, yr, "+3.3 V", F(14, True), RED, 'rm')
 L([(122, yr), (376, yr)], RED, 3)
-L([(250, yr), (250, yr + 18)], INK, 2); vres(250, yr + 18, "10k", "R33"); L([(250, yr + 53), (250, yb)], INK, 2)
+L([(250, yr), (250, yr + 18)], INK, 2); vres(250, yr + 18, "10k", "R30"); L([(250, yr + 53), (250, yb)], INK, 2)
 dot(250, yr); dot(250, yb)
-# GPIO 40 -> R32 -> the base
+# GPIO 40 -> R29 -> the base
 T(114, yb, "GPIO 40", F(13, True), MAG, 'rm')
 L([(122, yb), (160, yb)], MAG, 3)
-RR(160, yb - 12, 210, yb + 12, 3, fill=(250, 250, 240), outline=INK, width=2); T(185, yb, "4.7 k", F(12, True)); T(185, yb + 24, "R32", F(12), GRY)
+RR(160, yb - 12, 210, yb + 12, 3, fill=(250, 250, 240), outline=INK, width=2); T(185, yb, "4.7 k", F(12, True)); T(185, yb + 24, "R29", F(12), GRY)
 L([(210, yb), (400, yb), (400, yr + 20)], INK, 3)
 # Q6, PNP: emitter on the left (arrow towards the base), collector on the right
 E(366, yr - 24, 434, yr + 44, outline=INK, width=3)
@@ -251,7 +251,7 @@ T(360, yr - 12, "E", F(12, True), GRY); T(440, yr - 12, "C", F(12, True), GRY); 
 # VDIM: J8 VCC and the two pull-ups
 L([(424, yr), (790, yr)], MAG, 4)
 T(525, yr - 14, "VDIM", F(15, True), MAG)
-for x_, y_, name in ((590, ys, "R24"), (670, yc, "R25")):
+for x_, y_, name in ((590, ys, "R21"), (670, yc, "R22")):
     L([(x_, yr), (x_, yr + 18)], INK, 2); vres(x_, yr + 18, "4.7k", name); L([(x_, yr + 53), (x_, y_)], INK, 2)
     dot(x_, yr); dot(x_, y_)
 for y_, name in ((ys, "GPIO 47"), (yc, "GPIO 42")):
@@ -263,12 +263,12 @@ for y_, lab, col in ((yr, "VCC", MAG), (yr + 46, "GND", DK), (ys, "SDA", VIO), (
     pin(790, y_ - 15, lab, col, 13, 80, 30)
 T(882, yr + 60, "to the", F(13), GRY, 'lm'); T(882, yr + 78, "dimmer", F(13), GRY, 'lm')
 sw = [
-    ("GPIO 40 low: dimmer on. GPIO 40 high or floating: dimmer off (R33).", True),
+    ("GPIO 40 low: dimmer on. GPIO 40 high or floating: dimmer off (R30).", True),
     ("Off at power-up, in reset and while flashing (the ESP32 boot ROM can drive GPIO 40 high).", False),
-    ("R24 / R25 are on VDIM, never on 3.3 V: they would keep feeding a module that is cut.", True),
+    ("R21 / R22 are on VDIM, never on 3.3 V: they would keep feeding a module that is cut.", True),
     ("To restart a hung dimmer (pump SSR off): Wire.end(), SDA and SCL as outputs at 0,", False),
     ("GPIO 40 high for 2 s, then SDA and SCL as inputs, GPIO 40 low, wait 1 s, Wire.begin().", False),
-    ("R32 is 4.7 k on purpose: with 1 k the inrush could reset the ESP32.", False),
+    ("R29 is 4.7 k on purpose: with 1 k the inrush could reset the ESP32.", False),
     ("Q6: pin order C-B-E (Q1 to Q4: E-B-C). BC327-25, not -40 (gain too high).", False),
 ]
 for i, (t, b) in enumerate(sw):
