@@ -165,7 +165,7 @@ cuboid(CX0 + 22.4 - 1.27, CY0 + 57.7, top, 10.16, 7.8, 8.4, BLACK)
 cuboid(CX0 + 22.4 - 1.27 + 0.15, CY0 + 65.6, top + 5.5, 10.0, 8.6, 2.3, (235, 235, 235))
 cuboid(CX0 + 22.4 - 1.27 + 0.15, CY0 + 65.6, top + 2.95, 10.0, 8.6, 2.3, WHITE)
 cuboid(CX0 + 22.4 - 1.27 + 0.15, CY0 + 65.6, top + 0.1, 10.0, 8.6, 2.3, (225, 222, 205))
-# U3 (MCP1700, TO-92 on its legs) with C7 / C8 (1 uF ceramic) in the corridor, where D2 was
+# U3 (MCP1700, TO-92 on its legs) with C7 (1 uF) / C8 (10 uF) ceramic in the corridor, where D2 was
 cuboid(CX0 + 24.8, CY0 + 32.7, top + 2.7, 4.8, 2.4, 4.8, (30, 30, 34))
 cuboid(CX0 + 25.4, CY0 + 30.3, top, 3.7, 1.4, 5.0, (200, 120, 40))
 cuboid(CX0 + 22.6, CY0 + 32.4, top, 1.4, 3.7, 5.0, (200, 120, 40))

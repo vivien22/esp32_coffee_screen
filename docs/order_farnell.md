@@ -62,7 +62,7 @@ Paste into the cart's quick-paste box ("Saisie rapide" / "Quick Paste"):
 | 9341234 | Multicomp MF25 12K | R20, R24 (x2) | pressure and rail dividers |
 | (to look up) | Multicomp MF25 18K | flow dividers (x2) | 22 kΩ until 2026-12-09 (code 9341544): the 18K order code is not checked yet |
 
-Added on 2026-12-09 (order codes not looked up yet): **MCP1700-3302E/TO** (Microchip, 3.3 V, 250 mA, TO-92) for U3, and 2 x **1 µF ceramic, 2.54 mm pitch, 10 V or more** for C7, C8.
+Added on 2026-12-09 (order codes not looked up yet): **MCP1700-3302E/TO** (Microchip, 3.3 V, 250 mA, TO-92) for U3, and **1 µF** (C7) + **10 µF** (C8) ceramic capacitors, 2.54 mm pitch, 10 V or more.
 
 Resistor count by value (R1 to R30): 33 Ω x2, 1 kΩ x7, 4.7 kΩ x5, 10 kΩ x12, 12 kΩ x2, 18 kΩ x2.
 

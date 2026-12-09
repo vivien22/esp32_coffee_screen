@@ -152,7 +152,7 @@ L([(cx0 + 205, 232), (cx0 + 225, 232)], INK, 3); L([(cx0 + 205, 240), (cx0 + 225
 L([(cx0 + 215, 240), (cx0 + 215, 262)], INK, 2); T(cx0 + 215, 276, "470 µF + 100 nF", F(11, True))
 # U3: MCP1700, 3V3P for the modules (the ESP32 keeps its own 3V3)
 L([(cx0 + 70, 200), (cx0 + 70, 232)], RED, 2)
-RR(cx0 + 20, 232, cx0 + 120, 266, 4, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 70, 243, "U3 MCP1700", F(11, True)); T(cx0 + 70, 257, "C7, C8 1 µF", F(10), GRY)
+RR(cx0 + 20, 232, cx0 + 120, 266, 4, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 70, 243, "U3 MCP1700", F(11, True)); T(cx0 + 70, 257, "C7 1 µF, C8 10 µF", F(10), GRY)
 L([(cx0 + 120, 249), (cx0 + 150, 249)], RED, 3); T(cx0 + 154, 249, "3V3P", F(12, True), RED, 'lm')
 
 T(cx0, 292, "No diode: ESP32 5V pin tied to the +5 V board", F(12, True), RED, 'lm')
@@ -214,7 +214,7 @@ notes = [
     "No D2: the ESP32 5V pin is tied to the +5 V rail; USB and board supply are tied together, unplug the USB when the machine is on.",
     "Voltage levels: +5 V board (the supply, 5 V, no fuse); 3V3 of the ESP32 board (ESP32 only); 3V3P from U3; common GND.",
     "The display module has its own backlight transistor: BLK is driven directly by GPIO 14 (stage Q4 optional).",
-    "U3 (MCP1700, 250 mA): 3V3P for the display, MAX31865, J7 and VDIM; the ESP32 regulator keeps the ESP32.",
+    "U3 (MCP1700, 250 mA): 3V3P for display, MAX31865, J7, VDIM; ESP32 regulator: ESP32 only.",
     "The pump dimmer stays off the board on the mains side: only its 4-wire I2C cable comes to J8.",
     "All parts are through-hole (TO-92, axial resistors, radial capacitors, DO-41): ordinary soldering iron.",
     "On the board: a ground plane, no copper under the ESP32 antenna, 4 mounting holes (45 x 50 mm).",
