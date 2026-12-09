@@ -84,3 +84,12 @@ A record of the choices made while designing the carrier board (conversation wit
 ## Workflow
 - Commits are made locally; **push only when Vivien writes "pousse"** (the stop-hook message about unpushed commits is not an approval).
 - After any change: keep `docs/carrier_spec.md`, the three scripts in `tools/` and the images in `images/` consistent, and regenerate the images.
+
+## Branch xiao: XIAO ESP32-S3 Plus + AW9523 (2026-12-10, draft)
+- **Asked by Vivien:** the Seeed XIAO ESP32-S3 Plus is the ESP32 board with an antenna connector that he can get easily in France at a fair price, and its size (21 x 17.8 mm) should keep the existing enclosure.
+- **Why the Plus and not the plain XIAO ESP32-S3:** the board needs 24 signals; the plain XIAO has 11 GPIOs (plus 2 pads), too few even with an expander. The Plus has 20 (19 usable: GPIO 10 reads the battery).
+- **Why an expander:** `main` has no GPIO left. With the XIAO Plus, 19 direct pins plus the AW9523 leave 10 expander pins free. What needs speed, an ADC, a counter or the buses stays direct, and **the three SSRs stay direct** (an expander keeps its outputs through an ESP32 reset; the base pull-downs only work on floating GPIOs).
+- **AW9523 (Adafruit) rather than an MCP23017 module:** chosen by Vivien. Address 0x58 so that every port starts at 0; inputs on P0, outputs on P1. Neither module spares the 10 kΩ pull-ups: the AW9523 has none, and the MCP23017's (about 100 kΩ) are weaker than the ESP32's, already judged too weak near the pump wiring.
+- **Dimmer power switch removed (Q5, R29, R30):** Vivien has not seen the dimmer hang since its first days (2026-12-10), and the XIAO has no pin to spare. Replaced by the RESET command and an I2C bus recovery; last resort: unplug the machine. A global 5 V cut driven by the ESP32 was discussed and not kept (the ESP32 would cut itself; cutting only the modules needs a direct pin and all their lines held low).
+- **Consequence to settle:** without VDIM, a J2 housing one row too low powers the boiler SSR from J8 permanently (X1 in the spec). The earlier refusal to move J8 relied on Q5; it can be reopened for that reason.
+- **Kept from `main`:** U3 / 3V3P for the modules (the AW9523 joins it), the 3.3 V dimmer without level shifter, the SPI pins 11 / 12 / 13, the ADC pins 1 / 2, the encoder on 4 / 5 and the water level on 39.
