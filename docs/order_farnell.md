@@ -9,7 +9,6 @@ Farnell (11.99 EUR excl. VAT delivery below 50 EUR) and Mouser (25 EUR delivery 
 **Reichelt cart: about 6.2 EUR + 7.90 EUR delivery**
 | Article | Qty | Use |
 |---|---|---|
-| LITT RXEF110 | 1 | F1 resettable fuse |
 | PN 2222A CD | 4 | Q1 to Q4 (Q4 optional) |
 | **BC 327-25 DIO** (Diotec, 0.04 EUR; or BC 327-25, CDIL, 0.06 EUR) | 1 | Q5, PNP. **Pin order C-B-E**, unlike the PN2222A (E-B-C): check it on the part. Take the -25, not the -40. Diotec gives a gain of 160 to 400 (data sheet); the Reichelt page of the CDIL version shows 250 to 600, the range of a -40, so prefer the Diotec one (pages read on 2026-12-01) |
 | 1N 5819 | 1 | D2 |
@@ -56,7 +55,6 @@ Paste into the cart's quick-paste box ("Saisie rapide" / "Quick Paste"):
 | 1593490 | Multicomp 2214S-10SG-85, female header 2 x 5, 8.5 mm | J5 (FPC adapter socket) | no 2 x 4 found: cut it down to 2 x 4 |
 | 1700711 | onsemi PN2222ATA, NPN, TO-92 | Q1 to Q4 (Q4 optional) | minimum order 5; pinout E-B-C: match the footprint at routing |
 | 9801219 | STMicroelectronics 1N5819, Schottky 1 A 40 V | D2 | |
-| 1345960 | Littelfuse RXEF110, resettable fuse 1.1 A hold, 72 V, radial | F1 | |
 | 1907187 | Panasonic ECA1AHG331, 330 µF 10 V, 6.3 x 11.2 mm, 2.5 mm pitch, 105 °C | C1 | fits the 6.3 mm footprint; a 470 µF 10 V is usually 8 mm wide |
 | 1457657 | KEMET C315C104M5U5TA, 100 nF 50 V, 2.54 mm pitch | C2, C5, C6 | minimum order 10 |
 | 9341773 | Multicomp MF25 33R, 1 %, 0.25 W | R25, R26 (x2) | resistors sold by 10 |
@@ -79,7 +77,7 @@ Funduino cart (3.63 EUR incl. VAT, delivery calculated at checkout):
 | Header 3 x 40, angled ("courbe", F23109236) | 1 | 1.64 | J2 + J8 and J7 (3 x 4 each, cut from the strip) |
 | Ceramic capacitor 1 nF 50 V (F23106557) | 2 | 0.30 | C3, C4 |
 
-Funduino does not sell 1N5819, a resettable fuse or single resistors (kits only).
+Funduino does not sell 1N5819 or single resistors (kits only).
 
 ## Not found at Farnell (buy elsewhere)
 - **3-row right-angle male header, 2 x (3 x 4)** for J2 + J8 and J7: Farnell only lists the Samtec 3 x 2 (TSW-102-25-G-T-RA, 3669979; two side by side make a 3 x 4, so 4 would be needed). The Funduino "courbé" 3 x 40 strip planned in the bill of materials is cheaper.

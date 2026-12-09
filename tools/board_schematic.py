@@ -97,7 +97,7 @@ for i, (lab, col) in enumerate(mx):
 # ================================================================ 2. GPIO table
 gx = 860
 T(gx, 118, "ESP32-S3: pins used", F(22, True), INK, 'lm')
-rows = [("5V", "+5 V via D2 (after the fuse)", RED), ("3V3", "display, MAX31865, dimmer, J7", RED),
+rows = [("5V", "+5 V via D2", RED), ("3V3", "display, MAX31865, dimmer, J7", RED),
         ("GPIO 17", "pump SSR drive", BRN), ("GPIO 18", "boiler SSR drive", ORG), ("GPIO 21", "valve SSR drive", YEL),
         ("GPIO 15", "flow In", BLU), ("GPIO 16", "flow Out", BLU), ("GPIO 1", "pressure sensor (ADC)", BLU), ("GPIO 2", "5 V rail measure (ADC)", RED),
         ("GPIO 4 / 5", "encoder A / B", GRN), ("GPIO 6 / 38 / 41", "start / select / steam (10 k pull-ups)", (90, 90, 96)),
@@ -144,9 +144,7 @@ T(cx0, 118, "Circuits on the board", F(22, True), INK, 'lm')
 
 # power
 T(cx0, 160, "Power", F(17, True), RED, 'lm')
-L([(cx0, 200), (cx0 + 40, 200)], RED, 3); T(cx0 - 6, 200, "PWR +", F(13, True), RED, 'rm')
-RR(cx0 + 40, 188, cx0 + 118, 212, 4, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 79, 200, "fuse 1.1 A", F(11, True))
-L([(cx0 + 118, 200), (cx0 + 180, 200)], RED, 3)
+L([(cx0, 200), (cx0 + 180, 200)], RED, 3); T(cx0 - 6, 200, "PWR +", F(13, True), RED, 'rm')
 L([(cx0 + 180, 200), (cx0 + 270, 200)], RED, 3)
 T(cx0 + 300, 200, "+5 V board", F(14, True), RED, 'lm')
 L([(cx0 + 215, 200), (cx0 + 215, 232)], RED, 2)
@@ -210,7 +208,7 @@ T(cx0 + 20, 1302, "1 k: limits the current while the pin turns to input.", F(13)
 T(60, 1140, "Design notes", F(22, True), INK, 'lm')
 notes = [
     "D2 (former JP1): the ESP32 is fed by the board or by its USB port, the two 5 V sources never tied together.",
-    "The three voltage levels: +5 V board (after the fuse, about 5.0 V), 3.3 V from the ESP32-S3 board, common GND.",
+    "The three voltage levels: +5 V board (the supply, 5 V, no fuse), 3.3 V from the ESP32-S3 board, common GND.",
     "The display module has its own backlight transistor: BLK is driven directly by GPIO 14 (stage Q4 optional).",
     "No regulator on the board: the 3.3 V of the modules and sensors comes from the ESP32-S3.",
     "The pump dimmer stays off the board on the mains side: only its 4-wire I2C cable comes to J8.",

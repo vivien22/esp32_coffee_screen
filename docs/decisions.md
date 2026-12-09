@@ -24,7 +24,7 @@ A record of the choices made while designing the carrier board (conversation wit
 - **Supply**: no longer on J2. Two wires soldered to the **PWR pads** (left end of the tab), ending in a **JST SM 2-pin** latching, polarised plug. J2 A1 / A2 are not connected.
 
 ## Power
-- Supply 5.1 V, 2 A (measured). PWR → 1.1 A resettable fuse → +5 V rail (about 5.0 V). **2026-12-08:** the machine now has a Mean Well IRM-30-5ST (5 V, 6 A): the rail is then a little under 5.0 V, to measure on the first board (spec, "Points to confirm", 13).
+- Supply 5.1 V, 2 A (measured). PWR → +5 V rail. **2026-12-08:** the machine now has a Mean Well IRM-30-5ST (5 V, 6 A). **2026-12-09, asked by the user: the 1.1 A resettable fuse F1 is removed.** Its drop (about 0.1 V and growing with the current) kept the rail under the 5 V minimum of the USN-HS06PD, and with a 6 A supply it would trip well above what the wiring should carry anyway. The rail is now the supply voltage (5 V); the protection against a short circuit is the supply's own and the width of the tracks (spec, "Points to confirm", 13).
 - **D1 (reverse-protection 1N5819) removed**: the JST SM plug cannot be reversed, and the diode would bring the rail down to about 4.6 V, below the 5 V minimum of the USN-HS06PD flow sensor. Check the polarity of the plug once with a multimeter when crimping it.
 - **D2 (1N5819) replaces the JP1 jumper** between the board rail and the ESP32 5V pin: the USB cable can be plugged with the machine on (no back-feed); with USB alone, the 5 V side (SSRs, sensors) stays off.
 - 3.3 V from the ESP32 board regulator (SOT-23-5, not an AMS1117, about 500 mA): it feeds the display, MAX31865, dimmer logic, encoder and pull-ups. Its temperature in the hot machine is to be checked.

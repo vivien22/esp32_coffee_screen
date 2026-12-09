@@ -204,7 +204,7 @@ for i, (name, ya) in enumerate([("C3", 44.9), ("C4", 47.3)]):
     tpad(10.8, ya, ring=1.6, drill=0.8); tpad(12.8, ya, ring=1.6, drill=0.8)
     text(d, X(14.4), Y(ya), name, 8, SILK, True)
 
-# ---------------------------------------------------------------- front strip: J2 (2x4), J7 (1x6), polyfuse, diode, electrolytic, XH x2
+# ---------------------------------------------------------------- front strip: J2 (2x4), J7 (1x6), diode, electrolytic, XH x2
 # Front edge: every right-angle header has its Dupont housings plugged in towards the front (about 9 mm of keep-out in front of the pads).
 # J2 + J8: 3 x 4 right-angle header (three stacked rows of Dupont housings, "courbe" 3 x 40 strip cut to length). From the back of the
 # board: row A (pump; A1, A2 not connected: the 5 V supply comes on the PWR pads) and row B (boiler, valve) are J2; row C, the lowest one, is J8 (pump dimmer, I2C), bare for now.
@@ -236,9 +236,6 @@ tpad(27.2, 33.0, ring=1.7, drill=1.0); tpad(27.2, 35.54, square=True, ring=1.7, 
 circ(d, X(27.2), Y(33.0), 1.5 * K, fill=None, outline=SILK + (255,), width=2)
 silk(27.2, 31.1, "D2  1N5819", 8)
 text(d, X(28.7), Y(33.0), "+5V", 7, SILK, True, 'lm'); text(d, X(28.7), Y(35.54), "ESP", 7, SILK, True, 'lm')
-# F1 polyfuse (radial, pitch 5) in the front-left corner, in front of the mounting hole (no reverse-protection diode: the JST SM supply plug is polarised)
-tpad(3.0, 66.0, ring=1.8, drill=0.9); tpad(8.0, 66.0, ring=1.8, drill=0.9)
-rrect(d, X(1.9), Y(64.4), X(9.1), Y(67.6), 6, outline=SILK + (255,), width=2); text(d, X(10.4), Y(66.0), "F1", 8, SILK, True, 'lm')
 # PWR: the 5 V supply wires are soldered here, at the left end of the tab (+ square), towards a JST SM 2-pin plug; left of the J2 housings
 tpad(9.4, 70.6, square=True, ring=1.8, drill=1.0); tpad(9.4, 73.14, ring=1.8, drill=1.0)
 text(d, X(9.4), Y(69.25), "PWR", 6, SILK, True)
@@ -343,7 +340,7 @@ comp = [
     "R17 10 kΩ: select pull-up  ·  R18 1 kΩ: level sensor series  ·  Q5 (PNP), R29, R30  dimmer power switch",
     "R21, R22  4.7 kΩ I2C pull-ups (to VDIM)  ·  R27, R28  10 kΩ start / steam pull-ups (to 3V3): back tab",
     "R11 to R16  flow inputs (4.7 k pull-up, 10 k / 22 k divider)  ·  C3, C4  1 nF",
-    "F1  1.1 A fuse (no reverse diode)  ·  R25, R26  33 Ω: display SPI series (20 cm ribbon)",
+    "No fuse, no reverse diode on the 5 V rail  ·  R25, R26  33 Ω: display SPI series (20 cm ribbon)",
     "C1  470 µF, C2  100 nF: back tab  ·  C5, C6  100 nF: ADC filters  ·  R19 10 kΩ, R20 12 kΩ: pressure",
     "R23 10 kΩ, R24 12 kΩ: 5 V rail measure on GPIO 2 (pressure sensor is ratiometric)",
     "TP1, TP2, TP3  test points +5 V, 3V3, GND (corridor)",
@@ -365,7 +362,7 @@ for i, t in enumerate(hs):
 
 text(d, lx, 1060, "Points to check on your board:", 18, (190, 40, 40), True, 'lm')
 chk = [
-    "the FPC ribbon runs straight to the front (about 15.5 mm), over J2 and F1; keep tall parts out of x 7 to 18;",
+    "the FPC ribbon runs straight to the front (about 15.5 mm), over J2; keep tall parts out of x 7 to 18;",
     "USB-C opening in the left wall (y 9 to 19 mm); mounting holes under the antenna: no copper ring;",
     "PT100 wires leave at the front above J7 / J3 / J4, at about 14 mm;",
     "Dupont housings end at the front wall (the board has a 42 x 7 tab there); cable slot in the wall;",
