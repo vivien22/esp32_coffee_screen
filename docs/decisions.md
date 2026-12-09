@@ -76,7 +76,7 @@ A record of the choices made while designing the carrier board (conversation wit
 - GC9A01 round display on a **20 cm** ribbon: 33 Ω series resistors on SCK / MOSI (R25, R26, display branch only), SPI clock started at 20 to 27 MHz. Display info read on a photo of the module (no data sheet).
 
 ## Wireless
-- The scale (Timemore Dot, BLE) must be received through the steel body: test the RSSI with the board in place first. The ESP32 board has a **U.FL connector**: an external antenna (U.FL to SMA pigtail, 2.4 GHz antenna, 6.5 mm hole in the enclosure) can be added later without changing the carrier.
+- The scale (Timemore Dot, BLE) must be received through the steel body: test the RSSI with the board in place first. The ESP32 board has a **U.FL connector**: an external antenna (U.FL to SMA pigtail, 2.4 GHz antenna, 6.5 mm hole in the enclosure) can be added later without changing the carrier. **2026-12-09:** on this clone the ceramic antenna and the U.FL were in parallel and the U.FL shell was not grounded; the ceramic antenna was removed and the shell strapped to ground: the external antenna gains about 14 dB (−55 against −69 dBm), Wi-Fi and BLE checked (spec, ESP32-S3 board).
 
 ## Mechanics
 - The MAX31865 keeps its PT100 screw terminal (removing it would have freed about 5 mm of height; declined). The resistors under the module must clear the terminal-block leads (trim them or use Kapton).
