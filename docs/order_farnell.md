@@ -11,8 +11,8 @@ Farnell (11.99 EUR excl. VAT delivery below 50 EUR) and Mouser (25 EUR delivery 
 |---|---|---|
 | PN 2222A CD | 4 | Q1 to Q4 (Q4 optional) |
 | **BC 327-25 DIO** (Diotec, 0.04 EUR; or BC 327-25, CDIL, 0.06 EUR) | 1 | Q5, PNP. **Pin order C-B-E**, unlike the PN2222A (E-B-C): check it on the part. Take the -25, not the -40. Diotec gives a gain of 160 to 400 (data sheet); the Reichelt page of the CDIL version shows 250 to 600, the range of a -40, so prefer the Diotec one (pages read on 2026-12-01) |
-| METALL 33,0 / 1,00K / 4,70K / 10,0K / 12,0K / 18,0K | 2 / 7 / 5 / 12 / 2 / 2 | all resistors (R1 to R30) |
-| Z5U-2,5 100N (2.5 mm pitch) | 3 | C2, C5, C6 |
+| METALL 33,0 / 1,00K / 4,70K / 10,0K / 12,0K / 18,0K | 2 / 8 / 5 / 13 / 2 / 2 | all resistors (R1 to R32) |
+| Z5U-2,5 100N (2.5 mm pitch) | 4 | C2, C5, C6, C9 |
 | FIS BL1 20 Z (1 x 20 female, 2.54 mm, tinned) | 2 | ESP32 sockets: check the height against the ESP32 board |
 
 **Funduino cart: 3.90 EUR + 7.90 EUR delivery**: JST-XH 3-pin header x3, 40-pin male header x1, 3 x 40 angled header x1, 1 nF ceramic x2, 2 x 5 female header (11 mm pins) x1, **220 uF 10 V radial capacitor x1 (F23106917, 0.30 EUR) for C1**.
@@ -54,17 +54,17 @@ Paste into the cart's quick-paste box ("Saisie rapide" / "Quick Paste"):
 | 1593490 | Multicomp 2214S-10SG-85, female header 2 x 5, 8.5 mm | J5 (FPC adapter socket) | no 2 x 4 found: cut it down to 2 x 4 |
 | 1700711 | onsemi PN2222ATA, NPN, TO-92 | Q1 to Q4 (Q4 optional) | minimum order 5; pinout E-B-C: match the footprint at routing |
 | 1907187 | Panasonic ECA1AHG331, 330 µF 10 V, 6.3 x 11.2 mm, 2.5 mm pitch, 105 °C | C1 | fits the 6.3 mm footprint; a 470 µF 10 V is usually 8 mm wide |
-| 1457657 | KEMET C315C104M5U5TA, 100 nF 50 V, 2.54 mm pitch | C2, C5, C6 | minimum order 10 |
+| 1457657 | KEMET C315C104M5U5TA, 100 nF 50 V, 2.54 mm pitch | C2, C5, C6, C9 | minimum order 10 |
 | 9341773 | Multicomp MF25 33R, 1 %, 0.25 W | R25, R26 (x2) | resistors sold by 10 |
-| 9341102 | Multicomp MF25 1K | R1 to R4, R9, R10, R18 (x7) | R18: series resistor of the water level sensor |
+| 9341102 | Multicomp MF25 1K | R1 to R4, R9, R10, R18, R32 (x8) | R18: series resistor of the water level sensor; R32: ON/OFF contact (2026-12-09) |
 | 9341951 | Multicomp MF25 4K7 | x5: flow pull-ups (x2), R21, R22, R29 | flow pull-ups, I2C pull-ups, base of Q5 |
-| 9341110 | Multicomp MF25 10K | x12: R5 to R8, R17, R19, R23, R27, R28, R30, flow series (x2) | R17: pull-up of the select button |
+| 9341110 | Multicomp MF25 10K | x13: R5 to R8, R17, R19, R23, R27, R28, R30, R31, flow series (x2) | R17: pull-up of the select button; R31: ON/OFF contact (2026-12-09) |
 | 9341234 | Multicomp MF25 12K | R20, R24 (x2) | pressure and rail dividers |
 | (to look up) | Multicomp MF25 18K | flow dividers (x2) | 22 kΩ until 2026-12-09 (code 9341544): the 18K order code is not checked yet |
 
 Added on 2026-12-09 (order codes not looked up yet): **MCP1700-3302E/TO** (Microchip, 3.3 V, 250 mA, TO-92) for U3, and **1 µF** (C7) + **10 µF** (C8) ceramic capacitors, 2.54 mm pitch, 10 V or more.
 
-Resistor count by value (R1 to R30): 33 Ω x2, 1 kΩ x7, 4.7 kΩ x5, 10 kΩ x12, 12 kΩ x2, 18 kΩ x2.
+Resistor count by value (R1 to R32): 33 Ω x2, 1 kΩ x8, 4.7 kΩ x5, 10 kΩ x13, 12 kΩ x2, 18 kΩ x2. Added on 2026-12-09 for the machine ON/OFF contact: R31 10 kΩ, R32 1 kΩ, C9 100 nF (all within the quantities already ordered: resistors by 10, capacitors by 10).
 
 ## Split with Funduino (cheapest total, 2026-11-28)
 Farnell charges **11.99 EUR excl. VAT delivery below 50 EUR excl. VAT**, and sells some parts by large minimum quantities (JST B3B-XH-A by 100 = 9.27 EUR, Samtec TSW-104-07-F-D by 10 = 4.07 EUR). Those two lines were moved to Funduino (funduino.com/fr), together with the parts Farnell does not list. Farnell cart afterwards: 13 lines, **11.69 EUR excl. VAT, 28.41 EUR incl. VAT and delivery**.

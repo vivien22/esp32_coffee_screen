@@ -135,11 +135,19 @@ for name, (qx, qy) in zip(["Q1", "Q2", "Q3", "Q4"], [(36.0, 10.0), (41.4, 10.0),
 for yc in (9.85, 18.15):
     tpad(46.4, yc - 1.25, ring=1.6, drill=0.8); tpad(46.4, yc + 1.25, ring=1.6, drill=0.8)
 text(d, X(46.4), Y(7.0), "C5", 7, SILK, True); text(d, X(46.4), Y(21.0), "C6", 7, SILK, True)
+# C9 100 nF (filter of the machine ON/OFF contact, GPIO 3), lying between C5 and C6, close to the GPIO 3 pin
+tpad(45.15, 14.0, ring=1.6, drill=0.8); tpad(47.65, 14.0, ring=1.6, drill=0.8)
+text(d, X(46.4), Y(12.4), "C9", 7, SILK, True)
 # flat resistors under the MAX31865 (3 mm clearance): R17 10 k, pull-up to 3V3 of the select button (GPIO 38), and R18 1 k, series
 # resistor of the water level sensor (GPIO 39). The places of the former spare output stage stay empty.
 for i, name in enumerate(["R17", "R18"]):
     axial(43.7, 34.2 + i * 2.7, pitch=10.16, label=None)
     text(d, X(49.6), Y(34.2 + i * 2.7), name, 8, SILK, True, 'lm')
+
+# machine ON/OFF contact (J2 A1 -> GPIO 3): R31 10 k pull-up to the ESP32 3V3 and R32 1 k series, in the places of the former spare stage
+for i, name in enumerate(["R31", "R32"]):
+    axial(43.7, 39.6 + i * 2.7, pitch=10.16, label=None)
+    text(d, X(49.6), Y(39.6 + i * 2.7), name, 8, SILK, True, 'lm')
 
 # pressure divider (J9 -> GPIO 1): R19 10 k (series) and R20 12 k (to GND) flat under the MAX31865, below R17 / R18
 for i, name in enumerate(["R19", "R20"]):
@@ -207,14 +215,14 @@ for i, (name, ya) in enumerate([("C3", 44.9), ("C4", 47.3)]):
 # ---------------------------------------------------------------- front strip: J2 (2x4), J7 (1x6), electrolytic, XH x2
 # Front edge: every right-angle header has its Dupont housings plugged in towards the front (about 9 mm of keep-out in front of the pads).
 # J2 + J8: 3 x 4 right-angle header (three stacked rows of Dupont housings, "courbe" 3 x 40 strip cut to length). From the back of the
-# board: row A (pump; A1, A2 not connected: the 5 V supply comes on the PWR pads) and row B (boiler, valve) are J2; row C, the lowest one, is J8 (pump dimmer, I2C), bare for now.
+# board: row A (A1 machine ON/OFF contact to GPIO 3, A2 GND; A3, A4 pump; the 5 V supply comes on the PWR pads) and row B (boiler, valve) are J2; row C, the lowest one, is J8 (pump dimmer, I2C), bare for now.
 ROWS = [58.5, 61.04, 63.58]
 for r_ in range(3):
     for c_ in range(4):
         tpad(12.2 + c_ * 2.54, ROWS[r_], square=(r_ == 0 and c_ == 0), ring=1.7, drill=1.0)
 rect(d, X(12.2) - 1.4 * K, Y(ROWS[0]) - 1.4 * K, X(12.2 + 3 * 2.54) + 1.4 * K, Y(ROWS[2]) + 1.4 * K, outline=SILK + (255,), width=2)
 silk(17.3, 55.3, "J2 (A, B) + J8 (C)", 9)
-for c_, lab in enumerate(["NC", "NC", "P+", "P−"]):
+for c_, lab in enumerate(["ON", "GND", "P+", "P−"]):
     text(d, X(12.2 + c_ * 2.54), Y(ROWS[0]) - 1.9 * K, lab, 7, SILK, True)
 for c_, lab in enumerate(["VCC", "GND", "SDA", "SCL"]):   # VCC = VDIM, the 3.3 V switched by Q5
     text(d, X(12.2 + c_ * 2.54), Y(ROWS[2]) + 1.9 * K, lab, 7, SILK, True)
@@ -334,7 +342,7 @@ text(d, lx, 410, "Components", 22, INK, True, 'lm')
 comp = [
     "U1  2 female 1 x 20 sockets (ESP32-S3 board)",
     "U2  low 1 x 8 socket (MAX31865 module)",
-    "J2  right-angle 3 x 4 header, rows A, B: SSRs (A1, A2 not connected)  ·  row C: J8, pump dimmer (I2C)",
+    "J2  right-angle 3 x 4 header, rows A, B: SSRs + ON/OFF contact (A1, A2)  ·  row C: J8, dimmer (I2C)",
     "J3, J4  JST XH 3-pin: flow sensors In and Out  ·  J9  JST XH 3-pin: pressure sensor (on the tab, under J3)",
     "J5  2 x 4 socket: FPC adapter board",
     "J7  right-angle 3 x 4 header: A start, select, steam (common GND), B encoder, C water level (C3 key)",
@@ -347,10 +355,11 @@ comp = [
     "No fuse, no diode on the 5 V rail  ·  R25, R26  33 Ω: display SPI series (20 cm ribbon)",
     "C1  470 µF, C2  100 nF: back tab  ·  C5, C6  100 nF: ADC filters  ·  R19 10 kΩ, R20 12 kΩ: pressure",
     "R23 10 kΩ, R24 12 kΩ: 5 V rail measure on GPIO 2 (pressure sensor is ratiometric)",
+    "R31 10 kΩ, R32 1 kΩ, C9 100 nF: machine ON/OFF contact on GPIO 3 (J2 A1)",
     "TP1, TP2, TP3  test points +5 V, 3V3P, GND  ·  U3  MCP1700 3.3 V (3V3P), C7 1 µF, C8 10 µF (corridor)",
 ]
 for i, t in enumerate(comp):
-    text(d, lx, 438 + i * 24, t, 15, INK, False, 'lm')
+    text(d, lx, 438 + i * 23, t, 15, INK, False, 'lm')
 
 text(d, lx, 834, "Heights (enclosure floor = 0)", 22, INK, True, 'lm')
 hs = [

@@ -33,8 +33,8 @@ def head(x, y, title, sub=None):
         T(x, y + 28, sub, F(15), GRY, 'lm')
 
 # ---- J2 + J8 : 3 x 4 right-angle header (3 stacked rows), J7 : 3 x 4
-head(60, 118, "J2 + J8: right-angle 3 x 4 male header", "rows A and B: J2 (one 2 x 4 housing; A1, A2 not connected); row C: J8")
-rowA = [("NC", LG), ("NC", LG), ("pump +", BRN), ("pump −", BRN)]
+head(60, 118, "J2 + J8: right-angle 3 x 4 male header", "rows A and B: J2 (one 2 x 4 housing); row C: J8")
+rowA = [("ON/OFF", (90, 90, 96)), ("GND", DK), ("pump +", BRN), ("pump −", BRN)]
 rowB = [("boiler +", ORG), ("boiler −", ORG), ("valve +", YEL), ("valve −", YEL)]
 rowC = [("VCC", MAG), ("GND", DK), ("SDA", VIO), ("SCL", VIO)]
 x0, yA, yB, yC = 60, 186, 232, 278
@@ -44,7 +44,7 @@ for i, (lab, col) in enumerate(rowB):
     pin(x0 + i * 88, yB, lab, col, 14)
 for i, (lab, col) in enumerate(rowC):
     pin(x0 + i * 88, yC, lab, col, 14)
-T(x0 + 370, 196, "row A: pump SSR (ribbon 1, 2 wires)", F(14, True), BRN, 'lm')
+T(x0 + 370, 196, "row A: machine ON/OFF contact + pump SSR (ribbon 1)", F(14, True), BRN, 'lm')
 T(x0 + 370, 242, "row B: boiler SSR + valve SSR (ribbon 2)", F(14, True), ORG, 'lm')
 T(x0 + 370, 288, "row C: J8 pump dimmer (I2C); VCC = VDIM, 3.3 V cut by Q5", F(14, True), VIO, 'lm')
 T(x0 + 370, 312, "5 V supply: 2 wires soldered on the PWR pads (JST SM 2-pin)", F(13, True), RED, 'lm')
@@ -103,14 +103,16 @@ rows = [("5V", "+5 V (tied to the rail, no diode)", RED), ("3V3", "ESP32 only, +
         ("GPIO 4 / 5", "encoder A / B", GRN), ("GPIO 6 / 38 / 41", "start / select / steam (10 k pull-ups)", (90, 90, 96)),
         ("GPIO 47 / 42", "dimmer I2C: SDA / SCL", VIO), ("GPIO 40", "dimmer power switch (low = on)", MAG),
         ("GPIO 11 / 12 / 13", "SPI: MOSI / SCK / MISO", VIO), ("GPIO 10", "display CS", VIO), ("GPIO 9 / 8", "display DC / RST", VIO),
-        ("GPIO 14", "display BLK (direct, Q4 optional)", VIO), ("GPIO 7", "MAX31865 CS", VIO), ("GPIO 39", "water level, one wire (1 k series)", BLU)]
+        ("GPIO 14", "display BLK (direct, Q4 optional)", VIO), ("GPIO 7", "MAX31865 CS", VIO), ("GPIO 39", "water level, one wire (1 k series)", BLU),
+        ("GPIO 3", "machine ON/OFF contact (low = on)", (90, 90, 96))]
 for i, (a, b, col) in enumerate(rows):
-    y = 150 + i * 32
-    RR(gx, y, gx + 180, y + 28, 5, fill=col, outline=(20, 20, 24), width=1)
-    T(gx + 90, y + 14, a, F(14, True), (255, 255, 255))
-    T(gx + 192, y + 14, b, F(15), INK, 'lm')
-T(gx, 782, "Avoided: 0, 3, 45, 46 (strapping), 19, 20 (USB), 35-37 (PSRAM), 48 (LED).", F(14), GRY, 'lm')
-T(gx, 804, "No GPIO left: 48 only as an output (its LED lights with it).", F(14), GRY, 'lm')
+    y = 150 + i * 30
+    RR(gx, y, gx + 180, y + 26, 5, fill=col, outline=(20, 20, 24), width=1)
+    T(gx + 90, y + 13, a, F(14, True), (255, 255, 255))
+    T(gx + 192, y + 13, b, F(15), INK, 'lm')
+T(gx, 770, "Avoided: 0, 45, 46 (strapping), 19, 20 (USB), 35-37 (PSRAM), 48 (LED).", F(14), GRY, 'lm')
+T(gx, 790, "GPIO 3 is a strapping pin, ignored at reset with the default eFuses.", F(14), GRY, 'lm')
+T(gx, 810, "No GPIO left: 48 only as an output (its LED lights with it).", F(14), GRY, 'lm')
 
 # ================================================================ 2b. input circuits (chains)
 def box(x, y, w, h, label, fill=(250, 250, 240), col=INK, size=12):
@@ -207,6 +209,20 @@ L([(cx0 + 205, 1155), (cx0 + 240, 1155)], BLU, 3); T(cx0 + 248, 1155, "GPIO 39",
 T(cx0 + 20, 1262, "3.3 V levels: no level shifter. Trig and Echo on one line:", F(13), GRY, 'lm')
 T(cx0 + 20, 1282, "10 µs high, then input, time the echo (interrupt / RMT).", F(13), GRY, 'lm')
 T(cx0 + 20, 1302, "1 k: limits the current while the pin turns to input.", F(13), GRY, 'lm')
+
+# machine ON/OFF contact (GPIO 3), under the water level circuit
+yo = 1395
+T(cx0, 1328, "Machine ON/OFF (GPIO 3): closed = on", F(16, True), (90, 90, 96), 'lm')
+RR(cx0, yo - 13, cx0 + 64, yo + 13, 4, fill=(232, 240, 252), outline=BLU, width=2); T(cx0 + 32, yo, "J2 A1", F(12, True), BLU)
+L([(cx0 + 64, yo), (cx0 + 90, yo)], INK, 3)
+RR(cx0 + 90, yo - 12, cx0 + 135, yo + 12, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 112, yo, "1 k", F(12, True)); T(cx0 + 112, yo + 24, "R32", F(11), GRY)
+L([(cx0 + 135, yo), (cx0 + 290, yo)], INK, 3); T(cx0 + 298, yo, "GPIO 3", F(13, True), INK, 'lm')
+L([(cx0 + 190, yo), (cx0 + 190, 1388)], INK, 2)
+RR(cx0 + 178, 1362, cx0 + 202, 1388, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 190, 1375, "10k", F(10, True)); T(cx0 + 208, 1377, "R31", F(11), GRY, 'lm')
+L([(cx0 + 170, 1356), (cx0 + 210, 1356)], RED, 3); L([(cx0 + 190, 1362), (cx0 + 190, 1356)], INK, 2); T(cx0 + 216, 1356, "3V3 (ESP32)", F(11, True), RED, 'lm')
+L([(cx0 + 255, yo), (cx0 + 255, 1412)], INK, 2); L([(cx0 + 245, 1412), (cx0 + 265, 1412)], INK, 3); L([(cx0 + 245, 1419), (cx0 + 265, 1419)], INK, 3)
+L([(cx0 + 255, 1419), (cx0 + 255, 1430)], INK, 2); T(cx0 + 255, 1440, "GND", F(10, True)); T(cx0 + 270, 1424, "100 nF C9", F(11), GRY, 'lm')
+T(cx0 + 32, 1424, "A2 = GND, dry contact", F(11), GRY)
 
 # ================================================================ 4. notes
 T(60, 1140, "Design notes", F(22, True), INK, 'lm')

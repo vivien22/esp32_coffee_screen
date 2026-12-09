@@ -57,6 +57,12 @@ A record of the choices made while designing the carrier board (conversation wit
 - **Mis-plugging:** with three 4-pin housings, the row A housing one row too low shorts the 3.3 V when a control closes, and the row C housing the wrong way round feeds the sensor in reverse. Row C is keyed (pin C3, not connected, pulled out; hole 3 of its housing blocked) and every housing is marked. Considered and not done: a series resistor in the 3.3 V of rows B and C (it would starve the sensor, 3.0 V minimum).
 - **Rejected:** a JST XH for the sensor (no room left on the front tab, which is at most 44 mm wide between the end posts); a 3 x 5 J7 (a fifth column would reach x 33.8, over J9, which starts at x 33.55); sharing an ADC pin between buttons with a resistor ladder (the steam switch is held closed, and the wires run near the 230 V).
 
+## Machine ON/OFF contact (2026-12-09)
+- **Why:** a free contact of the machine's ON/OFF switch (closed = on) lets the firmware put the board in standby (display off, SSRs off) while the ESP32 stays powered. Cutting the 5 V and 3V3P rails from a GPIO was considered and not kept: the ESP32 5V pin is on the rail, so the rail would have to be split, and a high-side switch on 5 V needs two transistors; standby in software is enough.
+- **GPIO 3**, the only usable pin left: a strapping pin, but its level at reset is ignored with the default eFuses (JTAG over USB), and a low level never selects the download mode (unlike GPIO 0). RTC pin, so it can wake the ESP32 from deep sleep.
+- **On J2 A1 / A2**, the two empty pins of row A (no new connector): 1 kΩ series (R32), 10 kΩ pull-up to the ESP32's own 3V3 (R31), 100 nF (C9) for a 20 cm wire in a machine with SSRs.
+- **Rejected:** a separate 2-pin connector (no room on the front tab); the internal pull-up only (about 45 kΩ, weak for a 20 cm wire).
+
 ## Sensors
 - **Pressure** (0.5 to 4.5 V, ratiometric, 0 to 12 bar): divider 10 k / 12 k to GPIO 1; the **5 V rail is measured on GPIO 2 with the same divider** and the firmware uses the ratio (pressure = (ratio − 0.1) / 0.8 x 12). C5 / C6 (100 nF) right next to GPIO 1 / 2. Pressure regulation below the OPV threshold is planned.
 - **Flow In**: USN-HS06PD (12,000 pulses / l, 5 to 24 V, 8 bar max: low-pressure side only, between tank and pump).

@@ -225,11 +225,14 @@ Y0 = CY0 + 74.2
 # 5 V supply: two wires soldered on the PWR pads (left end of the tab), forward through the slot to a JST SM 2-pin plug
 cP = (205, 35, 35)
 run_x(CX0 + 9.4, CY0 + 71.9, Y_END, top + 1.0, 2, cP); cable("5 V supply (JST SM 2-pin)", "PWR", 2, cP, (CX0 + 9.4, Y_END, top + 1.0))
-# J2: one 2 x 4 housing (row A on top: pump, A1 / A2 empty; row B below: boiler, valve)
+# J2: one 2 x 4 housing (row A on top: machine ON/OFF contact on A1 / A2, pump on A3 / A4; row B below: boiler, valve)
 xj2 = CX0 + 12.2 + 1.5 * 2.54
 xa = CX0 + 12.2 + 2.5 * 2.54
 cA, cB = (150, 90, 40), (232, 130, 30)
 run_x(xa, Y0, Y_END, top + 2.9 + 3.82, 2, cA); cable("row A: pump", "J2", 2, cA, (xa, Y_END, top + 2.9 + 3.82))
+xon = CX0 + 12.2 + 0.5 * 2.54
+cOn = (120, 120, 130)
+run_x(xon, Y0, Y_END, top + 2.9 + 3.82, 2, cOn); cable("row A: machine ON/OFF", "J2", 2, cOn, (xon, Y_END, top + 2.9 + 3.82))
 run_x(xj2, Y0, Y_END, top + 2.9 + 1.28, 4, cB); cable("row B: boiler, valve", "J2", 4, cB, (xj2, Y_END, top + 2.9 + 1.28))
 # J7: front panel controls (4 wires: start, select, steam, common GND; upper row), encoder (4 wires, middle row), water level sensor
 # (4 wires, lowest row, the module's order; the wire of pin 3 is not crimped: the row is keyed there)
