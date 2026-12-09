@@ -30,6 +30,8 @@ A record of the choices made while designing the carrier board (conversation wit
 - 3.3 V: until 2026-12-09 everything came from the ESP32 board regulator (SOT-23-5, marking "2431" not identified; the vendor sheet found later the same day gives an 800 mA LDO, which does not change the U3 decision: U3 keeps the heat and the dimmer switch-on dip off the ESP32's own 3.3 V). **2026-12-09, asked by Vivien after the review: U3, an MCP1700-3302E (TO-92, 250 mA), makes 3V3P** for the display, MAX31865, J7 (encoder, level sensor) and VDIM; the ESP32 regulator keeps the ESP32 and the button pull-ups. Reasons: heat (about 0.34 W in a SOT-23-5 at 200 to 250 °C/W, in a hot machine), no margin in the peaks (Wi-Fi bursts plus the dimmer switch-on, up to about 0.65 A), and a short on J7 or J8 no longer resets the ESP32. 3V3P needs about 100 mA at worst. Placed in the corridor, where D2 was. Considered: LD1117V33 (TO-220, 800 mA): larger, needs 10 µF, not needed for 100 mA.
 - SSRs usually fail closed: the machine's safety thermostat / thermal fuse stays in series with the boiler.
 
+- **No polyfuse (2026-12-09)** on the external 5 V branch (J2, J3, J4, J9): the IRM-30-5ST protects itself (hiccup) on a short; a polyfuse would drop voltage on a rail already at the pressure sensor's 5 V minimum, and its trip point drifts with the heat.
+
 ## Interfaces moved to 3.3 V (fewer level shifters)
 - **Dimmer (RobotDyn DimmerLink, I2C) at 3.3 V**: no 2N7000 level shifter; 4.7 kΩ pull-ups (to VDIM since 2026-12-01, see "Dimmer power switch"). Ships in UART mode, to be switched to I2C once.
 - **SCL on GPIO 42, not 48**: on this ESP32 board GPIO 48 drives the LED marked G48 (180 Ω), which would hold SCL low. SDA on GPIO 47 (VDD_SPI domain, 3.3 V on the N16R8).
