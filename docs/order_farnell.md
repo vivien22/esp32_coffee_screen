@@ -11,7 +11,7 @@ Farnell (11.99 EUR excl. VAT delivery below 50 EUR) and Mouser (25 EUR delivery 
 |---|---|---|
 | PN 2222A CD | 4 | Q1 to Q4 (Q4 optional) |
 | **BC 327-25 DIO** (Diotec, 0.04 EUR; or BC 327-25, CDIL, 0.06 EUR) | 1 | Q5, PNP. **Pin order C-B-E**, unlike the PN2222A (E-B-C): check it on the part. Take the -25, not the -40. Diotec gives a gain of 160 to 400 (data sheet); the Reichelt page of the CDIL version shows 250 to 600, the range of a -40, so prefer the Diotec one (pages read on 2026-12-01) |
-| METALL 33,0 / 1,00K / 4,70K / 10,0K / 12,0K / 22,0K | 2 / 7 / 5 / 12 / 2 / 2 | all resistors (R1 to R30) |
+| METALL 33,0 / 1,00K / 4,70K / 10,0K / 12,0K / 18,0K | 2 / 7 / 5 / 12 / 2 / 2 | all resistors (R1 to R30) |
 | Z5U-2,5 100N (2.5 mm pitch) | 3 | C2, C5, C6 |
 | FIS BL1 20 Z (1 x 20 female, 2.54 mm, tinned) | 2 | ESP32 sockets: check the height against the ESP32 board |
 
@@ -60,9 +60,9 @@ Paste into the cart's quick-paste box ("Saisie rapide" / "Quick Paste"):
 | 9341951 | Multicomp MF25 4K7 | x5: flow pull-ups (x2), R21, R22, R29 | flow pull-ups, I2C pull-ups, base of Q5 |
 | 9341110 | Multicomp MF25 10K | x12: R5 to R8, R17, R19, R23, R27, R28, R30, flow series (x2) | R17: pull-up of the select button |
 | 9341234 | Multicomp MF25 12K | R20, R24 (x2) | pressure and rail dividers |
-| 9341544 | Multicomp MF25 22K | flow dividers (x2) | code read on element14 (Farnell's parent): check that it is accepted |
+| (to look up) | Multicomp MF25 18K | flow dividers (x2) | 22 kΩ until 2026-12-09 (code 9341544): the 18K order code is not checked yet |
 
-Resistor count by value (R1 to R30): 33 Ω x2, 1 kΩ x7, 4.7 kΩ x5, 10 kΩ x12, 12 kΩ x2, 22 kΩ x2.
+Resistor count by value (R1 to R30): 33 Ω x2, 1 kΩ x7, 4.7 kΩ x5, 10 kΩ x12, 12 kΩ x2, 18 kΩ x2.
 
 ## Split with Funduino (cheapest total, 2026-11-28)
 Farnell charges **11.99 EUR excl. VAT delivery below 50 EUR excl. VAT**, and sells some parts by large minimum quantities (JST B3B-XH-A by 100 = 9.27 EUR, Samtec TSW-104-07-F-D by 10 = 4.07 EUR). Those two lines were moved to Funduino (funduino.com/fr), together with the parts Farnell does not list. Farnell cart afterwards: 13 lines, **11.69 EUR excl. VAT, 28.41 EUR incl. VAT and delivery**.

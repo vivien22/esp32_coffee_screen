@@ -183,12 +183,12 @@ L([(cx0 - 20, 830), (cx0 + 60, 830), (cx0 + 100, 830)], BLU, 3); T(cx0 - 28, 830
 RR(cx0 + 100, 818, cx0 + 150, 842, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 125, 830, "10k", F(11, True))
 L([(cx0 + 150, 830), (cx0 + 230, 830)], BLU, 3); T(cx0 + 242, 830, "GPIO", F(13, True), BLU, 'lm')
 L([(cx0 + 190, 830), (cx0 + 190, 860)], BLU, 2)
-RR(cx0 + 178, 860, cx0 + 202, 895, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 190, 877, "22k", F(11, True))
+RR(cx0 + 178, 860, cx0 + 202, 895, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 190, 877, "18k", F(11, True))
 L([(cx0 + 190, 895), (cx0 + 190, 915)], INK, 2); T(cx0 + 190, 928, "GND", F(12, True))
 L([(cx0 + 225, 830), (cx0 + 225, 860)], BLU, 2); L([(cx0 + 215, 860), (cx0 + 235, 860)], INK, 3); L([(cx0 + 215, 868), (cx0 + 235, 868)], INK, 3)
 L([(cx0 + 225, 868), (cx0 + 225, 890)], INK, 2); T(cx0 + 225, 904, "1 nF", F(11, True))
-T(cx0 + 20, 960, "5 V output sensor: 3.4 V at the GPIO", F(13), GRY, 'lm')
-T(cx0 + 20, 982, "open collector (4.7 k pull-up loaded by the divider): 3.0 V", F(13), GRY, 'lm')
+T(cx0 + 20, 960, "5 V output sensor: 3.2 V at the GPIO", F(13), GRY, 'lm')
+T(cx0 + 20, 982, "open collector (4.7 k pull-up loaded by the divider): 2.76 V", F(13), GRY, 'lm')
 
 # water level sensor (GPIO 39, HC-SR04P in one wire mode, powered from 3.3 V), under the flow circuit
 T(cx0, 1040, "Water level (GPIO 39): HC-SR04P, one wire", F(16, True), BLU, 'lm')

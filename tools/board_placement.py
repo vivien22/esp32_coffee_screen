@@ -334,7 +334,7 @@ comp = [
     "R1 to R4  1 kΩ  ·  R5 to R8  10 kΩ  ·  R9, R10 1 kΩ: GA, GB series (encoder at 3.3 V)",
     "R17 10 kΩ: select pull-up  ·  R18 1 kΩ: level sensor series  ·  Q5 (PNP), R29, R30  dimmer power switch",
     "R21, R22  4.7 kΩ I2C pull-ups (to VDIM)  ·  R27, R28  10 kΩ start / steam pull-ups (to 3V3): back tab",
-    "R11 to R16  flow inputs (4.7 k pull-up, 10 k / 22 k divider)  ·  C3, C4  1 nF",
+    "R11 to R16  flow inputs (4.7 k pull-up, 10 k / 18 k divider)  ·  C3, C4  1 nF",
     "No fuse, no diode on the 5 V rail  ·  R25, R26  33 Ω: display SPI series (20 cm ribbon)",
     "C1  470 µF, C2  100 nF: back tab  ·  C5, C6  100 nF: ADC filters  ·  R19 10 kΩ, R20 12 kΩ: pressure",
     "R23 10 kΩ, R24 12 kΩ: 5 V rail measure on GPIO 2 (pressure sensor is ratiometric)",

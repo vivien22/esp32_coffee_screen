@@ -61,7 +61,7 @@ A record of the choices made while designing the carrier board (conversation wit
 - **Pressure** (0.5 to 4.5 V, ratiometric, 0 to 12 bar): divider 10 k / 12 k to GPIO 1; the **5 V rail is measured on GPIO 2 with the same divider** and the firmware uses the ratio (pressure = (ratio − 0.1) / 0.8 x 12). C5 / C6 (100 nF) right next to GPIO 1 / 2. Pressure regulation below the OPV threshold is planned.
 - **Flow In**: USN-HS06PD (12,000 pulses / l, 5 to 24 V, 8 bar max: low-pressure side only, between tank and pump).
 - **Flow Out**: Digmesa Nano brass 1.2 mm (31,100 pulses / l, 100 °C, 20 bar), on the OPV return just before the valve (2026-12-02). The earlier note "its turbine counts both directions, so the firmware ignores its pulses while the pump is stopped" was **wrong**: tested on the Nano R4 on 2026-12-02, it gives no pulse at all on a reverse flow. Weighed: 30.68 pulses / ml (Digmesa), 11.81 (USN-HS06PD).
-- Flow input circuit: 4.7 kΩ pull-up to 5 V, 10 kΩ series, 22 kΩ to GND, 1 nF (works with push-pull, open-collector and internal pull-up outputs; the former 10 k / 4.7 k / 10 k values gave only 2.0 V with an open collector).
+- Flow input circuit: 4.7 kΩ pull-up to 5 V, 10 kΩ series, 1 nF, and **18 kΩ to GND** (22 kΩ until 2026-12-09: a 5 V push-pull output then gave up to 3.61 V at the GPIO with the USB alone at 5.25 V, at its absolute maximum; 18 kΩ gives 3.2 to 3.4 V, and 2.76 V with an open collector) (works with push-pull, open-collector and internal pull-up outputs; the former 10 k / 4.7 k / 10 k values gave only 2.0 V with an open collector).
 - Flow sensors counted by the ESP32-S3 **PCNT** hardware counter; the encoder stays on its interrupt library (its push shares the GA line).
 
 ## Display
