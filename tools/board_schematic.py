@@ -52,8 +52,8 @@ T(x0 + 370, 330, "mark the 2 x 4 housing (paint dot on A1): never one row too lo
 
 head(60, 366, "J7: right-angle 3 x 4 male header")
 j7a = [("start", (90, 90, 96)), ("select", (90, 90, 96)), ("steam", (90, 90, 96)), ("GND", DK)]
-j7b = [("GA", GRN), ("GB", GRN), ("+3.3 V", RED), ("GND", DK)]
-j7c = [("+3.3 V", RED), ("level", VIO), ("key", LG), ("GND", DK)]
+j7b = [("GA", GRN), ("GB", GRN), ("3V3P", RED), ("GND", DK)]
+j7c = [("3V3P", RED), ("level", VIO), ("key", LG), ("GND", DK)]
 for i, (lab, col) in enumerate(j7a):
     pin(60 + i * 88, 396, lab, col, 14)
 for i, (lab, col) in enumerate(j7b):
@@ -89,7 +89,7 @@ T(60, 950, "Display module order BLK, CS, DC, RES, SDA, SCL, VCC, GND (photo); s
 T(60, 972, "SDA (GPIO 11) and SCL (GPIO 12) through 33 Ω (R25, R26) on the J5 branch only: 20 cm ribbon.", F(14), BLU, 'lm')
 
 # ---- J6
-head(60, 1000, "J6: 1 x 8 socket for the MAX31865 module", "Adafruit order; VIN = +3.3 V (accepts 3 to 5 V): all levels 3.3 V; 3Vo, RDY unused")
+head(60, 1000, "J6: 1 x 8 socket for the MAX31865 module", "Adafruit order; VIN = 3V3P (U3; accepts 3 to 5 V): all levels 3.3 V; 3Vo, RDY unused")
 mx = [("VIN", RED), ("3Vo", LG), ("GND", DK), ("CLK", VIO), ("SDO", VIO), ("SDI", VIO), ("CS", VIO), ("RDY", LG)]
 for i, (lab, col) in enumerate(mx):
     pin(60 + i * 88, 1060, lab, col, 14)
@@ -97,7 +97,7 @@ for i, (lab, col) in enumerate(mx):
 # ================================================================ 2. GPIO table
 gx = 860
 T(gx, 118, "ESP32-S3: pins used", F(22, True), INK, 'lm')
-rows = [("5V", "+5 V (tied to the rail, no diode)", RED), ("3V3", "display, MAX31865, dimmer, J7", RED),
+rows = [("5V", "+5 V (tied to the rail, no diode)", RED), ("3V3", "ESP32 only, + pull-ups R17, R27, R28", RED),
         ("GPIO 17", "pump SSR drive", BRN), ("GPIO 18", "boiler SSR drive", ORG), ("GPIO 21", "valve SSR drive", YEL),
         ("GPIO 15", "flow In", BLU), ("GPIO 16", "flow Out", BLU), ("GPIO 1", "pressure sensor (ADC)", BLU), ("GPIO 2", "5 V rail measure (ADC)", RED),
         ("GPIO 4 / 5", "encoder A / B", GRN), ("GPIO 6 / 38 / 41", "start / select / steam (10 k pull-ups)", (90, 90, 96)),
@@ -150,6 +150,10 @@ T(cx0 + 300, 200, "+5 V board", F(14, True), RED, 'lm')
 L([(cx0 + 215, 200), (cx0 + 215, 232)], RED, 2)
 L([(cx0 + 205, 232), (cx0 + 225, 232)], INK, 3); L([(cx0 + 205, 240), (cx0 + 225, 240)], INK, 3)
 L([(cx0 + 215, 240), (cx0 + 215, 262)], INK, 2); T(cx0 + 215, 276, "470 µF + 100 nF", F(11, True))
+# U3: MCP1700, 3V3P for the modules (the ESP32 keeps its own 3V3)
+L([(cx0 + 70, 200), (cx0 + 70, 232)], RED, 2)
+RR(cx0 + 20, 232, cx0 + 120, 266, 4, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 70, 243, "U3 MCP1700", F(11, True)); T(cx0 + 70, 257, "C7, C8 1 µF", F(10), GRY)
+L([(cx0 + 120, 249), (cx0 + 150, 249)], RED, 3); T(cx0 + 154, 249, "3V3P", F(12, True), RED, 'lm')
 
 T(cx0, 292, "No diode: ESP32 5V pin tied to the +5 V board", F(12, True), RED, 'lm')
 T(cx0, 306, "Do not plug the USB while the machine supply is on", F(12), GRY, 'lm')
@@ -192,7 +196,7 @@ T(cx0 + 20, 982, "open collector (4.7 k pull-up loaded by the divider): 2.76 V",
 
 # water level sensor (GPIO 39, HC-SR04P in one wire mode, powered from 3.3 V), under the flow circuit
 T(cx0, 1040, "Water level (GPIO 39): HC-SR04P, one wire", F(16, True), BLU, 'lm')
-L([(cx0 + 20, 1085), (cx0 + 250, 1085)], RED, 3); T(cx0 + 262, 1085, "+3.3 V", F(13, True), RED, 'lm')
+L([(cx0 + 20, 1085), (cx0 + 250, 1085)], RED, 3); T(cx0 + 262, 1085, "3V3P", F(13, True), RED, 'lm')
 RR(cx0 + 20, 1120, cx0 + 120, 1190, 8, fill=(232, 240, 252), outline=BLU, width=3)
 T(cx0 + 70, 1143, "HC-SR04P", F(13, True), BLU); T(cx0 + 70, 1166, "one wire", F(12), BLU)
 L([(cx0 + 70, 1085), (cx0 + 70, 1120)], RED, 3); T(cx0 + 78, 1103, "J7 C1", F(11), GRY, 'lm')
@@ -208,14 +212,14 @@ T(cx0 + 20, 1302, "1 k: limits the current while the pin turns to input.", F(13)
 T(60, 1140, "Design notes", F(22, True), INK, 'lm')
 notes = [
     "No D2: the ESP32 5V pin is tied to the +5 V rail; USB and board supply are tied together, unplug the USB when the machine is on.",
-    "The three voltage levels: +5 V board (the supply, 5 V, no fuse), 3.3 V from the ESP32-S3 board, common GND.",
+    "Voltage levels: +5 V board (the supply, 5 V, no fuse); 3V3 of the ESP32 board (ESP32 only); 3V3P from U3; common GND.",
     "The display module has its own backlight transistor: BLK is driven directly by GPIO 14 (stage Q4 optional).",
-    "No regulator on the board: the 3.3 V of the modules and sensors comes from the ESP32-S3.",
+    "U3 (MCP1700, 250 mA): 3V3P for the display, MAX31865, J7 and VDIM; the ESP32 regulator keeps the ESP32.",
     "The pump dimmer stays off the board on the mains side: only its 4-wire I2C cable comes to J8.",
     "All parts are through-hole (TO-92, axial resistors, radial capacitors, DO-41): ordinary soldering iron.",
     "On the board: a ground plane, no copper under the ESP32 antenna, 4 mounting holes (45 x 50 mm).",
     "Silkscreen: name of each connector, pin 1 mark, and the signal of each pin (+5 V, GND, SSR +, SSR −, signal...).",
-    "Test points TP1 +5 V, TP2 3.3 V, TP3 GND in the corridor; buttons: 10 k pull-ups to 3.3 V (R27, R17, R28).",
+    "Test points TP1 +5 V, TP2 3V3P, TP3 GND in the corridor; buttons: 10 k pull-ups to the ESP32 3V3 (R27, R17, R28).",
 ]
 for i, t in enumerate(notes):
     T(60, 1176 + i * 30, "• " + t, F(16), INK, 'lm')
@@ -230,7 +234,7 @@ def vres(x, y, label, name):    # a vertical resistor, 35 px long
     RR(x - 13, y, x + 13, y + 35, 3, fill=(250, 250, 240), outline=INK, width=2); T(x, y + 17, label, F(11, True))
     T(x + 20, y + 17, name, F(12), GRY, 'lm')
 # 3.3 V, the emitter of Q5, and R30 from the rail to the base
-T(114, yr, "+3.3 V", F(14, True), RED, 'rm')
+T(114, yr, "3V3P", F(14, True), RED, 'rm')
 L([(122, yr), (376, yr)], RED, 3)
 L([(250, yr), (250, yr + 18)], INK, 2); vres(250, yr + 18, "10k", "R30"); L([(250, yr + 53), (250, yb)], INK, 2)
 dot(250, yr); dot(250, yb)
@@ -263,7 +267,7 @@ T(882, yr + 60, "to the", F(13), GRY, 'lm'); T(882, yr + 78, "dimmer", F(13), GR
 sw = [
     ("GPIO 40 low: dimmer on. GPIO 40 high or floating: dimmer off (R30).", True),
     ("Off at power-up, in reset and while flashing (the ESP32 boot ROM can drive GPIO 40 high).", False),
-    ("R21 / R22 are on VDIM, never on 3.3 V: they would keep feeding a module that is cut.", True),
+    ("R21 / R22 are on VDIM, never on 3V3P: they would keep feeding a module that is cut.", True),
     ("To restart a hung dimmer (pump SSR off): Wire.end(), SDA and SCL as outputs at 0,", False),
     ("GPIO 40 high for 2 s, then SDA and SCL as inputs, GPIO 40 low, wait 1 s, Wire.begin().", False),
     ("R29 is 4.7 k on purpose: with 1 k the inrush could reset the ESP32.", False),

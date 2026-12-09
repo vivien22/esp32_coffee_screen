@@ -246,8 +246,17 @@ for i, name in enumerate(["R25", "R26"]):
 for i, name in enumerate(["R21", "R22"]):
     axial(13.0, -5.4 + i * 3.8, pitch=7.62, label=None)
     text(d, X(13.0), Y(-5.4 + i * 3.8), name, 7, INK, True)
-# test points in the corridor, below R25 / R26: TP1 +5 V, TP2 3V3, TP3 GND (bare pads, 1 mm holes)
-for i, lab in enumerate(["5V", "3V3", "GND"]):
+# U3: MCP1700-3302E (TO-92, 250 mA) in the corridor, where D2 was: 3V3P for the display, MAX31865, J7 and VDIM (the ESP32 keeps its own 3V3).
+# TO-92 pins, flat face towards the front: 1 GND (left), 2 VIN (middle, bent back), 3 VOUT (right). C7 1 uF VIN-GND above it, C8 1 uF VOUT-GND on its left.
+to92(27.2, 36.0, "")
+text(d, X(27.2), Y(37.75), "U3 3V3P", 7, SILK, True)
+text(d, X(24.75), Y(36.0), "G", 6, SILK, True, 'rm'); text(d, X(29.65), Y(36.0), "O", 6, SILK, True, 'lm')
+tpad(26.0, 31.0, ring=1.6, drill=0.8); tpad(28.54, 31.0, ring=1.6, drill=0.8)
+rrect(d, X(25.2), Y(30.3), X(29.34), Y(31.7), 4, outline=SILK + (255,), width=2); text(d, X(29.9), Y(31.0), "C7", 7, SILK, True, 'lm')
+tpad(23.3, 33.0, ring=1.6, drill=0.8); tpad(23.3, 35.54, ring=1.6, drill=0.8)
+rrect(d, X(22.6), Y(32.2), X(24.0), Y(36.34), 4, outline=SILK + (255,), width=2); text(d, X(23.3), Y(37.2), "C8", 7, SILK, True)
+# test points in the corridor, below R25 / R26: TP1 +5 V, TP2 3V3P (output of U3), TP3 GND (bare pads, 1 mm holes)
+for i, lab in enumerate(["5V", "3V3P", "GND"]):
     tpad(24.6 + i * 2.4, 52.3, ring=1.6, drill=1.0)
     text(d, X(24.6 + i * 2.4), Y(54.0), lab, 6, SILK, True)
 # back tab: R27 / R28, 10 k pull-ups to 3V3 for the start button and the steam switch (GPIO 6 / 41), right of C2
@@ -338,7 +347,7 @@ comp = [
     "No fuse, no diode on the 5 V rail  ·  R25, R26  33 Ω: display SPI series (20 cm ribbon)",
     "C1  470 µF, C2  100 nF: back tab  ·  C5, C6  100 nF: ADC filters  ·  R19 10 kΩ, R20 12 kΩ: pressure",
     "R23 10 kΩ, R24 12 kΩ: 5 V rail measure on GPIO 2 (pressure sensor is ratiometric)",
-    "TP1, TP2, TP3  test points +5 V, 3V3, GND (corridor)",
+    "TP1, TP2, TP3  test points +5 V, 3V3P, GND  ·  U3  MCP1700 3.3 V (3V3P), C7, C8  1 µF (corridor)",
 ]
 for i, t in enumerate(comp):
     text(d, lx, 438 + i * 24, t, 15, INK, False, 'lm')
