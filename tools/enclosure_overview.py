@@ -151,10 +151,6 @@ cuboid(ax0 + 4.17, ay0 + 2.03, top, 10.16, 5.08, HDR, BLACK)
 cuboid(ax0, ay0, top + HDR, 18.5, 25.5, 1.6, (22, 130, 70))
 cuboid(ax0 + 3.74, ay0 + 19.0, top + HDR + 1.6, 11, 5.5, 2.6, WHITE)                    # its FPC connector
 cuboid(ax0 + 0.95, ay0 + 14.55, top, 3.5, 3.5, HDR, (110, 110, 118))                   # one M2.5 nylon standoff under its left hole
-# D2: 1N5819 standing in the former JP1 pads (corridor): +5 V board to the 5V pin of the ESP32
-cyl(CX0 + 27.2, CY0 + 33.0, 1.35, top, 5.2, (30, 30, 34))
-cuboid(CX0 + 27.2 - 0.3, CY0 + 33.0 - 0.3, top + 5.2, 0.6, 2.54 + 0.6, 0.6, (200, 200, 205))   # lead bent over to the second pad
-cuboid(CX0 + 27.2 - 0.3, CY0 + 35.54 - 0.3, top, 0.6, 0.6, 5.8, (200, 200, 205))
 # Q5 (TO-92, about 7.5 mm high on its legs), the dimmer power switch, with R29 and R30 (flat), in the strip between the ESP32 and the FPC
 # adapter board: they stay below the 8.5 mm of the two raised boards (in this view Q5 is partly hidden by the adapter)
 cyl(CX0 + 13.2, CY0 + 26.9, 2.1, top, 7.5, (30, 30, 34))
@@ -169,7 +165,7 @@ cuboid(CX0 + 22.4 - 1.27, CY0 + 57.7, top, 10.16, 7.8, 8.4, BLACK)
 cuboid(CX0 + 22.4 - 1.27 + 0.15, CY0 + 65.6, top + 5.5, 10.0, 8.6, 2.3, (235, 235, 235))
 cuboid(CX0 + 22.4 - 1.27 + 0.15, CY0 + 65.6, top + 2.95, 10.0, 8.6, 2.3, WHITE)
 cuboid(CX0 + 22.4 - 1.27 + 0.15, CY0 + 65.6, top + 0.1, 10.0, 8.6, 2.3, (225, 222, 205))
-# standing diode, electrolytic, 100 nF, and the two JST XH (vertical headers with their plugs)
+# electrolytic, 100 nF, and the two JST XH (vertical headers with their plugs)
 cyl(CX0 + 22.0, CY0 - 3.5, 3.15, top, 12.0, (30, 40, 90))                                # 470 uF electrolytic (back tab)
 cuboid(CX0 + 29.25, CY0 - 4.3, top, 4.0, 1.6, 4.2, (200, 120, 40))                        # 100 nF (back tab)
 for k in range(2):
@@ -314,7 +310,6 @@ pl(ax0 + 9.25, ay0 + 22, top + HDR + 4.2, 330, 520, "FPC connector pre-soldered"
 pl(sx0, sy0 + 50, FLOOR + 3, 330, 640, "3 mm small posts (45 x 50)")
 pl(BX - WALL - 4, BY - WALL - 4, BASE_H, 1560, 520, "8 mm round corner posts")
 pl(CX0 + 30, BY, FW, 1560, 640, "slot to cut in the front wall (cables)")
-pl(CX0 + 27.2, CY0 + 34, top + 5.5, 330, 740, "D2: diode, +5 V to the ESP32")
 
 # numbered tags at the cable ends, staggered so that they do not overlap
 ends = []

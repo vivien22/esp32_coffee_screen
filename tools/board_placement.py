@@ -204,7 +204,7 @@ for i, (name, ya) in enumerate([("C3", 44.9), ("C4", 47.3)]):
     tpad(10.8, ya, ring=1.6, drill=0.8); tpad(12.8, ya, ring=1.6, drill=0.8)
     text(d, X(14.4), Y(ya), name, 8, SILK, True)
 
-# ---------------------------------------------------------------- front strip: J2 (2x4), J7 (1x6), diode, electrolytic, XH x2
+# ---------------------------------------------------------------- front strip: J2 (2x4), J7 (1x6), electrolytic, XH x2
 # Front edge: every right-angle header has its Dupont housings plugged in towards the front (about 9 mm of keep-out in front of the pads).
 # J2 + J8: 3 x 4 right-angle header (three stacked rows of Dupont housings, "courbe" 3 x 40 strip cut to length). From the back of the
 # board: row A (pump; A1, A2 not connected: the 5 V supply comes on the PWR pads) and row B (boiler, valve) are J2; row C, the lowest one, is J8 (pump dimmer, I2C), bare for now.
@@ -231,11 +231,6 @@ for c_, lab in enumerate(["STA", "SEL", "STM", "GND"]):
     text(d, X(22.4 + c_ * 2.54), Y(ROWS[0]) - 1.9 * K, lab, 7, SILK, True)
 for c_, lab in enumerate(["3V3", "LVL", "key", "GND"]):
     text(d, X(22.4 + c_ * 2.54), Y(ROWS[2]) + 1.9 * K, lab, 7, SILK, True)
-# D2: 1N5819 standing in the former JP1 pads (corridor): +5 V board -> 5V pin of the ESP32 (cathode, square pad); keeps USB and board supply apart
-tpad(27.2, 33.0, ring=1.7, drill=1.0); tpad(27.2, 35.54, square=True, ring=1.7, drill=1.0)
-circ(d, X(27.2), Y(33.0), 1.5 * K, fill=None, outline=SILK + (255,), width=2)
-silk(27.2, 31.1, "D2  1N5819", 8)
-text(d, X(28.7), Y(33.0), "+5V", 7, SILK, True, 'lm'); text(d, X(28.7), Y(35.54), "ESP", 7, SILK, True, 'lm')
 # PWR: the 5 V supply wires are soldered here, at the left end of the tab (+ square), towards a JST SM 2-pin plug; left of the J2 housings
 tpad(9.4, 70.6, square=True, ring=1.8, drill=1.0); tpad(9.4, 73.14, ring=1.8, drill=1.0)
 text(d, X(9.4), Y(69.25), "PWR", 6, SILK, True)
@@ -244,7 +239,7 @@ text(d, X(10.5), Y(70.6), "+", 8, SILK, True, 'lm'); text(d, X(10.5), Y(73.14), 
 circ(d, X(22.0), Y(-3.5), 3.15 * K, fill=None, outline=SILK + (255,), width=2)
 tpad(20.75, -3.5, ring=1.8, drill=0.8); tpad(23.25, -3.5, ring=1.8, drill=0.8); text(d, X(25.4), Y(-3.5), "C1", 9, SILK, True, 'lm')
 tpad(30.0, -3.5, ring=1.6, drill=0.8); tpad(32.5, -3.5, ring=1.6, drill=0.8); text(d, X(33.8), Y(-3.5), "C2", 8, SILK, True, 'lm')
-# corridor, below D2: R25 / R26, 33 ohm series on the display SCK / MOSI (J5 branch only, 20 cm ribbon), vertical
+# corridor: R25 / R26, 33 ohm series on the display SCK / MOSI (J5 branch only, 20 cm ribbon), vertical
 for i, name in enumerate(["R25", "R26"]):
     axial_v(25.8 + i * 2.4, 44.1, label=name)
 # back tab: R21 / R22, 4.7 k I2C pull-ups to VDIM (the dimmer's own switched 3.3 V, never the permanent 3V3; no level shifter), left of C1
@@ -334,13 +329,13 @@ comp = [
     "J3, J4  JST XH 3-pin: flow sensors In and Out  ·  J9  JST XH 3-pin: pressure sensor (on the tab, under J3)",
     "J5  2 x 4 socket: FPC adapter board",
     "J7  right-angle 3 x 4 header: A start, select, steam (common GND), B encoder, C water level (C3 key)",
-    "PWR  2 pads: 5 V supply wires (JST SM 2-pin)  ·  D2  1N5819: +5 V to the ESP32 (USB-safe)",
+    "PWR  2 pads: 5 V supply wires (JST SM 2-pin)",
     "Q1 to Q3  SSR drive ; Q4  backlight (optional)",
     "R1 to R4  1 kΩ  ·  R5 to R8  10 kΩ  ·  R9, R10 1 kΩ: GA, GB series (encoder at 3.3 V)",
     "R17 10 kΩ: select pull-up  ·  R18 1 kΩ: level sensor series  ·  Q5 (PNP), R29, R30  dimmer power switch",
     "R21, R22  4.7 kΩ I2C pull-ups (to VDIM)  ·  R27, R28  10 kΩ start / steam pull-ups (to 3V3): back tab",
     "R11 to R16  flow inputs (4.7 k pull-up, 10 k / 22 k divider)  ·  C3, C4  1 nF",
-    "No fuse, no reverse diode on the 5 V rail  ·  R25, R26  33 Ω: display SPI series (20 cm ribbon)",
+    "No fuse, no diode on the 5 V rail  ·  R25, R26  33 Ω: display SPI series (20 cm ribbon)",
     "C1  470 µF, C2  100 nF: back tab  ·  C5, C6  100 nF: ADC filters  ·  R19 10 kΩ, R20 12 kΩ: pressure",
     "R23 10 kΩ, R24 12 kΩ: 5 V rail measure on GPIO 2 (pressure sensor is ratiometric)",
     "TP1, TP2, TP3  test points +5 V, 3V3, GND (corridor)",

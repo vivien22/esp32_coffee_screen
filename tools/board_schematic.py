@@ -97,7 +97,7 @@ for i, (lab, col) in enumerate(mx):
 # ================================================================ 2. GPIO table
 gx = 860
 T(gx, 118, "ESP32-S3: pins used", F(22, True), INK, 'lm')
-rows = [("5V", "+5 V via D2", RED), ("3V3", "display, MAX31865, dimmer, J7", RED),
+rows = [("5V", "+5 V (tied to the rail, no diode)", RED), ("3V3", "display, MAX31865, dimmer, J7", RED),
         ("GPIO 17", "pump SSR drive", BRN), ("GPIO 18", "boiler SSR drive", ORG), ("GPIO 21", "valve SSR drive", YEL),
         ("GPIO 15", "flow In", BLU), ("GPIO 16", "flow Out", BLU), ("GPIO 1", "pressure sensor (ADC)", BLU), ("GPIO 2", "5 V rail measure (ADC)", RED),
         ("GPIO 4 / 5", "encoder A / B", GRN), ("GPIO 6 / 38 / 41", "start / select / steam (10 k pull-ups)", (90, 90, 96)),
@@ -151,8 +151,8 @@ L([(cx0 + 215, 200), (cx0 + 215, 232)], RED, 2)
 L([(cx0 + 205, 232), (cx0 + 225, 232)], INK, 3); L([(cx0 + 205, 240), (cx0 + 225, 240)], INK, 3)
 L([(cx0 + 215, 240), (cx0 + 215, 262)], INK, 2); T(cx0 + 215, 276, "470 µF + 100 nF", F(11, True))
 
-T(cx0, 292, "D2 (1N5819, former JP1): +5 V board -> ESP32 5V pin", F(12, True), RED, 'lm')
-T(cx0, 306, "USB and board supply kept apart: USB can stay plugged", F(12), GRY, 'lm')
+T(cx0, 292, "No diode: ESP32 5V pin tied to the +5 V board", F(12, True), RED, 'lm')
+T(cx0, 306, "Do not plug the USB while the machine supply is on", F(12), GRY, 'lm')
 
 # SSR driver
 T(cx0, 330, "SSR drive (x3)", F(17, True), BRN, 'lm')
@@ -207,7 +207,7 @@ T(cx0 + 20, 1302, "1 k: limits the current while the pin turns to input.", F(13)
 # ================================================================ 4. notes
 T(60, 1140, "Design notes", F(22, True), INK, 'lm')
 notes = [
-    "D2 (former JP1): the ESP32 is fed by the board or by its USB port, the two 5 V sources never tied together.",
+    "No D2: the ESP32 5V pin is tied to the +5 V rail; USB and board supply are tied together, unplug the USB when the machine is on.",
     "The three voltage levels: +5 V board (the supply, 5 V, no fuse), 3.3 V from the ESP32-S3 board, common GND.",
     "The display module has its own backlight transistor: BLK is driven directly by GPIO 14 (stage Q4 optional).",
     "No regulator on the board: the 3.3 V of the modules and sensors comes from the ESP32-S3.",
