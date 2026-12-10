@@ -118,3 +118,8 @@ A record of the choices made while designing the carrier board (conversation wit
 - **Board holes change from M3 to 4.0 mm** on the interconnect board (`tools/interconnect_placement.py`, `images/interconnect_placement.png`, and the "4 M3 holes" line of the spec still to update when the board is drawn).
 - **To check at drawing time:** the adhesive base is small (7.1 mm), so the board may need a second fixing point or double-sided foam on its back; the surface where the spacers go must be clean and grease-free.
 - **Top mounting holes of the interconnect board moved outwards when the screw terminals go (2026-12-10, Vivien):** the two top holes sit further out, like the bottom ones, once the terminal blocks are replaced by JST XH. To apply with the new board layout (`tools/interconnect_placement.py`, check the clearances).
+
+## To analyse later: water level sensor in I2C mode (2026-12-11, Vivien, not decided)
+- **Step 1:** Vivien buys the level sensor (HC-SR04P, one-wire mode on GPIO 39 for now) and tests it.
+- **Step 2:** if it works in I2C mode, use I2C, which frees GPIO 39 for another use.
+- **To check at analysis time:** the earlier refusal of the I2C mode (no free I2C bus on VDIM, see the section "Select button and water level sensor") no longer holds on branch xiao, where the dimmer, the AW9523 and the level sensor could share the bus on GPIO 40 / 41; the sensor's address and the bus load must be checked first.
