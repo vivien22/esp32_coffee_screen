@@ -221,10 +221,11 @@ for name, qx in zip(["Q4", "Q1", "Q2", "Q3"], [31.2, 36.2, 41.2, 46.2]):
 
 # ================================================================= right edge: the cables leave through the right wall
 # Right-angle Dupont strips: lower row pads at x 49.0, upper row at x 46.46 (pins bent towards the edge, housings end at the
-# board edge, about 1 mm from the wall). 17 positions between the two right screws, in four groups with 0.6 mm gaps.
+# board edge, about 1 mm from the wall). Three 2-row groups (13 positions) between the two right screws, 2.5 mm apart
+# (J7 and J11 stacked since 2026-12-10, to leave room around the screw heads).
 XL, XU = 49.0, 46.46
-GAP = 0.6
-y = 12.75
+GAP = 2.5
+y = 13.0
 groups = []
 def strip(n, rows, title, labels_lo, labels_up=None, key_up=None, ytitle_dx=0.0):
     global y
@@ -253,10 +254,9 @@ ys_j2 = strip(4, ['up', 'lo'], "J2", ["B+", "B−", "V+", "V−"], ["ON", "GND",
 ys_j8 = strip(5, ['up', 'lo'], "J8", ["VCC", "GND", "SDA", "SCL", "key"], ["3V3", "LVL", "key", "GND"], key_up=2)
 # J8: header pin 5 pulled out (key, hole 5 of the housing blocked); J10 level: pin 3 pulled out (hole 3 blocked)
 circ(d, X(XL), Y(ys_j8[4]), 1.15 * K, fill=None, outline=(250, 200, 60, 255), width=2)
-ys_j7 = strip(4, ['lo'], "J7", ["STA", "SEL", "STM", "GND"])
-ys_j11 = strip(4, ['lo'], "J11", ["GA", "GB", "3V3", "GND"])
+ys_j7 = strip(4, ['up', 'lo'], "J7", ["GA", "GB", "3V3", "GND"], ["STA", "SEL", "STM", "GND"])
 for (title, y0_, y1_) in groups:
-    t_ = "J10 | J8" if title == "J8" else ("A | B" if title == "J2" else "")
+    t_ = {"J8": "J10 | J8", "J2": "A | B", "J7": "J7 | J11"}.get(title, "")
     d.text((px(X(56.6)), px(Y((y0_ + y1_) / 2))), title if title != "J8" else "J8", font=F(9, True), fill=SILK, anchor='mm')
     if t_:
         d.text((px(X(56.6)), px(Y((y0_ + y1_) / 2 + 2.2))), t_, font=F(6, True), fill=SILK, anchor='mm')
@@ -365,7 +365,7 @@ comp = [
     "J2  2 x 4 right-angle: A ON/OFF contact, GND, pump  ·  B boiler, valve",
     "J8  1 x 5 right-angle, pin 5 out: dimmer (VCC, GND, SDA, SCL)",
     "J10  upper row over J8, pin 3 out: water level (3V3, LVL, —, GND)",
-    "J7  1 x 4: start, select, steam, GND  ·  J11  1 x 4: encoder GA, GB, 3V3, GND",
+    "J7 (upper)  start, select, steam, GND  ·  J11 (lower)  encoder GA, GB, 3V3, GND",
     "PWR, J3, J4, J9  JST XH 3-pin: 5 V supply (pin 3 empty), flows, pressure",
     "R11 to R16, C3, C4: flow inputs  ·  R19, R20, R23, R24, C5, C6: ADC dividers",
     "R17, R27, R28, R31: input pull-ups  ·  R32, C9: ON/OFF  ·  R33: INT pull-up",
@@ -391,8 +391,8 @@ text(d, lx, 990, "Points to check:", 18, (190, 40, 40), True, 'lm')
 chk = [
     "XIAO Plus: positions from Seeed's KiCad files; carrier pad size assumed;",
     "openings: USB-C in the left wall (y 17 to 27), cable slot in the right wall (y 11 to 70);",
-    "screw heads at (51.5, 9) and (51.5, 59): 0.2 to 0.3 mm from the first and last",
-    "Dupont housings: nylon screws, or check the head diameter;",
+    "screw heads at (51.5, 9) and (51.5, 59): about 0.5 mm from the first housing;",
+    "J7 / J11 stacked: mark both housings (J7 on J11 shorts 3V3P when steam is on);",
     "keys: J8 pin 5 out (housing hole 5 blocked), J10 pin 3 out (hole 3 blocked);",
     "PWR plug: pin 3 empty, its cavity blocked (it then fits no sensor header);",
     "mark every housing and the header (paint dot on pin 1, the back end);",

@@ -195,7 +195,7 @@ cuboid(mx + 10.0, my + 9.4, top + 3.0 + 1.6, 7, 7, 1.6, BLACK)                  
 cuboid(*C(42.46 - 1.75, 51.87 - 1.75), top, 3.5, 3.5, 3.0, (110, 110, 118))             # one M2.5 nylon standoff
 
 # right edge: right-angle Dupont strips (black bodies) with their housings, towards the right wall
-GROUPS = [("J2", 12.75, 4, 2), ("J8", 23.51, 5, 2), ("J7", 36.81, 4, 1), ("J11", 47.57, 4, 1)]
+GROUPS = [("J2", 13.0, 4, 2), ("J8", 25.66, 5, 2), ("J7", 40.86, 4, 2)]       # J7 over J11 since 2026-12-10
 for (name, gy, n, rows_) in GROUPS:
     xb = 46.46 - 1.27 if rows_ == 2 else 49.0 - 1.27
     cuboid(*C(xb, gy - 1.27), top, 50.3 - xb, n * 2.54, 2.54 * rows_ + 0.4, BLACK)
@@ -235,16 +235,16 @@ def riser(xc, yc, z0, z1, wires, color):
 XH0 = CX0 + 58.0
 # J2: one 2 x 4 housing (upper row A: ON/OFF contact on A1 / A2, pump on A3 / A4; lower row B: boiler, valve)
 cOn, cA, cB = (120, 120, 130), (150, 90, 40), (232, 130, 30)
-run_xr(CY0 + 12.75 + 1.27, XH0, top + 3.9, 2, cOn); cable("row A: machine ON/OFF", "J2", 2, cOn, (X_END, CY0 + 14.0, top + 3.9))
-run_xr(CY0 + 12.75 + 3 * 1.27 + 2.54, XH0, top + 3.9, 2, cA); cable("row A: pump", "J2", 2, cA, (X_END, CY0 + 19.1, top + 3.9))
-run_xr(CY0 + 12.75 + 3.81, XH0, top + 1.3, 4, cB); cable("row B: boiler, valve", "J2", 4, cB, (X_END, CY0 + 16.6, top + 1.3))
+run_xr(CY0 + 13.0 + 1.27, XH0, top + 3.9, 2, cOn); cable("row A: machine ON/OFF", "J2", 2, cOn, (X_END, CY0 + 14.3, top + 3.9))
+run_xr(CY0 + 13.0 + 3 * 1.27 + 2.54, XH0, top + 3.9, 2, cA); cable("row A: pump", "J2", 2, cA, (X_END, CY0 + 19.4, top + 3.9))
+run_xr(CY0 + 13.0 + 3.81, XH0, top + 1.3, 4, cB); cable("row B: boiler, valve", "J2", 4, cB, (X_END, CY0 + 16.8, top + 1.3))
 # J8 dimmer (lower row) and J10 water level (upper row)
 c8, c10 = (225, 60, 150), (60, 170, 220)
-run_xr(CY0 + 23.51 + 3.81, XH0, top + 1.3, 4, c8); cable("pump dimmer (I2C)", "J8", 4, c8, (X_END, CY0 + 27.3, top + 1.3))
-run_xr(CY0 + 23.51 + 3.81, XH0, top + 3.9, 4, c10); cable("water level (HC-SR04P)", "J10", 4, c10, (X_END, CY0 + 27.3, top + 3.9))
+run_xr(CY0 + 25.66 + 3.81, XH0, top + 1.3, 4, c8); cable("pump dimmer (I2C)", "J8", 4, c8, (X_END, CY0 + 29.5, top + 1.3))
+run_xr(CY0 + 25.66 + 3.81, XH0, top + 3.9, 4, c10); cable("water level (HC-SR04P)", "J10", 4, c10, (X_END, CY0 + 29.5, top + 3.9))
 # J7 front panel controls and J11 encoder
-run_xr(CY0 + 36.81 + 3.81, XH0, top + 1.3, 4, (240, 240, 240)); cable("start, select, steam", "J7", 4, (240, 240, 240), (X_END, CY0 + 40.6, top + 1.3))
-run_xr(CY0 + 47.57 + 3.81, XH0, top + 1.3, 4, (40, 150, 70)); cable("encoder", "J11", 4, (40, 150, 70), (X_END, CY0 + 51.4, top + 1.3))
+run_xr(CY0 + 40.86 + 3.81, XH0, top + 3.9, 4, (240, 240, 240)); cable("start, select, steam", "J7", 4, (240, 240, 240), (X_END, CY0 + 44.7, top + 3.9))
+run_xr(CY0 + 40.86 + 3.81, XH0, top + 1.3, 4, (40, 150, 70)); cable("encoder", "J11", 4, (40, 150, 70), (X_END, CY0 + 44.7, top + 1.3))
 # JST XH: up from the plugs, then to the right wall at 14 mm over the board, above the Dupont housings
 ZX = top + 14.0
 for (hx, hy), (lab, conn, wires, col) in zip(XH, [("5 V supply", "PWR", 2, (205, 35, 35)), ("pressure sensor", "J9", 3, (200, 120, 40)),

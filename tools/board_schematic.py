@@ -55,7 +55,7 @@ T(500, 338, "J10: HC-SR04P one wire, 3.3 V", F(14), GRY, 'lm')
 T(500, 384, "J8: dimmer, I2C on GPIO 40 / 41", F(14), GRY, 'lm')
 T(500, 404, "keys: hole 5 (J8) / 3 (J10) blocked", F(13), GRY, 'lm')
 
-head(60, 446, "J7 buttons and J11 encoder: two 1 x 4 right-angle strips")
+head(60, 446, "J7 buttons (upper row) over J11 encoder (lower row): one 2 x 4 strip")
 j7a = [("start", MAG), ("select", MAG), ("steam", MAG), ("GND", DK)]
 j7b = [("GA", GRN), ("GB", GRN), ("3V3P", RED), ("GND", DK)]
 for i, (lab, col) in enumerate(j7a):
