@@ -111,3 +111,4 @@ A record of the choices made while designing the carrier board (conversation wit
 - **The 3 JST of the SSRs** go above the spare JST (J14 to J16).
 - **The 5 V JST** goes under the 20-wire ribbon.
 - **Order list:** JST XH 2-pin female to solder on the board; JST XH male to crimp on the wire side; red and black wire; 6.35 mm female spade crimp terminals, red and black (blue if black is not in stock at Reichelt).
+- **Spare connectors for the 20-wire ribbon:** buy several, because a first crimp may fail (Vivien's worry about crimping on the first try).
