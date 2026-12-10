@@ -339,6 +339,14 @@ X13. Ribbon on the bench: the carrier rail at full load (Wi-Fi on, display on) t
 X14. **Settled 2026-12-10:** the 3 spare wires carry the flow pulses (18 In, 19 GND, 20 Out); the ribbon is full. Check on the bench that the pump and SSR switching leave no false pulse (count with the pump running and no water flowing).
 X15. **Spare inputs and outputs (J14 to J16, TB9 / TB10, 2026-12-10):** the 3V3P budget of U3 (250 mA) once a sensor is on J16 or J13; for a relay on TB9 / TB10, its coil current (100 mA at most for the 2N2222A with 2.6 mA of base current) and the 1N4148 orientation (cathode on +5 V). AW9523 input levels checked in the data sheet (VIH 1.4 V, VIL 0.4 V, pins limited to VCC).
 X16. **J13 to redraw at the next iteration of the interconnect board (asked by Vivien, 2026-12-10; not drawn yet):** a 3 x 7 Dupont header instead of the 2 x 5, one column per expander pin so that each spare takes a ready 3-pin plug. Rows from top to bottom: **3V3P / SIG / GND**. Columns 1 to 6: SIG = **P0_7, P1_3, P1_4, P1_5, P1_6, P1_7** (3V3P and GND in every column). Column 7: **3V3P / +5 V / GND** (supplies). Update `tools/interconnect_placement.py`, the spec (Connectors, Pins), the schematic labels and the header count in the BOM and `order_farnell.md` (21 pins instead of 10) at the same time.
+
+**Next iteration of the drawings (asked by Vivien, 2026-12-10; not done yet; the aim is a board right the first time):**
+X17. **Clearances:** several parts sit very close to the board edges. Raise the minimum distances checked by the scripts, between parts, between parts and mounting holes (screw heads included), and between parts and board edges, then move what fails.
+X18. **R35** is very close to the MAX31865 mounting screw: move it.
+X19. **J11** (encoder) is not close enough to the edge where the wires leave: move it there. To make room, drop the mounting hole at the bottom right of `images/board_placement.png`: 3 screws are enough to hold the board.
+X20. **R11** is very close to the XIAO: move it.
+X21. **MAX31865, FPC adapter and XIAO** look close to each other: even if they stand at different heights, space them in plan view, without counting on the heights.
+X22. **J8 (dimmer):** remove the keying (pin 5 no longer pulled out, hole 5 no longer blocked: a plain 1 x 4 strip), in the spec, the scripts and the BOM.
 Points 3, 7 (VDIM, GPIO 40, R29), 14 (regulator of the ESP32-S3 Nano), 17 and 19 below are about `main` and do not apply to this branch.
 
 ### main
