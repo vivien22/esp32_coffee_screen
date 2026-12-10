@@ -112,3 +112,8 @@ A record of the choices made while designing the carrier board (conversation wit
 - **The 5 V JST** goes under the 20-wire ribbon.
 - **Order list:** JST XH 2-pin female to solder on the board; JST XH male to crimp on the wire side; red and black wire; 6.35 mm female spade crimp terminals, red and black (blue if black is not in stock at Reichelt).
 - **Spare connectors for the 20-wire ribbon:** buy several, because a first crimp may fail (Vivien's worry about crimping on the first try).
+
+## Mounting of the interconnect board (2026-12-10, Vivien's choice)
+- **Four self-adhesive spacers, Reichelt AHS 4,8** (4.8 mm high, 7.1 mm adhesive base, for a 4.0 mm board hole, 1.6 mm board). Vivien can then mount the board without screws. Order 4 spacers (4 x 0.29 € as seen on Reichelt; check the price and the hole spec on the product page before ordering).
+- **Board holes change from M3 to 4.0 mm** on the interconnect board (`tools/interconnect_placement.py`, `images/interconnect_placement.png`, and the "4 M3 holes" line of the spec still to update when the board is drawn).
+- **To check at drawing time:** the adhesive base is small (7.1 mm), so the board may need a second fixing point or double-sided foam on its back; the surface where the spacers go must be clean and grease-free.
