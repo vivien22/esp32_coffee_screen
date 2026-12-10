@@ -267,6 +267,7 @@ X6. INT of the Adafruit board: does it already carry a pull-up (then R33 can go)
 X7. Size, mounting holes and pad order of the Adafruit AW9523 breakout.
 X8. Buttons through the AW9523 INT: check on the bench that the start button feels immediate while the display redraws.
 X9. Dimmer RESET command (0x01 = 1) as a replacement for the power cut: test it with the mains arriving after the dimmer (0 Hz case).
+X10. **Check the order of every JST XH (asked by Vivien, 2026-12-10)** before soldering the headers and crimping the plugs: the **5 V supply plug** (JST XH 3-pin replacing the PWR pads, planned for the placement: 1 = +5 V, 2 = GND, 3 = empty, header pin 3 pulled out and the empty cavity of the plug blocked; shift everything by one if the removed wire is on the other side), and **J3, J4, J9** (1 = +5 V, 2 = signal, 3 = GND; the wire order of the USN-HS06PD varies by batch, and the Digmesa and the pressure sensor are crimped by you). Check with a multimeter, plug in hand, against the silkscreen.
 Points 3, 7 (VDIM, GPIO 40, R29), 14 (regulator of the ESP32-S3 Nano), 17 and 19 below are about `main` and do not apply to this branch.
 
 ### main
