@@ -144,37 +144,39 @@ def xh3(cx, cy, label, ly, name):
     text(d, X(cx), Y(ly), label, 7, SILK, True)
 
 # ================================================================= XIAO ESP32-S3 Plus, soldered flat, USB-C to the left wall
-XX0, XX1, XY0, XY1 = 1.2, 22.2, 13.0, 30.8          # module outline 21 x 17.8
+XX0, XX1, XY0, XY1 = 1.2, 22.34, 13.0, 30.78         # module outline 21.14 x 17.78 (Seeed KiCad files of the Plus)
 rrect(d, X(XX0), Y(XY0), X(XX1), Y(XY1), 4, outline=SILK + (255,), width=2)
-# castellations, 2.54 mm: 7 per long edge, 2.88 mm from the short edges. Top edge (y 13.0), from the USB end: 5V, GND, 3V3,
-# D10, D9, D8, D7; bottom edge (y 30.8): D0 ... D6. Pads 1.5 x 2.2 mm, 0.9 mm outside the edge (assumed land pattern).
-TOP = ["5V", "GND", "3V3", "D10", "D9", "D8", "D7"]
-BOT = ["D0", "D1", "D2", "D3", "D4", "D5", "D6"]
-for i in range(7):
-    xc = XX0 + 2.88 + i * 2.54
-    smd(xc - 0.75, XY0 - 0.9, xc + 0.75, XY0 + 1.3, 'XIAO')
-    smd(xc - 0.75, XY1 - 1.3, xc + 0.75, XY1 + 0.9, 'XIAO')
-    d.text((px(X(xc)), px(Y(XY0 + 2.4))), TOP[i], font=F(6, True), fill=SILK, anchor='mm')
-    d.text((px(X(xc)), px(Y(XY1 - 2.4))), BOT[i], font=F(6, True), fill=SILK, anchor='mm')
-# 9 extra castellations of the Plus, 1.27 mm, on the short edge opposite the USB-C (D11 to D19): pads 0.75 x 2.0 mm
-YC = (XY0 + XY1) / 2
-for i in range(9):
-    yc = YC + (i - 4) * 1.27
-    smd(XX1 - 1.2, yc - 0.375, XX1 + 0.8, yc + 0.375, 'XIAO')
-text(d, X(XX1 - 2.3), Y(YC), "D11-D19", 6, SILK, True)
+# Castellations from Seeed's footprint MOUDLE23P-XIAO-HALF-HOLE (docs/XIAO_ESP32S3_Plus_kicad): half-holes on the two LONG edges
+# only, 1.27 mm apart: the 14 standard pins (2.54 mm) with the 9 extra pins of the Plus in between. Pin centre 0.09 mm off the
+# outline centre, away from the USB-C. Carrier pads assumed 0.8 x 2.0 mm centred on the edge (0.47 mm gaps).
+PCX, PCY = XX0 + 10.57 + 0.09, (XY0 + XY1) / 2
+def cast(lx, top, lab):
+    xc = PCX - lx                                        # the module is turned so that its USB-C end (local +x) faces the left wall
+    ye = XY0 if top else XY1
+    smd(xc - 0.4, ye - 1.0, xc + 0.4, ye + 1.0, 'XIAO')
+    d.text((px(X(xc)), px(Y(ye + (1.9 if top else -1.9)))), lab, font=F(5, True), fill=SILK, anchor='mm')
+for i, lab in enumerate(["D0", "D1", "D2", "D3", "D4", "D5", "D6"]):          # bottom edge (front), from the USB end
+    cast(7.62 - i * 2.54, False, lab)
+for i, lab in enumerate(["5V", "GND", "3V3", "D10", "D9", "D8", "D7"]):       # top edge (back), from the USB end
+    cast(7.62 - i * 2.54, True, lab)
+for lx, lab in [(6.35, "38"), (3.81, "39"), (1.27, "40"), (-1.27, "41"), (-3.81, "42"), (-6.35, "10")]:
+    cast(lx, False, lab)                                 # D11 to D16 between D0 ... D6 (GPIO numbers)
+for lx, lab in [(-6.35, "11"), (-3.81, "12"), (-1.27, "13")]:
+    cast(lx, True, lab)                                  # D19, D18, D17 between D7 ... D10
+YC = PCY
 # USB-C receptacle (overhangs about 1.4 mm towards the wall)
 rect(o, px(X(XX0 - 1.4)) / SS, px(Y(YC - 4.5)) / SS, px(X(XX0 + 5.9)) / SS, px(Y(YC + 4.5)) / SS, fill=(190, 194, 200, 220), outline=(120, 124, 130, 255), width=2)
-silk(12.0, 21.9, "U1  XIAO ESP32-S3 Plus", 10)
-silk(12.0, 24.0, "soldered flat (SMD castellations)", 8)
-silk(12.0, 26.0, "U.FL: external antenna", 8)
+silk(12.0, 20.4, "U1  XIAO ESP32-S3 Plus", 10)
+silk(12.0, 22.5, "soldered flat (half-holes, 1.27 mm)", 8)
+silk(12.0, 24.5, "U.FL: external antenna", 8)
 
 # D2 1N5819 (rail -> XIAO 5V pin), standing along the left edge behind the XIAO 5V castellation, clear of the hole at (6.5, 9)
 axial_v(1.8, 5.3, pitch=7.62, label="D2", name='D2')
 line(d, [(X(0.7), Y(8.2)), (X(2.9), Y(8.2))], SILK + (255,), 2)          # cathode band towards the XIAO
 
 # C5 / C6 100 nF: filters of GPIO 1 / GPIO 2 (D0 / D1, bottom edge, next to the USB end)
-cap(4.08, 33.6, 4.08, 36.14, "C5", 4.08, 37.6, name='C5')
-cap(6.62, 33.6, 6.62, 36.14, "C6", 6.62, 37.6, name='C6')
+cap(4.24, 33.6, 4.24, 36.14, "C5", 4.24, 37.6, name='C5')
+cap(6.78, 33.6, 6.78, 36.14, "C6", 6.78, 37.6, name='C6')
 # pressure divider R19 / R20 and rail divider R23 / R24 (flat, pitch 10.16) in the free left area, below C5 / C6
 for i, name in enumerate(["R19", "R20", "R23", "R24"]):
     axial(6.1, 39.0 + i * 2.7, pitch=10.16, label=name, name=name)
@@ -343,7 +345,7 @@ lx = 1010
 text(d, lx, 140, "Legend", 22, INK, True, 'lm')
 leg = [
     ((205, 205, 210), "through-hole pad"),
-    ((222, 196, 120), "SMD pad (XIAO castellations, assumed land pattern)"),
+    ((222, 196, 120), "SMD pad (XIAO half-holes, from Seeed's footprint)"),
     ((240, 240, 232), "silkscreen"),
     ((240, 240, 248), "AW9523 breakout, raised 8.5 mm"),
     ((20, 80, 170), "MAX31865 module, raised 3 mm"),
@@ -387,7 +389,7 @@ for i, t in enumerate(hs):
 
 text(d, lx, 990, "Points to check:", 18, (190, 40, 40), True, 'lm')
 chk = [
-    "XIAO Plus land pattern: take Seeed's KiCad footprint (pads drawn here are assumed);",
+    "XIAO Plus: positions from Seeed's KiCad files; carrier pad size assumed;",
     "openings: USB-C in the left wall (y 17 to 27), cable slot in the right wall (y 11 to 70);",
     "screw heads at (51.5, 9) and (51.5, 59): 0.2 to 0.3 mm from the first and last",
     "Dupont housings: nylon screws, or check the head diameter;",
