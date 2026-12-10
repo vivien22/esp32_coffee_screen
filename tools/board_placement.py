@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """Top view, to scale, of the carrier board in the box: placement of the parts (not a routed layout).
 
-Branch xiao (2026-12-10): Seeed XIAO ESP32-S3 Plus soldered flat (USB-C to the left wall), Adafruit AW9523 breakout on
-8.5 mm sockets at the back, all the cables leave through the RIGHT long wall (Dupont right-angle strips along the right edge,
-JST XH vertical headers next to them). Run with --check to print the smallest gap between two copper pads.
+Branch xiao (2026-12-10): Seeed XIAO ESP32-S3 Plus soldered flat (USB-C to the left wall); all the cables leave through the
+RIGHT long wall. Since the interconnect board (2026-12-10, option B): the AW9523, the SSR transistors and the button parts sit on
+the interconnect board, reached by a 20-wire ribbon on J12 (straight 2 x 10 box header); the 5 V supply comes through it too.
+Run with --check to print the smallest gap between two copper pads.
 """
 import math
 import os
@@ -42,7 +43,7 @@ def reg_c(cx, cy, r, name): PADS.append(('c', cx, cy, r, name))
 def reg_r(x0, y0, x1, y1, name): PADS.append(('r', min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1), name))
 
 text(d, W / 2, 36, "Carrier board in the enclosure: to-scale placement (top view), branch xiao", 30, INK, True)
-text(d, W / 2, 74, "XIAO ESP32-S3 Plus + AW9523. Proposed placement: track routing is done afterwards in a CAD tool. Enclosure base, lid removed.", 18, GRY)
+text(d, W / 2, 74, "XIAO ESP32-S3 Plus; AW9523 and SSR stages on the interconnect board (ribbon on J12). Proposed placement: routing comes later in a CAD tool.", 18, GRY)
 
 # ---------------------------------------------------------------- the box (interior 60 x 85, posts 8 x 8 in the corners)
 INT_W, INT_L = 60.0, 85.0
@@ -53,8 +54,8 @@ rect(d, bx0, by0, bx1, by1, fill=(74, 74, 82, 255))
 # USB-C opening in the LEFT wall, in front of the XIAO's USB-C (y 17 to 27)
 rect(d, bx0 - 3 * K, Y(17.0), bx0, Y(27.0), fill=(20, 20, 24, 255), outline=(230, 230, 235, 255), width=2)
 text(d, bx0 - 1.5 * K, Y(22.0), "USB", 9, (230, 230, 235), True)
-# cable slot in the RIGHT wall (y 11 to 70): Dupont housings, JST XH cables, display ribbon, PT100 wires
-rect(d, bx1, Y(11.0), bx1 + 3 * K, Y(70.0), fill=(20, 20, 24, 255), outline=(230, 230, 235, 255), width=2)
+# cable slot in the RIGHT wall (y 8 to 70): 20-wire ribbon (J12), JST XH cables, display ribbon, PT100 wires
+rect(d, bx1, Y(8.0), bx1 + 3 * K, Y(70.0), fill=(20, 20, 24, 255), outline=(230, 230, 235, 255), width=2)
 for i, ch in enumerate("CABLES"):
     text(d, bx1 + 1.5 * K, Y(33.0 + i * 3.0), ch, 10, (230, 230, 235), True)
 for (xa, xb, ya, yb) in [(-1, 7, -8.5, -0.5), (51, 59, -8.5, -0.5), (-1, 7, 68.5, 76.5), (51, 59, 68.5, 76.5)]:
@@ -97,7 +98,7 @@ def silk(x, y, s, sz=12, a='mm'):
 
 # mounting holes on the four small standoffs (45 x 50, centred). (6.5, 9): ring 4.6 mm (as on main); the three others 5.6 mm
 # (no PCB antenna any more: the hole at (51.5, 9) is an ordinary plated hole). The screw heads (M2.5, 4.5 mm) must clear the
-# Dupont housings of the right edge: first housing from y 11.5, last one up to y 56.4.
+# J12 shroud (x 39.55 to 48.45) and the J4 / J9 headers (y up to 54.9).
 MH = [(6.5, 9.0, 4.6), (51.5, 9.0, 5.6), (6.5, 59.0, 5.6), (51.5, 59.0, 5.6)]
 for (cx, cy, rg) in MH:
     hole(cx, cy, 2.7, rg, 'MH')
@@ -141,6 +142,20 @@ def xh3(cx, cy, label, ly, name):
     for i in range(3):
         tpad(cx + (i - 1) * 2.5, cy, square=(i == 0), ring=1.8, drill=1.0, name=name)
     rect(d, X(cx) - 4.95 * K, Y(cy) - 2.9 * K, X(cx) + 4.95 * K, Y(cy) + 2.9 * K, outline=SILK + (255,), width=2)
+    text(d, X(cx), Y(ly), label, 7, SILK, True)
+
+def xh3_v(cx, cy, label, name):
+    """JST XH 3-pin vertical turned 90 degrees: pins along y (pin 1 at the back, smallest y), footprint 5.8 (x) x 9.9 (y)."""
+    for i in range(3):
+        tpad(cx, cy + (i - 1) * 2.5, square=(i == 0), ring=1.8, drill=1.0, name=name)
+    rect(d, X(cx) - 2.9 * K, Y(cy) - 4.95 * K, X(cx) + 2.9 * K, Y(cy) + 4.95 * K, outline=SILK + (255,), width=2)
+    d.text((px(X(cx)), px(Y(cy + 6.0))), label, font=F(6, True), fill=SILK, anchor='mm')
+
+def xh4(cx, cy, label, ly, name):
+    """JST XH 4-pin vertical (B4B-XH-A), pins along x, real pitch 2.5 mm, footprint 12.4 (x) x 5.8 (y); pin 1 on the left."""
+    for i in range(4):
+        tpad(cx + (i - 1.5) * 2.5, cy, square=(i == 0), ring=1.8, drill=1.0, name=name)
+    rect(d, X(cx) - 6.2 * K, Y(cy) - 2.9 * K, X(cx) + 6.2 * K, Y(cy) + 2.9 * K, outline=SILK + (255,), width=2)
     text(d, X(cx), Y(ly), label, 7, SILK, True)
 
 # ================================================================= XIAO ESP32-S3 Plus, soldered flat, USB-C to the left wall
@@ -198,84 +213,51 @@ text(d, X(12.3), Y(68.9), "U3 3V3P", 7, SILK, True)
 cap(9.2, 69.4, 9.2, 71.94, "C7", 9.2, 73.6, name='C7')
 cap(15.6, 69.4, 15.6, 71.94, "C8", 15.6, 73.6, name='C8')
 
-# ================================================================= AW9523 breakout (Adafruit 38.1 x 17.78) on two 1 x 11 sockets, 8.5 mm
-AX0, AY0 = 8.6, -6.6                                   # back-left corner of the breakout on the carrier
-def aw(ex, ey): return (AX0 + ex, AY0 + 17.78 - ey)    # Eagle (top view, y up) -> carrier
-# JP1 (front row): 1 VIN, 2 GND, 3 SCL, 4 SDA, 5 INT, 6 RST, 7 P1_0, 8 P1_1, 9 P1_2, 10 P1_3, 11 P0_0
-JP1 = ["VIN", "GND", "SCL", "SDA", "INT", "RST", "P1_0", "P1_1", "P1_2", "P1_3", "P0_0"]
-# JP7 (back row, rotated 180 degrees): 1 P0_1 at the right ... 11 P1_7 at the left
-JP7 = ["P0_1", "P0_2", "P0_3", "P0_4", "P0_5", "P0_6", "P0_7", "P1_4", "P1_5", "P1_6", "P1_7"]
-for i in range(11):
-    x_, y_ = aw(6.35 + i * 2.54, 2.54)
-    tpad(x_, y_, square=(i == 0), ring=1.7, drill=1.0, name='AW_JP1')
-    d.text((px(X(x_)), px(Y(y_ + 1.75))), JP1[i], font=F(5.5, True), fill=SILK, anchor='mm')
-    x_, y_ = aw(31.75 - i * 2.54, 15.24)
-    tpad(x_, y_, ring=1.7, drill=1.0, name='AW_JP7')
-    d.text((px(X(x_)), px(Y(y_ - 1.75))), JP7[i], font=F(5.5, True), fill=SILK, anchor='mm')
-for ey in (2.54, 15.24):
-    xa, ya = aw(6.35, ey); xb, yb = aw(31.75, ey)
-    rect(d, X(xa) - 1.3 * K, Y(ya) - 1.3 * K, X(xb) + 1.3 * K, Y(yb) + 1.3 * K, outline=SILK + (255,), width=2)
-
-# under the AW9523 (8.5 mm clearance, between its socket rows, y -2.8 to 7.4): R1..R8 standing in line, Q4 and Q1..Q3
-for i, name in enumerate(["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"]):
+# ================================================================= back area (the AW9523 breakout left for the interconnect board)
+# R1 to R3: 1 kOhm in series on the SSR commands (GPIO 6 / 7 / 8, to J12; the transistors and their base pull-downs R5 to R7 are
+# on the interconnect board); R4, R8 and Q4: the optional backlight stage (not fitted by default)
+for i, name in enumerate(["R1", "R2", "R3", "R4", "R8"]):
     axial_v(11.4 + i * 2.4, 2.3, pitch=7.62, label=name, name=name)
-for name, qx in zip(["Q4", "Q1", "Q2", "Q3"], [31.2, 36.2, 41.2, 46.2]):
-    to92(qx, 3.6, name, name=name)
+to92(26.0, 3.6, "Q4", name='Q4')
+text(d, X(26.0), Y(-2.2), "Q4 optional", 7, SILK, True)
 
-# ================================================================= right edge: the cables leave through the right wall
-# Right-angle Dupont strips: lower row pads at x 49.0, upper row at x 46.46 (pins bent towards the edge, housings end at the
-# board edge, about 1 mm from the wall). Three 2-row groups (13 positions) between the two right screws, 2.5 mm apart
-# (J7 and J11 stacked since 2026-12-10, to leave room around the screw heads).
-XL, XU = 49.0, 46.46
-GAP = 2.5
-y = 13.0
-groups = []
-def strip(n, rows, title, labels_lo, labels_up=None, key_up=None, ytitle_dx=0.0):
-    global y
-    ys = [y + i * 2.54 for i in range(n)]
-    for r_ in rows:
-        xr = XL if r_ == 'lo' else XU
-        nn = n if r_ == 'lo' or labels_up is None else len(labels_up)
-        for i in range(nn):
-            sq = (i == 0)
-            tpad(xr, ys[i], square=sq, ring=1.7, drill=1.0, name=title)
-        if r_ == 'up' and key_up is not None:
-            circ(d, X(XU), Y(ys[key_up]), 1.15 * K, fill=None, outline=(250, 200, 60, 255), width=2)
-    x0_ = (XU if 'up' in rows else XL) - 1.4
-    rect(d, X(x0_), Y(ys[0] - 1.4), X(XL + 1.4), Y(ys[-1] + 1.4), outline=SILK + (255,), width=2)
-    for i, lab in enumerate(labels_lo):
-        if labels_up and i < len(labels_up):
-            lab = labels_up[i] + " | " + lab
-        d.text((px(X(XL + 1.9)), px(Y(ys[i]))), lab, font=F(6, True), fill=SILK, anchor='lm')
-    groups.append((title, ys[0], ys[-1]))
-    # the housing (plugged) on the edge side, translucent
-    rect(o, px(X(XL + 1.0)) / SS, px(Y(ys[0] - 1.27)) / SS, px(X(58.0)) / SS, px(Y(ys[-1] + 1.27)) / SS, fill=(30, 30, 34, 120), outline=(200, 200, 210, 200), width=1)
-    y = ys[-1] + 2.54 + GAP
-    return ys
+# ================================================================= J12: straight 2 x 10 box header (keyed shroud), 20-wire ribbon to the
+# interconnect board. Long axis along y, so the ribbon leaves the IDC plug flat towards the right wall (no fold). Pin 1 at the back.
+J12X, J12Y = 44.0, 21.1                                # centre; pins 2.54 apart, rows at x 42.73 (odd pins) and 45.27 (even)
+J12_SIG = ["+5V", "+5V", "+5V", "GND", "GND", "PUMP", "BOIL", "VALV", "GND", "SDA",
+           "GND", "SCL", "GND", "INT", "RES", "LVL", "3V3P", "sp1", "sp2", "sp3"]
+SH = (J12X - 4.45, J12Y - 16.5, J12X + 4.45, J12Y + 16.5)            # shroud 8.9 x 33.0
+rect(d, X(SH[0]) - 0.6 * K, Y(J12Y - 2.25), X(SH[0]) + 0.6 * K, Y(J12Y + 2.25), fill=MASK + (255,), outline=SILK + (255,), width=2)   # key notch
+for k in range(10):
+    yy = J12Y - 11.43 + k * 2.54
+    tpad(J12X - 1.27, yy, square=(k == 0), ring=1.7, drill=1.0, name='J12')
+    tpad(J12X + 1.27, yy, ring=1.7, drill=1.0, name='J12')
+    d.text((px(X(J12X - 3.0)), px(Y(yy))), "%d %s" % (2 * k + 1, J12_SIG[2 * k]), font=F(5.5, True), fill=SILK, anchor='rm')
+    d.text((px(X(J12X + 3.0)), px(Y(yy))), "%s %d" % (J12_SIG[2 * k + 1], 2 * k + 2), font=F(5.5, True), fill=SILK, anchor='lm')
+rect(d, X(SH[0]), Y(SH[1]), X(SH[2]), Y(SH[3]), outline=SILK + (255,), width=2)
+text(d, X(J12X), Y(SH[1] - 0.9), "J12  ribbon", 8, SILK, True)
+# the IDC plug (outline) and the ribbon, translucent (plug top about 12 mm over the board, ribbon flat to the right wall; drawn
+# from x 51.2 only, so that the pin labels stay readable)
+rect(o, px(X(SH[0] + 0.8)) / SS, px(Y(SH[1] + 1.3)) / SS, px(X(SH[2] - 0.8)) / SS, px(Y(SH[3] - 1.3)) / SS, outline=(170, 170, 178, 230), width=2)
+rect(o, px(X(51.2)) / SS, px(Y(J12Y - 12.7)) / SS, px(X(59.0)) / SS, px(Y(J12Y + 12.7)) / SS, fill=(170, 170, 178, 130), outline=(220, 220, 228, 220), width=2)
+for k in range(1, 20):
+    yy = J12Y - 12.7 + k * 1.27
+    o.line([(px(X(51.2)), px(Y(yy))), (px(X(59.0)), px(Y(yy)))], fill=(120, 120, 128, 140), width=SS)
+o.line([(px(X(51.2)), px(Y(J12Y - 12.7 + 0.635))), (px(X(59.0)), px(Y(J12Y - 12.7 + 0.635)))], fill=(200, 40, 40, 220), width=2 * SS)   # red wire = pin 1
+text(o, X(53.8), Y(J12Y + 14.0), "20-wire ribbon", 8, (230, 230, 235), True)
 
-ys_j2 = strip(4, ['up', 'lo'], "J2", ["B+", "B−", "V+", "V−"], ["ON", "GND", "P+", "P−"])
-ys_j8 = strip(5, ['up', 'lo'], "J8", ["VCC", "GND", "SDA", "SCL", "key"], ["3V3", "LVL", "key", "GND"], key_up=2)
-# J8: header pin 5 pulled out (key, hole 5 of the housing blocked); J10 level: pin 3 pulled out (hole 3 blocked)
-circ(d, X(XL), Y(ys_j8[4]), 1.15 * K, fill=None, outline=(250, 200, 60, 255), width=2)
-ys_j7 = strip(4, ['up', 'lo'], "J7", ["GA", "GB", "3V3", "GND"], ["GND", "STA", "SEL", "STM"])
-for (title, y0_, y1_) in groups:
-    t_ = {"J8": "J10 | J8", "J2": "A | B", "J7": "J7 | J11"}.get(title, "")
-    d.text((px(X(56.6)), px(Y((y0_ + y1_) / 2))), title if title != "J8" else "J8", font=F(9, True), fill=SILK, anchor='mm')
-    if t_:
-        d.text((px(X(56.6)), px(Y((y0_ + y1_) / 2 + 2.2))), t_, font=F(6, True), fill=SILK, anchor='mm')
-
-# JST XH vertical headers, two columns x 29.4 / 40.0, between the AW9523 and the corridor (plugs go up, cables to the right wall)
-xh3(29.45, 14.9, "PWR 5V (1 +5V, 2 GND, 3 empty)", 16.75, 'PWR')
-xh3(39.95, 14.9, "J9 pressure", 16.75, 'J9')
+# ================================================================= JST XH vertical headers (plugs go up, cables to the right wall)
+xh4(30.2, 14.9, "J11 encoder (GA, GB, 3V3P, GND)", 16.75, 'J11')
 xh3(29.45, 21.2, "J3 flow In", 23.05, 'J3')
-xh3(39.95, 21.2, "J4 flow Out", 23.05, 'J4')
+# J4 and J9 turned 90 degrees at the right edge, between the display ribbon (y 43.75) and the screw at (51.5, 59)
+xh3_v(49.1, 49.95, "J4 Out", 'J4')
+xh3_v(54.9, 49.95, "J9 bar", 'J9')
 
-# corridor right of the XIAO (y 25 to 31.5): R25 / R26 33 ohm (display SPI, next to the D17 to D19 castellations), C9, R9 / R10
+# corridor right of the XIAO (y 25 to 31.5): R25 / R26 33 ohm (display SPI, next to the D17 to D19 castellations), R9 / R10 standing
 for i, name in enumerate(["R25", "R26"]):
     axial(28.5, 27.6 + i * 2.7, pitch=7.62, label=name, name=name)
-cap(34.5, 27.4, 34.5, 29.94, "C9", 34.5, 31.4, name='C9')
 for i, name in enumerate(["R9", "R10"]):
-    axial(40.5, 27.6 + i * 2.7, pitch=7.62, label=name, name=name)
+    axial_v(34.5 + i * 2.4, 28.6, pitch=7.62, label=name, name=name)
 
 # ================================================================= FPC adapter (18.5 x 25.5, measured) on its 2 x 4 socket J5, 8.5 mm,
 # connector towards the right wall: the ribbon runs straight to the right, about 15.5 mm high, over the Dupont housings
@@ -292,7 +274,7 @@ circ(d, X(FX0 + 16.3), Y(FY0 + 15.8), 3.0 * K, outline=SILK + (255,), width=2)
 for i, name in enumerate(["R11", "R12", "R13", "R14", "R15", "R16"]):
     cx_ = 23.9 if i < 3 else 33.9
     axial(cx_, 34.6 + (i % 3) * 2.7, pitch=7.62, label=name, name=name)
-for i, name in enumerate(["R34", "R35"]):          # 100 ohm in series on SDA / SCL towards J8 (dimmer cable along the 230 V)
+for i, name in enumerate(["R34", "R35"]):          # 100 ohm in series on SDA / SCL between the XIAO and J12 (the bus goes out on the ribbon)
     axial(36.0, 46.8 + i * 2.7, pitch=7.62, label=name, name=name)
 cap(21.0, 43.6, 23.54, 43.6, "C3", 22.3, 45.2, name='C3')
 cap(26.0, 43.6, 28.54, 43.6, "C4", 27.3, 45.2, name='C4')
@@ -306,10 +288,9 @@ rect(d, X(MX0 + 2.8 - 1.3), Y((MY0 + MY1) / 2 - 8.89 - 1.3), X(MX0 + 2.8 + 1.3),
 text(d, X(MX0 + 2.8), Y(MY1 - 2.0), "J6", 9, SILK, True)
 hole(MX1 - 2.54, (MY0 + MY1) / 2 - 11.43, 2.7, 2.7, 'J6_standoff')
 circ(d, X(MX1 - 2.54), Y((MY0 + MY1) / 2 - 11.43), 3.0 * K, outline=SILK + (255,), width=2)
-# flat resistors under the module (3 mm clearance): pull-ups to 3V3P of the four AW9523 inputs, ON/OFF series, INT and I2C
-# pull-ups, level series. Keep them clear of the PT100 terminal-block leads (right end of the module).
-under = [("R27", 28.6, 54.4), ("R17", 28.6, 57.1), ("R28", 28.6, 59.8), ("R31", 28.6, 62.5), ("R32", 28.6, 65.2),
-         ("R33", 28.6, 67.9), ("R21", 28.6, 70.6), ("R22", 28.6, 73.3), ("R18", 41.0, 57.6), ("R36", 41.0, 60.3), ("R37", 41.0, 63.0), ("R38", 41.0, 65.7)]
+# flat resistors under the module (3 mm clearance): INT pull-up, I2C pull-ups, level series (the input pull-ups and series
+# resistors of the buttons moved to the interconnect board with the AW9523). Keep them clear of the PT100 terminal-block leads.
+under = [("R33", 28.6, 59.8), ("R21", 28.6, 62.5), ("R22", 28.6, 65.2), ("R18", 41.0, 57.6)]
 for name, cx_, cy_ in under:
     axial(cx_, cy_, pitch=10.16, label=name, name=name)
 
@@ -317,7 +298,6 @@ for name, cx_, cy_ in under:
 def board(x0, y0, x1, y1, fill, outl, lab, lx, ly, col):
     rrect(o, px(X(x0)) / SS, px(Y(y0)) / SS, px(X(x1)) / SS, px(Y(y1)) / SS, 6, fill=fill, outline=outl, width=3)
     text(o, X(lx), Y(ly), lab, 10, col, True)
-board(AX0, AY0, AX0 + 38.1, AY0 + 17.78, (240, 240, 248, 110), (240, 240, 248, 255), "U4  AW9523 breakout 38.1 x 17.8, 0x58 (at 8.5 mm)", 29.0, -7.6, (235, 235, 240))
 board(FX0, FY0, FX0 + 25.5, FY0 + 18.5, (22, 150, 80, 120), (150, 240, 190, 255), "FPC board 25.5 x 18.5 (at 8.5 mm)", 24.8, 47.6, (230, 255, 240))
 rect(o, px(X(FX0 + 20.0)) / SS, px(Y(FY0 + 3.75)) / SS, px(X(FX0 + 25.0)) / SS, px(Y(FY0 + 14.75)) / SS, fill=(236, 236, 228, 210), outline=(120, 120, 110, 255), width=2)
 # ribbon straight to the right wall
@@ -352,10 +332,9 @@ leg = [
     ((205, 205, 210), "through-hole pad"),
     ((222, 196, 120), "SMD pad (XIAO half-holes, from Seeed's footprint)"),
     ((240, 240, 232), "silkscreen"),
-    ((240, 240, 248), "AW9523 breakout, raised 8.5 mm"),
     ((20, 80, 170), "MAX31865 module, raised 3 mm"),
     ((22, 150, 80), "FPC board, raised 8.5 mm"),
-    ((250, 200, 60), "header pin pulled out (key)"),
+    ((170, 170, 178), "IDC plug and 20-wire ribbon (red wire = pin 1)"),
 ]
 for i, (c, t) in enumerate(leg):
     yy = 180 + i * 32
@@ -365,16 +344,14 @@ for i, (c, t) in enumerate(leg):
 text(d, lx, 430, "Components", 22, INK, True, 'lm')
 comp = [
     "U1  XIAO ESP32-S3 Plus, soldered flat; D2 1N5819: +5 V rail to its 5V pin",
-    "U4  AW9523 breakout on 2 x 1x11 sockets (8.5 mm); Q1 to Q4 and R1 to R8 under it",
     "U2  MAX31865 on a low 1 x 8 socket (J6)  ·  J5  2 x 4 socket: FPC adapter board",
-    "J2  2 x 4 right-angle: A ON/OFF contact, GND, pump  ·  B boiler, valve",
-    "J8  1 x 5 right-angle, pin 5 out: dimmer (VCC, GND, SDA, SCL)",
-    "J10  upper row over J8, pin 3 out: water level (3V3, LVL, —, GND)",
-    "J7 (upper)  start, select, steam, GND  ·  J11 (lower)  encoder GA, GB, 3V3, GND",
-    "PWR, J3, J4, J9  JST XH 3-pin: 5 V supply (pin 3 empty), flows, pressure",
+    "J12  2 x 10 box header (keyed): ribbon to the interconnect board, +5 V in",
+    "      (AW9523, Q1 to Q3, R5 to R7, buttons, dimmer, level: on that board)",
+    "J11  JST XH 4-pin: encoder  ·  J3, J4, J9  JST XH 3-pin: flows, pressure",
+    "R1 to R3: 1 kΩ to the SSR commands  ·  R4, R8, Q4: backlight stage (optional)",
     "R11 to R16, C3, C4: flow inputs  ·  R19, R20, R23, R24, C5, C6: ADC dividers",
-    "R17, R27, R28, R31: input pull-ups  ·  R36 to R38, R32: 1 kΩ series  ·  C9  ·  R33: INT",
-    "R21, R22: I2C pull-ups  ·  R34, R35: 100 Ω to J8  ·  R18: level  ·  R9, R10: encoder",
+    "R21, R22: I2C pull-ups  ·  R34, R35: 100 Ω to J12  ·  R33: INT  ·  R18: level",
+    "R9, R10: encoder series",
     "R25, R26: display SPI 33 Ω  ·  U3 MCP1700 (3V3P), C7, C8  ·  C1, C2  ·  C10, C11: XIAO 3V3",
 ]
 for i, t in enumerate(comp):
@@ -384,10 +361,10 @@ text(d, lx, 770, "Heights (enclosure floor = 0)", 22, INK, True, 'lm')
 hs = [
     "posts 3 + board 1.6 = 4.6 mm",
     "XIAO soldered flat: about 8 mm at the USB-C",
-    "AW9523 and FPC board on 8.5 mm sockets: about 16 to 18 mm",
+    "FPC board on 8.5 mm sockets: about 16 to 18 mm",
     "MAX31865 on 3 mm sockets: 22.6 mm",
-    "Dupont housings about 7 mm (2 rows) at the right edge",
-    "usable depth: 25 mm",
+    "J12 shroud 9 mm, IDC plug top and ribbon about 16.6 to 18 mm",
+    "JST XH cables run over the ribbon at about 19.6 to 21.6 mm; usable depth 25 mm",
 ]
 for i, t in enumerate(hs):
     text(d, lx, 806 + i * 27, t, 15, INK, False, 'lm')
@@ -395,14 +372,13 @@ for i, t in enumerate(hs):
 text(d, lx, 990, "Points to check:", 18, (190, 40, 40), True, 'lm')
 chk = [
     "XIAO Plus: positions from Seeed's KiCad files; carrier pad size assumed;",
-    "openings: USB-C in the left wall (y 17 to 27), cable slot in the right wall (y 11 to 70);",
-    "screw heads at (51.5, 9) and (51.5, 59): about 0.5 mm from the first housing;",
-    "J7 / J11 stacked: J7 GND on pin 1, so a swapped housing shorts nothing;",
-    "keys: J8 pin 5 out (housing hole 5 blocked), J10 pin 3 out (hole 3 blocked);",
-    "PWR plug: pin 3 empty, its cavity blocked (it then fits no sensor header);",
-    "mark every housing and the header (paint dot on pin 1, the back end);",
+    "openings: USB-C in the left wall (y 17 to 27), cable slot in the right wall (y 8 to 70);",
+    "J12: real heights of the box header and the IDC plug (shroud 9 mm assumed);",
+    "J12 shroud 0.8 mm from the screw head at (51.5, 9): check with the real part;",
+    "J12 key notch towards the XIAO; red wire of the ribbon on pin 1 (back end);",
+    "J4 / J9 turned 90 degrees: plugs between the display ribbon and the screw (51.5, 59);",
     "check the JST XH wire order of every cable (point X10);",
-    "PT100 terminal-block leads over R18, R36 to R38: trim flush or Kapton tape.",
+    "PT100 terminal-block leads over R18: trim flush or Kapton tape.",
 ]
 for i, t in enumerate(chk):
     text(d, lx, 1022 + i * 26, t, 15, INK, False, 'lm')
@@ -428,7 +404,7 @@ if '--check' in sys.argv:
     for w in worst[:40]:
         print(w)
     print('pads:', len(PADS), 'pairs under 0.5 mm:', len(worst))
-    print('groups:', [(t, round(a, 2), round(b, 2)) for t, a, b in groups])
+    print('J12 shroud:', SH)
 
 out = base.resize((W, H), Image.LANCZOS).convert('RGB')
 out.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'images', 'board_placement.png'))

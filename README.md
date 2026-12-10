@@ -2,7 +2,7 @@
 
 Carrier board that moves the espresso machine (firmware: [coffee_screen](https://github.com/vivien22/coffee_screen)) from an Arduino Nano to an **ESP32-S3 Nano (N16R8)**, inside the existing plastic enclosure.
 
-> **Branch `xiao`:** first draft with a Seeed XIAO ESP32-S3 Plus and an Adafruit AW9523 expander, without the dimmer power switch, J8 on a keyed Dupont strip of its own and the backlight dimmed by PWM on GPIO 10. Placement redone (2026-12-10): **the cables leave through the right long wall**, the USB-C through the left one; the three images below show the branch. Order list for the branch: top of `docs/order_farnell.md`.
+> **Branch `xiao`:** first draft with a Seeed XIAO ESP32-S3 Plus and an Adafruit AW9523 expander, without the dimmer power switch, J8 on a keyed Dupont strip of its own and the backlight dimmed by PWM on GPIO 10. Placement redone (2026-12-10): **the cables leave through the right long wall**, the USB-C through the left one; the images below show the branch. **Interconnect board (2026-12-10):** the AW9523, the SSR stages, the buttons, the dimmer and water level headers and the machine wiring (screw terminals) move to a second board in the machine, joined to the carrier by a keyed 20-wire ribbon (J12); the 5 V supply comes through it. Order list for the branch: top of `docs/order_farnell.md`.
 
 Status: **working design, nothing has been manufactured.** Placement is to scale, but track routing still has to be done in a CAD tool.
 
@@ -17,12 +17,15 @@ Status: **working design, nothing has been manufactured.** Placement is to scale
 ### Connection schematic
 ![Connection schematic](images/board_schematic.png)
 
+### Interconnect board (branch xiao, to scale)
+![Interconnect board placement](images/interconnect_placement.png)
+
 ## Contents
 - `docs/carrier_spec.md`: full specification (dimensions, connectors, pin assignment, circuits, bill of materials, open points).
 - `docs/decisions.md`: why each design choice was made, and what was considered and rejected.
 - `docs/order_farnell.md`: parts list with Farnell order codes (quick-paste ready).
 - `CLAUDE.md`: working notes for Claude Code sessions on this repository.
-- `images/`: the three pictures above, all generated from the scripts in `tools/` (Python + Pillow + numpy; measurements are at the top of each file): `board_placement.py`, `enclosure_overview.py`, `board_schematic.py`.
+- `images/`: the three pictures above, all generated from the scripts in `tools/` (Python + Pillow + numpy; measurements are at the top of each file): `board_placement.py`, `enclosure_overview.py`, `board_schematic.py`, and on branch xiao `interconnect_placement.py`.
 
 ## Principles
 - 58 x 68 mm board with two 42 x 7 mm tabs (cable side at the front, C1 / C2 / I2C pull-ups at the back), 82 mm long in all, in the plus-shaped free area of the 60 x 85 mm enclosure (8 x 8 mm corner posts), on four 3 mm standoffs (45 x 50 mm spacing), 25 mm usable depth.

@@ -1,6 +1,6 @@
 # Branch xiao: what to order (2026-12-10)
 
-Same split as below (Reichelt + Funduino), redone for the XIAO board. **Bought elsewhere by you, not in these carts:** XIAO ESP32-S3 Plus and Adafruit AW9523. **Owned:** MAX31865 module, FPC adapter, sensor cables with their JST XH plugs, Dupont housings and contacts. Article names and prices are those of the `main` list where the part is the same; the new parts are **not checked on the sites yet**: search them at order time.
+Same split as below (Reichelt + Funduino), redone for the XIAO board, and for the **interconnect board** (option B, 2026-12-10: box headers, IDC sockets, screw terminals, JST XH 4-pin; the 3 x 40 angled header is no longer needed). **Bought elsewhere by you, not in these carts:** XIAO ESP32-S3 Plus and Adafruit AW9523. **Owned:** MAX31865 module, FPC adapter, sensor cables with their JST XH plugs, Dupont housings and contacts. Article names and prices are those of the `main` list where the part is the same; the new parts are **not checked on the sites yet**: search them at order time.
 
 **Reichelt**
 | Article | Qty | Use |
@@ -8,25 +8,28 @@ Same split as below (Reichelt + Funduino), redone for the XIAO board. **Bought e
 | PN 2222A CD | 4 | Q1 to Q4 (Q4 optional) |
 | **1N 5819** (Schottky, DO-41) | 1 | D2, +5 V rail to the XIAO 5V pin (new) |
 | METALL 33,0 / **100** / 1,00K / 4,70K / 10,0K / 12,0K / 18,0K | 2 / **2** / **11** / **4** / 13 / 2 / 2 | all resistors (R1 to R38 without R29 / R30). Against `main`: + 2 x 100 Ω (R34, R35), + 3 x 1 kΩ (R36 to R38), − 1 x 4.7 kΩ (R29 gone) |
-| Z5U-2,5 100N (2.5 mm pitch) | **5** | C2, C5, C6, C9, C11 (C11 new) |
-| ceramic **10 µF**, 10 V or more, 2.54 mm pitch | **2** | C8, C10 (C10 new) |
+| Z5U-2,5 100N (2.5 mm pitch) | **6** | C2, C5, C6, C9, C11, C12 (C11, C12 new; C9 and C12 on the interconnect board) |
+| ceramic **10 µF**, 10 V or more, 2.54 mm pitch | **3** | C8, C10, C13 (C10, C13 new; C13 on the interconnect board) |
 | ceramic 1 µF, 2.54 mm pitch | 1 | C7 |
 | MCP1700-3302E/TO (TO-92) | 1 | U3 |
-| FIS BL1 20 Z (1 x 20 female, 2.54 mm) | 2 | **AW9523 sockets: cut two 1 x 11** (instead of the ESP32 sockets); check the height (8.5 mm planned) |
+| FIS BL1 20 Z (1 x 20 female, 2.54 mm) | 2 | **AW9523 sockets: cut two 1 x 11**, now on the interconnect board (any height) |
+| **2 x 10 box header, straight, 2.54 mm** (Wannenstecker 20-pol gerade, e.g. "WSL 20G": name to check) | **2** | J12 (carrier) and J20 (interconnect board), interconnect board of 2026-12-10 |
+| **IDC socket 2 x 10 for 1.27 mm ribbon** (Pfostenbuchse 20-pol, e.g. "PFL 20": name to check) | **2** | the two ends of your 20-wire ribbon |
+| **screw terminal 2 poles, 5.08 mm** (e.g. "AKL 101-02": name to check) | **8** | TB1 to TB8, interconnect board |
 
-**Not needed any more on this branch:** the BC 327-25 (Q5), the JST SM 2-pin pair (the supply now comes on a JST XH).
+**Not needed any more on this branch:** the BC 327-25 (Q5), the JST SM 2-pin pair (the supply now goes to TB1 of the interconnect board).
 
 **Funduino**
 | Item | Qty | Use |
 |---|---|---|
-| JST-XH 3-pin PCB header, straight (F23108046) | **4** | PWR, J3, J4, J9: the board headers (you have the cables, not these) |
-| Header 3 x 40, angled ("courbé", F23109236) | 1 | cut two 2 x 4 (J2; J7 over J11) and a 2 x 5 (J8 + J10), pulling out the unused third row and the key pins |
-| Male header 40 pins, breakable (F23106712) | 1 | FPC adapter 2 x 4 |
+| JST-XH 3-pin PCB header, straight (F23108046) | **3** | J3, J4, J9: the board headers (you have the cables, not these) |
+| **JST-XH 4-pin PCB header, straight**, with a 4-pin housing and crimps (to find) | **1** | J11, encoder (interconnect board of 2026-12-10) |
+| Male header 40 pins, breakable (F23106712) | **2** | FPC adapter 2 x 4; J8 (1 x 5, pin 5 pulled out), J10 (1 x 4, pin 3 pulled out), J13 (2 x 8, two rows side by side) on the interconnect board |
 | 2 x 5 female header (11 mm pins) | 1 | J5, cut to 2 x 4 |
 | Ceramic capacitor 1 nF (F23106557) | 2 | C3, C4 |
 | 220 µF 10 V radial (F23106917) | 1 | C1 (see the note on C1 below) |
 
-**Still to find:** low 1 x 8 socket for the MAX31865 (square 0.64 mm pins); 2 M2.5 nylon standoffs and their screws (FPC adapter, MAX31865); M2.5 screws for the four mounting holes (nylon preferred at (51.5, 9), next to the first Dupont housing).
+**Still to find:** low 1 x 8 socket for the MAX31865 (square 0.64 mm pins); 2 M2.5 nylon standoffs and their screws (FPC adapter, MAX31865); M2.5 screws for the four mounting holes (nylon preferred at (51.5, 9), next to the J12 shroud); 4 M3 standoffs and screws for the interconnect board.
 
 ---
 

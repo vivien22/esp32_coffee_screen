@@ -8,7 +8,7 @@ Carrier board for an ESP32-S3 N16R8 that controls an Ascaso Steel Uno Pro espres
 - `docs/order_farnell.md`: parts list with Farnell order codes.
 
 ## Files
-- `tools/board_placement.py`, `tools/board_schematic.py`, `tools/enclosure_overview.py`: Python + Pillow (+ numpy) scripts that draw `images/board_placement.png`, `images/board_schematic.png` and `images/enclosure_overview.png`. Coordinates are in mm, board origin at the back-left corner of the main body, y towards the front.
+- `tools/board_placement.py`, `tools/board_schematic.py`, `tools/enclosure_overview.py`: Python + Pillow (+ numpy) scripts that draw `images/board_placement.png`, `images/board_schematic.png` and `images/enclosure_overview.png`. Coordinates are in mm, board origin at the back-left corner of the main body, y towards the front. On branch xiao, `tools/interconnect_placement.py` also draws `images/interconnect_placement.png` (the second board, joined by the 20-wire ribbon; origin at its top-left corner): keep it consistent with the others.
 - The scripts load `C:/Windows/Fonts/arial.ttf` / `arialbd.ttf`. On Linux, run a copy with the font path replaced (for example `/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf` / `-Bold.ttf`) and copy the PNG back to `images/`.
 
 ## Rules

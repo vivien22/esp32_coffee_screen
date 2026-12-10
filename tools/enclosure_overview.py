@@ -129,8 +129,9 @@ cuboid(CX0, CY0, PCB_Z, 58, 68, PCBT, (22, 110, 66))
 cuboid(CX0 + 8, CY0 + 68, PCB_Z, 42, 7, PCBT, (22, 110, 66))          # front tab (cable side)
 cuboid(CX0 + 8, CY0 - 7, PCB_Z, 42, 7, PCBT, (22, 110, 66))           # back tab (C1, C2)
 
-# Branch xiao (2026-12-10): XIAO ESP32-S3 Plus soldered flat (USB-C to the left wall), AW9523 breakout on 8.5 mm sockets at the back,
-# FPC adapter and MAX31865 turned towards the RIGHT wall, all the cables leave through a slot in the right wall.
+# Branch xiao (2026-12-10): XIAO ESP32-S3 Plus soldered flat (USB-C to the left wall), FPC adapter and MAX31865 turned towards the
+# RIGHT wall, all the cables leave through a slot in the right wall. Option B of the interconnect board (2026-12-10): the AW9523,
+# the SSR stages, the buttons, the dimmer and the water level sensor are reached through the 20-wire ribbon on J12.
 def C(x, y): return CX0 + x, CY0 + y
 X_END = CX0 + 70.0                   # the cables leave through the right wall (x 59 on the carrier) and stop here
 
@@ -154,25 +155,36 @@ cyl(CX0 + 12.3, CY0 + 72.0, 2.1, top + 2.6, 4.6, (30, 30, 34))
 for xc in (9.2, 15.6):
     cuboid(CX0 + xc - 0.7, CY0 + 69.8, top, 1.4, 1.8, 5.0, (200, 120, 40))
 
-# AW9523 breakout (38.1 x 17.78) on two 1 x 11 sockets of 8.5 mm, at the back (over the back tab); Q1..Q4 and R1..R8 under it
-for yr_ in (8.58, -4.08):
-    cuboid(*C(14.95 - 1.27, yr_ - 1.25), top, 27.94, 2.5, 8.5, BLACK)
-cuboid(*C(8.6, -6.6), top + 8.5, 38.1, 17.78, 1.6, (24, 34, 70))
-cuboid(*C(25.0, -0.5), top + 8.5 + 1.6, 4.0, 4.0, 0.9, BLACK)                            # the chip
-for qx in (31.2, 36.2, 41.2, 46.2):
-    cyl(CX0 + qx, CY0 + 2.4, 2.1, top, 5.0, (30, 30, 34))
-for k in range(8):
+# back area: R1 to R4 and R8 standing (SSR command series resistors, optional backlight stage), Q4 (optional). The AW9523 and the
+# SSR transistors are on the interconnect board since 2026-12-10 (option B).
+cyl(CX0 + 26.0, CY0 + 2.4, 2.1, top, 5.0, (30, 30, 34))
+for k in range(5):
     cuboid(*C(11.4 + k * 2.4 - 1.2, -0.5), top, 2.4, 5.6, 2.4, (214, 190, 140))
 
-# JST XH vertical headers with their plugs (PWR, J9, J3, J4), pins along x
-XH = [(29.45, 14.9), (39.95, 14.9), (29.45, 21.2), (39.95, 21.2)]
-for (hx, hy) in XH:
-    cuboid(*C(hx - 4.95, hy - 2.9), top, 9.9, 5.8, 5.8, WHITE)
-    cuboid(*C(hx - 4.65, hy - 2.6), top + 5.8, 9.3, 5.2, 6.0, CREAM)
-# corridor: R25, R26, R9, R10, C9
-for (rx, ry) in ((28.5, 27.6), (28.5, 30.3), (40.5, 27.6), (40.5, 30.3)):
+# J12: straight 2 x 10 box header (shroud 8.9 x 33.0, 9 mm tall) with its IDC plug; the ribbon leaves it flat to the right wall
+J12X, J12Y = 44.0, 21.1
+cuboid(*C(J12X - 4.45, J12Y - 16.5), top, 8.9, 33.0, 9.0, BLACK)
+cuboid(*C(J12X - 3.6, J12Y - 15.2), top + 9.0, 7.2, 30.4, 2.6, (120, 120, 128))           # IDC plug (top about 12 mm over the board)
+RIB_Z = top + 11.6
+cuboid(*C(J12X + 3.6, J12Y - 12.7), RIB_Z, X_END - (CX0 + J12X + 3.6), 25.4, 0.9, (176, 176, 184))
+cuboid(*C(J12X + 3.6, J12Y - 12.7), RIB_Z + 0.02, X_END - (CX0 + J12X + 3.6), 1.27, 0.9, (200, 40, 40))   # red wire = pin 1
+cuboid(*C(J12X - 3.6, J12Y - 12.7), top + 11.6, 7.2, 25.4, 0.9, (176, 176, 184))         # ribbon over the plug
+
+# JST XH vertical headers with their plugs: J11 (4-pin) and J3 at the left of J12, pins along x; J4 and J9 turned 90 degrees
+# at the right edge (pins along y), between the display ribbon and the front-right screw
+XH = [(30.2, 14.9, 12.4), (29.45, 21.2, 9.9)]
+for (hx, hy, hw) in XH:
+    cuboid(*C(hx - hw / 2, hy - 2.9), top, hw, 5.8, 5.8, WHITE)
+    cuboid(*C(hx - hw / 2 + 0.3, hy - 2.6), top + 5.8, hw - 0.6, 5.2, 6.0, CREAM)
+XHV = [(49.1, 49.95), (54.9, 49.95)]
+for (hx, hy) in XHV:
+    cuboid(*C(hx - 2.9, hy - 4.95), top, 5.8, 9.9, 5.8, WHITE)
+    cuboid(*C(hx - 2.6, hy - 4.65), top + 5.8, 5.2, 9.3, 6.0, CREAM)
+# corridor: R25, R26 flat; R9, R10 standing
+for (rx, ry) in ((28.5, 27.6), (28.5, 30.3)):
     cuboid(*C(rx - 2.5, ry - 1.2), top, 5.0, 2.4, 2.4, (214, 190, 140))
-cuboid(*C(33.8, 27.0), top, 1.4, 3.3, 5.0, (200, 120, 40))
+for rx in (34.5, 36.9):
+    cuboid(*C(rx - 1.2, 28.6 - 2.5), top, 2.4, 5.0, 2.4, (214, 190, 140))
 
 # FPC adapter board (25.5 x 18.5, measured) on its 2 x 4 socket J5 (8.5 mm), connector towards the right wall
 HDR = 8.5
@@ -187,24 +199,12 @@ for k in range(6):
 # MAX31865 (27.9 x 25.4) on its low 1 x 8 socket (3 mm): header on the left, PT100 terminal block on the right
 mx, my = C(17.1, 50.6)
 cuboid(*C(19.9 - 1.25, 54.41 - 1.27), top, 2.5, 20.32, 3.0, BLACK)
-for k in range(8):
-    cuboid(*C(28.6 - 2.5, 54.4 + k * 2.7 - 1.2), top, 5.0, 2.4, 2.4, (214, 190, 140))      # flat resistors under it
+for k in range(3):
+    cuboid(*C(28.6 - 2.5, 59.8 + k * 2.7 - 1.2), top, 5.0, 2.4, 2.4, (214, 190, 140))      # flat resistors under it (R33, R21, R22)
 cuboid(mx, my, top + 3.0, 27.9, 25.4, 1.6, (130, 30, 40))
 cuboid(mx + 21.0, my + 4.2, top + 3.0 + 1.6, 7.0, 17.0, 10.4, (46, 120, 190))           # PT100 terminal block
 cuboid(mx + 10.0, my + 9.4, top + 3.0 + 1.6, 7, 7, 1.6, BLACK)                           # the chip
 cuboid(*C(42.46 - 1.75, 51.87 - 1.75), top, 3.5, 3.5, 3.0, (110, 110, 118))             # one M2.5 nylon standoff
-
-# right edge: right-angle Dupont strips (black bodies) with their housings, towards the right wall
-GROUPS = [("J2", 13.0, 4, 2), ("J8", 25.66, 5, 2), ("J7", 40.86, 4, 2)]       # J7 over J11 since 2026-12-10
-for (name, gy, n, rows_) in GROUPS:
-    xb = 46.46 - 1.27 if rows_ == 2 else 49.0 - 1.27
-    cuboid(*C(xb, gy - 1.27), top, 50.3 - xb, n * 2.54, 2.54 * rows_ + 0.4, BLACK)
-    if rows_ == 2:
-        nu = 4 if name == "J8" else n
-        cuboid(*C(50.4, gy - 1.27 + 0.1), top + 2.7, 7.6, nu * 2.54 - 0.2, 2.4, WHITE)     # upper row housing
-        cuboid(*C(50.4, gy - 1.27 + 0.1), top + 0.1, 7.6, n * 2.54 - 0.2, 2.4, (225, 222, 205))
-    else:
-        cuboid(*C(50.4, gy - 1.27 + 0.1), top + 0.1, 7.6, n * 2.54 - 0.2, 2.4, WHITE)
 
 # FPC ribbon: leaves the connector towards the right and runs straight out
 RZ0 = top + HDR + 1.6 + 1.2
@@ -232,26 +232,21 @@ def riser(xc, yc, z0, z1, wires, color):
     cuboid(xc - w / 2, yc - TH / 2, z0, w, TH, z1 - z0, color)
 
 
-XH0 = CX0 + 58.0
-# J2: one 2 x 4 housing (upper row A: ON/OFF contact on A1 / A2, pump on A3 / A4; lower row B: boiler, valve)
-cOn, cA, cB = (120, 120, 130), (150, 90, 40), (232, 130, 30)
-run_xr(CY0 + 13.0 + 1.27, XH0, top + 3.9, 2, cOn); cable("row A: machine ON/OFF", "J2", 2, cOn, (X_END, CY0 + 14.3, top + 3.9))
-run_xr(CY0 + 13.0 + 3 * 1.27 + 2.54, XH0, top + 3.9, 2, cA); cable("row A: pump", "J2", 2, cA, (X_END, CY0 + 19.4, top + 3.9))
-run_xr(CY0 + 13.0 + 3.81, XH0, top + 1.3, 4, cB); cable("row B: boiler, valve", "J2", 4, cB, (X_END, CY0 + 16.8, top + 1.3))
-# J8 dimmer (lower row) and J10 water level (upper row)
-c8, c10 = (225, 60, 150), (60, 170, 220)
-run_xr(CY0 + 25.66 + 3.81, XH0, top + 1.3, 4, c8); cable("pump dimmer (I2C)", "J8", 4, c8, (X_END, CY0 + 29.5, top + 1.3))
-run_xr(CY0 + 25.66 + 3.81, XH0, top + 3.9, 4, c10); cable("water level (HC-SR04P)", "J10", 4, c10, (X_END, CY0 + 29.5, top + 3.9))
-# J7 front panel controls and J11 encoder
-run_xr(CY0 + 40.86 + 3.81, XH0, top + 3.9, 4, (240, 240, 240)); cable("start, select, steam", "J7", 4, (240, 240, 240), (X_END, CY0 + 44.7, top + 3.9))
-run_xr(CY0 + 40.86 + 3.81, XH0, top + 1.3, 4, (40, 150, 70)); cable("encoder", "J11", 4, (40, 150, 70), (X_END, CY0 + 44.7, top + 1.3))
-# JST XH: up from the plugs, then to the right wall at 14 mm over the board, above the Dupont housings
-ZX = top + 14.0
-for (hx, hy), (lab, conn, wires, col) in zip(XH, [("5 V supply", "PWR", 2, (205, 35, 35)), ("pressure sensor", "J9", 3, (200, 120, 40)),
-                                                   ("flow sensor In", "J3", 3, (20, 150, 150)), ("flow sensor Out", "J4", 3, (90, 80, 190))]):
-    zc = ZX + (2.0 if hx < 35 else 0.0)            # the left column runs higher, over the plugs of the right one
-    riser(CX0 + hx, CY0 + hy, top + 11.8, zc, wires, col)
-    cuboid(CX0 + hx - wires * WIRE / 2, CY0 + hy - TH / 2, zc, X_END - (CX0 + hx - wires * WIRE / 2), wires * WIRE, TH, col)
+# J12: the 20-wire ribbon to the interconnect board (SSRs, buttons, ON/OFF contact, dimmer, water level, 5 V supply)
+cable("ribbon to the interconnect board", "J12", 20, (176, 176, 184), (X_END, CY0 + J12Y, RIB_Z + 0.45))
+SIZE_LABEL_RIB = len(CABLES)
+# JST XH: up from the plugs, then to the right wall. J11 and J3 run at 14.5 mm over the board, above the J12 plug and ribbon
+# (about 12.5 mm); J4 and J9 turn towards the wall at 13 mm.
+ZX = top + 14.5
+for (hx, hy, hw), (lab, conn, wires, col) in zip(XH, [("encoder", "J11", 4, (40, 150, 70)), ("flow sensor In", "J3", 3, (20, 150, 150))]):
+    riser(CX0 + hx, CY0 + hy, top + 11.8, ZX, wires, col)
+    cuboid(CX0 + hx - wires * WIRE / 2, CY0 + hy - wires * WIRE / 2, ZX, X_END - (CX0 + hx - wires * WIRE / 2), wires * WIRE, TH, col)
+    cable(lab, conn, wires, col, (X_END, CY0 + hy, ZX))
+for (hx, hy), (lab, conn, wires, col) in zip(XHV, [("flow sensor Out", "J4", 3, (90, 80, 190)), ("pressure sensor", "J9", 3, (200, 120, 40))]):
+    w = wires * WIRE
+    zc = top + (14.5 if conn == "J4" else 12.4)      # J4 runs over the plug of J9
+    cuboid(CX0 + hx - TH / 2, CY0 + hy - w / 2, top + 11.8, TH, w, zc - (top + 11.8), col)        # riser, width along y
+    cuboid(CX0 + hx - TH / 2, CY0 + hy - w / 2, zc, X_END - (CX0 + hx - TH / 2), w, TH, col)
     cable(lab, conn, wires, col, (X_END, CY0 + hy, zc))
 # PT100 probe: two thin wires out of the right face of the terminal block, up, then to the right wall
 DW = 0.8
@@ -263,7 +258,7 @@ for (yw, colw) in PT_WIRES:
     cuboid(xR - DW / 2, yw - DW / 2, zA - DW / 2, DW, DW, zB - zA + DW, colw)
     cuboid(xR - DW / 2, yw - DW / 2, zB - DW / 2, X_END - (xR - DW / 2), DW, DW, colw)
 cable("PT100 probe", "MAX31865", 2, (235, 235, 235), (X_END, CY0 + 63.3, zB))
-SIZE_LABEL = {len(CABLES): "2 very thin wires, 0.8 mm"}
+SIZE_LABEL = {len(CABLES): "2 very thin wires, 0.8 mm", SIZE_LABEL_RIB: "20 wires 28 AWG, 25.4 mm, keyed IDC plug"}
 RIBBON_NUMBER = len(CABLES) + 1
 
 # ---------------------------------------------------------------- outlines (edges between different faces)
@@ -307,7 +302,7 @@ def pl(x, y, z, tx, ty, t, color=(20, 20, 26)):
 
 pl(xx + 12, xy + 9, top + 3.2, 330, 330, "XIAO ESP32-S3 Plus, soldered flat")
 pl(xx - 1.0, xy + 8.9, top + 2.6, 330, 250, "USB-C: hole in the left wall")
-pl(CX0 + 27, CY0 + 2, top + 10.1, 330, 170, "AW9523 on 8.5 mm sockets")
+pl(CX0 + J12X - 2, CY0 + J12Y - 14, top + 11.6, 330, 170, "J12: 2 x 10 ribbon header")
 pl(mx + 12, my + 8, top + 4.6, 330, 640, "MAX31865 (PT100 to the right)")
 pl(ax0 + 9.25, ay0 + 10, top + HDR + 1.6, 330, 430, "your FPC adapter board (on sockets)")
 pl(ax0 + 22, ay0 + 9, top + HDR + 4.2, 330, 520, "FPC connector, ribbon to the right")
@@ -332,7 +327,7 @@ for rank, (n, p, col) in enumerate(order):
     d.text((cx, cy), str(n), font=F(15, True), fill=(20, 20, 24) if sum(col) > 400 else (255, 255, 255), anchor='mm')
 
 # cable legend
-text(560, 955, "Cables: small flat ribbons, 1.5 mm per wire (all leave through the right wall)", 20, (30, 30, 36), True)
+text(560, 955, "Cables: the 20-wire ribbon (J12) and small flat ribbons, 1.5 mm per wire (all leave through the right wall)", 20, (30, 30, 36), True)
 entries = [(n, "%s  %s  (%s)" % (conn, lab, SIZE_LABEL.get(n, "%d wires, %.1f mm" % (wires, wires * WIRE))), col) for (n, lab, conn, wires, col, end) in CABLES] + [(RIBBON_NUMBER, "J5  display FPC ribbon (5 mm)", (232, 160, 48))]
 per_col = 7
 for i, (n, lab, col) in enumerate(entries):
@@ -346,7 +341,7 @@ for i, (n, lab, col) in enumerate(entries):
 text(1560, 760, "Usable height: 25 mm", 22, (30, 30, 36), True)
 text(1560, 796, "posts 3 + board 1.6 = 4.6 mm", 18, (60, 60, 66))
 text(1560, 822, "XIAO flat: USB-C centre at about 9 mm", 18, (60, 60, 66))
-text(1560, 848, "AW9523, FPC board on 8.5 sockets: 17.7 mm", 18, (60, 60, 66))
+text(1560, 848, "FPC board 17.7 mm, J12 plug about 17 mm", 18, (60, 60, 66))
 text(1560, 874, "MAX31865 (3 sockets): 22.6 mm, margin 2.4 mm", 18, (20, 110, 60), True)
 text(1560, 910, "Electrolytic C1: about 15 mm", 18, (60, 60, 66))
 
