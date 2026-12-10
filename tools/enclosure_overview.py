@@ -105,8 +105,8 @@ cuboid(0, 0, 0, WALL, BY, BASE_H, PLASTIC)                              # left w
 cuboid(WALL, 0, 0, BX - WALL, WALL, BASE_H, PLASTIC)                    # back wall
 cuboid(WALL, BY - WALL, 0, BX - WALL, WALL, FW, PLASTIC)                 # front wall (cut low)
 cuboid(BX - WALL, 0, 0, WALL, BY - WALL, FW, PLASTIC)                    # right wall (cut low)
-uy0 = WALL + 8.5 + 9.0
-USB_OPENING = [(WALL, uy0, 12.5), (WALL, uy0 + 10, 12.5), (WALL, uy0 + 10, BASE_H), (WALL, uy0, BASE_H)]   # notch at the base / lid joint
+uy0 = WALL + 8.5 + 17.0
+USB_OPENING = [(WALL, uy0, 6.8), (WALL, uy0 + 10, 6.8), (WALL, uy0 + 10, 12.0), (WALL, uy0, 12.0)]   # hole in front of the XIAO USB-C
 quad(*USB_OPENING, (14, 14, 18), bias=0.05)                              # opening for the USB-C cable in the left wall
 for (px, py) in [(WALL, WALL), (BX - WALL - 8, WALL), (WALL, BY - WALL - 8), (BX - WALL - 8, BY - WALL - 8)]:
     cyl(px + 4, py + 4, 4, FLOOR, BASE_H - FLOOR, (46, 46, 54))          # the four big posts, 8 mm round
@@ -129,67 +129,90 @@ cuboid(CX0, CY0, PCB_Z, 58, 68, PCBT, (22, 110, 66))
 cuboid(CX0 + 8, CY0 + 68, PCB_Z, 42, 7, PCBT, (22, 110, 66))          # front tab (cable side)
 cuboid(CX0 + 8, CY0 - 7, PCB_Z, 42, 7, PCBT, (22, 110, 66))           # back tab (C1, C2)
 
-# ESP32-S3 (21 x ~54) rotated 90 degrees on sockets of 8.5 mm: USB-C towards the left wall
-ex, ey = CX0 + 2.5, CY0 + 3.5
-cuboid(CX0 + 3.1, CY0 + 5.11 - 1.2, top, 50.8, 2.4, 8.5, BLACK)
-cuboid(CX0 + 3.1, CY0 + 22.89 - 1.2, top, 50.8, 2.4, 8.5, BLACK)
-cuboid(ex, ey, top + 8.5, 54, 21, 1.6, (236, 236, 242))
-cuboid(CX0 + 1.0, CY0 + 9.9, top + 8.5 + 1.6, 7.5, 8.2, 3.2, (190, 194, 200))        # USB-C
-cuboid(CX0 + 22, CY0 + 9.5, top + 8.5 + 1.6, 9, 9, 1.0, BLACK)                        # the module (shield)
-cuboid(CX0 + 48.5, CY0 + 6, top + 8.5 + 1.6, 7.5, 16, 0.8, (236, 226, 196))           # antenna
-# MAX31865 (25.4 x 27.9, 15 high) on low sockets of 3 mm, rotated 180 degrees: header at the rear, PT100 terminal at the front
-mx, my = CX0 + 31, CY0 + 27.5
-cuboid(mx + 3.8, my + 1.4, top, 19.0, 2.5, 3.0, BLACK)
-cuboid(mx, my, top + 3.0, 25.4, 27.9, 1.6, (130, 30, 40))
-cuboid(mx + 4.2, my + 20.5, top + 3.0 + 1.6, 17.0, 7.0, 10.4, (46, 120, 190))          # PT100 terminal block
-cuboid(mx + 9.4, my + 9.9, top + 3.0 + 1.6, 7, 7, 1.6, BLACK)                          # the chip
-cuboid(mx + 22.38, my + 23.61, top, 3.5, 3.5, 3.0, (110, 110, 118))                   # one M2.5 nylon standoff under its front-right hole
-# the FPC adapter board (18.5 x 25.5, measured) on a 2 x 4 header, at the left, FPC connector towards the front
-ax0, ay0 = CX0 + 2.56, CY0 + 29.8
+# Branch xiao (2026-12-10): XIAO ESP32-S3 Plus soldered flat (USB-C to the left wall), AW9523 breakout on 8.5 mm sockets at the back,
+# FPC adapter and MAX31865 turned towards the RIGHT wall, all the cables leave through a slot in the right wall.
+def C(x, y): return CX0 + x, CY0 + y
+X_END = CX0 + 70.0                   # the cables leave through the right wall (x 59 on the carrier) and stop here
+
+# XIAO ESP32-S3 Plus (21 x 17.8), soldered flat by its castellations
+xx, xy = C(1.2, 13.0)
+cuboid(xx, xy, top, 21.0, 17.8, 1.0, (30, 30, 40))
+cuboid(xx + 7.5, xy + 2.4, top + 1.0, 12.0, 13.0, 2.2, (200, 200, 208))                 # shield
+cuboid(xx - 1.4, xy + 8.9 - 4.47, top + 1.0, 7.35, 8.94, 3.2, (190, 194, 200))          # USB-C, overhangs 1.4 mm
+cuboid(xx + 19.0, xy + 1.2, top + 1.0, 1.6, 1.6, 1.2, (214, 178, 70))                   # U.FL
+# D2 (1N5819) flat along the left edge, behind the XIAO
+cuboid(CX0 + 1.8 - 1.3, CY0 + 2.3, top, 2.6, 6.0, 2.6, (40, 40, 46))
+# C5 / C6, R19, R20, R23, R24 (left area), C1 / C2, test points
+for xc in (4.08, 6.62):
+    cuboid(CX0 + xc - 0.8, CY0 + 34.1, top, 1.6, 1.6, 4.0, (200, 120, 40))
+for k in range(4):
+    cuboid(CX0 + 6.1 - 2.5, CY0 + 39.0 + k * 2.7 - 1.2, top, 5.0, 2.4, 2.4, (214, 190, 140))
+cyl(CX0 + 6.0, CY0 + 52.0, 3.15, top, 11.5, (30, 40, 90))                                  # C1 470 uF
+cuboid(CX0 + 0.9, CY0 + 55.6, top, 1.4, 2.0, 4.2, (200, 120, 40))                         # C2
+# U3 (MCP1700) with C7 / C8, on the front tab at the left
+cyl(CX0 + 12.3, CY0 + 72.0, 2.1, top + 2.6, 4.6, (30, 30, 34))
+for xc in (9.2, 15.6):
+    cuboid(CX0 + xc - 0.7, CY0 + 69.8, top, 1.4, 1.8, 5.0, (200, 120, 40))
+
+# AW9523 breakout (38.1 x 17.78) on two 1 x 11 sockets of 8.5 mm, at the back (over the back tab); Q1..Q4 and R1..R8 under it
+for yr_ in (8.58, -4.08):
+    cuboid(*C(14.95 - 1.27, yr_ - 1.25), top, 27.94, 2.5, 8.5, BLACK)
+cuboid(*C(8.6, -6.6), top + 8.5, 38.1, 17.78, 1.6, (24, 34, 70))
+cuboid(*C(25.0, -0.5), top + 8.5 + 1.6, 4.0, 4.0, 0.9, BLACK)                            # the chip
+for qx in (31.2, 36.2, 41.2, 46.2):
+    cyl(CX0 + qx, CY0 + 2.4, 2.1, top, 5.0, (30, 30, 34))
+for k in range(8):
+    cuboid(*C(11.4 + k * 2.4 - 1.2, -0.5), top, 2.4, 5.6, 2.4, (214, 190, 140))
+
+# JST XH vertical headers with their plugs (PWR, J9, J3, J4), pins along x
+XH = [(29.45, 14.9), (39.95, 14.9), (29.45, 21.2), (39.95, 21.2)]
+for (hx, hy) in XH:
+    cuboid(*C(hx - 4.95, hy - 2.9), top, 9.9, 5.8, 5.8, WHITE)
+    cuboid(*C(hx - 4.65, hy - 2.6), top + 5.8, 9.3, 5.2, 6.0, CREAM)
+# corridor: R25, R26, R9, R10, C9
+for (rx, ry) in ((28.5, 27.6), (28.5, 30.3), (40.5, 27.6), (40.5, 30.3)):
+    cuboid(*C(rx - 2.5, ry - 1.2), top, 5.0, 2.4, 2.4, (214, 190, 140))
+cuboid(*C(33.8, 27.0), top, 1.4, 3.3, 5.0, (200, 120, 40))
+
+# FPC adapter board (25.5 x 18.5, measured) on its 2 x 4 socket J5 (8.5 mm), connector towards the right wall
 HDR = 8.5
-cuboid(ax0 + 4.17, ay0 + 2.03, top, 10.16, 5.08, HDR, BLACK)
-cuboid(ax0, ay0, top + HDR, 18.5, 25.5, 1.6, (22, 130, 70))
-cuboid(ax0 + 3.74, ay0 + 19.0, top + HDR + 1.6, 11, 5.5, 2.6, WHITE)                    # its FPC connector
-cuboid(ax0 + 0.95, ay0 + 14.55, top, 3.5, 3.5, HDR, (110, 110, 118))                   # one M2.5 nylon standoff under its left hole
-# Q5 (TO-92, about 7.5 mm high on its legs), the dimmer power switch, with R29 and R30 (flat), in the strip between the ESP32 and the FPC
-# adapter board: they stay below the 8.5 mm of the two raised boards (in this view Q5 is partly hidden by the adapter)
-cyl(CX0 + 13.2, CY0 + 26.9, 2.1, top, 7.5, (30, 30, 34))
-for yr in (26.0, 28.7):
-    cuboid(CX0 + 21.5 - 2.5, CY0 + yr - 1.2, top, 5.0, 2.4, 2.5, (214, 190, 140))
-# J2 + J8: 3 x 4 right-angle header (3 rows: A and B = J2, C = J8, the lowest), ONE 2 x 4 housing on rows A and B, one more on row C
-cuboid(CX0 + 12.2 - 1.27, CY0 + 57.7, top, 10.16, 7.8, 8.4, BLACK)
-cuboid(CX0 + 12.2 - 1.27 + 0.15, CY0 + 65.6, top + 2.9, 10.0, 8.6, 5.1, WHITE)
-cuboid(CX0 + 12.2 - 1.27 + 0.15, CY0 + 65.6, top + 0.1, 10.0, 8.6, 2.3, (225, 222, 205))   # J8 housing (row C, the lowest)
-# J7: 3 x 4 right-angle header (A: start, select, steam, common GND; B: encoder; C: water level sensor), one 4-pin housing per row
-cuboid(CX0 + 22.4 - 1.27, CY0 + 57.7, top, 10.16, 7.8, 8.4, BLACK)
-cuboid(CX0 + 22.4 - 1.27 + 0.15, CY0 + 65.6, top + 5.5, 10.0, 8.6, 2.3, (235, 235, 235))
-cuboid(CX0 + 22.4 - 1.27 + 0.15, CY0 + 65.6, top + 2.95, 10.0, 8.6, 2.3, WHITE)
-cuboid(CX0 + 22.4 - 1.27 + 0.15, CY0 + 65.6, top + 0.1, 10.0, 8.6, 2.3, (225, 222, 205))
-# U3 (MCP1700, TO-92 on its legs) with C7 (1 uF) / C8 (10 uF) ceramic in the corridor, where D2 was
-cuboid(CX0 + 24.8, CY0 + 32.7, top + 2.7, 4.8, 2.4, 4.8, (30, 30, 34))
-cuboid(CX0 + 25.4, CY0 + 30.3, top, 3.7, 1.4, 5.0, (200, 120, 40))
-cuboid(CX0 + 22.6, CY0 + 32.4, top, 1.4, 3.7, 5.0, (200, 120, 40))
-# electrolytic, 100 nF, and the two JST XH (vertical headers with their plugs)
-cyl(CX0 + 22.0, CY0 - 3.5, 3.15, top, 12.0, (30, 40, 90))                                # 470 uF electrolytic (back tab)
-cuboid(CX0 + 29.25, CY0 - 4.3, top, 4.0, 1.6, 4.2, (200, 120, 40))                        # 100 nF (back tab)
-for k in range(2):
-    xb = CX0 + 38.5 + k * 10.5 - 4.95
-    cuboid(xb, CY0 + 61.6, top, 9.9, 5.8, 5.8, WHITE)                                     # JST XH header
-    cuboid(xb + 0.3, CY0 + 61.9, top + 5.8, 9.3, 5.2, 6.0, CREAM)                         # its plug
+cuboid(*C(15.3 - 1.27, 37.44 - 1.27), top, 5.08, 10.16, HDR, BLACK)
+ax0, ay0 = C(12.0, 32.0)
+cuboid(ax0, ay0, top + HDR, 25.5, 18.5, 1.6, (22, 130, 70))
+cuboid(ax0 + 19.5, ay0 + 3.75, top + HDR + 1.6, 5.5, 11.0, 2.6, WHITE)                  # its FPC connector
+cuboid(*C(28.3 - 1.75, 47.8 - 1.75), top, 3.5, 3.5, HDR, (110, 110, 118))               # one M2.5 nylon standoff
+for k in range(6):
+    cuboid(*C((23.9 if k < 3 else 33.9) - 2.5, 34.6 + (k % 3) * 2.7 - 1.2), top, 5.0, 2.4, 2.4, (214, 190, 140))
 
-# J9: JST XH header (pressure sensor) on the tab under J3, with its plug (the cable is drawn with the other cables)
-cuboid(CX0 + 38.5 - 4.95, CY0 + 68.6, top, 9.9, 5.8, 5.8, WHITE)
-cuboid(CX0 + 38.5 - 4.95 + 0.3, CY0 + 68.6 + 0.3, top + 5.8, 9.3, 5.2, 6.0, CREAM)           # its plug
+# MAX31865 (27.9 x 25.4) on its low 1 x 8 socket (3 mm): header on the left, PT100 terminal block on the right
+mx, my = C(17.1, 50.6)
+cuboid(*C(19.9 - 1.25, 54.41 - 1.27), top, 2.5, 20.32, 3.0, BLACK)
+for k in range(8):
+    cuboid(*C(28.6 - 2.5, 54.4 + k * 2.7 - 1.2), top, 5.0, 2.4, 2.4, (214, 190, 140))      # flat resistors under it
+cuboid(mx, my, top + 3.0, 27.9, 25.4, 1.6, (130, 30, 40))
+cuboid(mx + 21.0, my + 4.2, top + 3.0 + 1.6, 7.0, 17.0, 10.4, (46, 120, 190))           # PT100 terminal block
+cuboid(mx + 10.0, my + 9.4, top + 3.0 + 1.6, 7, 7, 1.6, BLACK)                           # the chip
+cuboid(*C(42.46 - 1.75, 51.87 - 1.75), top, 3.5, 3.5, 3.0, (110, 110, 118))             # one M2.5 nylon standoff
 
-# FPC ribbon: leaves the connector towards the front and runs straight out
-Y_END = CY0 + 97.0
+# right edge: right-angle Dupont strips (black bodies) with their housings, towards the right wall
+GROUPS = [("J2", 12.75, 4, 2), ("J8", 23.51, 5, 2), ("J7", 36.81, 4, 1), ("J11", 47.57, 4, 1)]
+for (name, gy, n, rows_) in GROUPS:
+    xb = 46.46 - 1.27 if rows_ == 2 else 49.0 - 1.27
+    cuboid(*C(xb, gy - 1.27), top, 50.3 - xb, n * 2.54, 2.54 * rows_ + 0.4, BLACK)
+    if rows_ == 2:
+        nu = 4 if name == "J8" else n
+        cuboid(*C(50.4, gy - 1.27 + 0.1), top + 2.7, 7.6, nu * 2.54 - 0.2, 2.4, WHITE)     # upper row housing
+        cuboid(*C(50.4, gy - 1.27 + 0.1), top + 0.1, 7.6, n * 2.54 - 0.2, 2.4, (225, 222, 205))
+    else:
+        cuboid(*C(50.4, gy - 1.27 + 0.1), top + 0.1, 7.6, n * 2.54 - 0.2, 2.4, WHITE)
+
+# FPC ribbon: leaves the connector towards the right and runs straight out
 RZ0 = top + HDR + 1.6 + 1.2
-cuboid(ax0 + 6.74, ay0 + 24.5, RZ0, 5, Y_END - (ay0 + 24.5), 0.4, (232, 160, 48))
+cuboid(ax0 + 25.0, ay0 + 6.75, RZ0, X_END - (ax0 + 25.0), 5.0, 0.4, (232, 160, 48))
 
-# ---------------------------------------------------------------- cables: small flat ribbons, 1.5 mm per wire (4 wires = 6 mm), 1.3 mm thick
+# ---------------------------------------------------------------- cables: small flat ribbons, 1.5 mm per wire, 1.3 mm thick
 WIRE = 1.5
 TH = 1.3
-RED, YEL, BLU = (205, 35, 35), (235, 200, 40), (60, 110, 210)
 CABLES = []     # (number, label, connector, wires, color, end point)
 
 
@@ -197,76 +220,49 @@ def cable(label, conn, wires, color, end):
     CABLES.append((len(CABLES) + 1, label, conn, wires, color, end))
 
 
-def run_x(xc, y0, y1, zc, wires, color):
-    """Ribbon running along +y, width along x (horizontal housings)."""
+def run_xr(yc, x0, zc, wires, color):
+    """Ribbon running along +x to the right wall, width along y (horizontal housings)."""
     w = wires * WIRE
-    cuboid(xc - w / 2, y0, zc - TH / 2, w, y1 - y0, TH, color)
+    cuboid(x0, yc - w / 2, zc - TH / 2, X_END - x0, w, TH, color)
 
 
-def run_z(xc, y0, y1, zc, wires, color):
-    """Ribbon running along +y, width along z (vertical 2-pin housings): seen edge-on."""
-    w = wires * WIRE
-    cuboid(xc - TH / 2, y0, zc - w / 2, TH, y1 - y0, w, color)
-
-
-def riser_y(xc, yc, z0, z1, wires, color):
-    """Short vertical piece leaving a plug whose pins run along y (J8): width along y."""
-    w = wires * WIRE
-    cuboid(xc - TH / 2, yc - w / 2, z0, TH, w, z1 - z0, color)
-
-
-def riser_x(xc, yc, z0, z1, wires, color):
-    """Same, for a plug whose pins run along x (JST XH): width along x."""
+def riser(xc, yc, z0, z1, wires, color):
+    """Vertical piece leaving a JST XH plug (pins along x): width along x."""
     w = wires * WIRE
     cuboid(xc - w / 2, yc - TH / 2, z0, w, TH, z1 - z0, color)
 
 
-Y0 = CY0 + 74.2
-# 5 V supply: two wires soldered on the PWR pads (left end of the tab), forward through the slot to a JST SM 2-pin plug
-cP = (205, 35, 35)
-run_x(CX0 + 9.4, CY0 + 71.9, Y_END, top + 1.0, 2, cP); cable("5 V supply (JST SM 2-pin)", "PWR", 2, cP, (CX0 + 9.4, Y_END, top + 1.0))
-# J2: one 2 x 4 housing (row A on top: machine ON/OFF contact on A1 / A2, pump on A3 / A4; row B below: boiler, valve)
-xj2 = CX0 + 12.2 + 1.5 * 2.54
-xa = CX0 + 12.2 + 2.5 * 2.54
-cA, cB = (150, 90, 40), (232, 130, 30)
-run_x(xa, Y0, Y_END, top + 2.9 + 3.82, 2, cA); cable("row A: pump", "J2", 2, cA, (xa, Y_END, top + 2.9 + 3.82))
-xon = CX0 + 12.2 + 0.5 * 2.54
-cOn = (120, 120, 130)
-run_x(xon, Y0, Y_END, top + 2.9 + 3.82, 2, cOn); cable("row A: machine ON/OFF", "J2", 2, cOn, (xon, Y_END, top + 2.9 + 3.82))
-run_x(xj2, Y0, Y_END, top + 2.9 + 1.28, 4, cB); cable("row B: boiler, valve", "J2", 4, cB, (xj2, Y_END, top + 2.9 + 1.28))
-# J7: front panel controls (4 wires: start, select, steam, common GND; upper row), encoder (4 wires, middle row), water level sensor
-# (4 wires, lowest row, the module's order; the wire of pin 3 is not crimped: the row is keyed there)
-xe = CX0 + 22.4 + 3.81
-run_x(xe, Y0, Y_END, top + 6.65, 4, (240, 240, 240)); cable("start, select, steam", "J7", 4, (240, 240, 240), (xe, Y_END, top + 6.65))
-run_x(xe, Y0, Y_END, top + 4.1, 4, (40, 150, 70)); cable("encoder", "J7", 4, (40, 150, 70), (xe, Y_END, top + 4.1))
-run_x(xe, Y0, Y_END, top + 1.27, 4, (60, 170, 220)); cable("water level (HC-SR04P)", "J7", 4, (60, 170, 220), (xe, Y_END, top + 1.27))
-# J8: pump dimmer (I2C), 4 wires, lowest row of the J2 header
-c8 = (225, 60, 150)
-run_x(xj2, Y0, Y_END, top + 1.27, 4, c8); cable("pump dimmer (I2C)", "J8", 4, c8, (xj2, Y_END, top + 1.27))
-# JST XH: flow sensors (3 wires each), up from the plugs then forward
-c3, c4 = (20, 150, 150), (90, 80, 190)
-riser_x(CX0 + 37.0, CY0 + 64.5, top + 11.8, top + 14.0, 3, c3)
-cuboid(CX0 + 37.0 - 2.25, CY0 + 64.5 - 0.65, top + 14.0, 4.5, Y_END - (CY0 + 64.5 - 0.65), TH, c3)
-cable("flow sensor In", "J3", 3, c3, (CX0 + 37.0, Y_END, top + 14.0))
-riser_x(CX0 + 49.0, CY0 + 64.5, top + 11.8, top + 14.0, 3, c4)
-cuboid(CX0 + 49.0 - 2.25, CY0 + 64.5 - 0.65, top + 14.0, 4.5, Y_END - (CY0 + 64.5 - 0.65), TH, c4)
-cable("flow sensor Out", "J4", 3, c4, (CX0 + 49.0, Y_END, top + 14.0))
-# J9 pressure sensor: JST XH under J3, 3 wires up from its plug (x 45, so beside the cable of J3 and clear of J4), then forward to the slot
-c9 = (200, 120, 40)
-riser_x(CX0 + 41.5, CY0 + 71.5, top + 11.8, top + 14.0, 3, c9)
-cuboid(CX0 + 41.5 - 2.25, CY0 + 71.5 - 0.65, top + 14.0, 4.5, Y_END - (CY0 + 71.5 - 0.65), TH, c9)
-cable("pressure sensor", "J9", 3, c9, (CX0 + 41.5, Y_END, top + 14.0))
-# PT100 probe: two very thin wires (0.8 mm) screwed on the two middle terminals of the MAX31865 block (RTD+ and RTD-, 3.5 mm apart),
-# straight out of the block, up in front of it, then forward over J3 and out through the slot
+XH0 = CX0 + 58.0
+# J2: one 2 x 4 housing (upper row A: ON/OFF contact on A1 / A2, pump on A3 / A4; lower row B: boiler, valve)
+cOn, cA, cB = (120, 120, 130), (150, 90, 40), (232, 130, 30)
+run_xr(CY0 + 12.75 + 1.27, XH0, top + 3.9, 2, cOn); cable("row A: machine ON/OFF", "J2", 2, cOn, (X_END, CY0 + 14.0, top + 3.9))
+run_xr(CY0 + 12.75 + 3 * 1.27 + 2.54, XH0, top + 3.9, 2, cA); cable("row A: pump", "J2", 2, cA, (X_END, CY0 + 19.1, top + 3.9))
+run_xr(CY0 + 12.75 + 3.81, XH0, top + 1.3, 4, cB); cable("row B: boiler, valve", "J2", 4, cB, (X_END, CY0 + 16.6, top + 1.3))
+# J8 dimmer (lower row) and J10 water level (upper row)
+c8, c10 = (225, 60, 150), (60, 170, 220)
+run_xr(CY0 + 23.51 + 3.81, XH0, top + 1.3, 4, c8); cable("pump dimmer (I2C)", "J8", 4, c8, (X_END, CY0 + 27.3, top + 1.3))
+run_xr(CY0 + 23.51 + 3.81, XH0, top + 3.9, 4, c10); cable("water level (HC-SR04P)", "J10", 4, c10, (X_END, CY0 + 27.3, top + 3.9))
+# J7 front panel controls and J11 encoder
+run_xr(CY0 + 36.81 + 3.81, XH0, top + 1.3, 4, (240, 240, 240)); cable("start, select, steam", "J7", 4, (240, 240, 240), (X_END, CY0 + 40.6, top + 1.3))
+run_xr(CY0 + 47.57 + 3.81, XH0, top + 1.3, 4, (40, 150, 70)); cable("encoder", "J11", 4, (40, 150, 70), (X_END, CY0 + 51.4, top + 1.3))
+# JST XH: up from the plugs, then to the right wall at 14 mm over the board, above the Dupont housings
+ZX = top + 14.0
+for (hx, hy), (lab, conn, wires, col) in zip(XH, [("5 V supply", "PWR", 2, (205, 35, 35)), ("pressure sensor", "J9", 3, (200, 120, 40)),
+                                                   ("flow sensor In", "J3", 3, (20, 150, 150)), ("flow sensor Out", "J4", 3, (90, 80, 190))]):
+    zc = ZX + (2.0 if hx < 35 else 0.0)            # the left column runs higher, over the plugs of the right one
+    riser(CX0 + hx, CY0 + hy, top + 11.8, zc, wires, col)
+    cuboid(CX0 + hx - wires * WIRE / 2, CY0 + hy - TH / 2, zc, X_END - (CX0 + hx - wires * WIRE / 2), wires * WIRE, TH, col)
+    cable(lab, conn, wires, col, (X_END, CY0 + hy, zc))
+# PT100 probe: two thin wires out of the right face of the terminal block, up, then to the right wall
 DW = 0.8
-zA, zB = top + 8.8, top + 17.0
-yR = CY0 + 57.0
-PT_WIRES = [(mx + 12.7 - 1.75, (205, 35, 35)), (mx + 12.7 + 1.75, (235, 235, 235))]
-for (xw, colw) in PT_WIRES:
-    cuboid(xw - DW / 2, my + 26.5, zA - DW / 2, DW, yR - (my + 26.5), DW, colw)
-    cuboid(xw - DW / 2, yR - DW / 2, zA - DW / 2, DW, DW, zB - zA + DW, colw)
-    cuboid(xw - DW / 2, yR - DW / 2, zB - DW / 2, DW, Y_END - (yR - DW / 2), DW, colw)
-cable("PT100 probe", "MAX31865", 2, (235, 235, 235), (mx + 12.7, Y_END, zB))
+zA, zB = top + 8.8, top + 16.5
+xR = CX0 + 50.5
+PT_WIRES = [(CY0 + 63.3 - 1.75, (205, 35, 35)), (CY0 + 63.3 + 1.75, (235, 235, 235))]
+for (yw, colw) in PT_WIRES:
+    cuboid(mx + 27.9, yw - DW / 2, zA - DW / 2, xR - (mx + 27.9), DW, DW, colw)
+    cuboid(xR - DW / 2, yw - DW / 2, zA - DW / 2, DW, DW, zB - zA + DW, colw)
+    cuboid(xR - DW / 2, yw - DW / 2, zB - DW / 2, X_END - (xR - DW / 2), DW, DW, colw)
+cable("PT100 probe", "MAX31865", 2, (235, 235, 235), (X_END, CY0 + 63.3, zB))
 SIZE_LABEL = {len(CABLES): "2 very thin wires, 0.8 mm"}
 RIBBON_NUMBER = len(CABLES) + 1
 
@@ -298,7 +294,7 @@ def text(x, y, t, size=18, color=(30, 30, 36), bold=False, anchor='lm'):
 
 
 d.line([P2(*p) for p in USB_OPENING] + [P2(*USB_OPENING[0])], fill=(230, 230, 235), width=2 * SS)
-text(W / 2, 40, "Enclosure view: the carrier board with its connectors (the display is remote)", 30, bold=True, anchor='mm')
+text(W / 2, 40, "Enclosure view, branch xiao: the carrier board with its connectors (the display is remote)", 30, bold=True, anchor='mm')
 text(W / 2, 80, "Enclosure base, lid removed. Scaled concept drawing following the placement plan: not a board layout.", 20, (110, 110, 116), anchor='mm')
 
 
@@ -309,34 +305,34 @@ def pl(x, y, z, tx, ty, t, color=(20, 20, 26)):
     text(tx + (10 if tx >= px / SS else -10), ty, t, 17, color, True, 'lm' if tx >= px / SS else 'rm')
 
 
-pl(ex + 30, ey + 11, top + 10.2, 330, 330, "ESP32-S3, rotated 90 deg")
-pl(CX0 + 3, CY0 + 14, top + 12, 330, 250, "USB-C: left wall opening")
-pl(mx + 12, my + 8, top + 15, 1560, 330, "MAX31865 (PT100 to the front)")
+pl(xx + 12, xy + 9, top + 3.2, 330, 330, "XIAO ESP32-S3 Plus, soldered flat")
+pl(xx - 1.0, xy + 8.9, top + 2.6, 330, 250, "USB-C: hole in the left wall")
+pl(CX0 + 27, CY0 + 2, top + 10.1, 330, 170, "AW9523 on 8.5 mm sockets")
+pl(mx + 12, my + 8, top + 4.6, 330, 640, "MAX31865 (PT100 to the right)")
 pl(ax0 + 9.25, ay0 + 10, top + HDR + 1.6, 330, 430, "your FPC adapter board (on sockets)")
-pl(ax0 + 9.25, ay0 + 22, top + HDR + 4.2, 330, 520, "FPC connector pre-soldered")
-pl(sx0, sy0 + 50, FLOOR + 3, 330, 640, "3 mm small posts (45 x 50)")
-pl(BX - WALL - 4, BY - WALL - 4, BASE_H, 1560, 520, "8 mm round corner posts")
-pl(CX0 + 30, BY, FW, 1560, 640, "slot to cut in the front wall (cables)")
+pl(ax0 + 22, ay0 + 9, top + HDR + 4.2, 330, 520, "FPC connector, ribbon to the right")
+pl(BX - WALL - 4, BY - WALL - 4, BASE_H, 1560, 760 - 240, "8 mm round corner posts")
+pl(BX - 1.5, CY0 + 40, FW, 1560, 640 - 240, "slot to cut in the right wall (cables)")
 
 # numbered tags at the cable ends, staggered so that they do not overlap
 ends = []
 for (n, lab, conn, wires, col, end) in CABLES:
     ends.append((n, end, col))
-ends.append((RIBBON_NUMBER, (ax0 + 9.25, Y_END, RZ0), (232, 160, 48)))
-order = sorted(ends, key=lambda e: e[1][0])
+ends.append((RIBBON_NUMBER, (X_END, ay0 + 9.25, RZ0), (232, 160, 48)))
+order = sorted(ends, key=lambda e: e[1][1])
 for rank, (n, p, col) in enumerate(order):
     u, v = P2(*p)
     off = (rank % 4) * 30 + (45 if n in SIZE_LABEL else 0)     # the PT100 tag further out: it fell on the tag of J9
     tx, ty = u - 0.866 * off * 0 + (-0.866) * (14 + off) * 1.0 * 0, v
-    # direction of the cables on screen (towards +y): (-C30, +S30)
-    ux, uy = -C30, S30
+    # direction of the cables on screen (towards +x): (+C30, +S30)
+    ux, uy = C30, S30
     cx, cy = u + ux * (30 + off * SS), v + uy * (30 + off * SS)
     d.line([(u, v), (cx, cy)], fill=(40, 40, 46), width=2 * SS)
     d.ellipse([cx - 11 * SS, cy - 11 * SS, cx + 11 * SS, cy + 11 * SS], fill=col, outline=(30, 30, 34), width=2 * SS)
     d.text((cx, cy), str(n), font=F(15, True), fill=(20, 20, 24) if sum(col) > 400 else (255, 255, 255), anchor='mm')
 
 # cable legend
-text(560, 955, "Cables: small flat ribbons, 1.5 mm per wire (all leave through the front slot)", 20, (30, 30, 36), True)
+text(560, 955, "Cables: small flat ribbons, 1.5 mm per wire (all leave through the right wall)", 20, (30, 30, 36), True)
 entries = [(n, "%s  %s  (%s)" % (conn, lab, SIZE_LABEL.get(n, "%d wires, %.1f mm" % (wires, wires * WIRE))), col) for (n, lab, conn, wires, col, end) in CABLES] + [(RIBBON_NUMBER, "J5  display FPC ribbon (5 mm)", (232, 160, 48))]
 per_col = 7
 for i, (n, lab, col) in enumerate(entries):
@@ -349,8 +345,8 @@ for i, (n, lab, col) in enumerate(entries):
 # the stack of heights
 text(1560, 760, "Usable height: 25 mm", 22, (30, 30, 36), True)
 text(1560, 796, "posts 3 + board 1.6 = 4.6 mm", 18, (60, 60, 66))
-text(1560, 822, "ESP32 (8.5 sockets): USB-C at 17.9 mm", 18, (60, 60, 66))
-text(1560, 848, "FPC board on 8.5 sockets: 17.7 mm", 18, (60, 60, 66))
+text(1560, 822, "XIAO flat: USB-C centre at about 9 mm", 18, (60, 60, 66))
+text(1560, 848, "AW9523, FPC board on 8.5 sockets: 17.7 mm", 18, (60, 60, 66))
 text(1560, 874, "MAX31865 (3 sockets): 22.6 mm, margin 2.4 mm", 18, (20, 110, 60), True)
 text(1560, 910, "Electrolytic C1: about 15 mm", 18, (60, 60, 66))
 

@@ -16,10 +16,10 @@ def T(x, y, s, f, c=(30, 30, 36), a='mm'): d.text((x * S, y * S), s, font=f, fil
 
 INK = (30, 30, 36); GRY = (110, 110, 116); RED = (200, 40, 40); BLU = (30, 90, 170); GRN = (20, 120, 60)
 ORG = (214, 110, 20); BRN = (140, 90, 40); YEL = (200, 160, 0); VIO = (110, 70, 170)
-MAG = (196, 40, 130)                # VDIM, the 3.3 V of the dimmer, switched by Q5
+MAG = (196, 40, 130)                # AW9523 expander lines
 
-T(W / 2, 36, "ESP32-S3 carrier board: connection schematic (all through-hole, no SMD soldering)", F(30, True))
-T(W / 2, 74, "Concept schematic: validate before manufacturing (display ribbon and dimmer details to confirm).", F(19), GRY)
+T(W / 2, 36, "Carrier board, branch xiao: connection schematic (XIAO ESP32-S3 Plus + AW9523)", F(30, True))
+T(W / 2, 74, "Concept schematic, draft: validate before manufacturing. Through-hole parts, except the XIAO soldered flat.", F(19), GRY)
 
 # ================================================================ 1. connectors
 def pin(x, y, label, fill, size=15, w=84, h=44, txt=(255, 255, 255)):
@@ -32,53 +32,50 @@ def head(x, y, title, sub=None):
     if sub:
         T(x, y + 28, sub, F(15), GRY, 'lm')
 
-# ---- J2 + J8 : 3 x 4 right-angle header (3 stacked rows), J7 : 3 x 4
-head(60, 118, "J2 + J8: right-angle 3 x 4 male header", "rows A and B: J2 (one 2 x 4 housing); row C: J8")
+# ---- right edge: Dupont right-angle strips (cables to the right wall)
+head(60, 118, "J2: right-angle 2 x 4 male header", "one 2 x 4 housing; J8 is a separate strip (no housing can reach it)")
 rowA = [("ON/OFF", (90, 90, 96)), ("GND", DK), ("pump +", BRN), ("pump −", BRN)]
 rowB = [("boiler +", ORG), ("boiler −", ORG), ("valve +", YEL), ("valve −", YEL)]
-rowC = [("VCC", MAG), ("GND", DK), ("SDA", VIO), ("SCL", VIO)]
-x0, yA, yB, yC = 60, 186, 232, 278
+x0, yA, yB = 60, 186, 232
 for i, (lab, col) in enumerate(rowA):
     pin(x0 + i * 88, yA, lab, col, 14)
 for i, (lab, col) in enumerate(rowB):
     pin(x0 + i * 88, yB, lab, col, 14)
-for i, (lab, col) in enumerate(rowC):
-    pin(x0 + i * 88, yC, lab, col, 14)
-T(x0 + 370, 196, "row A: machine ON/OFF contact + pump SSR (ribbon 1)", F(14, True), BRN, 'lm')
-T(x0 + 370, 242, "row B: boiler SSR + valve SSR (ribbon 2)", F(14, True), ORG, 'lm')
-T(x0 + 370, 288, "row C: J8 pump dimmer (I2C); VCC = VDIM, 3.3 V cut by Q5", F(14, True), VIO, 'lm')
-T(x0 + 370, 312, "5 V supply: 2 wires soldered on the PWR pads (JST SM 2-pin)", F(13, True), RED, 'lm')
-T(x0 + 370, 330, "mark the 2 x 4 housing (paint dot on A1): never one row too low", F(13), GRY, 'lm')
+T(x0 + 370, 196, "row A (upper): ON/OFF contact (AW9523 P0_3) + pump SSR", F(14, True), BRN, 'lm')
+T(x0 + 370, 242, "row B (lower): boiler SSR + valve SSR", F(14, True), ORG, 'lm')
 
-head(60, 366, "J7: right-angle 3 x 4 male header")
-j7a = [("start", (90, 90, 96)), ("select", (90, 90, 96)), ("steam", (90, 90, 96)), ("GND", DK)]
+head(60, 296, "J8 dimmer (1 x 5, pin 5 out) and J10 water level (upper row, pin 3 out)")
+j8 = [("VCC 3V3P", VIO), ("GND", DK), ("SDA", VIO), ("SCL", VIO), ("key", LG)]
+j10 = [("3V3P", RED), ("level", BLU), ("key", LG), ("GND", DK)]
+for i, (lab, col) in enumerate(j10):
+    pin(60 + i * 88, 326, lab, col, 13)
+for i, (lab, col) in enumerate(j8):
+    pin(60 + i * 88, 372, lab, col, 12 if i == 0 else 14)
+T(500, 338, "J10: HC-SR04P one wire, 3.3 V", F(14), GRY, 'lm')
+T(500, 384, "J8: dimmer, I2C on GPIO 40 / 41", F(14), GRY, 'lm')
+T(500, 404, "keys: hole 5 (J8) / 3 (J10) blocked", F(13), GRY, 'lm')
+
+head(60, 446, "J7 buttons and J11 encoder: two 1 x 4 right-angle strips")
+j7a = [("start", MAG), ("select", MAG), ("steam", MAG), ("GND", DK)]
 j7b = [("GA", GRN), ("GB", GRN), ("3V3P", RED), ("GND", DK)]
-j7c = [("3V3P", RED), ("level", VIO), ("key", LG), ("GND", DK)]
 for i, (lab, col) in enumerate(j7a):
-    pin(60 + i * 88, 396, lab, col, 14)
+    pin(60 + i * 88, 476, lab, col, 14)
 for i, (lab, col) in enumerate(j7b):
-    pin(60 + i * 88, 442, lab, col, 14)
-for i, (lab, col) in enumerate(j7c):
-    pin(60 + i * 88, 488, lab, col, 14)
-T(440, 408, "row A: start, select (flush), steam switch;", F(14), GRY, 'lm')
-T(440, 426, "common GND, 10 k pull-ups on the board", F(14), GRY, 'lm')
-T(440, 464, "row B: encoder (module order)", F(14), GRY, 'lm')
-T(440, 500, "row C: water level, HC-SR04P one wire,", F(14), GRY, 'lm')
-T(440, 518, "at 3.3 V; pin 3 pulled out (key)", F(14), GRY, 'lm')
+    pin(60 + i * 88, 522, lab, col, 14)
+T(440, 488, "J7: AW9523 P0_0 / P0_1 / P0_2, 10 k to 3V3P", F(14), GRY, 'lm')
+T(440, 534, "J11: encoder (module order), GPIO 4 / 5", F(14), GRY, 'lm')
 
-# ---- J3 / J4
-head(60, 628, "J3, J4: JST XH 3-pin, flow sensors In and Out", "sensor wire order: often red / yellow / black: check your cable")
-for k, (name, x) in enumerate([("J3  flow In", 60), ("J4  flow Out", 480)]):
-    T(x, 690, name, F(15, True), INK, 'lm')
-    for i, (lab, col) in enumerate([("+5 V", RED), ("signal", BLU), ("GND", DK)]):
-        pin(x + i * 88, 710, lab, col, 14)
-# J9: same JST XH order, pressure sensor (on the tab under J3), drawn under J7 where there is room
-T(60, 546, "J9  pressure sensor (JST XH 3-pin, same order as J3 / J4)", F(15, True), INK, 'lm')
-for i, (lab, col) in enumerate([("+5 V", RED), ("signal", BLU), ("GND", DK)]):
-    pin(60 + i * 88, 562, lab, col, 14)
+# ---- JST XH 3-pin (vertical, plugs up)
+head(60, 586, "JST XH 3-pin: PWR, J3, J4, J9 (same order: 1 = +5 V on the left)")
+for k, (name, x, yy) in enumerate([("PWR  5 V supply", 60, 616), ("J3  flow In", 470, 616), ("J4  flow Out", 60, 680), ("J9  pressure", 470, 680)]):
+    T(x + 252, yy + 20, name, F(15, True), INK, 'lm')
+    labs = [("+5 V", RED), ("GND", DK), ("empty", LG)] if k == 0 else [("+5 V", RED), ("signal", BLU), ("GND", DK)]
+    for i, (lab, col) in enumerate(labs):
+        pin(x + i * 82, yy, lab, col, 13, 78, 40)
+T(60, 738, "PWR: pin 3 empty, its plug cavity blocked, so it fits none of J3, J4, J9. Check every wire order (X10).", F(14), RED, 'lm')
 
 # ---- J5
-head(60, 790, "J5: 2 x 4 socket for your FPC adapter board (8 pins)", "odd row 1, 3, 5, 7 on the FPC connector side (pin 1 front right), even row 2, 4, 6, 8 behind")
+head(60, 790, "J5: 2 x 4 socket for your FPC adapter board (8 pins)", "odd row 1, 3, 5, 7 on the FPC connector side, even row 2, 4, 6, 8 behind; connector towards the right wall")
 fpc_top = [("1", "BLK"), ("3", "DC"), ("5", "SDA"), ("7", "VCC")]
 fpc_bot = [("2", "CS"), ("4", "RES"), ("6", "SCL"), ("8", "GND")]
 for i, (n, sg) in enumerate(fpc_top):
@@ -86,33 +83,33 @@ for i, (n, sg) in enumerate(fpc_top):
 for i, (n, sg) in enumerate(fpc_bot):
     pin(60 + i * 96, 900, "%s  %s" % (n, sg), (60, 110, 170), 14, 90)
 T(60, 950, "Display module order BLK, CS, DC, RES, SDA, SCL, VCC, GND (photo); straight ribbon assumed.", F(14), RED, 'lm')
-T(60, 972, "SDA (GPIO 11) and SCL (GPIO 12) through 33 Ω (R25, R26) on the J5 branch only: 20 cm ribbon.", F(14), BLU, 'lm')
+T(60, 972, "SDA (GPIO 11), SCL (GPIO 12) via 33 Ω (R25, R26). CS GPIO 42, DC GPIO 9, RES AW9523 P1_0, BLK GPIO 10 (PWM).", F(14), BLU, 'lm')
 
 # ---- J6
-head(60, 1000, "J6: 1 x 8 socket for the MAX31865 module", "Adafruit order; VIN = 3V3P (U3; accepts 3 to 5 V): all levels 3.3 V; 3Vo, RDY unused")
+head(60, 1000, "J6: 1 x 8 socket for the MAX31865 module", "Adafruit order; VIN = 3V3P (U3); CS on GPIO 38; 3Vo, RDY unused")
 mx = [("VIN", RED), ("3Vo", LG), ("GND", DK), ("CLK", VIO), ("SDO", VIO), ("SDI", VIO), ("CS", VIO), ("RDY", LG)]
 for i, (lab, col) in enumerate(mx):
     pin(60 + i * 88, 1060, lab, col, 14)
 
 # ================================================================ 2. GPIO table
 gx = 860
-T(gx, 118, "ESP32-S3: pins used", F(22, True), INK, 'lm')
-rows = [("5V", "+5 V (tied to the rail, no diode)", RED), ("3V3", "ESP32 only, + pull-ups R17, R27, R28", RED),
-        ("GPIO 17", "pump SSR drive", BRN), ("GPIO 18", "boiler SSR drive", ORG), ("GPIO 21", "valve SSR drive", YEL),
-        ("GPIO 15", "flow In", BLU), ("GPIO 16", "flow Out", BLU), ("GPIO 1", "pressure sensor (ADC)", BLU), ("GPIO 2", "5 V rail measure (ADC)", RED),
-        ("GPIO 4 / 5", "encoder A / B", GRN), ("GPIO 6 / 38 / 41", "start / select / steam (10 k pull-ups)", (90, 90, 96)),
-        ("GPIO 47 / 42", "dimmer I2C: SDA / SCL", VIO), ("GPIO 40", "dimmer power switch (low = on)", MAG),
-        ("GPIO 11 / 12 / 13", "SPI: MOSI / SCK / MISO", VIO), ("GPIO 10", "display CS", VIO), ("GPIO 9 / 8", "display DC / RST", VIO),
-        ("GPIO 14", "display BLK (direct, Q4 optional)", VIO), ("GPIO 7", "MAX31865 CS", VIO), ("GPIO 39", "water level, one wire (1 k series)", BLU),
-        ("GPIO 3", "machine ON/OFF contact (low = on)", (90, 90, 96))]
+T(gx, 118, "XIAO ESP32-S3 Plus: pins (20 of 20 used)", F(22, True), INK, 'lm')
+rows = [("5V", "+5 V rail through D2 (1N5819)", RED),
+        ("D0 GPIO 1", "pressure sensor (ADC1)", BLU), ("D1 GPIO 2", "5 V rail measure (ADC1)", RED),
+        ("D2 GPIO 3", "AW9523 INT (R33 pull-up)", MAG), ("D3 / D4  4 / 5", "encoder A / B", GRN),
+        ("D5 GPIO 6", "pump SSR drive", BRN), ("D8 GPIO 7", "boiler SSR drive", ORG), ("D9 GPIO 8", "valve SSR drive", YEL),
+        ("D7 GPIO 44", "flow In", BLU), ("D6 GPIO 43", "flow Out (boot log pin: 10 k series)", BLU),
+        ("D10 GPIO 9", "display DC", VIO), ("D15 GPIO 42", "display CS", VIO), ("D16 GPIO 10", "display BLK, PWM", VIO),
+        ("D19/D18/D17", "SPI MOSI 11 / SCK 12 / MISO 13", VIO), ("D11 GPIO 38", "MAX31865 CS", VIO),
+        ("D12 GPIO 39", "water level, one wire (R18 1 k)", BLU), ("D13 / D14", "I2C SDA 40 / SCL 41", VIO)]
 for i, (a, b, col) in enumerate(rows):
-    y = 150 + i * 30
-    RR(gx, y, gx + 180, y + 26, 5, fill=col, outline=(20, 20, 24), width=1)
-    T(gx + 90, y + 13, a, F(14, True), (255, 255, 255))
-    T(gx + 192, y + 13, b, F(15), INK, 'lm')
-T(gx, 770, "Avoided: 0, 45, 46 (strapping), 19, 20 (USB), 35-37 (PSRAM), 48 (LED).", F(14), GRY, 'lm')
-T(gx, 790, "GPIO 3 is a strapping pin, ignored at reset with the default eFuses.", F(14), GRY, 'lm')
-T(gx, 810, "No GPIO left: 48 only as an output (its LED lights with it).", F(14), GRY, 'lm')
+    y = 150 + i * 28
+    RR(gx, y, gx + 180, y + 24, 5, fill=col, outline=(20, 20, 24), width=1)
+    T(gx + 90, y + 12, a, F(13, True), (255, 255, 255))
+    T(gx + 192, y + 12, b, F(14), INK, 'lm')
+T(gx, 650, "AW9523 (0x58): P0_0 start, P0_1 select, P0_2 steam, P0_3 ON/OFF", F(14, True), MAG, 'lm')
+T(gx, 670, "(inputs, 10 k to 3V3P); P1_0 display RES (output); 11 pins free.", F(14), MAG, 'lm')
+T(gx, 692, "All ports start as outputs at 0 at address 0x58 (data sheet, table 1).", F(13), GRY, 'lm')
 
 # ================================================================ 2b. input circuits (chains)
 def box(x, y, w, h, label, fill=(250, 250, 240), col=INK, size=12):
@@ -133,12 +130,10 @@ def chain(x, y, title, src, res, end, shunts, col):
         L([(x + sx, y), (x + sx, y)], col, 2)
         shunt(x + sx, y, lab)
 cy = 866
-chain(gx, cy, "Select button (GPIO 38): 10 k pull-up (R17)", "+3.3 V", "10 k", "GPIO 38", [(270, "push")], (90, 90, 96))
+chain(gx, cy, "Select button (AW9523 P0_1): 10 k pull-up (R17)", "3V3P", "10 k", "P0_1", [(270, "push")], MAG)
 chain(gx, cy + 120, "Pressure input: 4.5 V to 2.45 V", "sensor", "10 k", "GPIO 1", [(250, "12 k"), (320, "100 nF")], BLU)
 chain(gx, cy + 240, "5 V rail measure (same ratio: pressure = signal / rail)", "+5 V rail", "10 k", "GPIO 2", [(250, "12 k"), (320, "100 nF")], RED)
-T(gx, cy + 362, "Dimmer I2C: module powered from VDIM (3.3 V), no level shifter", F(14, True), VIO, 'lm')
-T(gx, cy + 384, "4.7 k pull-ups to VDIM (R21, R22); SDA 47, SCL 42, 100 kHz", F(13), GRY, 'lm')
-T(gx, cy + 404, "ships in UART mode: switch it to I2C once", F(13), GRY, 'lm')
+
 
 # ================================================================ 3. circuits
 cx0 = 1370
@@ -146,7 +141,7 @@ T(cx0, 118, "Circuits on the board", F(22, True), INK, 'lm')
 
 # power
 T(cx0, 160, "Power", F(17, True), RED, 'lm')
-L([(cx0, 200), (cx0 + 180, 200)], RED, 3); T(cx0 - 6, 200, "PWR +", F(13, True), RED, 'rm')
+L([(cx0, 200), (cx0 + 180, 200)], RED, 3); T(cx0 - 6, 200, "PWR 1", F(13, True), RED, 'rm')
 L([(cx0 + 180, 200), (cx0 + 270, 200)], RED, 3)
 T(cx0 + 300, 200, "+5 V board", F(14, True), RED, 'lm')
 L([(cx0 + 215, 200), (cx0 + 215, 232)], RED, 2)
@@ -155,10 +150,10 @@ L([(cx0 + 215, 240), (cx0 + 215, 262)], INK, 2); T(cx0 + 215, 276, "470 µF + 10
 # U3: MCP1700, 3V3P for the modules (the ESP32 keeps its own 3V3)
 L([(cx0 + 70, 200), (cx0 + 70, 232)], RED, 2)
 RR(cx0 + 20, 232, cx0 + 120, 266, 4, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 70, 243, "U3 MCP1700", F(11, True)); T(cx0 + 70, 257, "C7 1 µF, C8 10 µF", F(10), GRY)
-L([(cx0 + 120, 249), (cx0 + 150, 249)], RED, 3); T(cx0 + 154, 249, "3V3P", F(12, True), RED, 'lm')
+L([(cx0 + 120, 249), (cx0 + 150, 249)], RED, 3); T(cx0 + 154, 249, "3V3P", F(12, True), RED, 'lm'); T(cx0 + 20, 280, "3V3P: modules, AW9523", F(10), GRY, 'lm')
 
-T(cx0, 292, "No diode: ESP32 5V pin tied to the +5 V board", F(12, True), RED, 'lm')
-T(cx0, 306, "Do not plug the USB while the machine supply is on", F(12), GRY, 'lm')
+T(cx0, 292, "D2 1N5819: +5 V board to the XIAO 5V pin", F(12, True), RED, 'lm')
+T(cx0, 306, "USB with the machine on: harmless. USB alone: XIAO only", F(12), GRY, 'lm')
 
 # SSR driver
 T(cx0, 330, "SSR drive (x3)", F(17, True), BRN, 'lm')
@@ -201,9 +196,9 @@ T(cx0, 1040, "Water level (GPIO 39): HC-SR04P, one wire", F(16, True), BLU, 'lm'
 L([(cx0 + 20, 1085), (cx0 + 250, 1085)], RED, 3); T(cx0 + 262, 1085, "3V3P", F(13, True), RED, 'lm')
 RR(cx0 + 20, 1120, cx0 + 120, 1190, 8, fill=(232, 240, 252), outline=BLU, width=3)
 T(cx0 + 70, 1143, "HC-SR04P", F(13, True), BLU); T(cx0 + 70, 1166, "one wire", F(12), BLU)
-L([(cx0 + 70, 1085), (cx0 + 70, 1120)], RED, 3); T(cx0 + 78, 1103, "J7 C1", F(11), GRY, 'lm')
-L([(cx0 + 70, 1190), (cx0 + 70, 1215)], INK, 3); T(cx0 + 70, 1228, "GND", F(12, True)); T(cx0 + 78, 1203, "J7 C4", F(11), GRY, 'lm')
-L([(cx0 + 120, 1155), (cx0 + 160, 1155)], BLU, 3); T(cx0 + 140, 1142, "J7 C2", F(11), GRY)
+L([(cx0 + 70, 1085), (cx0 + 70, 1120)], RED, 3); T(cx0 + 78, 1103, "J10 1", F(11), GRY, 'lm')
+L([(cx0 + 70, 1190), (cx0 + 70, 1215)], INK, 3); T(cx0 + 70, 1228, "GND", F(12, True)); T(cx0 + 78, 1203, "J10 4", F(11), GRY, 'lm')
+L([(cx0 + 120, 1155), (cx0 + 160, 1155)], BLU, 3); T(cx0 + 140, 1142, "J10 2", F(11), GRY)
 RR(cx0 + 160, 1143, cx0 + 205, 1167, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 182, 1155, "1 k", F(12, True)); T(cx0 + 182, 1180, "R18", F(11), GRY)
 L([(cx0 + 205, 1155), (cx0 + 240, 1155)], BLU, 3); T(cx0 + 248, 1155, "GPIO 39", F(13, True), BLU, 'lm')
 T(cx0 + 20, 1262, "3.3 V levels: no level shifter. Trig and Echo on one line:", F(13), GRY, 'lm')
@@ -212,14 +207,14 @@ T(cx0 + 20, 1302, "1 k: limits the current while the pin turns to input.", F(13)
 
 # machine ON/OFF contact (GPIO 3), under the water level circuit
 yo = 1395
-T(cx0, 1328, "Machine ON/OFF (GPIO 3): closed = on", F(16, True), (90, 90, 96), 'lm')
+T(cx0, 1328, "Machine ON/OFF (AW9523 P0_3): closed = on", F(16, True), MAG, 'lm')
 RR(cx0, yo - 13, cx0 + 64, yo + 13, 4, fill=(232, 240, 252), outline=BLU, width=2); T(cx0 + 32, yo, "J2 A1", F(12, True), BLU)
 L([(cx0 + 64, yo), (cx0 + 90, yo)], INK, 3)
 RR(cx0 + 90, yo - 12, cx0 + 135, yo + 12, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 112, yo, "1 k", F(12, True)); T(cx0 + 112, yo + 24, "R32", F(11), GRY)
-L([(cx0 + 135, yo), (cx0 + 290, yo)], INK, 3); T(cx0 + 298, yo, "GPIO 3", F(13, True), INK, 'lm')
+L([(cx0 + 135, yo), (cx0 + 290, yo)], INK, 3); T(cx0 + 298, yo, "P0_3", F(13, True), MAG, 'lm')
 L([(cx0 + 190, yo), (cx0 + 190, 1388)], INK, 2)
 RR(cx0 + 178, 1362, cx0 + 202, 1388, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 190, 1375, "10k", F(10, True)); T(cx0 + 208, 1377, "R31", F(11), GRY, 'lm')
-L([(cx0 + 170, 1356), (cx0 + 210, 1356)], RED, 3); L([(cx0 + 190, 1362), (cx0 + 190, 1356)], INK, 2); T(cx0 + 216, 1356, "3V3 (ESP32)", F(11, True), RED, 'lm')
+L([(cx0 + 170, 1356), (cx0 + 210, 1356)], RED, 3); L([(cx0 + 190, 1362), (cx0 + 190, 1356)], INK, 2); T(cx0 + 216, 1356, "3V3P", F(11, True), RED, 'lm')
 L([(cx0 + 255, yo), (cx0 + 255, 1412)], INK, 2); L([(cx0 + 245, 1412), (cx0 + 265, 1412)], INK, 3); L([(cx0 + 245, 1419), (cx0 + 265, 1419)], INK, 3)
 L([(cx0 + 255, 1419), (cx0 + 255, 1430)], INK, 2); T(cx0 + 255, 1440, "GND", F(10, True)); T(cx0 + 270, 1424, "100 nF C9", F(11), GRY, 'lm')
 T(cx0 + 32, 1424, "A2 = GND, dry contact", F(11), GRY)
@@ -227,70 +222,54 @@ T(cx0 + 32, 1424, "A2 = GND, dry contact", F(11), GRY)
 # ================================================================ 4. notes
 T(60, 1140, "Design notes", F(22, True), INK, 'lm')
 notes = [
-    "No D2: the ESP32 5V pin is tied to the +5 V rail; USB and board supply are tied together, unplug the USB when the machine is on.",
-    "Voltage levels: +5 V board (the supply, 5 V, no fuse); 3V3 of the ESP32 board (ESP32 only); 3V3P from U3; common GND.",
-    "The display module has its own backlight transistor: BLK is driven directly by GPIO 14 (stage Q4 optional).",
-    "U3 (MCP1700, 250 mA): 3V3P for display, MAX31865, J7, VDIM; ESP32 regulator: ESP32 only.",
-    "The pump dimmer stays off the board on the mains side: only its 4-wire I2C cable comes to J8.",
-    "All parts are through-hole (TO-92, axial resistors, radial capacitors, DO-41): ordinary soldering iron.",
-    "On the board: a ground plane, no copper under the ESP32 antenna, 4 mounting holes (45 x 50 mm).",
-    "Silkscreen: name of each connector, pin 1 mark, and the signal of each pin (+5 V, GND, SSR +, SSR −, signal...).",
-    "Test points TP1 +5 V, TP2 3V3P, TP3 GND in the corridor; buttons: 10 k pull-ups to the ESP32 3V3 (R27, R17, R28).",
+    "D2 (1N5819) between the +5 V rail and the XIAO 5V pin: the USB can be plugged with the machine on; on USB alone only the XIAO runs.",
+    "Voltage levels: +5 V board (the supply, no fuse); 3V3 of the XIAO (ESP32 only); 3V3P from U3 (modules, AW9523, pull-ups); common GND.",
+    "Display backlight: BLK driven by PWM on GPIO 10 (Seeed's ADC_BAT: no divider on the Plus schematic). Stage Q4 optional.",
+    "The three SSRs stay on direct GPIOs: a reset of the ESP32 floats them and the base pull-downs switch them off.",
+    "The pump dimmer stays off the board on the mains side: only its 4-wire I2C cable comes to J8. No power switch (Q5 removed).",
+    "Through-hole parts, except the XIAO soldered flat by its castellations (Seeed KiCad footprint).",
+    "On the board: a ground plane, 4 mounting holes (45 x 50 mm); cables leave through the right wall, the USB-C through the left one.",
+    "Silkscreen: name of each connector, pin 1 mark, signal of each pin; keys: J8 pin 5, J10 pin 3, PWR pin 3 (cavity blocked).",
+    "Test points TP1 +5 V, TP2 3V3P, TP3 GND near the left edge.",
 ]
 for i, t in enumerate(notes):
     T(60, 1176 + i * 30, "• " + t, F(16), INK, 'lm')
 
-# ================================================================ 5. dimmer power switch (full width, at the bottom)
+# ================================================================ 5. I2C bus and AW9523 (full width, at the bottom)
 L([(60, 1450), (1740, 1450)], (205, 205, 200), 2)
-head(60, 1482, "Dimmer power switch (Q5, GPIO 40): cuts VDIM, the 3.3 V of J8 and of its pull-ups")
-yr = 1556                       # the 3.3 V rail, then VDIM
-yb, ys, yc = yr + 84, yr + 92, yr + 138       # the base of Q5, SDA, SCL
+head(60, 1482, "I2C bus and AW9523 expander (no dimmer power switch on this branch)")
 def dot(x, y): E(x - 5, y - 5, x + 5, y + 5, fill=INK)
 def vres(x, y, label, name):    # a vertical resistor, 35 px long
     RR(x - 13, y, x + 13, y + 35, 3, fill=(250, 250, 240), outline=INK, width=2); T(x, y + 17, label, F(11, True))
     T(x + 20, y + 17, name, F(12), GRY, 'lm')
-# 3.3 V, the emitter of Q5, and R30 from the rail to the base
-T(114, yr, "3V3P", F(14, True), RED, 'rm')
-L([(122, yr), (376, yr)], RED, 3)
-L([(250, yr), (250, yr + 18)], INK, 2); vres(250, yr + 18, "10k", "R30"); L([(250, yr + 53), (250, yb)], INK, 2)
-dot(250, yr); dot(250, yb)
-# GPIO 40 -> R29 -> the base
-T(114, yb, "GPIO 40", F(13, True), MAG, 'rm')
-L([(122, yb), (160, yb)], MAG, 3)
-RR(160, yb - 12, 210, yb + 12, 3, fill=(250, 250, 240), outline=INK, width=2); T(185, yb, "4.7 k", F(12, True)); T(185, yb + 24, "R29", F(12), GRY)
-L([(210, yb), (400, yb), (400, yr + 20)], INK, 3)
-# Q5, PNP: emitter on the left (arrow towards the base), collector on the right
-E(366, yr - 24, 434, yr + 44, outline=INK, width=3)
-L([(380, yr + 20), (420, yr + 20)], INK, 5)
-L([(376, yr), (390, yr + 19)], INK, 3); L([(410, yr + 19), (424, yr)], INK, 3)
-d.polygon([(x * S, y * S) for x, y in ((390, yr + 19), (388, yr + 6), (379, yr + 13))], fill=INK)
-T(400, yr - 40, "Q5  BC327-25 (PNP)", F(14, True))
-T(360, yr - 12, "E", F(12, True), GRY); T(440, yr - 12, "C", F(12, True), GRY); T(411, yr + 54, "B", F(12, True), GRY)
-# VDIM: J8 VCC and the two pull-ups
-L([(424, yr), (790, yr)], MAG, 4)
-T(525, yr - 14, "VDIM", F(15, True), MAG)
-for x_, y_, name in ((590, ys, "R21"), (670, yc, "R22")):
-    L([(x_, yr), (x_, yr + 18)], INK, 2); vres(x_, yr + 18, "4.7k", name); L([(x_, yr + 53), (x_, y_)], INK, 2)
+yr = 1540
+ysd, ysc, yint = yr + 70, yr + 110, yr + 150
+T(114, yr, "3V3P", F(14, True), RED, 'rm'); L([(122, yr), (900, yr)], RED, 3)
+for x_, y_, lab, name in ((250, ysd, "4.7k", "R21"), (330, ysc, "4.7k", "R22"), (410, yint, "10k", "R33")):
+    L([(x_, yr), (x_, yr + 14)], INK, 2); vres(x_, yr + 14, lab, name); L([(x_, yr + 49), (x_, y_)], INK, 2)
     dot(x_, yr); dot(x_, y_)
-for y_, name in ((ys, "GPIO 47"), (yc, "GPIO 42")):
-    T(540, y_, name, F(13, True), VIO, 'rm'); L([(548, y_), (790, y_)], VIO, 3)
-dot(590, ys); dot(670, yc)
-T(744, yr + 46, "GND", F(12, True), INK, 'rm'); L([(750, yr + 46), (790, yr + 46)], INK, 3)
-T(830, yr - 32, "J8", F(16, True))
-for y_, lab, col in ((yr, "VCC", MAG), (yr + 46, "GND", DK), (ys, "SDA", VIO), (yc, "SCL", VIO)):
-    pin(790, y_ - 15, lab, col, 13, 80, 30)
-T(882, yr + 60, "to the", F(13), GRY, 'lm'); T(882, yr + 78, "dimmer", F(13), GRY, 'lm')
+for y_, name, col in ((ysd, "GPIO 40 SDA", VIO), (ysc, "GPIO 41 SCL", VIO), (yint, "GPIO 3 INT", MAG)):
+    T(114, y_, name, F(13, True), col, 'rm'); L([(122, y_), (560 if col == MAG else 780, y_)], col, 3)
+for y_ in (ysd, ysc):
+    dot(540, y_); L([(540, y_), (560, y_)], VIO, 3)
+RR(560, yr + 52, 700, yr + 176, 8, fill=(250, 236, 246), outline=MAG, width=3)
+T(630, yr + 76, "AW9523", F(15, True), MAG); T(630, yr + 98, "0x58, VIN 3V3P", F(11), GRY)
+T(630, yr + 120, "P0_0..P0_3 in", F(11, True), MAG); T(630, yr + 140, "P1_0 → RES", F(11, True), MAG); T(630, yr + 160, "11 pins free", F(11), GRY)
+T(820, yr + 30, "J8", F(16, True))
+for y_, lab, col in ((ysd, "SDA", VIO), (ysc, "SCL", VIO)):
+    pin(780, y_ - 15, lab, col, 13, 80, 30)
+L([(900, yr), (900, yr + 140)], RED, 3); pin(860, yr + 140, "VCC", RED, 13, 80, 30)
+T(950, yr + 155, "+ GND: to the dimmer", F(13), GRY, 'lm')
 sw = [
-    ("GPIO 40 low: dimmer on. GPIO 40 high or floating: dimmer off (R30).", True),
-    ("Off at power-up, in reset and while flashing (the ESP32 boot ROM can drive GPIO 40 high).", False),
-    ("R21 / R22 are on VDIM, never on 3V3P: they would keep feeding a module that is cut.", True),
-    ("To restart a hung dimmer (pump SSR off): Wire.end(), SDA and SCL as outputs at 0,", False),
-    ("GPIO 40 high for 2 s, then SDA and SCL as inputs, GPIO 40 low, wait 1 s, Wire.begin().", False),
-    ("R29 is 4.7 k on purpose: with 1 k the inrush could reset the ESP32.", False),
-    ("Q5: pin order C-B-E (Q1 to Q4: E-B-C). BC327-25, not -40 (gain too high).", False),
+    ("Dimmer (0x50) and AW9523 (0x58) share the bus; both on 3V3P, so nothing feeds a cut module.", True),
+    ("The AW9523 board has its own 10 k pull-ups on SDA / SCL (with R21 / R22: about 3.2 k).", False),
+    ("INT: the ISR only wakes a task, which reads the input register (this clears INT) and debounces.", False),
+    ("Dimmer hung: RESET command (register 0x01 = 1); bus stuck: 9 clocks on SCL, then STOP.", False),
+    ("Bus lost: pump and boiler SSRs off (direct GPIOs), error shown. Last resort: unplug the machine.", True),
+    ("Pull-ups of the AW9523 inputs (R17, R27, R28, R31) and INT (R33) go to 3V3P, the rail of the chip.", False),
 ]
 for i, (t, b) in enumerate(sw):
-    T(990, 1524 + i * 28, "• " + t, F(16, b), INK, 'lm')
+    T(1000, 1524 + i * 30, "• " + t, F(16, b), INK, 'lm')
 
 im = im.resize((W, H), Image.LANCZOS)
 im.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'images', 'board_schematic.png'))
