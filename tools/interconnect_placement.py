@@ -4,8 +4,9 @@
 It sits in the machine next to the SSRs, the front panel switches, the dimmer and the 5 V supply, and is joined to the carrier
 board by a 20-wire ribbon (28 AWG, 1.27 mm) on two keyed 2 x 10 box headers (J20 here, J12 on the carrier). It carries the
 AW9523 expander, the three SSR transistor stages, the button pull-ups and series resistors, the screw terminals of the machine
-wiring, the dimmer and water level headers, three spare inputs and two spare 5 V outputs on screw terminals (bottom edge), and a
-header with the 6 expander pins left. No mains voltage on this board.
+wiring, the dimmer and water level headers, the two flow sensors (J3, J4: pulses through the ribbon to the XIAO), three spare
+inputs on JST XH (two for 5 V sensors, one for 3.3 V), two spare 5 V outputs on screw terminals, and a header with the 6 expander
+pins left. No mains voltage on this board.
 Board origin at the top-left corner, x to the right, y down (mm). Run with --check to print the smallest gap between two pads.
 """
 import math
@@ -14,7 +15,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 SS = 2
-W, H = 1500, 1880
+W, H = 1500, 1900
 K = 13.0                      # px per mm
 base = Image.new('RGBA', (W * SS, H * SS), (244, 244, 240, 255))
 ov = Image.new('RGBA', (W * SS, H * SS), (0, 0, 0, 0))
@@ -151,7 +152,7 @@ for ey in (2.54, 15.24):
 # ================================================================= J20: straight 2 x 10 box header, ribbon leaving to the left edge
 J20X, J20Y = 7.0, 35.5
 J20_SIG = ["+5V", "+5V", "+5V", "GND", "GND", "PUMP", "BOIL", "VALV", "GND", "SDA",
-           "GND", "SCL", "GND", "INT", "RES", "LVL", "3V3P", "sp1", "sp2", "sp3"]
+           "GND", "SCL", "GND", "INT", "RES", "LVL", "3V3P", "FIN", "GND", "FOUT"]
 for k in range(10):
     yy = J20Y - 11.43 + k * 2.54
     tpad(J20X - 1.27, yy, square=(k == 0), ring=1.7, drill=1.0, name='J20')
@@ -198,10 +199,25 @@ for r_ in range(2):
 rect(d, X(46.6), Y(45.6), X(48.0 + 4 * 2.54 + 1.4), Y(49.54 + 1.4), outline=SILK + (255,), width=2)
 text(d, X(53.1), Y(53.4), "J13  free expander pins (3.3 V, slow)", 7, SILK, True)
 
-# ================================================================= spare inputs and outputs, screw terminals on the bottom edge
-# (wire entry at the bottom edge). TB9 to TB11: 3V3P / SIG / GND, SIG through 1 kOhm to P0_4 / P0_5 / P0_6 with a 10 kOhm pull-up
-# to 3V3P (a dry contact on SIG and GND, or a 3.3 V sensor on all three). TB12 / TB13: +5 V and '-' (the collector of a 2N2222A
-# driven by P1_1 / P1_2 through 1 kOhm, 10 kOhm base to GND, 1N4148 across the load for a small relay coil).
+# ================================================================= JST XH 3-pin vertical (B3B-XH-A), pins along x, real pitch 2.5 mm, 9.9 x 5.8
+def xh3(cx, cy, title, labs, name, ty):
+    for i in range(3):
+        tpad(cx + (i - 1) * 2.5, cy, square=(i == 0), ring=1.8, drill=1.0, name=name)
+        d.text((px(X(cx + (i - 1) * 2.5)), px(Y(cy - 3.75))), labs[i], font=F(5.5, True), fill=SILK, anchor='mm')
+    rect(d, X(cx - 4.95), Y(cy - 2.9), X(cx + 4.95), Y(cy + 2.9), outline=SILK + (255,), width=2)
+    text(d, X(cx), Y(ty), title, 7.5, SILK, True)
+
+# J3 / J4: the two flow sensors (both near the pump), +5 V straight from TB1; the signal goes to ribbon wire 18 (In) / 20 (Out),
+# conditioned on the carrier (R11 to R16, C3, C4, next to the GPIOs)
+xh3(66.0, 48.5, "J3 flow In (J20 18)", ["+5V", "SIG", "GND"], 'J3', 52.6)
+xh3(77.5, 48.5, "J4 flow Out (J20 20)", ["+5V", "SIG", "GND"], 'J4', 52.6)
+
+# ================================================================= spare inputs (JST XH, bottom edge) and outputs (screw terminals)
+# J14 / J15, 5 V sensors: +5V / SIG / GND; SIG with 4.7 kOhm to +5 V, then 10 kOhm in series and 18 kOhm to GND (about 3.2 V from a
+# 5 V output, 2.76 V with the pull-up only), to P0_4 / P0_5. J16, a 3.3 V sensor: 3V3P / SIG / GND; SIG through 1 kOhm to P0_6, 10 kOhm
+# pull-up to 3V3P. A dry contact goes on SIG and GND on any of them.
+# TB9 / TB10: +5 V and '-' (the collector of a 2N2222A driven by P1_1 / P1_2 through 1 kOhm, 10 kOhm base to GND, 1N4148 across the
+# load for a small relay coil). Terminals, wire entry at the bottom edge.
 def tb_bottom(x0, ref, name, labs):
     n = len(labs)
     rect(d, X(x0 + 0.1), Y(BH - 7.6), X(x0 + n * 5.08 - 0.1), Y(BH - 0.6), fill=(46, 150, 90, 255), outline=SILK + (255,), width=2)
@@ -212,12 +228,15 @@ def tb_bottom(x0, ref, name, labs):
         tpad(xx, BH - 5.4, square=(j == 0), ring=2.4, drill=1.3, name=ref)
         d.text((px(X(xx)), px(Y(BH - 7.15))), lab, font=F(6, True), fill=SILK, anchor='mm')
     text(d, X(x0 + n * 2.54), Y(BH - 9.0), ref + " " + name, 7.5, SILK, True)
-SP_IN = [("TB9", "IN1 P0_4", 8.0, "R39", "R40"), ("TB10", "IN2 P0_5", 23.24, "R41", "R42"), ("TB11", "IN3 P0_6", 38.48, "R43", "R44")]
-for ref, name, x0, rs, rp in SP_IN:
-    tb_bottom(x0, ref, name, ["3V3", "SIG", "GND"])
-    axial_v(x0 + 5.08, 61.0, label=rs, name=rs)
-    axial_v(x0 + 10.16, 61.0, label=rp, name=rp)
-SP_OUT = [("TB12", "OUT1 P1_1", 55.0, "Q6", "R45", "R46", "D3"), ("TB13", "OUT2 P1_2", 67.5, "Q7", "R47", "R48", "D4")]
+SP5 = [("J14", "IN1 5 V, P0_4", 14.0, ("R39", "R40", "R41")), ("J15", "IN2 5 V, P0_5", 28.0, ("R42", "R43", "R44"))]
+for ref, name, cx, rr in SP5:
+    xh3(cx, BH - 4.6, ref + " " + name, ["+5V", "SIG", "GND"], ref, BH - 10.6)
+    for k, rn in enumerate(rr):
+        axial_v(cx - 2.4 + k * 2.4, 60.5, label=rn, name=rn)
+xh3(42.0, BH - 4.6, "J16 IN3 3V3, P0_6", ["3V3", "SIG", "GND"], 'J16', BH - 10.6)
+axial_v(40.8, 60.5, label="R45", name="R45")
+axial_v(43.2, 60.5, label="R46", name="R46")
+SP_OUT = [("TB9", "OUT1 P1_1", 52.0, "Q6", "R47", "R48", "D3"), ("TB10", "OUT2 P1_2", 66.5, "Q7", "R49", "R50", "D4")]
 for ref, name, x0, q, rb, rd, dd in SP_OUT:
     tb_bottom(x0, ref, name, ["+5V", "−"])
     to92(x0 + 2.0, 62.5, q, name=q)
@@ -225,8 +244,9 @@ for ref, name, x0, q, rb, rd, dd in SP_OUT:
     axial_v(x0 + 8.0, 61.0, label=rd, name=rd)
     axial_v(x0 + 10.4, 61.0, label=dd, name=dd)
     line(d, [(X(x0 + 9.3), Y(58.9)), (X(x0 + 11.5), Y(58.9))], SILK + (255,), 2)      # cathode band towards +5 V
-text(d, X(31.0), Y(55.6), "1 kΩ series (left) · 10 kΩ pull-up to 3V3P (right)", 6.5, SILK, True)
-text(d, X(67.0), Y(55.6), "2N2222A · 1 kΩ base · 10 kΩ to GND · 1N4148", 6.5, SILK, True)
+text(d, X(21.0), Y(55.6), "4.7 k to +5 V · 10 k series · 18 k to GND", 6.5, SILK, True)
+text(d, X(42.0), Y(55.6), "1 k · 10 k to 3V3P", 6.5, SILK, True)
+text(d, X(64.0), Y(55.6), "2N2222A · 1 kΩ base · 10 kΩ to GND · 1N4148", 6.5, SILK, True)
 
 # ================================================================= raised board, translucent
 rrect(o, px(X(AX0)) / SS, px(Y(AY0)) / SS, px(X(AX0 + 38.1)) / SS, px(Y(AY0 + 17.78)) / SS, 6, fill=(240, 240, 248, 110), outline=(240, 240, 248, 255), width=3)
@@ -253,7 +273,8 @@ ty = Y(BH) + 70
 text(d, 80, ty, "Ribbon (J20 here = J12 on the carrier, same numbering; IDC plugs keyed, red wire on pin 1)", 20, INK, True, 'lm')
 rib = ["1-3  +5 V (the supply, from TB1, to the carrier)", "4, 5, 9, 11, 13  GND", "6, 7, 8  SSR commands pump, boiler, valve (GPIO 6 / 7 / 8, 1 kΩ on the carrier)",
        "10, 12  SDA, SCL (GPIO 40 / 41, 100 Ω on the carrier)", "14  AW9523 INT (GPIO 3, 10 kΩ pull-up on the carrier)", "15  display RES (AW9523 P1_0, back to J5)",
-       "16  water level (GPIO 39 through R18 on the carrier)", "17  3V3P (from U3 on the carrier: AW9523, pull-ups, dimmer, level sensor)", "18-20  spare (pads on both boards, not connected)"]
+       "16  water level (GPIO 39 through R18 on the carrier)", "17  3V3P (from U3 on the carrier: AW9523, pull-ups, dimmer, level sensor, J16)",
+       "18, 20  flow In / flow Out pulses (J3 / J4 here; R11 to R16, C3, C4 on the carrier, GPIO 44 / 43); 19  GND between them"]
 for i, t in enumerate(rib):
     text(d, 100, ty + 34 + i * 24, t, 15, INK, False, 'lm')
 ty2 = ty + 34 + len(rib) * 24 + 26
@@ -263,9 +284,10 @@ onb = ["TB1  supply in: +5 V and GND of the IRM-30-5ST (screw terminals 5.08 mm,
        "TB5 to TB8  dry contacts (ON/OFF, start, select, steam): SIG through 1 kΩ (R32, R36 to R38) to P0_3, P0_0, P0_1, P0_2;",
        "      10 kΩ pull-ups to 3V3P (R31, R27, R17, R28); C9 100 nF on the ON/OFF line",
        "U4  Adafruit AW9523 on two 1 x 11 sockets; J8 dimmer (pin 5 out, keyed) with C12 100 nF; J10 water level (pin 3 out, keyed)",
-       "TB9 to TB11  spare inputs: 3V3P / SIG / GND; SIG through 1 kΩ (R39, R41, R43) to P0_4 / P0_5 / P0_6, 10 kΩ pull-ups to 3V3P",
-       "      (R40, R42, R44): a dry contact on SIG and GND, or a small 3.3 V sensor on all three (3V3P: a few mA, from U3 on the carrier)",
-       "TB12, TB13  spare outputs: +5 V and '−' (collector of Q6 / Q7, 2N2222A, from P1_1 / P1_2 through R45 / R47 1 kΩ, R46 / R48",
+       "J3, J4  flow sensors In / Out (JST XH 3-pin, +5 V / SIG / GND), +5 V from TB1, signals to ribbon wires 18 / 20",
+       "J14, J15  spare inputs for 5 V sensors (JST XH, +5 V / SIG / GND): 4.7 kΩ to +5 V (R39, R42), 10 kΩ series (R40, R43), 18 kΩ",
+       "      to GND (R41, R44), to P0_4 / P0_5;  J16  spare input for a 3.3 V sensor (3V3P / SIG / GND): 1 kΩ (R45) to P0_6, 10 kΩ (R46)",
+       "TB9, TB10  spare outputs: +5 V and '−' (collector of Q6 / Q7, 2N2222A, from P1_1 / P1_2 through R47 / R49 1 kΩ, R48 / R50",
        "      10 kΩ base to GND); D3 / D4 1N4148 across the load (small relay coil, buzzer, LED with its resistor; 100 mA max)",
        "J13  2 x 5 header: P0_7, P1_3 to P1_7, 3V3P, +5 V, GND; C13 10 µF on 3V3P at J20; 4 M3 holes"]
 for i, t in enumerate(onb):

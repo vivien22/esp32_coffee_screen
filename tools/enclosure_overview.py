@@ -172,19 +172,23 @@ cuboid(*C(J12X + 3.6, J12Y - 12.7), RIB_Z, X_END - (CX0 + J12X + 3.6), 25.4, 0.9
 cuboid(*C(J12X + 3.6, J12Y - 12.7), RIB_Z + 0.02, X_END - (CX0 + J12X + 3.6), 1.27, 0.9, (200, 40, 40))   # red wire = pin 1
 cuboid(*C(J12X - 3.6, J12Y - 12.7), top + 11.6, 7.2, 25.4, 0.9, (176, 176, 184))         # ribbon over the plug
 
-# JST XH vertical headers with their plugs: J11 (4-pin) and J3 on the back tab, pins along x; J4 and J9 turned 90 degrees
-# at the right edge (pins along y), between the display ribbon and the front-right screw
-XH = [(27.5, -3.5, 12.4), (14.0, -3.5, 9.9)]
+# JST XH vertical headers with their plugs: J11 (4-pin) on the back tab, pins along x; J9 turned 90 degrees at the right edge
+# (pins along y), between the display ribbon and the front-right screw. The flow sensors J3 / J4 are on the interconnect board.
+XH = [(27.5, -3.5, 12.4)]
 for (hx, hy, hw) in XH:
     cuboid(*C(hx - hw / 2, hy - 2.9), top, hw, 5.8, 5.8, WHITE)
     cuboid(*C(hx - hw / 2 + 0.3, hy - 2.6), top + 5.8, hw - 0.6, 5.2, 6.0, CREAM)
-XHV = [(49.1, 49.95), (54.9, 49.95)]
+XHV = [(54.9, 49.95)]
 for (hx, hy) in XHV:
     cuboid(*C(hx - 2.9, hy - 4.95), top, 5.8, 9.9, 5.8, WHITE)
     cuboid(*C(hx - 2.6, hy - 4.65), top + 5.8, 5.2, 9.3, 6.0, CREAM)
-# right of the XIAO: R25, R26 flat
-for (rx, ry) in ((30.0, 18.0), (30.0, 21.5)):
+# right of the XIAO: R25, R26 flat; R11 to R16 standing (flow inputs) with C3 / C4
+for (rx, ry) in ((30.0, 15.6), (30.0, 18.6)):
     cuboid(*C(rx - 2.5, ry - 1.2), top, 5.0, 2.4, 2.4, (214, 190, 140))
+for k in range(6):
+    cuboid(*C(23.6 + k * 2.4 - 1.2, 26.0 - 2.8), top, 2.4, 5.6, 2.4, (214, 190, 140))
+for cy_ in (22.67, 29.27):
+    cuboid(*C(37.8 - 0.8, cy_ - 0.8), top, 1.6, 1.6, 4.0, (200, 120, 40))
 
 # FPC adapter board (25.5 x 18.5, measured) on its 2 x 4 socket J5 (8.5 mm), connector towards the right wall
 HDR = 8.5
@@ -193,8 +197,6 @@ ax0, ay0 = C(12.0, 32.0)
 cuboid(ax0, ay0, top + HDR, 25.5, 18.5, 1.6, (22, 130, 70))
 cuboid(ax0 + 19.5, ay0 + 3.75, top + HDR + 1.6, 5.5, 11.0, 2.6, WHITE)                  # its FPC connector
 cuboid(*C(28.3 - 1.75, 47.8 - 1.75), top, 3.5, 3.5, HDR, (110, 110, 118))               # one M2.5 nylon standoff
-for k in range(6):
-    cuboid(*C((23.9 if k < 3 else 33.9) - 2.5, 34.6 + (k % 3) * 2.7 - 1.2), top, 5.0, 2.4, 2.4, (214, 190, 140))
 
 # MAX31865 (27.9 x 25.4) on its low 1 x 8 socket (3 mm): header on the left, PT100 terminal block on the right
 mx, my = C(17.1, 50.6)
@@ -235,18 +237,17 @@ def riser(xc, yc, z0, z1, wires, color):
 # J12: the 20-wire ribbon to the interconnect board (SSRs, buttons, ON/OFF contact, dimmer, water level, 5 V supply)
 cable("ribbon to the interconnect board", "J12", 20, (176, 176, 184), (X_END, CY0 + J12Y, RIB_Z + 0.45))
 SIZE_LABEL_RIB = len(CABLES)
-# JST XH: up from the plugs on the back tab, forward past the back-right post (it ends at y -0.5), then along the back of the board
-# to the right wall (slot from y 0), over the screw at (51.5, 9) and the J12 shroud. J11 at 14.5 mm, J3 at 16.5 mm (it crosses J11).
-for (hx, hy, hw), (lab, conn, wires, col), (zz, yw) in zip(XH, [("encoder", "J11", 4, (40, 150, 70)), ("flow sensor In", "J3", 3, (20, 150, 150))],
-                                                        [(top + 14.5, 4.0), (top + 16.5, 1.5)]):
+# JST XH: up from the plug on the back tab, forward past the back-right post (it ends at y -0.5), then along the back of the board
+# to the right wall (slot from y 0), over the screw at (51.5, 9) and the J12 shroud, at 14.5 mm.
+for (hx, hy, hw), (lab, conn, wires, col), (zz, yw) in zip(XH, [("encoder", "J11", 4, (40, 150, 70))], [(top + 14.5, 2.5)]):
     w = wires * WIRE
     riser(CX0 + hx, CY0 + hy, top + 11.8, zz, wires, col)
     cuboid(CX0 + hx - w / 2, CY0 + hy - TH / 2, zz, w, (yw - hy) + w / 2, TH, col)                    # forward, along y
     cuboid(CX0 + hx - w / 2, CY0 + yw - w / 2, zz, X_END - (CX0 + hx - w / 2), w, TH, col)           # to the right wall
     cable(lab, conn, wires, col, (X_END, CY0 + yw, zz))
-for (hx, hy), (lab, conn, wires, col) in zip(XHV, [("flow sensor Out", "J4", 3, (90, 80, 190)), ("pressure sensor", "J9", 3, (200, 120, 40))]):
+for (hx, hy), (lab, conn, wires, col) in zip(XHV, [("pressure sensor", "J9", 3, (200, 120, 40))]):
     w = wires * WIRE
-    zc = top + (14.5 if conn == "J4" else 12.4)      # J4 runs over the plug of J9
+    zc = top + 12.4
     cuboid(CX0 + hx - TH / 2, CY0 + hy - w / 2, top + 11.8, TH, w, zc - (top + 11.8), col)        # riser, width along y
     cuboid(CX0 + hx - TH / 2, CY0 + hy - w / 2, zc, X_END - (CX0 + hx - TH / 2), w, TH, col)
     cable(lab, conn, wires, col, (X_END, CY0 + hy, zc))

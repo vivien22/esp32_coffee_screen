@@ -214,9 +214,9 @@ cap(9.2, 69.4, 9.2, 71.94, "C7", 9.2, 73.6, name='C7')
 cap(15.6, 69.4, 15.6, 71.94, "C8", 15.6, 73.6, name='C8')
 
 # ================================================================= back area (the AW9523 breakout left for the interconnect board)
-# Back tab: J3 and J11 (JST XH, plugs up; their cables run along the back to the right wall, over the screw at (51.5, 9), and
-# leave through the slot from y 0), then R4, R8 and Q4, the optional backlight stage (not fitted by default).
-xh3(14.0, -3.5, "J3 flow In", 0.9, 'J3')
+# Back tab: J11 (JST XH, plug up; its cable runs along the back to the right wall, over the screw at (51.5, 9), and leaves through
+# the slot from y 0), then R4, R8 and Q4, the optional backlight stage (not fitted by default). The flow sensors J3 / J4 moved to the
+# interconnect board (2026-12-10): their pulses arrive on J12 pins 18 / 20.
 xh4(27.5, -3.5, "J11 encoder (GA, GB, 3V3P, GND)", 0.9, 'J11')
 for i, name in enumerate(["R4", "R8"]):
     axial_v(37.0 + i * 2.4, -2.5, pitch=7.62, label=name, name=name)
@@ -233,7 +233,7 @@ for i, name in enumerate(["R9", "R10"]):
 # interconnect board. Long axis along y, so the ribbon leaves the IDC plug flat towards the right wall (no fold). Pin 1 at the back.
 J12X, J12Y = 44.0, 21.1                                # centre; pins 2.54 apart, rows at x 42.73 (odd pins) and 45.27 (even)
 J12_SIG = ["+5V", "+5V", "+5V", "GND", "GND", "PUMP", "BOIL", "VALV", "GND", "SDA",
-           "GND", "SCL", "GND", "INT", "RES", "LVL", "3V3P", "sp1", "sp2", "sp3"]
+           "GND", "SCL", "GND", "INT", "RES", "LVL", "3V3P", "FIN", "GND", "FOUT"]
 SH = (J12X - 4.45, J12Y - 16.5, J12X + 4.45, J12Y + 16.5)            # shroud 8.9 x 33.0
 rect(d, X(SH[0]) - 0.6 * K, Y(J12Y - 2.25), X(SH[0]) + 0.6 * K, Y(J12Y + 2.25), fill=MASK + (255,), outline=SILK + (255,), width=2)   # key notch
 for k in range(10):
@@ -255,13 +255,17 @@ o.line([(px(X(51.2)), px(Y(J12Y - 12.7 + 0.635))), (px(X(59.0)), px(Y(J12Y - 12.
 text(o, X(53.8), Y(J12Y + 14.0), "20-wire ribbon", 8, (230, 230, 235), True)
 
 # ================================================================= JST XH vertical headers (plugs go up, cables to the right wall)
-# J4 and J9 turned 90 degrees at the right edge, between the display ribbon (y 43.75) and the screw at (51.5, 59)
-xh3_v(49.1, 49.95, "J4 Out", 'J4')
+# J9 turned 90 degrees at the right edge, between the display ribbon (y 43.75) and the screw at (51.5, 59)
 xh3_v(54.9, 49.95, "J9 bar", 'J9')
 
-# right of the XIAO, now free (J3 and J11 moved to the back tab): R25 / R26 33 ohm (display SPI), flat, with room around them
+# right of the XIAO: R25 / R26 33 ohm (display SPI), flat; below them the flow input conditioning R11 to R16 (standing) with C3 / C4,
+# between J12 (pulses on pins 18 / 20) and the D6 / D7 castellations (GPIO 43 / 44), out from under the FPC board
 for i, name in enumerate(["R25", "R26"]):
-    axial(30.0, 18.0 + i * 3.5, pitch=7.62, label=name, name=name)
+    axial(30.0, 15.6 + i * 3.0, pitch=7.62, label=name, name=name)
+for i, name in enumerate(["R11", "R12", "R13", "R14", "R15", "R16"]):
+    axial_v(23.6 + i * 2.4, 26.0, pitch=7.62, label=name, name=name)
+cap(37.8, 21.4, 37.8, 23.94, "C3", 37.8, 20.0, name='C3')
+cap(37.8, 28.0, 37.8, 30.54, "C4", 37.8, 32.0, name='C4')
 
 # ================================================================= FPC adapter (18.5 x 25.5, measured) on its 2 x 4 socket J5, 8.5 mm,
 # connector towards the right wall: the ribbon runs straight to the right, about 15.5 mm high, over the Dupont housings
@@ -274,14 +278,8 @@ rect(d, X(FX0 + 3.3 - 1.5), Y(FY0 + 9.25 - 5.3), X(FX0 + 5.8 + 1.5), Y(FY0 + 9.2
 text(d, X(FX0 + 4.55), Y(FY0 + 3.0), "J5", 9, SILK, True)
 hole(FX0 + 16.3, FY0 + 18.5 - 2.7, 2.7, 2.7, 'J5_standoff')       # one nylon standoff (adapter hole 16.3 mm from its header edge)
 circ(d, X(FX0 + 16.3), Y(FY0 + 15.8), 3.0 * K, outline=SILK + (255,), width=2)
-# flow input conditioning under the adapter: R11..R16 (pitch 7.62) and C3, C4
-for i, name in enumerate(["R11", "R12", "R13", "R14", "R15", "R16"]):
-    cx_ = 23.9 if i < 3 else 33.9
-    axial(cx_, 34.6 + (i % 3) * 2.7, pitch=7.62, label=name, name=name)
 for i, name in enumerate(["R34", "R35"]):          # 100 ohm in series on SDA / SCL between the XIAO and J12 (the bus goes out on the ribbon)
     axial(36.0, 46.8 + i * 2.7, pitch=7.62, label=name, name=name)
-cap(21.0, 43.6, 23.54, 43.6, "C3", 22.3, 45.2, name='C3')
-cap(26.0, 43.6, 28.54, 43.6, "C4", 27.3, 45.2, name='C4')
 
 # ================================================================= MAX31865 (25.4 x 27.9) on its low 1 x 8 socket (3 mm), header on the
 # left, PT100 terminal block on the right (wires to the right wall)
@@ -351,9 +349,9 @@ comp = [
     "U2  MAX31865 on a low 1 x 8 socket (J6)  ·  J5  2 x 4 socket: FPC adapter board",
     "J12  2 x 10 box header (keyed): ribbon to the interconnect board, +5 V in",
     "      (AW9523, Q1 to Q3, R5 to R7, buttons, dimmer, level: on that board)",
-    "J11  JST XH 4-pin: encoder  ·  J3, J4, J9  JST XH 3-pin: flows, pressure (J3, J11 on the back tab)",
+    "J11  JST XH 4-pin: encoder (back tab)  ·  J9  JST XH 3-pin: pressure  ·  flows J3 / J4: interconnect board",
     "R1 to R3: 1 kΩ to the SSR commands  ·  R4, R8, Q4: backlight stage (optional)",
-    "R11 to R16, C3, C4: flow inputs  ·  R19, R20, R23, R24, C5, C6: ADC dividers",
+    "R11 to R16, C3, C4: flow inputs (J12 18 / 20)  ·  R19, R20, R23, R24, C5, C6: ADC dividers",
     "R21, R22: I2C pull-ups  ·  R34, R35: 100 Ω to J12  ·  R33: INT  ·  R18: level",
     "R9, R10: encoder series (under J11)",
     "R25, R26: display SPI 33 Ω  ·  U3 MCP1700 (3V3P), C7, C8  ·  C1, C2  ·  C10, C11: XIAO 3V3",
@@ -380,8 +378,8 @@ chk = [
     "J12: real heights of the box header and the IDC plug (shroud 9 mm assumed);",
     "J12 shroud 0.8 mm from the screw head at (51.5, 9): check with the real part;",
     "J12 key notch towards the XIAO; red wire of the ribbon on pin 1 (back end);",
-    "J4 / J9 turned 90 degrees: plugs between the display ribbon and the screw (51.5, 59);",
-    "check the JST XH wire order of every cable (point X10); J3 / J11 cables pass over the screw (51.5, 9);",
+    "J9 turned 90 degrees: plug between the display ribbon and the screw (51.5, 59);",
+    "check the JST XH wire order of every cable (point X10); the J11 cable passes over the screw (51.5, 9);",
     "PT100 terminal-block leads over R18: trim flush or Kapton tape.",
 ]
 for i, t in enumerate(chk):

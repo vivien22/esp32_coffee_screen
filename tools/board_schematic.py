@@ -34,17 +34,17 @@ def head(x, y, title, sub=None):
 
 # ---- J12: keyed 2 x 10 box header, the 20-wire ribbon to the interconnect board (option B, 2026-12-10)
 head(60, 118, "J12: keyed 2 x 10 box header, 20-wire ribbon to the interconnect board")
-odd = [("1 +5V", RED), ("3 +5V", RED), ("5 GND", DK), ("7 BOIL", ORG), ("9 GND", DK), ("11 GND", DK), ("13 GND", DK), ("15 RES", MAG), ("17 3V3P", RED), ("19 sp", LG)]
-even = [("2 +5V", RED), ("4 GND", DK), ("6 PUMP", BRN), ("8 VALV", YEL), ("10 SDA", VIO), ("12 SCL", VIO), ("14 INT", MAG), ("16 LVL", BLU), ("18 sp", LG), ("20 sp", LG)]
+odd = [("1 +5V", RED), ("3 +5V", RED), ("5 GND", DK), ("7 BOIL", ORG), ("9 GND", DK), ("11 GND", DK), ("13 GND", DK), ("15 RES", MAG), ("17 3V3P", RED), ("19 GND", DK)]
+even = [("2 +5V", RED), ("4 GND", DK), ("6 PUMP", BRN), ("8 VALV", YEL), ("10 SDA", VIO), ("12 SCL", VIO), ("14 INT", MAG), ("16 LVL", BLU), ("18 F.IN", BLU), ("20 F.OUT", BLU)]
 for i, (lab, col) in enumerate(odd):
     pin(60 + i * 76, 150, lab, col, 11, 72, 36)
 for i, (lab, col) in enumerate(even):
     pin(60 + i * 76, 190, lab, col, 11, 72, 36)
 T(60, 246, "IDC plugs, red wire on pin 1; wire n = pin n; same numbering on J20 of the interconnect board. Supply: 3 x +5 V, 5 x GND.", F(14), GRY, 'lm')
-T(60, 268, "On the carrier: 1 k R1-R3 on PUMP / BOIL / VALV, 100 Ω R34 / R35 on SDA / SCL, R33 on INT, R18 on LVL.", F(14), BLU, 'lm')
+T(60, 268, "Carrier: R1-R3 1 k on SSR, R34 / R35 100 Ω on I2C, R33 INT, R18 LVL, R11-R16 / C3 / C4 on the flows (18 / 20).", F(14), BLU, 'lm')
 
 # ---- the interconnect board (in the machine, next to the SSRs, the switches, the dimmer and the supply)
-head(60, 306, "Interconnect board: TB1-TB13 (screw, 5.08 mm), J8, J10, J13", "AW9523, Q1-Q3 (R5-R7), button pull-ups and series resistors; see images/interconnect_placement.png")
+head(60, 306, "Interconnect board: TB1-TB10, J3, J4, J8, J10, J13-J16", "AW9523, Q1-Q3 (R5-R7), button pull-ups and series resistors; see images/interconnect_placement.png")
 tbs = [("TB1 +5V | GND", RED), ("TB2 pump + | −", BRN), ("TB3 boiler + | −", ORG), ("TB4 valve + | −", YEL),
        ("TB5 ON/OFF | GND", MAG), ("TB6 start | GND", MAG), ("TB7 select | GND", MAG), ("TB8 steam | GND", MAG)]
 for i, (lab, col) in enumerate(tbs):
@@ -56,12 +56,12 @@ for i, (lab, col) in enumerate(j8):
 for i, (lab, col) in enumerate(j10):
     pin(470 + i * 80, 460, lab, col, 13, 76, 34)
 T(60, 512, "J8 dimmer (pin 5 out, hole 5 blocked) · J10 water level (pin 3 out). SSR '+' on +5 V, '−' on the collector.", F(14), GRY, 'lm')
-T(60, 534, "Spares: TB9-TB11 inputs 3V3P | SIG | GND (1 k series, 10 k pull-up, to P0_4-P0_6); TB12-TB13 outputs +5V | −", F(14), GRY, 'lm')
-T(60, 556, "(Q6 / Q7 2N2222A on P1_1 / P1_2, 1N4148 D3 / D4). J13 2 x 5: P0_7, P1_3-P1_7, 3V3P, +5 V, GND. TB1 = 5 V in.", F(14), GRY, 'lm')
+T(60, 534, "Spare inputs (JST XH): J14 / J15 +5V | SIG | GND (4.7 k to +5 V, 10 k + 18 k divider, P0_4 / P0_5), J16 3V3P | SIG | GND", F(14), GRY, 'lm')
+T(60, 556, "(1 k, 10 k pull-up, P0_6). Outputs TB9 / TB10 +5V | − (Q6 / Q7 on P1_1 / P1_2, 1N4148). J13: P0_7, P1_3-P1_7.", F(14), GRY, 'lm')
 
 # ---- JST XH (vertical, plugs up) on the carrier
-head(60, 586, "JST XH on the carrier: J11 encoder (4-pin), J3, J4, J9 (3-pin, 1 = +5 V)")
-for k, (name, x, yy) in enumerate([("J11  encoder", 60, 616), ("J3  flow In", 470, 616), ("J4  flow Out", 60, 680), ("J9  pressure", 470, 680)]):
+head(60, 586, "JST XH: J11 encoder, J9 pressure (carrier); J3, J4 flows (interconnect board)")
+for k, (name, x, yy) in enumerate([("J11  encoder", 60, 616), ("J3  flow In (J12 18)", 470, 616), ("J4  flow Out (J12 20)", 60, 680), ("J9  pressure", 470, 680)]):
     labs = [("GA", GRN), ("GB", GRN), ("3V3P", RED), ("GND", DK)] if k == 0 else [("+5 V", RED), ("signal", BLU), ("GND", DK)]
     for i, (lab, col) in enumerate(labs):
         pin(x + i * 72, yy, lab, col, 13, 68, 40)
@@ -102,7 +102,7 @@ for i, (a, b, col) in enumerate(rows):
     T(gx + 90, y + 12, a, F(13, True), (255, 255, 255))
     T(gx + 192, y + 12, b, F(14), INK, 'lm')
 T(gx, 650, "AW9523 (0x58), on the interconnect board: P0_0 start, P0_1 select,", F(14, True), MAG, 'lm')
-T(gx, 670, "P0_2 steam, P0_3 ON/OFF (inputs, 10 k to 3V3P); P1_0 display RES via J12 15; spares TB9-TB13, J13.", F(14), MAG, 'lm')
+T(gx, 670, "P0_2 steam, P0_3 ON/OFF (inputs, 10 k to 3V3P); P1_0 display RES via J12 15; spares J14-J16, TB9-TB10, J13.", F(14), MAG, 'lm')
 T(gx, 692, "All ports start as outputs at 0 at address 0x58 (data sheet, table 1).", F(13), GRY, 'lm')
 
 # ================================================================ 2b. input circuits (chains)
@@ -176,7 +176,7 @@ L([(cx0 + 20, 735), (cx0 + 250, 735)], RED, 3); T(cx0 + 262, 735, "+5 V", F(13, 
 L([(cx0 + 60, 735), (cx0 + 60, 765)], RED, 2)
 RR(cx0 + 48, 765, cx0 + 72, 800, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 60, 782, "4.7k", F(10, True))
 L([(cx0 + 60, 800), (cx0 + 60, 830)], BLU, 2)
-L([(cx0 - 20, 830), (cx0 + 60, 830), (cx0 + 100, 830)], BLU, 3); T(cx0 - 28, 830, "signal J3", F(12, True), BLU, 'rm')
+L([(cx0 - 20, 830), (cx0 + 60, 830), (cx0 + 100, 830)], BLU, 3); T(cx0 - 28, 830, "J12 18", F(12, True), BLU, 'rm')
 RR(cx0 + 100, 818, cx0 + 150, 842, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 125, 830, "10k", F(11, True))
 L([(cx0 + 150, 830), (cx0 + 230, 830)], BLU, 3); T(cx0 + 242, 830, "GPIO", F(13, True), BLU, 'lm')
 L([(cx0 + 190, 830), (cx0 + 190, 860)], BLU, 2)
@@ -223,7 +223,7 @@ notes = [
     "Display backlight: BLK driven by PWM on GPIO 10 (Seeed's ADC_BAT: no divider on the Plus schematic). Stage Q4 optional.",
     "The three SSRs stay on direct GPIOs: a reset of the ESP32 floats them and the base pull-downs switch them off.",
     "The pump dimmer stays on the mains side: only its 4-wire I2C cable comes to J8 (interconnect board). No power switch (Q5 removed).",
-    "Interconnect board: AW9523, Q1-Q3 + R5-R7, button parts, TB1-TB8, spares TB9-TB13, J8, J10, J13; 5 V enters on TB1, to the carrier on J12.",
+    "Interconnect board: AW9523, SSR stages, buttons, TB1-TB10, J3 / J4 flows, spares J14-J16, J8, J10, J13; 5 V in on TB1, to the carrier on J12.",
     "Carrier: a ground plane, 4 mounting holes (45 x 50 mm); cables leave through the right wall, the USB-C through the left one.",
     "Silkscreen: name of each connector, pin 1 mark, signal of each pin; keys: J12 / J20 shrouds, J8 pin 5, J10 pin 3.",
     "Test points TP1 +5 V, TP2 3V3P, TP3 GND near the left edge. C10 10 µF + C11 100 nF at the XIAO 3V3 castellation.",
@@ -256,7 +256,7 @@ T(512, yr + 22, "J12", F(12, True), GRY)
 T(180, yr + 30, "carrier", F(12, True), GRY); T(640, yr + 30, "interconnect board", F(12, True), GRY)
 RR(560, yr + 52, 700, yr + 176, 8, fill=(250, 236, 246), outline=MAG, width=3)
 T(630, yr + 76, "AW9523", F(15, True), MAG); T(630, yr + 98, "0x58, VIN 3V3P", F(11), GRY)
-T(630, yr + 120, "P0_0..P0_3 in", F(11, True), MAG); T(630, yr + 140, "P1_0 → RES", F(11, True), MAG); T(630, yr + 160, "5 spares on TB, 6 on J13", F(11), GRY)
+T(630, yr + 120, "P0_0..P0_3 in", F(11, True), MAG); T(630, yr + 140, "P1_0 → RES", F(11, True), MAG); T(630, yr + 160, "5 spares equipped, 6 on J13", F(11), GRY)
 T(820, yr + 30, "J8", F(16, True))
 for y_, lab, col in ((ysd, "SDA", VIO), (ysc, "SCL", VIO)):
     pin(780, y_ - 15, lab, col, 13, 80, 30)
