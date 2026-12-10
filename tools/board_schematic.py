@@ -44,7 +44,7 @@ T(60, 246, "IDC plugs, red wire on pin 1; wire n = pin n; same numbering on J20 
 T(60, 268, "On the carrier: 1 k R1-R3 on PUMP / BOIL / VALV, 100 Ω R34 / R35 on SDA / SCL, R33 on INT, R18 on LVL.", F(14), BLU, 'lm')
 
 # ---- the interconnect board (in the machine, next to the SSRs, the switches, the dimmer and the supply)
-head(60, 306, "Interconnect board: TB1-TB8 (screw, 5.08 mm), J8, J10, J13", "AW9523, Q1-Q3 (R5-R7), button pull-ups and series resistors; see images/interconnect_placement.png")
+head(60, 306, "Interconnect board: TB1-TB13 (screw, 5.08 mm), J8, J10, J13", "AW9523, Q1-Q3 (R5-R7), button pull-ups and series resistors; see images/interconnect_placement.png")
 tbs = [("TB1 +5V | GND", RED), ("TB2 pump + | −", BRN), ("TB3 boiler + | −", ORG), ("TB4 valve + | −", YEL),
        ("TB5 ON/OFF | GND", MAG), ("TB6 start | GND", MAG), ("TB7 select | GND", MAG), ("TB8 steam | GND", MAG)]
 for i, (lab, col) in enumerate(tbs):
@@ -56,7 +56,8 @@ for i, (lab, col) in enumerate(j8):
 for i, (lab, col) in enumerate(j10):
     pin(470 + i * 80, 460, lab, col, 13, 76, 34)
 T(60, 512, "J8 dimmer (pin 5 out, hole 5 blocked) · J10 water level (pin 3 out). SSR '+' on +5 V, '−' on the collector.", F(14), GRY, 'lm')
-T(60, 534, "J13 2 x 8: the 11 free AW9523 pins (P0_4-P0_7, P1_1-P1_7), 3V3P, +5 V, GND. TB1 = the 5 V supply input.", F(14), GRY, 'lm')
+T(60, 534, "Spares: TB9-TB11 inputs 3V3P | SIG | GND (1 k series, 10 k pull-up, to P0_4-P0_6); TB12-TB13 outputs +5V | −", F(14), GRY, 'lm')
+T(60, 556, "(Q6 / Q7 2N2222A on P1_1 / P1_2, 1N4148 D3 / D4). J13 2 x 5: P0_7, P1_3-P1_7, 3V3P, +5 V, GND. TB1 = 5 V in.", F(14), GRY, 'lm')
 
 # ---- JST XH (vertical, plugs up) on the carrier
 head(60, 586, "JST XH on the carrier: J11 encoder (4-pin), J3, J4, J9 (3-pin, 1 = +5 V)")
@@ -101,7 +102,7 @@ for i, (a, b, col) in enumerate(rows):
     T(gx + 90, y + 12, a, F(13, True), (255, 255, 255))
     T(gx + 192, y + 12, b, F(14), INK, 'lm')
 T(gx, 650, "AW9523 (0x58), on the interconnect board: P0_0 start, P0_1 select,", F(14, True), MAG, 'lm')
-T(gx, 670, "P0_2 steam, P0_3 ON/OFF (inputs, 10 k to 3V3P); P1_0 display RES via J12 15; 11 free on J13.", F(14), MAG, 'lm')
+T(gx, 670, "P0_2 steam, P0_3 ON/OFF (inputs, 10 k to 3V3P); P1_0 display RES via J12 15; spares TB9-TB13, J13.", F(14), MAG, 'lm')
 T(gx, 692, "All ports start as outputs at 0 at address 0x58 (data sheet, table 1).", F(13), GRY, 'lm')
 
 # ================================================================ 2b. input circuits (chains)
@@ -222,7 +223,7 @@ notes = [
     "Display backlight: BLK driven by PWM on GPIO 10 (Seeed's ADC_BAT: no divider on the Plus schematic). Stage Q4 optional.",
     "The three SSRs stay on direct GPIOs: a reset of the ESP32 floats them and the base pull-downs switch them off.",
     "The pump dimmer stays on the mains side: only its 4-wire I2C cable comes to J8 (interconnect board). No power switch (Q5 removed).",
-    "Interconnect board: AW9523, Q1-Q3 + R5-R7, button parts, TB1-TB8, J8, J10, J13; the 5 V supply enters on TB1, reaches the carrier on J12.",
+    "Interconnect board: AW9523, Q1-Q3 + R5-R7, button parts, TB1-TB8, spares TB9-TB13, J8, J10, J13; 5 V enters on TB1, to the carrier on J12.",
     "Carrier: a ground plane, 4 mounting holes (45 x 50 mm); cables leave through the right wall, the USB-C through the left one.",
     "Silkscreen: name of each connector, pin 1 mark, signal of each pin; keys: J12 / J20 shrouds, J8 pin 5, J10 pin 3.",
     "Test points TP1 +5 V, TP2 3V3P, TP3 GND near the left edge. C10 10 µF + C11 100 nF at the XIAO 3V3 castellation.",
@@ -255,7 +256,7 @@ T(512, yr + 22, "J12", F(12, True), GRY)
 T(180, yr + 30, "carrier", F(12, True), GRY); T(640, yr + 30, "interconnect board", F(12, True), GRY)
 RR(560, yr + 52, 700, yr + 176, 8, fill=(250, 236, 246), outline=MAG, width=3)
 T(630, yr + 76, "AW9523", F(15, True), MAG); T(630, yr + 98, "0x58, VIN 3V3P", F(11), GRY)
-T(630, yr + 120, "P0_0..P0_3 in", F(11, True), MAG); T(630, yr + 140, "P1_0 → RES", F(11, True), MAG); T(630, yr + 160, "11 pins free", F(11), GRY)
+T(630, yr + 120, "P0_0..P0_3 in", F(11, True), MAG); T(630, yr + 140, "P1_0 → RES", F(11, True), MAG); T(630, yr + 160, "5 spares on TB, 6 on J13", F(11), GRY)
 T(820, yr + 30, "J8", F(16, True))
 for y_, lab, col in ((ysd, "SDA", VIO), (ysc, "SCL", VIO)):
     pin(780, y_ - 15, lab, col, 13, 80, 30)

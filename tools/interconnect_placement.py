@@ -4,7 +4,8 @@
 It sits in the machine next to the SSRs, the front panel switches, the dimmer and the 5 V supply, and is joined to the carrier
 board by a 20-wire ribbon (28 AWG, 1.27 mm) on two keyed 2 x 10 box headers (J20 here, J12 on the carrier). It carries the
 AW9523 expander, the three SSR transistor stages, the button pull-ups and series resistors, the screw terminals of the machine
-wiring, the dimmer and water level headers, and a header with the 11 free expander pins. No mains voltage on this board.
+wiring, the dimmer and water level headers, three spare inputs and two spare 5 V outputs on screw terminals (bottom edge), and a
+header with the 6 expander pins left. No mains voltage on this board.
 Board origin at the top-left corner, x to the right, y down (mm). Run with --check to print the smallest gap between two pads.
 """
 import math
@@ -13,7 +14,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 SS = 2
-W, H = 1500, 1560
+W, H = 1500, 1880
 K = 13.0                      # px per mm
 base = Image.new('RGBA', (W * SS, H * SS), (244, 244, 240, 255))
 ov = Image.new('RGBA', (W * SS, H * SS), (0, 0, 0, 0))
@@ -46,8 +47,8 @@ text(d, W / 2, 36, "Interconnect board (branch xiao): to-scale placement (top vi
 text(d, W / 2, 74, "Placed in the machine next to the SSRs, the switches, the dimmer and the 5 V supply. Ribbon (20 wires) to J12 of the carrier board.", 18, GRY)
 text(d, W / 2, 100, "No mains voltage on this board. Proposed placement: routing comes later in a CAD tool.", 18, GRY)
 
-# ---------------------------------------------------------------- board 86 x 60
-BW, BH = 86.0, 60.0
+# ---------------------------------------------------------------- board 86 x 78
+BW, BH = 86.0, 78.0
 rrect(d, X(0) + 6, Y(0) + 8, X(BW) + 6, Y(BH) + 8, 12, fill=(0, 0, 0, 90))
 rrect(d, X(0), Y(0), X(BW), Y(BH), 2.5, fill=MASK + (255,), outline=(8, 60, 36, 255), width=3)
 
@@ -95,7 +96,7 @@ def cap_h(x0, cy, label, name):
     text(d, X(x0 + 1.27), Y(cy - 1.6), label, 7, SILK, True)
 
 # mounting holes, M3 (3.2 mm, ring 6 mm), clear of the terminals and of J20
-for (cx, cy) in [(3.5, 13.5), (82.5, 13.5), (3.5, 56.5), (82.5, 56.5)]:
+for (cx, cy) in [(3.5, 13.5), (82.5, 13.5), (3.5, 74.5), (82.5, 74.5)]:
     hole(cx, cy, 3.2, 6.0)
     circ(d, X(cx), Y(cy), 5.5 * K / 2 + 2, outline=SILK + (255,), width=2)
 
@@ -170,7 +171,7 @@ text(o, X(-7.0), Y(J20Y + 15.0), "to J12", 9, INK, True)
 
 # 3V3P decoupling next to J20, and the dimmer's 100 nF next to J8
 cap_v(23.0, 27.0, "C13 10µ", 'C13')
-cap_h(17.0, 50.5, "C12", 'C12')
+cap_v(14.0, 49.0, "C12", 'C12')
 
 # ================================================================= J8 dimmer (1 x 5, pin 5 out) and J10 water level (1 x 4, pin 3 out)
 def strip(x0, yy, labels, key, title):
@@ -183,19 +184,49 @@ def strip(x0, yy, labels, key, title):
         d.text((px(X(x0 + i * 2.54)), px(Y(yy - 2.0))), labels[i], font=F(5.5, True), fill=SILK, anchor='mm')
     rect(d, X(x0 - 1.4), Y(yy - 1.4), X(x0 + (n - 1) * 2.54 + 1.4), Y(yy + 1.4), outline=SILK + (255,), width=2)
     text(d, X(x0 + (n - 1) * 1.27), Y(yy + 2.6), title, 7.5, SILK, True)
-strip(17.0, 55.5, ["VCC", "GND", "SDA", "SCL", "key"], 4, "J8 dimmer")
-strip(32.0, 55.5, ["3V3", "LVL", "key", "GND"], 2, "J10 level")
+strip(17.0, 50.0, ["VCC", "GND", "SDA", "SCL", "key"], 4, "J8 dimmer")
+strip(32.0, 50.0, ["3V3", "LVL", "key", "GND"], 2, "J10 level")
 
-# ================================================================= J13: 2 x 8 male header, the 11 free AW9523 pins + supplies
-J13 = [["P0_4", "P0_5", "P0_6", "P0_7", "P1_1", "P1_2", "P1_3", "P1_4"],
-       ["P1_5", "P1_6", "P1_7", "3V3P", "+5V", "GND", "GND", "GND"]]
+# ================================================================= J13: 2 x 5 male header, the 6 expander pins left + supplies
+J13 = [["P0_7", "P1_3", "P1_4", "P1_5", "P1_6"],
+       ["P1_7", "3V3P", "+5V", "GND", "GND"]]
 for r_ in range(2):
-    for i in range(8):
-        x_, y_ = 48.0 + i * 2.54, 50.0 + r_ * 2.54
+    for i in range(5):
+        x_, y_ = 48.0 + i * 2.54, 47.0 + r_ * 2.54
         tpad(x_, y_, square=(r_ == 0 and i == 0), ring=1.7, drill=1.0, name='J13')
         d.text((px(X(x_)), px(Y(y_ + (-1.85 if r_ == 0 else 1.85)))), J13[r_][i], font=F(5, True), fill=SILK, anchor='mm')
-rect(d, X(46.6), Y(48.6), X(48.0 + 7 * 2.54 + 1.4), Y(52.54 + 1.4), outline=SILK + (255,), width=2)
-text(d, X(57.0), Y(56.9), "J13  free expander pins (3.3 V, slow signals)", 7, SILK, True)
+rect(d, X(46.6), Y(45.6), X(48.0 + 4 * 2.54 + 1.4), Y(49.54 + 1.4), outline=SILK + (255,), width=2)
+text(d, X(53.1), Y(53.4), "J13  free expander pins (3.3 V, slow)", 7, SILK, True)
+
+# ================================================================= spare inputs and outputs, screw terminals on the bottom edge
+# (wire entry at the bottom edge). TB9 to TB11: 3V3P / SIG / GND, SIG through 1 kOhm to P0_4 / P0_5 / P0_6 with a 10 kOhm pull-up
+# to 3V3P (a dry contact on SIG and GND, or a 3.3 V sensor on all three). TB12 / TB13: +5 V and '-' (the collector of a 2N2222A
+# driven by P1_1 / P1_2 through 1 kOhm, 10 kOhm base to GND, 1N4148 across the load for a small relay coil).
+def tb_bottom(x0, ref, name, labs):
+    n = len(labs)
+    rect(d, X(x0 + 0.1), Y(BH - 7.6), X(x0 + n * 5.08 - 0.1), Y(BH - 0.6), fill=(46, 150, 90, 255), outline=SILK + (255,), width=2)
+    for j, lab in enumerate(labs):
+        xx = x0 + 2.54 + j * 5.08
+        circ(d, X(xx), Y(BH - 2.4), 1.4 * K, fill=(150, 154, 160, 255), outline=(70, 70, 76, 255), width=1)
+        line(d, [(X(xx - 1.0), Y(BH - 2.4)), (X(xx + 1.0), Y(BH - 2.4))], (60, 60, 66, 255), 2)
+        tpad(xx, BH - 5.4, square=(j == 0), ring=2.4, drill=1.3, name=ref)
+        d.text((px(X(xx)), px(Y(BH - 7.15))), lab, font=F(6, True), fill=SILK, anchor='mm')
+    text(d, X(x0 + n * 2.54), Y(BH - 9.0), ref + " " + name, 7.5, SILK, True)
+SP_IN = [("TB9", "IN1 P0_4", 8.0, "R39", "R40"), ("TB10", "IN2 P0_5", 23.24, "R41", "R42"), ("TB11", "IN3 P0_6", 38.48, "R43", "R44")]
+for ref, name, x0, rs, rp in SP_IN:
+    tb_bottom(x0, ref, name, ["3V3", "SIG", "GND"])
+    axial_v(x0 + 5.08, 61.0, label=rs, name=rs)
+    axial_v(x0 + 10.16, 61.0, label=rp, name=rp)
+SP_OUT = [("TB12", "OUT1 P1_1", 55.0, "Q6", "R45", "R46", "D3"), ("TB13", "OUT2 P1_2", 67.5, "Q7", "R47", "R48", "D4")]
+for ref, name, x0, q, rb, rd, dd in SP_OUT:
+    tb_bottom(x0, ref, name, ["+5V", "−"])
+    to92(x0 + 2.0, 62.5, q, name=q)
+    axial_v(x0 + 5.6, 61.0, label=rb, name=rb)
+    axial_v(x0 + 8.0, 61.0, label=rd, name=rd)
+    axial_v(x0 + 10.4, 61.0, label=dd, name=dd)
+    line(d, [(X(x0 + 9.3), Y(58.9)), (X(x0 + 11.5), Y(58.9))], SILK + (255,), 2)      # cathode band towards +5 V
+text(d, X(31.0), Y(55.6), "1 kΩ series (left) · 10 kΩ pull-up to 3V3P (right)", 6.5, SILK, True)
+text(d, X(67.0), Y(55.6), "2N2222A · 1 kΩ base · 10 kΩ to GND · 1N4148", 6.5, SILK, True)
 
 # ================================================================= raised board, translucent
 rrect(o, px(X(AX0)) / SS, px(Y(AY0)) / SS, px(X(AX0 + 38.1)) / SS, px(Y(AY0 + 17.78)) / SS, 6, fill=(240, 240, 248, 110), outline=(240, 240, 248, 255), width=3)
@@ -215,7 +246,7 @@ def dim_v(xx, y0, y1, label):
         line(d, [(X(xx) - 8, Y(yy)), (X(xx) + 8, Y(yy))], (60, 60, 66), 2)
     d.text((px(X(xx) + 14), px(Y((y0 + y1) / 2))), label, font=F(13, True), fill=(50, 50, 56), anchor='lm')
 dim_h(0, BW, BH + 2.5, "86 mm")
-dim_v(BW + 2.5, 0, BH, "60 mm")
+dim_v(BW + 2.5, 0, BH, "78 mm")
 
 # ---------------------------------------------------------------- notes below the board
 ty = Y(BH) + 70
@@ -232,7 +263,11 @@ onb = ["TB1  supply in: +5 V and GND of the IRM-30-5ST (screw terminals 5.08 mm,
        "TB5 to TB8  dry contacts (ON/OFF, start, select, steam): SIG through 1 kΩ (R32, R36 to R38) to P0_3, P0_0, P0_1, P0_2;",
        "      10 kΩ pull-ups to 3V3P (R31, R27, R17, R28); C9 100 nF on the ON/OFF line",
        "U4  Adafruit AW9523 on two 1 x 11 sockets; J8 dimmer (pin 5 out, keyed) with C12 100 nF; J10 water level (pin 3 out, keyed)",
-       "J13  2 x 8 header: P0_4 to P0_7, P1_1 to P1_7, 3V3P, +5 V, GND; C13 10 µF on 3V3P at J20; 4 M3 holes"]
+       "TB9 to TB11  spare inputs: 3V3P / SIG / GND; SIG through 1 kΩ (R39, R41, R43) to P0_4 / P0_5 / P0_6, 10 kΩ pull-ups to 3V3P",
+       "      (R40, R42, R44): a dry contact on SIG and GND, or a small 3.3 V sensor on all three (3V3P: a few mA, from U3 on the carrier)",
+       "TB12, TB13  spare outputs: +5 V and '−' (collector of Q6 / Q7, 2N2222A, from P1_1 / P1_2 through R45 / R47 1 kΩ, R46 / R48",
+       "      10 kΩ base to GND); D3 / D4 1N4148 across the load (small relay coil, buzzer, LED with its resistor; 100 mA max)",
+       "J13  2 x 5 header: P0_7, P1_3 to P1_7, 3V3P, +5 V, GND; C13 10 µF on 3V3P at J20; 4 M3 holes"]
 for i, t in enumerate(onb):
     text(d, 100, ty2 + 34 + i * 24, t, 15, INK, False, 'lm')
 

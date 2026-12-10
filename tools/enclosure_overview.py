@@ -155,11 +155,13 @@ cyl(CX0 + 12.3, CY0 + 72.0, 2.1, top + 2.6, 4.6, (30, 30, 34))
 for xc in (9.2, 15.6):
     cuboid(CX0 + xc - 0.7, CY0 + 69.8, top, 1.4, 1.8, 5.0, (200, 120, 40))
 
-# back area: R1 to R4 and R8 standing (SSR command series resistors, optional backlight stage), Q4 (optional). The AW9523 and the
-# SSR transistors are on the interconnect board since 2026-12-10 (option B).
-cyl(CX0 + 26.0, CY0 + 2.4, 2.1, top, 5.0, (30, 30, 34))
-for k in range(5):
-    cuboid(*C(11.4 + k * 2.4 - 1.2, -0.5), top, 2.4, 5.6, 2.4, (214, 190, 140))
+# back tab: R4, R8 standing and Q4 (optional backlight stage); behind the XIAO: R1 to R3 (SSR command series resistors) and R9, R10
+# (encoder series). The AW9523 and the SSR transistors are on the interconnect board since 2026-12-10 (option B).
+cyl(CX0 + 44.5, CY0 - 2.6, 2.1, top, 5.0, (30, 30, 34))
+for rx in (37.0, 39.4):
+    cuboid(*C(rx - 1.2, -5.3), top, 2.4, 5.6, 2.4, (214, 190, 140))
+for rx in (22.0, 24.4, 26.8, 30.2, 32.6):
+    cuboid(*C(rx - 1.2, 3.7), top, 2.4, 5.6, 2.4, (214, 190, 140))
 
 # J12: straight 2 x 10 box header (shroud 8.9 x 33.0, 9 mm tall) with its IDC plug; the ribbon leaves it flat to the right wall
 J12X, J12Y = 44.0, 21.1
@@ -170,9 +172,9 @@ cuboid(*C(J12X + 3.6, J12Y - 12.7), RIB_Z, X_END - (CX0 + J12X + 3.6), 25.4, 0.9
 cuboid(*C(J12X + 3.6, J12Y - 12.7), RIB_Z + 0.02, X_END - (CX0 + J12X + 3.6), 1.27, 0.9, (200, 40, 40))   # red wire = pin 1
 cuboid(*C(J12X - 3.6, J12Y - 12.7), top + 11.6, 7.2, 25.4, 0.9, (176, 176, 184))         # ribbon over the plug
 
-# JST XH vertical headers with their plugs: J11 (4-pin) and J3 at the left of J12, pins along x; J4 and J9 turned 90 degrees
+# JST XH vertical headers with their plugs: J11 (4-pin) and J3 on the back tab, pins along x; J4 and J9 turned 90 degrees
 # at the right edge (pins along y), between the display ribbon and the front-right screw
-XH = [(30.2, 14.9, 12.4), (29.45, 21.2, 9.9)]
+XH = [(27.5, -3.5, 12.4), (14.0, -3.5, 9.9)]
 for (hx, hy, hw) in XH:
     cuboid(*C(hx - hw / 2, hy - 2.9), top, hw, 5.8, 5.8, WHITE)
     cuboid(*C(hx - hw / 2 + 0.3, hy - 2.6), top + 5.8, hw - 0.6, 5.2, 6.0, CREAM)
@@ -180,11 +182,9 @@ XHV = [(49.1, 49.95), (54.9, 49.95)]
 for (hx, hy) in XHV:
     cuboid(*C(hx - 2.9, hy - 4.95), top, 5.8, 9.9, 5.8, WHITE)
     cuboid(*C(hx - 2.6, hy - 4.65), top + 5.8, 5.2, 9.3, 6.0, CREAM)
-# corridor: R25, R26 flat; R9, R10 standing
-for (rx, ry) in ((28.5, 27.6), (28.5, 30.3)):
+# right of the XIAO: R25, R26 flat
+for (rx, ry) in ((30.0, 18.0), (30.0, 21.5)):
     cuboid(*C(rx - 2.5, ry - 1.2), top, 5.0, 2.4, 2.4, (214, 190, 140))
-for rx in (34.5, 36.9):
-    cuboid(*C(rx - 1.2, 28.6 - 2.5), top, 2.4, 5.0, 2.4, (214, 190, 140))
 
 # FPC adapter board (25.5 x 18.5, measured) on its 2 x 4 socket J5 (8.5 mm), connector towards the right wall
 HDR = 8.5
@@ -235,13 +235,15 @@ def riser(xc, yc, z0, z1, wires, color):
 # J12: the 20-wire ribbon to the interconnect board (SSRs, buttons, ON/OFF contact, dimmer, water level, 5 V supply)
 cable("ribbon to the interconnect board", "J12", 20, (176, 176, 184), (X_END, CY0 + J12Y, RIB_Z + 0.45))
 SIZE_LABEL_RIB = len(CABLES)
-# JST XH: up from the plugs, then to the right wall. J11 and J3 run at 14.5 mm over the board, above the J12 plug and ribbon
-# (about 12.5 mm); J4 and J9 turn towards the wall at 13 mm.
-ZX = top + 14.5
-for (hx, hy, hw), (lab, conn, wires, col) in zip(XH, [("encoder", "J11", 4, (40, 150, 70)), ("flow sensor In", "J3", 3, (20, 150, 150))]):
-    riser(CX0 + hx, CY0 + hy, top + 11.8, ZX, wires, col)
-    cuboid(CX0 + hx - wires * WIRE / 2, CY0 + hy - wires * WIRE / 2, ZX, X_END - (CX0 + hx - wires * WIRE / 2), wires * WIRE, TH, col)
-    cable(lab, conn, wires, col, (X_END, CY0 + hy, ZX))
+# JST XH: up from the plugs on the back tab, forward past the back-right post (it ends at y -0.5), then along the back of the board
+# to the right wall (slot from y 0), over the screw at (51.5, 9) and the J12 shroud. J11 at 14.5 mm, J3 at 16.5 mm (it crosses J11).
+for (hx, hy, hw), (lab, conn, wires, col), (zz, yw) in zip(XH, [("encoder", "J11", 4, (40, 150, 70)), ("flow sensor In", "J3", 3, (20, 150, 150))],
+                                                        [(top + 14.5, 4.0), (top + 16.5, 1.5)]):
+    w = wires * WIRE
+    riser(CX0 + hx, CY0 + hy, top + 11.8, zz, wires, col)
+    cuboid(CX0 + hx - w / 2, CY0 + hy - TH / 2, zz, w, (yw - hy) + w / 2, TH, col)                    # forward, along y
+    cuboid(CX0 + hx - w / 2, CY0 + yw - w / 2, zz, X_END - (CX0 + hx - w / 2), w, TH, col)           # to the right wall
+    cable(lab, conn, wires, col, (X_END, CY0 + yw, zz))
 for (hx, hy), (lab, conn, wires, col) in zip(XHV, [("flow sensor Out", "J4", 3, (90, 80, 190)), ("pressure sensor", "J9", 3, (200, 120, 40))]):
     w = wires * WIRE
     zc = top + (14.5 if conn == "J4" else 12.4)      # J4 runs over the plug of J9

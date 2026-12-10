@@ -54,8 +54,8 @@ rect(d, bx0, by0, bx1, by1, fill=(74, 74, 82, 255))
 # USB-C opening in the LEFT wall, in front of the XIAO's USB-C (y 17 to 27)
 rect(d, bx0 - 3 * K, Y(17.0), bx0, Y(27.0), fill=(20, 20, 24, 255), outline=(230, 230, 235, 255), width=2)
 text(d, bx0 - 1.5 * K, Y(22.0), "USB", 9, (230, 230, 235), True)
-# cable slot in the RIGHT wall (y 8 to 70): 20-wire ribbon (J12), JST XH cables, display ribbon, PT100 wires
-rect(d, bx1, Y(8.0), bx1 + 3 * K, Y(70.0), fill=(20, 20, 24, 255), outline=(230, 230, 235, 255), width=2)
+# cable slot in the RIGHT wall (y 0 to 70): JST XH cables of J3 / J11 at the back, 20-wire ribbon (J12), display ribbon, J4 / J9, PT100
+rect(d, bx1, Y(0.0), bx1 + 3 * K, Y(70.0), fill=(20, 20, 24, 255), outline=(230, 230, 235, 255), width=2)
 for i, ch in enumerate("CABLES"):
     text(d, bx1 + 1.5 * K, Y(33.0 + i * 3.0), ch, 10, (230, 230, 235), True)
 for (xa, xb, ya, yb) in [(-1, 7, -8.5, -0.5), (51, 59, -8.5, -0.5), (-1, 7, 68.5, 76.5), (51, 59, 68.5, 76.5)]:
@@ -214,12 +214,20 @@ cap(9.2, 69.4, 9.2, 71.94, "C7", 9.2, 73.6, name='C7')
 cap(15.6, 69.4, 15.6, 71.94, "C8", 15.6, 73.6, name='C8')
 
 # ================================================================= back area (the AW9523 breakout left for the interconnect board)
-# R1 to R3: 1 kOhm in series on the SSR commands (GPIO 6 / 7 / 8, to J12; the transistors and their base pull-downs R5 to R7 are
-# on the interconnect board); R4, R8 and Q4: the optional backlight stage (not fitted by default)
-for i, name in enumerate(["R1", "R2", "R3", "R4", "R8"]):
-    axial_v(11.4 + i * 2.4, 2.3, pitch=7.62, label=name, name=name)
-to92(26.0, 3.6, "Q4", name='Q4')
-text(d, X(26.0), Y(-2.2), "Q4 optional", 7, SILK, True)
+# Back tab: J3 and J11 (JST XH, plugs up; their cables run along the back to the right wall, over the screw at (51.5, 9), and
+# leave through the slot from y 0), then R4, R8 and Q4, the optional backlight stage (not fitted by default).
+xh3(14.0, -3.5, "J3 flow In", 0.9, 'J3')
+xh4(27.5, -3.5, "J11 encoder (GA, GB, 3V3P, GND)", 0.9, 'J11')
+for i, name in enumerate(["R4", "R8"]):
+    axial_v(37.0 + i * 2.4, -2.5, pitch=7.62, label=name, name=name)
+to92(44.5, -1.5, "Q4", name='Q4')
+text(d, X(44.5), Y(-6.4), "Q4 optional", 7, SILK, True)
+# Between the tab and the XIAO: R1 to R3, 1 kOhm in series on the SSR commands (GPIO 6 / 7 / 8, to J12; the transistors and their
+# base pull-downs R5 to R7 are on the interconnect board), then R9 / R10, the encoder series resistors, right under J11.
+for i, name in enumerate(["R1", "R2", "R3"]):
+    axial_v(22.0 + i * 2.4, 6.5, pitch=7.62, label=name, name=name)
+for i, name in enumerate(["R9", "R10"]):
+    axial_v(30.2 + i * 2.4, 6.5, pitch=7.62, label=name, name=name)
 
 # ================================================================= J12: straight 2 x 10 box header (keyed shroud), 20-wire ribbon to the
 # interconnect board. Long axis along y, so the ribbon leaves the IDC plug flat towards the right wall (no fold). Pin 1 at the back.
@@ -247,17 +255,13 @@ o.line([(px(X(51.2)), px(Y(J12Y - 12.7 + 0.635))), (px(X(59.0)), px(Y(J12Y - 12.
 text(o, X(53.8), Y(J12Y + 14.0), "20-wire ribbon", 8, (230, 230, 235), True)
 
 # ================================================================= JST XH vertical headers (plugs go up, cables to the right wall)
-xh4(30.2, 14.9, "J11 encoder (GA, GB, 3V3P, GND)", 16.75, 'J11')
-xh3(29.45, 21.2, "J3 flow In", 23.05, 'J3')
 # J4 and J9 turned 90 degrees at the right edge, between the display ribbon (y 43.75) and the screw at (51.5, 59)
 xh3_v(49.1, 49.95, "J4 Out", 'J4')
 xh3_v(54.9, 49.95, "J9 bar", 'J9')
 
-# corridor right of the XIAO (y 25 to 31.5): R25 / R26 33 ohm (display SPI, next to the D17 to D19 castellations), R9 / R10 standing
+# right of the XIAO, now free (J3 and J11 moved to the back tab): R25 / R26 33 ohm (display SPI), flat, with room around them
 for i, name in enumerate(["R25", "R26"]):
-    axial(28.5, 27.6 + i * 2.7, pitch=7.62, label=name, name=name)
-for i, name in enumerate(["R9", "R10"]):
-    axial_v(34.5 + i * 2.4, 28.6, pitch=7.62, label=name, name=name)
+    axial(30.0, 18.0 + i * 3.5, pitch=7.62, label=name, name=name)
 
 # ================================================================= FPC adapter (18.5 x 25.5, measured) on its 2 x 4 socket J5, 8.5 mm,
 # connector towards the right wall: the ribbon runs straight to the right, about 15.5 mm high, over the Dupont housings
@@ -347,11 +351,11 @@ comp = [
     "U2  MAX31865 on a low 1 x 8 socket (J6)  ·  J5  2 x 4 socket: FPC adapter board",
     "J12  2 x 10 box header (keyed): ribbon to the interconnect board, +5 V in",
     "      (AW9523, Q1 to Q3, R5 to R7, buttons, dimmer, level: on that board)",
-    "J11  JST XH 4-pin: encoder  ·  J3, J4, J9  JST XH 3-pin: flows, pressure",
+    "J11  JST XH 4-pin: encoder  ·  J3, J4, J9  JST XH 3-pin: flows, pressure (J3, J11 on the back tab)",
     "R1 to R3: 1 kΩ to the SSR commands  ·  R4, R8, Q4: backlight stage (optional)",
     "R11 to R16, C3, C4: flow inputs  ·  R19, R20, R23, R24, C5, C6: ADC dividers",
     "R21, R22: I2C pull-ups  ·  R34, R35: 100 Ω to J12  ·  R33: INT  ·  R18: level",
-    "R9, R10: encoder series",
+    "R9, R10: encoder series (under J11)",
     "R25, R26: display SPI 33 Ω  ·  U3 MCP1700 (3V3P), C7, C8  ·  C1, C2  ·  C10, C11: XIAO 3V3",
 ]
 for i, t in enumerate(comp):
@@ -372,12 +376,12 @@ for i, t in enumerate(hs):
 text(d, lx, 990, "Points to check:", 18, (190, 40, 40), True, 'lm')
 chk = [
     "XIAO Plus: positions from Seeed's KiCad files; carrier pad size assumed;",
-    "openings: USB-C in the left wall (y 17 to 27), cable slot in the right wall (y 8 to 70);",
+    "openings: USB-C in the left wall (y 17 to 27), cable slot in the right wall (y 0 to 70);",
     "J12: real heights of the box header and the IDC plug (shroud 9 mm assumed);",
     "J12 shroud 0.8 mm from the screw head at (51.5, 9): check with the real part;",
     "J12 key notch towards the XIAO; red wire of the ribbon on pin 1 (back end);",
     "J4 / J9 turned 90 degrees: plugs between the display ribbon and the screw (51.5, 59);",
-    "check the JST XH wire order of every cable (point X10);",
+    "check the JST XH wire order of every cable (point X10); J3 / J11 cables pass over the screw (51.5, 9);",
     "PT100 terminal-block leads over R18: trim flush or Kapton tape.",
 ]
 for i, t in enumerate(chk):

@@ -5,9 +5,10 @@ Same split as below (Reichelt + Funduino), redone for the XIAO board, and for th
 **Reichelt**
 | Article | Qty | Use |
 |---|---|---|
-| PN 2222A CD | 4 | Q1 to Q4 (Q4 optional) |
+| PN 2222A CD | **6** | Q1 to Q4 (Q4 optional), Q6 / Q7 (spare outputs, interconnect board) |
+| **1N 4148** | **2** | D3, D4, across the spare outputs (interconnect board) |
 | **1N 5819** (Schottky, DO-41) | 1 | D2, +5 V rail to the XIAO 5V pin (new) |
-| METALL 33,0 / **100** / 1,00K / 4,70K / 10,0K / 12,0K / 18,0K | 2 / **2** / **11** / **4** / 13 / 2 / 2 | all resistors (R1 to R38 without R29 / R30). Against `main`: + 2 x 100 Ω (R34, R35), + 3 x 1 kΩ (R36 to R38), − 1 x 4.7 kΩ (R29 gone) |
+| METALL 33,0 / **100** / 1,00K / 4,70K / 10,0K / 12,0K / 18,0K | 2 / **2** / **16** / **4** / **18** / 2 / 2 | all resistors (R1 to R48 without R29 / R30). Against `main`: + 2 x 100 Ω (R34, R35), + 3 x 1 kΩ (R36 to R38), − 1 x 4.7 kΩ (R29 gone), + 5 x 1 kΩ and 5 x 10 kΩ (R39 to R48, spare inputs and outputs) |
 | Z5U-2,5 100N (2.5 mm pitch) | **6** | C2, C5, C6, C9, C11, C12 (C11, C12 new; C9 and C12 on the interconnect board) |
 | ceramic **10 µF**, 10 V or more, 2.54 mm pitch | **3** | C8, C10, C13 (C10, C13 new; C13 on the interconnect board) |
 | ceramic 1 µF, 2.54 mm pitch | 1 | C7 |
@@ -15,7 +16,8 @@ Same split as below (Reichelt + Funduino), redone for the XIAO board, and for th
 | FIS BL1 20 Z (1 x 20 female, 2.54 mm) | 2 | **AW9523 sockets: cut two 1 x 11**, now on the interconnect board (any height) |
 | **2 x 10 box header, straight, 2.54 mm** (Wannenstecker 20-pol gerade, e.g. "WSL 20G": name to check) | **2** | J12 (carrier) and J20 (interconnect board), interconnect board of 2026-12-10 |
 | **IDC socket 2 x 10 for 1.27 mm ribbon** (Pfostenbuchse 20-pol, e.g. "PFL 20": name to check) | **2** | the two ends of your 20-wire ribbon |
-| **screw terminal 2 poles, 5.08 mm** (e.g. "AKL 101-02": name to check) | **8** | TB1 to TB8, interconnect board |
+| **screw terminal 2 poles, 5.08 mm** (e.g. "AKL 101-02": name to check) | **10** | TB1 to TB8, TB12, TB13, interconnect board |
+| **screw terminal 3 poles, 5.08 mm** (e.g. "AKL 101-03": name to check) | **3** | TB9 to TB11 (spare inputs), interconnect board |
 
 **Not needed any more on this branch:** the BC 327-25 (Q5), the JST SM 2-pin pair (the supply now goes to TB1 of the interconnect board).
 
@@ -24,7 +26,7 @@ Same split as below (Reichelt + Funduino), redone for the XIAO board, and for th
 |---|---|---|
 | JST-XH 3-pin PCB header, straight (F23108046) | **3** | J3, J4, J9: the board headers (you have the cables, not these) |
 | **JST-XH 4-pin PCB header, straight**, with a 4-pin housing and crimps (to find) | **1** | J11, encoder (interconnect board of 2026-12-10) |
-| Male header 40 pins, breakable (F23106712) | **2** | FPC adapter 2 x 4; J8 (1 x 5, pin 5 pulled out), J10 (1 x 4, pin 3 pulled out), J13 (2 x 8, two rows side by side) on the interconnect board |
+| Male header 40 pins, breakable (F23106712) | **2** | FPC adapter 2 x 4; J8 (1 x 5, pin 5 pulled out), J10 (1 x 4, pin 3 pulled out), J13 (2 x 5, two rows side by side) on the interconnect board |
 | 2 x 5 female header (11 mm pins) | 1 | J5, cut to 2 x 4 |
 | Ceramic capacitor 1 nF (F23106557) | 2 | C3, C4 |
 | 220 µF 10 V radial (F23106917) | 1 | C1 (see the note on C1 below) |
