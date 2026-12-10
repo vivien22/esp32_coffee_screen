@@ -174,6 +174,9 @@ silk(12.0, 24.5, "U.FL: external antenna", 8)
 axial_v(1.8, 5.3, pitch=7.62, label="D2", name='D2')
 line(d, [(X(0.7), Y(8.2)), (X(2.9), Y(8.2))], SILK + (255,), 2)          # cathode band towards the XIAO
 
+# C10 10 uF + C11 100 nF: decoupling of the XIAO 3V3 (castellation at x 9.3 on the top edge), under the AW9523 edge
+cap(9.6, 10.6, 12.14, 10.6, "C10", 10.9, 9.3, name='C10')
+cap(16.2, 10.6, 18.74, 10.6, "C11", 17.5, 9.3, name='C11')
 # C5 / C6 100 nF: filters of GPIO 1 / GPIO 2 (D0 / D1, bottom edge, next to the USB end)
 cap(4.24, 33.6, 4.24, 36.14, "C5", 4.24, 37.6, name='C5')
 cap(6.78, 33.6, 6.78, 36.14, "C6", 6.78, 37.6, name='C6')
@@ -254,7 +257,7 @@ ys_j2 = strip(4, ['up', 'lo'], "J2", ["B+", "B−", "V+", "V−"], ["ON", "GND",
 ys_j8 = strip(5, ['up', 'lo'], "J8", ["VCC", "GND", "SDA", "SCL", "key"], ["3V3", "LVL", "key", "GND"], key_up=2)
 # J8: header pin 5 pulled out (key, hole 5 of the housing blocked); J10 level: pin 3 pulled out (hole 3 blocked)
 circ(d, X(XL), Y(ys_j8[4]), 1.15 * K, fill=None, outline=(250, 200, 60, 255), width=2)
-ys_j7 = strip(4, ['up', 'lo'], "J7", ["GA", "GB", "3V3", "GND"], ["STA", "SEL", "STM", "GND"])
+ys_j7 = strip(4, ['up', 'lo'], "J7", ["GA", "GB", "3V3", "GND"], ["GND", "STA", "SEL", "STM"])
 for (title, y0_, y1_) in groups:
     t_ = {"J8": "J10 | J8", "J2": "A | B", "J7": "J7 | J11"}.get(title, "")
     d.text((px(X(56.6)), px(Y((y0_ + y1_) / 2))), title if title != "J8" else "J8", font=F(9, True), fill=SILK, anchor='mm')
@@ -289,6 +292,8 @@ circ(d, X(FX0 + 16.3), Y(FY0 + 15.8), 3.0 * K, outline=SILK + (255,), width=2)
 for i, name in enumerate(["R11", "R12", "R13", "R14", "R15", "R16"]):
     cx_ = 23.9 if i < 3 else 33.9
     axial(cx_, 34.6 + (i % 3) * 2.7, pitch=7.62, label=name, name=name)
+for i, name in enumerate(["R34", "R35"]):          # 100 ohm in series on SDA / SCL towards J8 (dimmer cable along the 230 V)
+    axial(36.0, 46.8 + i * 2.7, pitch=7.62, label=name, name=name)
 cap(21.0, 43.6, 23.54, 43.6, "C3", 22.3, 45.2, name='C3')
 cap(26.0, 43.6, 28.54, 43.6, "C4", 27.3, 45.2, name='C4')
 
@@ -304,7 +309,7 @@ circ(d, X(MX1 - 2.54), Y((MY0 + MY1) / 2 - 11.43), 3.0 * K, outline=SILK + (255,
 # flat resistors under the module (3 mm clearance): pull-ups to 3V3P of the four AW9523 inputs, ON/OFF series, INT and I2C
 # pull-ups, level series. Keep them clear of the PT100 terminal-block leads (right end of the module).
 under = [("R27", 28.6, 54.4), ("R17", 28.6, 57.1), ("R28", 28.6, 59.8), ("R31", 28.6, 62.5), ("R32", 28.6, 65.2),
-         ("R33", 28.6, 67.9), ("R21", 28.6, 70.6), ("R22", 28.6, 73.3), ("R18", 41.0, 57.6)]
+         ("R33", 28.6, 67.9), ("R21", 28.6, 70.6), ("R22", 28.6, 73.3), ("R18", 41.0, 57.6), ("R36", 41.0, 60.3), ("R37", 41.0, 63.0), ("R38", 41.0, 65.7)]
 for name, cx_, cy_ in under:
     axial(cx_, cy_, pitch=10.16, label=name, name=name)
 
@@ -368,9 +373,9 @@ comp = [
     "J7 (upper)  start, select, steam, GND  ·  J11 (lower)  encoder GA, GB, 3V3, GND",
     "PWR, J3, J4, J9  JST XH 3-pin: 5 V supply (pin 3 empty), flows, pressure",
     "R11 to R16, C3, C4: flow inputs  ·  R19, R20, R23, R24, C5, C6: ADC dividers",
-    "R17, R27, R28, R31: input pull-ups  ·  R32, C9: ON/OFF  ·  R33: INT pull-up",
-    "R21, R22: I2C pull-ups  ·  R18: level series  ·  R9, R10: encoder series",
-    "R25, R26: display SPI 33 Ω  ·  U3 MCP1700 (3V3P), C7, C8  ·  C1, C2  ·  TP1 to TP3",
+    "R17, R27, R28, R31: input pull-ups  ·  R36 to R38, R32: 1 kΩ series  ·  C9  ·  R33: INT",
+    "R21, R22: I2C pull-ups  ·  R34, R35: 100 Ω to J8  ·  R18: level  ·  R9, R10: encoder",
+    "R25, R26: display SPI 33 Ω  ·  U3 MCP1700 (3V3P), C7, C8  ·  C1, C2  ·  C10, C11: XIAO 3V3",
 ]
 for i, t in enumerate(comp):
     text(d, lx, 460 + i * 24, t, 15, INK, False, 'lm')
@@ -392,12 +397,12 @@ chk = [
     "XIAO Plus: positions from Seeed's KiCad files; carrier pad size assumed;",
     "openings: USB-C in the left wall (y 17 to 27), cable slot in the right wall (y 11 to 70);",
     "screw heads at (51.5, 9) and (51.5, 59): about 0.5 mm from the first housing;",
-    "J7 / J11 stacked: mark both housings (J7 on J11 shorts 3V3P when steam is on);",
+    "J7 / J11 stacked: J7 GND on pin 1, so a swapped housing shorts nothing;",
     "keys: J8 pin 5 out (housing hole 5 blocked), J10 pin 3 out (hole 3 blocked);",
     "PWR plug: pin 3 empty, its cavity blocked (it then fits no sensor header);",
     "mark every housing and the header (paint dot on pin 1, the back end);",
     "check the JST XH wire order of every cable (point X10);",
-    "PT100 terminal-block leads over R18: trim flush or Kapton tape.",
+    "PT100 terminal-block leads over R18, R36 to R38: trim flush or Kapton tape.",
 ]
 for i, t in enumerate(chk):
     text(d, lx, 1022 + i * 26, t, 15, INK, False, 'lm')

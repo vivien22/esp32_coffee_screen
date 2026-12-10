@@ -2,7 +2,7 @@
 
 Carrier board that moves the espresso machine (firmware: [coffee_screen](https://github.com/vivien22/coffee_screen)) from an Arduino Nano to an **ESP32-S3 Nano (N16R8)**, inside the existing plastic enclosure.
 
-> **Branch `xiao`:** first draft with a Seeed XIAO ESP32-S3 Plus and an Adafruit AW9523 expander, without the dimmer power switch, J8 on a keyed Dupont strip of its own and the backlight dimmed by PWM on GPIO 10. Placement redone (2026-12-10): **the cables leave through the right long wall**, the USB-C through the left one; the three images below show the branch. Not yet updated: `docs/order_farnell.md`.
+> **Branch `xiao`:** first draft with a Seeed XIAO ESP32-S3 Plus and an Adafruit AW9523 expander, without the dimmer power switch, J8 on a keyed Dupont strip of its own and the backlight dimmed by PWM on GPIO 10. Placement redone (2026-12-10): **the cables leave through the right long wall**, the USB-C through the left one; the three images below show the branch. Order list for the branch: top of `docs/order_farnell.md`.
 
 Status: **working design, nothing has been manufactured.** Placement is to scale, but track routing still has to be done in a CAD tool.
 

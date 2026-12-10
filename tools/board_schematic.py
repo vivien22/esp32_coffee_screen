@@ -52,18 +52,18 @@ for i, (lab, col) in enumerate(j10):
 for i, (lab, col) in enumerate(j8):
     pin(60 + i * 88, 372, lab, col, 12 if i == 0 else 14)
 T(500, 338, "J10: HC-SR04P one wire, 3.3 V", F(14), GRY, 'lm')
-T(500, 384, "J8: dimmer, I2C on GPIO 40 / 41", F(14), GRY, 'lm')
+T(500, 384, "J8: dimmer, I2C 40 / 41 via 100 Ω (R34, R35)", F(14), GRY, 'lm')
 T(500, 404, "keys: hole 5 (J8) / 3 (J10) blocked", F(13), GRY, 'lm')
 
 head(60, 446, "J7 buttons (upper row) over J11 encoder (lower row): one 2 x 4 strip")
-j7a = [("start", MAG), ("select", MAG), ("steam", MAG), ("GND", DK)]
+j7a = [("GND", DK), ("start", MAG), ("select", MAG), ("steam", MAG)]
 j7b = [("GA", GRN), ("GB", GRN), ("3V3P", RED), ("GND", DK)]
 for i, (lab, col) in enumerate(j7a):
     pin(60 + i * 88, 476, lab, col, 14)
 for i, (lab, col) in enumerate(j7b):
     pin(60 + i * 88, 522, lab, col, 14)
-T(440, 488, "J7: AW9523 P0_0 / P0_1 / P0_2, 10 k to 3V3P", F(14), GRY, 'lm')
-T(440, 534, "J11: encoder (module order), GPIO 4 / 5", F(14), GRY, 'lm')
+T(440, 488, "J7: GND first; 1 k series (R36-R38) to P0_0-P0_2", F(14), GRY, 'lm')
+T(440, 534, "J11: encoder (module order); J7 on J11 shorts nothing", F(14), GRY, 'lm')
 
 # ---- JST XH 3-pin (vertical, plugs up)
 head(60, 586, "JST XH 3-pin: PWR, J3, J4, J9 (same order: 1 = +5 V on the left)")
@@ -230,7 +230,7 @@ notes = [
     "Through-hole parts, except the XIAO soldered flat by its castellations (Seeed KiCad footprint).",
     "On the board: a ground plane, 4 mounting holes (45 x 50 mm); cables leave through the right wall, the USB-C through the left one.",
     "Silkscreen: name of each connector, pin 1 mark, signal of each pin; keys: J8 pin 5, J10 pin 3, PWR pin 3 (cavity blocked).",
-    "Test points TP1 +5 V, TP2 3V3P, TP3 GND near the left edge.",
+    "Test points TP1 +5 V, TP2 3V3P, TP3 GND near the left edge. C10 10 µF + C11 100 nF at the XIAO 3V3 castellation.",
 ]
 for i, t in enumerate(notes):
     T(60, 1176 + i * 30, "• " + t, F(16), INK, 'lm')
@@ -259,7 +259,7 @@ T(820, yr + 30, "J8", F(16, True))
 for y_, lab, col in ((ysd, "SDA", VIO), (ysc, "SCL", VIO)):
     pin(780, y_ - 15, lab, col, 13, 80, 30)
 L([(900, yr), (900, yr + 140)], RED, 3); pin(860, yr + 140, "VCC", RED, 13, 80, 30)
-T(950, yr + 155, "+ GND: to the dimmer", F(13), GRY, 'lm')
+T(720, yr + 188, "+ GND: to the dimmer", F(13), GRY, 'lm')
 sw = [
     ("Dimmer (0x50) and AW9523 (0x58) share the bus; both on 3V3P, so nothing feeds a cut module.", True),
     ("The AW9523 board has its own 10 k pull-ups on SDA / SCL (with R21 / R22: about 3.2 k).", False),
@@ -267,6 +267,7 @@ sw = [
     ("Dimmer hung: RESET command (register 0x01 = 1); bus stuck: 9 clocks on SCL, then STOP.", False),
     ("Bus lost: pump and boiler SSRs off (direct GPIOs), error shown. Last resort: unplug the machine.", True),
     ("Pull-ups of the AW9523 inputs (R17, R27, R28, R31) and INT (R33) go to 3V3P, the rail of the chip.", False),
+    ("R34 / R35 (100 Ω) between the bus and J8: they protect the pins from what the dimmer cable picks up.", False),
 ]
 for i, (t, b) in enumerate(sw):
     T(1000, 1524 + i * 30, "• " + t, F(16, b), INK, 'lm')
