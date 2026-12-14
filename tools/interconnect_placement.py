@@ -3,12 +3,14 @@
 
 It sits in the machine next to the SSRs, the front panel switches, the dimmer and the 5 V supply, and is joined to the carrier
 board by a 20-wire ribbon (28 AWG, 1.27 mm) on two keyed 2 x 10 box headers (J20 here, J12 on the carrier). It carries the
-AW9523 expander, the three SSR transistor stages, the button pull-ups and series resistors, the screw terminals of the machine
+AW9523 expander, the three SSR transistor stages, the button pull-ups and series resistors, the JST XH 2-pin connectors of the machine
 wiring, the dimmer and water level headers, the two flow sensors (J3, J4: pulses through the ribbon to the XIAO), three spare
-inputs on JST XH (two for 5 V sensors, one for 3.3 V), two spare 5 V outputs on screw terminals, and a header with the 6 expander
+inputs on JST XH (two for 5 V sensors, one for 3.3 V), two spare 5 V outputs on JST XH 2-pin, and a header with the 6 expander
 pins left. No mains voltage on this board.
 Board origin at the top-left corner, x to the right, y down (mm). Run with --check to print the smallest gap between two pads.
-Third placement (2026-12-14): J13 is a 3 x 7 header (X16), J8 a plain 1 x 4 strip (X22), parts spaced (X17); --check also tests the
+Third placement (2026-12-14, notes of 2026-12-10 in docs/decisions.md): JST XH 2-pin connectors instead of the screw terminals (they
+keep the names TB1 to TB10): controls on the right edge, SSRs above the spare inputs, 5 V under the ribbon; four 4.0 mm holes in the
+corners for self-adhesive spacers (Reichelt AHS 4,8). J13 is a 3 x 7 header (X16), J8 a plain 1 x 4 strip (X22), parts spaced (X17); --check also tests the
 distances between bodies, screw heads and board edges (exit code 1 if one is under its minimum).
 """
 import math
@@ -105,47 +107,62 @@ def cap_h(x0, cy, label, name):
     tpad(x0, cy, ring=1.6, drill=0.8, name=name); tpad(x0 + 2.54, cy, ring=1.6, drill=0.8, name=name)
     text(d, X(x0 + 1.27), Y(cy - 1.6), label, 7, SILK, True)
 
-# mounting holes, M3 (3.2 mm, ring 6 mm), clear of the terminals and of J20
-for (cx, cy) in [(3.5, 13.5), (82.5, 13.5), (3.5, 74.5), (82.5, 74.5)]:
-    hole(cx, cy, 3.2, 6.0)
-    HEADS.append((cx, cy, 2.75, 'screw (%g, %g)' % (cx, cy)))
-    circ(d, X(cx), Y(cy), 5.5 * K / 2 + 2, outline=SILK + (255,), width=2)
+def axial_h(cx, cy, pitch=7.62, label=None, name='R'):
+    x0, x1 = cx - pitch / 2, cx + pitch / 2
+    body(cx - 3.15, cy - 1.2, cx + 3.15, cy + 1.2, name)
+    line(d, [(X(x0), Y(cy)), (X(x1), Y(cy))], (190, 190, 196, 255), 2)
+    rrect(d, X(cx) - 3.15 * K, Y(cy) - 1.2 * K, X(cx) + 3.15 * K, Y(cy) + 1.2 * K, 6, fill=(214, 190, 140, 255), outline=(120, 90, 40, 255), width=1)
+    for xx in (x0, x1):
+        tpad(xx, cy, ring=1.8, drill=0.8, name=name)
+    text(d, X(cx), Y(cy), label, 6.5, INK, True)
 
-# ================================================================= screw terminals, 5.08 mm, 2 poles each, wire entry at the top edge
-TB = [("TB1", "5 V IN", "+5V", "GND"), ("TB2", "PUMP", "+", "−"), ("TB3", "BOILER", "+", "−"), ("TB4", "VALVE", "+", "−"),
-      ("TB5", "ON/OFF", "SIG", "GND"), ("TB6", "START", "SIG", "GND"), ("TB7", "SELECT", "SIG", "GND"), ("TB8", "STEAM", "SIG", "GND")]
-TBX = []
-for i, (ref, name, a, b) in enumerate(TB):
-    x0 = 2.0 + i * 10.16
-    TBX.append(x0)
-    body(x0 + 0.1, 0.6, x0 + 10.06, 8.2, ref)
-    rect(d, X(x0 + 0.1), Y(0.6), X(x0 + 10.06), Y(8.2), fill=(46, 150, 90, 255), outline=SILK + (255,), width=2)
-    for j, lab in enumerate((a, b)):
-        xx = x0 + 2.54 + j * 5.08
-        circ(d, X(xx), Y(2.0), 1.4 * K, fill=(150, 154, 160, 255), outline=(70, 70, 76, 255), width=1)   # screw head
-        line(d, [(X(xx - 1.0), Y(2.0)), (X(xx + 1.0), Y(2.0))], (60, 60, 66, 255), 2)
-        tpad(xx, 5.4, square=(j == 0), ring=2.4, drill=1.3, name=ref)
-        d.text((px(X(xx)), px(Y(7.3))), lab, font=F(6.5, True), fill=SILK, anchor='mm')
-    text(d, X(x0 + 5.08), Y(9.4), ref + " " + name, 7.5, SILK, True)
+def xh2(cx, cy, labs, name):
+    """JST XH 2-pin vertical (B2B-XH-A), pins along x (pin 1 on the left), pitch 2.5 mm, footprint 7.4 x 5.8."""
+    for i in range(2):
+        tpad(cx + (i - 0.5) * 2.5, cy, square=(i == 0), ring=1.8, drill=1.0, name=name)
+        d.text((px(X(cx + (i - 0.5) * 2.5)), px(Y(cy - 3.75))), labs[i], font=F(5.5, True), fill=SILK, anchor='mm')
+    rect(d, X(cx - 3.7), Y(cy - 2.9), X(cx + 3.7), Y(cy + 2.9), outline=SILK + (255,), width=2)
+    body(cx - 3.7, cy - 2.9, cx + 3.7, cy + 2.9, name)
 
-# ================================================================= SSR stages under TB2 to TB4: SSR "+" on +5 V, "−" on the collector
-for k in range(3):
-    cx = TBX[1 + k] + 3.34
-    to92(cx, 16.0, "Q%d" % (k + 1), name="Q%d" % (k + 1))
-    axial_v(cx + 4.2, 17.0, label="R%d" % (5 + k), name="R%d" % (5 + k))
-text(d, X(26.0), Y(22.6), "base 10 kΩ to GND: SSRs off without the ribbon", 6.5, SILK, True)
+def xh2_v(cx, cy, labs, name, side):
+    """The same turned 90 degrees: pins along y, pin 1 at the top, footprint 5.8 x 7.4; pin labels on the given side (-1 left, 1 right)."""
+    for i in range(2):
+        tpad(cx, cy + (i - 0.5) * 2.5, square=(i == 0), ring=1.8, drill=1.0, name=name)
+        d.text((px(X(cx + side * 3.3)), px(Y(cy + (i - 0.5) * 2.5))), labs[i], font=F(5.5, True), fill=SILK, anchor='rm' if side < 0 else 'lm')
+    rect(d, X(cx - 2.9), Y(cy - 3.7), X(cx + 2.9), Y(cy + 3.7), outline=SILK + (255,), width=2)
+    body(cx - 2.9, cy - 3.7, cx + 2.9, cy + 3.7, name)
 
-# ================================================================= button inputs under TB5 to TB8: 1 kΩ series + 10 kΩ pull-up to 3V3P
-BTN = [("R32", "R31"), ("R36", "R27"), ("R37", "R17"), ("R38", "R28")]
-for k, (rs, rp) in enumerate(BTN):
-    x0 = TBX[4 + k]
-    axial_v(x0 + 0.6, 17.0, label=rs, name=rs)
-    axial_v(x0 + 3.6, 17.0, label=rp, name=rp)
-cap_v(TBX[4] + 6.8, 15.0, "C9", 'C9')
-text(d, X(64.0), Y(22.6), "1 kΩ series (left) · 10 kΩ pull-up to 3V3P (right)", 6.5, SILK, True)
+# mounting holes, 4.0 mm, not plated, in the four corners, for self-adhesive spacers (Reichelt AHS 4,8: 4.8 mm high, base 7.1 mm,
+# drawn as a circle: nothing under it)
+for (cx, cy) in [(4.0, 4.0), (82.0, 4.0), (4.0, 74.0), (82.0, 74.0)]:
+    circ(d, X(cx), Y(cy), 2.0 * K, fill=HOLE + (255,), outline=(120, 120, 126, 255), width=1)
+    reg_c(cx, cy, 2.0, 'MH')
+    HEADS.append((cx, cy, 3.55, 'spacer (%g, %g)' % (cx, cy)))
+    circ(d, X(cx), Y(cy), 3.55 * K, outline=SILK + (255,), width=2)
+
+# ================================================================= the controls: JST XH 2-pin on the right edge (dry contacts, SIG / GND),
+# each with its 1 kOhm series resistor (upper) and its 10 kOhm pull-up to 3V3P (lower) on its left
+BTN = [("TB6", "START", "R36", "R27"), ("TB5", "ON/OFF", "R32", "R31"), ("TB8", "STEAM", "R38", "R28"), ("TB7", "SELECT", "R37", "R17")]
+for k, (ref, name, rs, rp) in enumerate(BTN):
+    yy = 13.0 + k * 9.6
+    xh2_v(82.0, yy, ["SIG", "GND"], ref, -1)
+    axial_h(72.0, yy - 1.0, label=rs, name=rs)
+    axial_h(72.0, yy + 2.0, label=rp, name=rp)
+    text(d, X(78.6), Y(yy - 4.2), ref + " " + name, 7.5, SILK, True, 'rm')
+cap_v(65.0, 24.4, "C9", 'C9')                          # 100 nF on the ON/OFF line
+
+# ================================================================= the SSRs: JST XH 2-pin above the spare inputs J14 to J16, "+" on +5 V,
+# "-" on the collector of its transistor, with the 10 kOhm from base to GND
+COLX = [17.0, 31.0, 45.0]
+for k, (ref, name) in enumerate([("TB2", "PUMP"), ("TB3", "BOILER"), ("TB4", "VALVE")]):
+    cx = COLX[k]
+    to92(cx - 1.5, 41.5, "Q%d" % (k + 1), name="Q%d" % (k + 1))
+    axial_v(cx + 2.9, 40.4, label="R%d" % (5 + k), name="R%d" % (5 + k))
+    xh2(cx, 50.4, ["+5V", "−"], ref)
+    text(d, X(cx), Y(54.4), ref + " SSR " + name, 7.5, SILK, True)
 
 # ================================================================= AW9523 breakout (Adafruit 38.1 x 17.78) on two 1 x 11 sockets
-AX0, AY0 = 44.0, 24.0
+AX0, AY0 = 24.0, 5.0
 body(AX0, AY0, AX0 + 38.1, AY0 + 17.78, 'U4')
 def aw(ex, ey): return (AX0 + ex, AY0 + 17.78 - ey)    # Eagle (top view, y up) -> board
 JP1 = ["VIN", "GND", "SCL", "SDA", "INT", "RST", "P1_0", "P1_1", "P1_2", "P1_3", "P0_0"]
@@ -162,7 +179,7 @@ for ey in (2.54, 15.24):
     rect(d, X(xa) - 1.3 * K, Y(ya) - 1.3 * K, X(xb) + 1.3 * K, Y(yb) + 1.3 * K, outline=SILK + (255,), width=2)
 
 # ================================================================= J20: straight 2 x 10 box header, ribbon leaving to the left edge
-J20X, J20Y = 7.0, 35.5
+J20X, J20Y = 7.0, 25.6
 J20_SIG = ["+5V", "+5V", "+5V", "GND", "GND", "PUMP", "BOIL", "VALV", "GND", "SDA",
            "GND", "SCL", "GND", "INT", "RES", "LVL", "3V3P", "FIN", "GND", "FOUT"]
 for k in range(10):
@@ -174,18 +191,22 @@ SH = (J20X - 4.45, J20Y - 16.5, J20X + 4.45, J20Y + 16.5)
 body(*SH, 'J20')
 rect(d, X(SH[0]), Y(SH[1]), X(SH[2]), Y(SH[3]), outline=SILK + (255,), width=2)
 rect(d, X(SH[2]) - 0.6 * K, Y(J20Y - 2.25), X(SH[2]) + 0.6 * K, Y(J20Y + 2.25), fill=MASK + (255,), outline=SILK + (255,), width=2)   # key notch
-text(d, X(J20X), Y(SH[1] - 0.9), "J20  ribbon", 8, SILK, True)
+text(d, X(J20X + 5.4), Y(SH[1] - 1.1), "J20  ribbon", 8, SILK, True)
 # the ribbon arriving from the left (translucent), red wire = pin 1
 rect(o, px(X(-12.0)) / SS, px(Y(J20Y - 12.7)) / SS, px(X(SH[0] + 0.8)) / SS, px(Y(J20Y + 12.7)) / SS, fill=(170, 170, 178, 150), outline=(120, 120, 128, 220), width=2)
 for k in range(1, 20):
     yy = J20Y - 12.7 + k * 1.27
     o.line([(px(X(-12.0)), px(Y(yy))), (px(X(SH[0] + 0.8)), px(Y(yy)))], fill=(120, 120, 128, 160), width=SS)
 o.line([(px(X(-12.0)), px(Y(J20Y - 12.7 + 0.635))), (px(X(SH[0] + 0.8)), px(Y(J20Y - 12.7 + 0.635)))], fill=(200, 40, 40, 230), width=2 * SS)
-text(o, X(-7.0), Y(J20Y + 15.0), "to J12", 9, INK, True)
+text(o, X(-7.0), Y(J20Y - 14.2), "to J12", 9, INK, True)
 
-# 3V3P decoupling next to J20, and the dimmer's 100 nF next to J8
-cap_v(23.0, 27.0, "C13 10µ", 'C13')
-cap_v(14.0, 49.0, "C12", 'C12')
+# 5 V input, JST XH 2-pin, under the ribbon (TB1)
+xh2_v(5.4, 50.4, ["+5V", "GND"], 'TB1', 1)
+text(d, X(5.4), Y(55.2), "TB1 5 V IN", 7.5, SILK, True)
+
+# 3V3P decoupling between J20 and the AW9523, and the dimmer's 100 nF next to J8
+cap_v(20.4, 16.5, "C13 10µ", 'C13')
+cap_v(24.4, 37.6, "C12", 'C12')
 
 # ================================================================= J8 dimmer (plain 1 x 4, X22) and J10 water level (1 x 4, pin 3 out)
 def strip(x0, yy, labels, key, title):
@@ -199,13 +220,13 @@ def strip(x0, yy, labels, key, title):
         d.text((px(X(x0 + i * 2.54)), px(Y(yy - 2.0))), labels[i], font=F(5.5, True), fill=SILK, anchor='mm')
     rect(d, X(x0 - 1.4), Y(yy - 1.4), X(x0 + (n - 1) * 2.54 + 1.4), Y(yy + 1.4), outline=SILK + (255,), width=2)
     text(d, X(x0 + (n - 1) * 1.27), Y(yy + 2.6), title, 7.5, SILK, True)
-strip(17.6, 50.0, ["VCC", "GND", "SDA", "SCL"], None, "J8 dimmer")
-strip(30.0, 50.0, ["3V3", "LVL", "key", "GND"], 2, "J10 level")
+strip(19.6, 30.0, ["VCC", "GND", "SDA", "SCL"], None, "J8 dimmer")
+strip(32.0, 30.0, ["3V3", "LVL", "key", "GND"], 2, "J10 level")
 
 # ================================================================= J13: 3 x 7 male header (X16): one column per free expander pin
 # (3V3P / SIG / GND from top to bottom, a ready 3-pin plug), and a last column of supplies (3V3P / +5 V / GND)
 J13 = ["P0_7", "P1_3", "P1_4", "P1_5", "P1_6", "P1_7", "+5V"]
-J13X, J13Y = 44.6, 46.4
+J13X, J13Y = 46.0, 28.4
 for i in range(7):
     for r_ in range(3):
         tpad(J13X + i * 2.54, J13Y + r_ * 2.54, square=(r_ == 0 and i == 0), ring=1.7, drill=1.0, name='J13')
@@ -228,45 +249,32 @@ def xh3(cx, cy, title, labs, name, ty):
 
 # J3 / J4: the two flow sensors (both near the pump), +5 V straight from TB1; the signal goes to ribbon wire 18 (In) / 20 (Out),
 # conditioned on the carrier (R11 to R16, C3, C4, next to the GPIOs)
-xh3(67.3, 48.5, "J3 flow In (J20 18)", ["+5V", "SIG", "GND"], 'J3', 52.6)
-xh3(78.6, 48.5, "J4 flow Out (J20 20)", ["+5V", "SIG", "GND"], 'J4', 52.6)
+xh3(58.4, 49.4, "J3 flow In (J20 18)", ["+5V", "SIG", "GND"], 'J3', 53.5)
+xh3(70.6, 49.4, "J4 flow Out (J20 20)", ["+5V", "SIG", "GND"], 'J4', 53.5)
 
-# ================================================================= spare inputs (JST XH, bottom edge) and outputs (screw terminals)
+# ================================================================= spare inputs (JST XH, bottom edge) and outputs (JST XH 2-pin)
 # J14 / J15, 5 V sensors: +5V / SIG / GND; SIG with 4.7 kOhm to +5 V, then 10 kOhm in series and 18 kOhm to GND (about 3.2 V from a
 # 5 V output, 2.76 V with the pull-up only), to P0_4 / P0_5. J16, a 3.3 V sensor: 3V3P / SIG / GND; SIG through 1 kOhm to P0_6, 10 kOhm
 # pull-up to 3V3P. A dry contact goes on SIG and GND on any of them.
-# TB9 / TB10: +5 V and '-' (the collector of a 2N2222A driven by P1_1 / P1_2 through 1 kOhm, 10 kOhm base to GND, 1N4148 across the
-# load for a small relay coil). Terminals, wire entry at the bottom edge.
-def tb_bottom(x0, ref, name, labs):
-    n = len(labs)
-    body(x0 + 0.1, BH - 7.6, x0 + n * 5.08 - 0.1, BH - 0.6, ref)
-    rect(d, X(x0 + 0.1), Y(BH - 7.6), X(x0 + n * 5.08 - 0.1), Y(BH - 0.6), fill=(46, 150, 90, 255), outline=SILK + (255,), width=2)
-    for j, lab in enumerate(labs):
-        xx = x0 + 2.54 + j * 5.08
-        circ(d, X(xx), Y(BH - 2.4), 1.4 * K, fill=(150, 154, 160, 255), outline=(70, 70, 76, 255), width=1)
-        line(d, [(X(xx - 1.0), Y(BH - 2.4)), (X(xx + 1.0), Y(BH - 2.4))], (60, 60, 66, 255), 2)
-        tpad(xx, BH - 5.4, square=(j == 0), ring=2.4, drill=1.3, name=ref)
-        d.text((px(X(xx)), px(Y(BH - 7.15))), lab, font=F(6, True), fill=SILK, anchor='mm')
-    text(d, X(x0 + n * 2.54), Y(BH - 9.0), ref + " " + name, 7.5, SILK, True)
-SP5 = [("J14", "IN1 5 V, P0_4", 14.0, ("R39", "R40", "R41")), ("J15", "IN2 5 V, P0_5", 28.0, ("R42", "R43", "R44"))]
+# TB9 / TB10 (JST XH 2-pin): +5 V and '-' (the collector of a 2N2222A driven by P1_1 / P1_2 through 1 kOhm, 10 kOhm base to GND, 1N4148 across the
+# load for a small relay coil).
+SP5 = [("J14", "IN1 5 V, P0_4", COLX[0], ("R39", "R40", "R41")), ("J15", "IN2 5 V, P0_5", COLX[1], ("R42", "R43", "R44"))]
 for ref, name, cx, rr in SP5:
     xh3(cx, BH - 4.6, ref + " " + name, ["+5V", "SIG", "GND"], ref, BH - 10.6)
     for k, rn in enumerate(rr):
-        axial_v(cx - 3.0 + k * 3.0, 60.5, label=rn, name=rn)
-xh3(42.0, BH - 4.6, "J16 IN3 3V3, P0_6", ["3V3", "SIG", "GND"], 'J16', BH - 10.6)
-axial_v(40.5, 60.5, label="R45", name="R45")
-axial_v(43.5, 60.5, label="R46", name="R46")
-SP_OUT = [("TB9", "OUT1 P1_1", 52.0, "Q6", "R47", "R48", "D3"), ("TB10", "OUT2 P1_2", 66.5, "Q7", "R49", "R50", "D4")]
+        axial_v(cx - 3.0 + k * 3.0, 61.3, label=rn, name=rn)
+xh3(COLX[2], BH - 4.6, "J16 IN3 3V3, P0_6", ["3V3", "SIG", "GND"], 'J16', BH - 10.6)
+axial_v(COLX[2] - 1.5, 61.3, label="R45", name="R45")
+axial_v(COLX[2] + 1.5, 61.3, label="R46", name="R46")
+SP_OUT = [("TB9", "OUT1 P1_1", 53.3, "Q6", "R47", "R48", "D3"), ("TB10", "OUT2 P1_2", 68.0, "Q7", "R49", "R50", "D4")]
 for ref, name, x0, q, rb, rd, dd in SP_OUT:
-    tb_bottom(x0, ref, name, ["+5V", "−"])
-    to92(x0 + 1.7, 62.5, q, name=q)
-    axial_v(x0 + 5.9, 61.0, label=rb, name=rb)
-    axial_v(x0 + 8.9, 61.0, label=rd, name=rd)
-    axial_v(x0 + 11.9, 61.0, label=dd, name=dd)
-    line(d, [(X(x0 + 10.7), Y(58.5)), (X(x0 + 13.1), Y(58.5))], SILK + (255,), 2)      # cathode band towards +5 V
-text(d, X(21.0), Y(55.1), "4.7 k to +5 V · 10 k series · 18 k to GND", 6.5, SILK, True)
-text(d, X(42.0), Y(55.1), "1 k · 10 k to 3V3P", 6.5, SILK, True)
-text(d, X(64.0), Y(55.1), "2N2222A · 1 kΩ base · 10 kΩ to GND · 1N4148", 6.5, SILK, True)
+    xh2(x0 + 6.0, BH - 4.6, ["+5V", "−"], ref)
+    text(d, X(x0 + 6.0), Y(BH - 10.6), ref + " " + name, 7.5, SILK, True)
+    to92(x0 + 1.7, 62.8, q, name=q)
+    axial_v(x0 + 5.9, 61.3, label=rb, name=rb)
+    axial_v(x0 + 8.9, 61.3, label=rd, name=rd)
+    axial_v(x0 + 11.9, 61.3, label=dd, name=dd)
+    line(d, [(X(x0 + 10.7), Y(58.8)), (X(x0 + 13.1), Y(58.8))], SILK + (255,), 2)      # cathode band towards +5 V
 
 # ================================================================= raised board, translucent
 rrect(o, px(X(AX0)) / SS, px(Y(AY0)) / SS, px(X(AX0 + 38.1)) / SS, px(Y(AY0 + 17.78)) / SS, 6, fill=(240, 240, 248, 110), outline=(240, 240, 248, 255), width=3)
@@ -299,7 +307,7 @@ for i, t in enumerate(rib):
     text(d, 100, ty + 34 + i * 24, t, 15, INK, False, 'lm')
 ty2 = ty + 34 + len(rib) * 24 + 26
 text(d, 80, ty2, "On this board", 20, INK, True, 'lm')
-onb = ["TB1  supply in: +5 V and GND of the IRM-30-5ST (screw terminals 5.08 mm, 2 poles each, wire entry at the top edge)",
+onb = ["TB1  supply in: +5 V and GND of the IRM-30-5ST (TB1 to TB10 are JST XH 2-pin headers, plugs upwards)",
        "TB2 to TB4  SSR inputs: '+' on +5 V, '−' on the collector of Q1 / Q2 / Q3 (2N2222A); R5 to R7, 10 kΩ base to GND",
        "TB5 to TB8  dry contacts (ON/OFF, start, select, steam): SIG through 1 kΩ (R32, R36 to R38) to P0_3, P0_0, P0_1, P0_2;",
        "      10 kΩ pull-ups to 3V3P (R31, R27, R17, R28); C9 100 nF on the ON/OFF line",
@@ -309,7 +317,7 @@ onb = ["TB1  supply in: +5 V and GND of the IRM-30-5ST (screw terminals 5.08 mm,
        "      to GND (R41, R44), to P0_4 / P0_5;  J16  spare input for a 3.3 V sensor (3V3P / SIG / GND): 1 kΩ (R45) to P0_6, 10 kΩ (R46)",
        "TB9, TB10  spare outputs: +5 V and '−' (collector of Q6 / Q7, 2N2222A, from P1_1 / P1_2 through R47 / R49 1 kΩ, R48 / R50",
        "      10 kΩ base to GND); D3 / D4 1N4148 across the load (small relay coil, buzzer, LED with its resistor; 100 mA max)",
-       "J13  3 x 7 header, 3V3P / SIG / GND per column: P0_7, P1_3 to P1_7; last column 3V3P / +5 V / GND; C13 10 µF on 3V3P at J20; 4 M3 holes"]
+       "J13  3 x 7 header, 3V3P / SIG / GND per column: P0_7, P1_3 to P1_7; last column 3V3P / +5 V / GND; C13 10 µF on 3V3P; 4 holes of 4.0 mm (AHS 4,8 spacers)"]
 for i, t in enumerate(onb):
     text(d, 100, ty2 + 34 + i * 24, t, 15, INK, False, 'lm')
 
@@ -335,8 +343,8 @@ if '--check' in sys.argv:
     for w in worst[:30]:
         print(w)
     print('pads:', len(PADS), 'pairs under 0.8 mm:', len(worst))
-    # minimum distances (X17); the terminal blocks sit side by side and at the edge by design
-    M_PAD, M_BODY, M_HEAD, M_EDGE_PAD, M_EDGE_BODY = 0.55, 0.5, 1.0, 1.0, 0.6
+    # minimum distances (X17); the circle of each spacer base counts as a screw head
+    M_PAD, M_BODY, M_HEAD, M_EDGE_PAD, M_EDGE_BODY = 0.55, 0.5, 0.75, 1.0, 0.6
     bad = ['pads %s' % (w,) for w in worst if w[0] < M_PAD]
     info = []
     for p in PADS:
@@ -350,7 +358,6 @@ if '--check' in sys.argv:
             g = round(gap(('c', hx, hy, hr, ''), ('r',) + a), 2); info.append((g, 'body-screw', a[4] + ' / ' + hn))
             if g < M_HEAD: bad.append('body-screw %.2f %s %s' % (g, a[4], hn))
         for b in BODIES[i + 1:]:
-            if a[4][:2] == 'TB' and b[4][:2] == 'TB': continue
             g = round(gap(('r',) + a, ('r',) + b), 2); info.append((g, 'body-body', a[4] + ' / ' + b[4]))
             if g < M_BODY: bad.append('body-body %.2f %s %s' % (g, a[4], b[4]))
     for kind in ('body-edge', 'body-screw', 'body-body'):

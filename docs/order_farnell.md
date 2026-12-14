@@ -1,6 +1,6 @@
 # Branch xiao: what to order (2026-12-10)
 
-Same split as below (Reichelt + Funduino), redone for the XIAO board, and for the **interconnect board** (option B, 2026-12-10: box headers, IDC sockets, screw terminals, JST XH 4-pin; the 3 x 40 angled header is no longer needed). **Bought elsewhere by you, not in these carts:** XIAO ESP32-S3 Plus and Adafruit AW9523. **Owned:** MAX31865 module, FPC adapter, sensor cables with their JST XH plugs, Dupont housings and contacts. Article names and prices are those of the `main` list where the part is the same; the new parts are **not checked on the sites yet**: search them at order time.
+Same split as below (Reichelt + Funduino), redone for the XIAO board, and for the **interconnect board** (option B, 2026-12-10: box headers, IDC sockets, JST XH 2-pin and 4-pin; the 3 x 40 angled header is no longer needed). **Bought elsewhere by you, not in these carts:** XIAO ESP32-S3 Plus and Adafruit AW9523. **Owned:** MAX31865 module, FPC adapter, sensor cables with their JST XH plugs, Dupont housings and contacts. Article names and prices are those of the `main` list where the part is the same; the new parts are **not checked on the sites yet**: search them at order time.
 
 **Reichelt**
 | Article | Qty | Use |
@@ -15,8 +15,12 @@ Same split as below (Reichelt + Funduino), redone for the XIAO board, and for th
 | MCP1700-3302E/TO (TO-92) | 1 | U3 |
 | FIS BL1 20 Z (1 x 20 female, 2.54 mm) | 2 | **AW9523 sockets: cut two 1 x 11**, now on the interconnect board (any height) |
 | **2 x 10 box header, straight, 2.54 mm** (Wannenstecker 20-pol gerade, e.g. "WSL 20G": name to check) | **2** | J12 (carrier) and J20 (interconnect board), interconnect board of 2026-12-10 |
-| **IDC socket 2 x 10 for 1.27 mm ribbon** (Pfostenbuchse 20-pol, e.g. "PFL 20": name to check) | **2** | the two ends of your 20-wire ribbon |
-| **screw terminal 2 poles, 5.08 mm** (e.g. "AKL 101-02": name to check) | **10** | TB1 to TB8, TB9 / TB10 (spare outputs), interconnect board |
+| **IDC socket 2 x 10 for 1.27 mm ribbon** (Pfostenbuchse 20-pol, e.g. "PFL 20": name to check) | **5** | the two ends of your 20-wire ribbon, and 3 spares (a first crimp may fail) |
+| **JST XH 2-pin header, straight, to solder** (B2B-XH-A) | **12** | TB1 to TB10 of the interconnect board (2 spares); replaces the screw terminals (2026-12-14) |
+| **JST XH 2-pin housing** (XHP-2) + crimp contacts (SXH-001T-P0.6, AWG 22 to 28) | **12 + 30** | wire side of TB1 to TB10 (contacts: 20 needed, 10 spares) |
+| **wire, red and black**, AWG 22 (0.34 mm², the largest the XH contacts take) | 5 m each (length to check) | 5 V, SSRs, controls |
+| **6.35 mm female spade crimp terminals**, red and black (blue if black is not in stock) | 10 + 10 | switches and buttons (2 each). Check the wire range: red is usually 0.5 to 1.5 mm² and blue 1.5 to 2.5 mm², too large for AWG 22 unless the stripped end is folded back; prefer a size that takes 0.34 mm² |
+| **self-adhesive spacer AHS 4,8** (about 0.29 €) | **4** | mounting of the interconnect board (4.0 mm holes) |
 
 **Not needed any more on this branch:** the BC 327-25 (Q5), the JST SM 2-pin pair (the supply now goes to TB1 of the interconnect board).
 
@@ -31,7 +35,7 @@ Same split as below (Reichelt + Funduino), redone for the XIAO board, and for th
 | Ceramic capacitor 1 nF (F23106557) | 2 | C3, C4 |
 | 220 µF 10 V radial (F23106917) | 1 | C1 (see the note on C1 below) |
 
-**Still to find:** low 1 x 8 socket for the MAX31865 (square 0.64 mm pins); 1 M2.5 nylon standoff of 3 mm with 2 screws (MAX31865); 1 plain spacer for M2.5 of about 11 mm and 1 M2.5 screw of about 18 mm (FPC adapter, into the enclosure post: measure first, X23); 2 M2.5 screws for the other mounting holes; 4 M3 standoffs and screws for the interconnect board.
+**Still to find:** low 1 x 8 socket for the MAX31865 (square 0.64 mm pins); 1 M2.5 nylon standoff of 3 mm with 2 screws (MAX31865); 1 plain spacer for M2.5 of about 11 mm and 1 M2.5 screw of about 18 mm (FPC adapter, into the enclosure post: measure first, X23); 2 M2.5 screws for the other mounting holes.
 
 ---
 

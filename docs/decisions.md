@@ -107,8 +107,9 @@ A record of the choices made while designing the carrier board (conversation wit
 - **Third carrier placement (2026-12-14, sketch by Vivien):** J12 along the back with its ribbon through the back wall, XIAO at the left, FPC adapter and MAX31865 side by side with their connectors towards the front, J11 on the front tab, J9 at the back right. **The FPC adapter is screwed into the enclosure post at (6.5, 59)** through the carrier: one screw holds both, and the carrier keeps three screws (the hole at (51.5, 9) is dropped, which frees the back right). Two departures from the sketch: **J11 about 6.5 mm further left** (it hid two of the four PT100 wire entries) and C1 beside the ribbon (too tall to go under it). The MAX31865 holes were drawn 1.27 mm from the side edge; Adafruit's Eagle file gives 2.54 mm, as on the sketch.
 - **J8 without a key, J13 as a 3 x 7 header (2026-12-14, Vivien):** plain 1 x 4 for the dimmer (price: it can be plugged the wrong way round, so mark pin 1); one ready 3-pin plug per free expander pin.
 
-## To do at the next drawing iteration, branch xiao (2026-12-10, not decided)
-- **Extension board (interconnect board): replace its screw terminal blocks with JST XH 2-pin connectors.** This reopens the screw terminals chosen above (they hold better against pump vibrations); to check with Vivien before drawing.
+## Notes of 2026-12-10 for the drawing iteration of 2026-12-14, branch xiao (confirmed by Vivien and drawn on 2026-12-14)
+All ten connectors TB1 to TB10 change, the spare outputs included; they keep their names. Price: ten identical plugs, to label (see the spec, "Interconnect board and ribbon").
+- **Extension board (interconnect board): replace its screw terminal blocks with JST XH 2-pin connectors.** This reopens the screw terminals chosen above (they hold better against pump vibrations); confirmed on 2026-12-14.
 - **JST XH 2-pin solder on the right side of the board** for: start button, ON/OFF, steam, select/flush.
 - **The 3 JST of the SSRs** go above the spare JST (J14 to J16).
 - **The 5 V JST** goes under the 20-wire ribbon.
@@ -117,9 +118,9 @@ A record of the choices made while designing the carrier board (conversation wit
 
 ## Mounting of the interconnect board (2026-12-10, Vivien's choice)
 - **Four self-adhesive spacers, Reichelt AHS 4,8** (4.8 mm high, 7.1 mm adhesive base, for a 4.0 mm board hole, 1.6 mm board). Vivien can then mount the board without screws. Order 4 spacers (4 x 0.29 € as seen on Reichelt; check the price and the hole spec on the product page before ordering).
-- **Board holes change from M3 to 4.0 mm** on the interconnect board (`tools/interconnect_placement.py`, `images/interconnect_placement.png`, and the "4 M3 holes" line of the spec still to update when the board is drawn).
+- **Board holes change from M3 to 4.0 mm** on the interconnect board (`tools/interconnect_placement.py`, `images/interconnect_placement.png`, and the spec: done on 2026-12-14, holes 4 mm from the edges).
 - **To check at drawing time:** the adhesive base is small (7.1 mm), so the board may need a second fixing point or double-sided foam on its back; the surface where the spacers go must be clean and grease-free.
-- **Top mounting holes of the interconnect board moved outwards when the screw terminals go (2026-12-10, Vivien):** the two top holes sit further out, like the bottom ones, once the terminal blocks are replaced by JST XH. To apply with the new board layout (`tools/interconnect_placement.py`, check the clearances).
+- **Top mounting holes of the interconnect board moved outwards when the screw terminals go (2026-12-10, Vivien):** the two top holes sit further out, like the bottom ones, once the terminal blocks are replaced by JST XH. Done on 2026-12-14: both at y 4, in the corners.
 
 ## To analyse later: water level sensor in I2C mode (2026-12-11, Vivien, not decided)
 - **Step 1:** Vivien buys the level sensor (HC-SR04P, one-wire mode on GPIO 39 for now) and tests it.

@@ -44,7 +44,7 @@ T(60, 246, "IDC plugs, red wire on pin 1; wire n = pin n; same numbering on J20 
 T(60, 268, "Carrier: R1-R3 1 k on SSR, R34 / R35 100 Ω on I2C, R33 INT, R18 LVL, R11-R16 / C3 / C4 on the flows (18 / 20).", F(14), BLU, 'lm')
 
 # ---- the interconnect board (in the machine, next to the SSRs, the switches, the dimmer and the supply)
-head(60, 306, "Interconnect board: TB1-TB10, J3, J4, J8, J10, J13-J16", "AW9523, Q1-Q3 (R5-R7), button pull-ups and series resistors; see images/interconnect_placement.png")
+head(60, 306, "Interconnect board: TB1-TB10, J3, J4, J8, J10, J13-J16", "AW9523, Q1-Q3 (R5-R7), button parts; TB1-TB10 = JST XH 2-pin; see images/interconnect_placement.png")
 tbs = [("TB1 +5V | GND", RED), ("TB2 pump + | −", BRN), ("TB3 boiler + | −", ORG), ("TB4 valve + | −", YEL),
        ("TB5 ON/OFF | GND", MAG), ("TB6 start | GND", MAG), ("TB7 select | GND", MAG), ("TB8 steam | GND", MAG)]
 for i, (lab, col) in enumerate(tbs):
