@@ -57,8 +57,8 @@ rrect(d, bx0 - 3 * K, by0 - 3 * K, bx1 + 3 * K, by1 + 3 * K, 14, fill=(52, 52, 5
 rect(d, bx0, by0, bx1, by1, fill=(74, 74, 82, 255))
 SLOT = (20, 20, 24, 255); SLOT_O = (230, 230, 235, 255)
 # USB-C opening in the LEFT wall, in front of the XIAO's USB-C
-rect(d, bx0 - 3 * K, Y(21.6), bx0, Y(31.6), fill=SLOT, outline=SLOT_O, width=2)
-text(d, bx0 - 1.5 * K, Y(26.6), "USB", 9, (230, 230, 235), True)
+rect(d, bx0 - 3 * K, Y(19.9), bx0, Y(29.9), fill=SLOT, outline=SLOT_O, width=2)
+text(d, bx0 - 1.5 * K, Y(24.9), "USB", 9, (230, 230, 235), True)
 # BACK wall: the 20-wire ribbon (J12). RIGHT wall: the pressure cable (J9). FRONT wall: display ribbon, encoder (J11), PT100
 rect(d, X(13.0), by0 - 3 * K, X(40.7), by0, fill=SLOT, outline=SLOT_O, width=2)
 rect(d, bx1, Y(3.0), bx1 + 3 * K, Y(11.5), fill=SLOT, outline=SLOT_O, width=2)
@@ -177,7 +177,7 @@ def xh4(cx, cy, label, ly, name):
     text(d, X(cx), Y(ly), label, 7, SILK, True)
 
 # ================================================================= XIAO ESP32-S3 Plus, soldered flat, USB-C to the left wall
-XX0, XX1, XY0, XY1 = 1.2, 22.34, 17.75, 35.53        # module outline 21.14 x 17.78 (Seeed KiCad files of the Plus)
+XX0, XX1, XY0, XY1 = 1.2, 22.34, 16.05, 33.83        # module outline 21.14 x 17.78 (Seeed KiCad files of the Plus)
 body(XX0, XY0, XX1, XY1, 'U1')
 rrect(d, X(XX0), Y(XY0), X(XX1), Y(XY1), 4, outline=SILK + (255,), width=2)
 # Castellations from Seeed's footprint MOUDLE23P-XIAO-HALF-HOLE (docs/XIAO_ESP32S3_Plus_kicad): half-holes on the two LONG edges
@@ -200,25 +200,25 @@ for lx, lab in [(-6.35, "11"), (-3.81, "12"), (-1.27, "13")]:
 YC = PCY
 # USB-C receptacle (overhangs about 1.4 mm towards the wall)
 rect(o, px(X(XX0 - 1.4)) / SS, px(Y(YC - 4.5)) / SS, px(X(XX0 + 5.9)) / SS, px(Y(YC + 4.5)) / SS, fill=(190, 194, 200, 220), outline=(120, 124, 130, 255), width=2)
-silk(14.6, 25.1, "U1  XIAO ESP32-S3 Plus", 10)
-silk(14.6, 27.2, "soldered flat, half-holes", 8)
-silk(14.6, 29.3, "U.FL: external antenna", 8)
+silk(14.6, 23.4, "U1  XIAO ESP32-S3 Plus", 10)
+silk(14.6, 25.5, "soldered flat, half-holes", 8)
+silk(14.6, 27.6, "U.FL: external antenna", 8)
 
 # D2 1N5819 (rail -> XIAO 5V pin) along the left edge, cathode next to the 5V castellation (4.24, 17.75)
 axial_v(2.2, 9.6, pitch=7.62, label="D2", name='D2')
 line(d, [(X(1.0), Y(12.2)), (X(3.4), Y(12.2))], (235, 235, 235, 255), 3)          # cathode band towards the XIAO
 # C10 10 uF + C11 100 nF: decoupling of the XIAO 3V3 (castellation at x 9.32 on the top edge)
-cap(9.3, 14.5, 11.84, 14.5, "C10", 10.57, 14.5, name='C10')
-cap(15.2, 14.5, 17.74, 14.5, "C11", 16.47, 14.5, name='C11')
+cap(10.6, 12.5, 13.14, 12.5, "C10", 11.87, 12.5, name='C10')
+cap(16.2, 12.5, 18.74, 12.5, "C11", 17.47, 12.5, name='C11')
 # between the XIAO and the FPC adapter: C5 / C6 (filters of GPIO 1 / 2, right under D0 / D1), R9 / R10 (encoder series, GPIO 4 / 5)
-cap(4.24, 38.4, 4.24, 40.94, "C5", 4.24, 39.67, name='C5')
-cap(7.3, 38.4, 7.3, 40.94, "C6", 7.3, 39.67, name='C6')
-axial(15.6, 38.2, pitch=7.62, label="R9", name='R9')
-axial(15.6, 41.2, pitch=7.62, label="R10", name='R10')
+cap(4.24, 37.5, 4.24, 40.04, "C5", 4.24, 38.77, name='C5')
+cap(7.3, 37.5, 7.3, 40.04, "C6", 7.3, 38.77, name='C6')
+axial(15.6, 37.3, pitch=7.62, label="R9", name='R9')
+axial(15.6, 40.3, pitch=7.62, label="R10", name='R10')
 
 # ================================================================= J12: straight 2 x 10 box header (keyed shroud) along the back.
 # Pin 1 at the front left (odd row towards the XIAO, key notch too); the ribbon leaves the plug flat towards the back wall (no fold).
-J12X, J12Y = 26.85, 7.3                                # centre; pins 2.54 apart
+J12X, J12Y = 26.85, 5.5                                # centre; pins 2.54 apart
 J12_SIG = ["+5V", "+5V", "+5V", "GND", "GND", "PUMP", "BOIL", "VALV", "GND", "SDA",
            "GND", "SCL", "GND", "INT", "RES", "LVL", "3V3P", "FIN", "GND", "FOUT"]
 SH = (J12X - 16.5, J12Y - 4.45, J12X + 16.5, J12Y + 4.45)            # shroud 33.0 x 8.9
@@ -252,7 +252,7 @@ circ(d, X(45.2), Y(-2.6), 3.15 * K, fill=(40, 52, 104, 255), outline=SILK + (255
 body(42.05, -5.75, 48.35, 0.55, 'C1')
 tpad(43.95, -2.6, square=True, ring=1.8, drill=0.8, name='C1'); tpad(46.45, -2.6, ring=1.8, drill=0.8, name='C1')
 silk(45.2, -0.9, "C1", 8)
-cap(13.6, 0.7, 16.14, 0.7, "C2", 14.87, 0.7, name='C2')
+cap(13.6, -0.7, 16.14, -0.7, "C2", 14.87, -0.7, name='C2')
 
 # ================================================================= right of the XIAO: two rows of resistors, 3.0 mm apart
 for i, name in enumerate(["R25", "R26", "R1", "R2", "R3", "R34", "R35"]):
@@ -404,7 +404,7 @@ chk = [
     "FPC screw: adapter + plain spacer + carrier + post at (6.5, 59): M2.5 x about 18 mm, measure first;",
     "FPC board 0.3 mm from the front-left corner post (its place is fixed by the post at (6.5, 59));",
     "measure the hole of your FPC adapter: 2.7 / 16.3 mm from its left / header edges (read on photos);",
-    "openings: USB-C left (y 21.6 to 31.6), ribbon back (x 13 to 40.7), J9 right (y 3 to 11.5),",
+    "openings: USB-C left (y 19.9 to 29.9), ribbon back (x 13 to 40.7), J9 right (y 3 to 11.5),",
     "      display, encoder and PT100 front (x 9.5 to 43.5);",
     "J12: real heights of the box header and the IDC plug (shroud 9 mm assumed);",
     "check the JST XH wire order of every cable (point X10).",

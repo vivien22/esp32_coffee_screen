@@ -105,7 +105,7 @@ cuboid(0, 0, 0, WALL, BY, BASE_H, PLASTIC)                              # left w
 cuboid(WALL, 0, 0, BX - WALL, WALL, BASE_H, PLASTIC)                    # back wall
 cuboid(WALL, BY - WALL, 0, BX - WALL, WALL, FW, PLASTIC)                 # front wall (cut low)
 cuboid(BX - WALL, 0, 0, WALL, BY - WALL, FW, PLASTIC)                    # right wall (cut low)
-uy0 = WALL + 8.5 + 21.6
+uy0 = WALL + 8.5 + 19.9
 USB_OPENING = [(WALL, uy0, 6.8), (WALL, uy0 + 10, 6.8), (WALL, uy0 + 10, 12.0), (WALL, uy0, 12.0)]   # hole in front of the XIAO USB-C
 quad(*USB_OPENING, (14, 14, 18), bias=0.05)                              # opening for the USB-C cable in the left wall
 for (px, py) in [(WALL, WALL), (BX - WALL - 8, WALL), (WALL, BY - WALL - 8), (BX - WALL - 8, BY - WALL - 8)]:
@@ -142,18 +142,18 @@ def res_h(x, y): cuboid(*C(x - 3.15, y - 1.2), top, 6.3, 2.4, 2.4, TAN)
 def cap_(x, y, w, dp): cuboid(*C(x - w / 2, y - dp / 2), top, w, dp, 4.5, CAPC)
 
 # XIAO ESP32-S3 Plus (21 x 17.8), soldered flat by its castellations
-xx, xy = C(1.2, 17.75)
+xx, xy = C(1.2, 16.05)
 cuboid(xx, xy, top, 21.0, 17.8, 1.0, (30, 30, 40))
 cuboid(xx + 7.5, xy + 2.4, top + 1.0, 12.0, 13.0, 2.2, (200, 200, 208))                 # shield
 cuboid(xx - 1.4, xy + 8.9 - 4.47, top + 1.0, 7.35, 8.94, 3.2, (190, 194, 200))          # USB-C, overhangs 1.4 mm
 cuboid(xx + 19.0, xy + 1.2, top + 1.0, 1.6, 1.6, 1.2, (214, 178, 70))                   # U.FL
 cuboid(*C(2.2 - 1.2, 9.6 - 2.6), top, 2.4, 5.2, 2.6, (40, 40, 46))                       # D2 (1N5819)
-for (a, b) in ((10.57, 14.5), (16.47, 14.5), (14.87, 0.7)):                             # C10, C11, C2
+for (a, b) in ((11.87, 12.5), (17.47, 12.5), (14.87, -0.7)):                             # C10, C11, C2
     cap_(a, b, 5.0, 2.5)
-for (a, b) in ((4.24, 39.67), (7.3, 39.67), (25.8, 27.07), (25.8, 32.67), (47.2, 18.87), (55.8, 18.87)):   # C5, C6, C3, C4, C7, C8
+for (a, b) in ((4.24, 38.77), (7.3, 38.77), (25.8, 27.07), (25.8, 32.67), (47.2, 18.87), (55.8, 18.87)):   # C5, C6, C3, C4, C7, C8
     cap_(a, b, 2.5, 5.0)
 for k in range(2):
-    res_h(15.6, 38.2 + k * 3.0)                                                         # R9, R10
+    res_h(15.6, 37.3 + k * 3.0)                                                         # R9, R10
 for k in range(7):
     res_v(25.8 + k * 3.0, 18.8)                                                         # R25, R26, R1 to R3, R34, R35
 for k in range(6):
@@ -165,7 +165,7 @@ cyl(CX0 + 54.7, CY0 + 29.0, 2.1, top + 1.5, 4.6, (30, 30, 34))                  
 cyl(CX0 + 45.2, CY0 - 2.6, 3.15, top, 11.2, (30, 40, 90))                                # C1 470 uF
 
 # J12: straight 2 x 10 box header (shroud 33.0 x 8.9, 9 mm tall) along the back, with its IDC plug; the ribbon goes to the back wall
-J12X, J12Y = 26.85, 7.3
+J12X, J12Y = 26.85, 5.5
 cuboid(*C(J12X - 16.5, J12Y - 4.45), top, 33.0, 8.9, 9.0, BLACK)
 cuboid(*C(J12X - 15.2, J12Y - 3.6), top + 9.0, 30.4, 7.2, 2.6, (120, 120, 128))           # IDC plug
 RIB_Z = top + 11.6
