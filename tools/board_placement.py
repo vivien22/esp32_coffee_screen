@@ -247,12 +247,12 @@ text(o, X(J12X), Y(-5.0), "20-wire ribbon", 9, (20, 20, 24), True)
 
 # J9 (pressure), pins along y, pin 1 at the back; its cable leaves to the right
 xh3_v(47.6, 7.26, "J9 bar", 'J9')
-# back tab: C1 470 uF (6.3 mm, 11 mm tall: beside the ribbon, not under it); C2 100 nF at the +5 V pins of J12
+# back tab: C1 470 uF (6.3 mm, 11 mm tall: beside the ribbon, not under it); C2 100 nF left of J12, near its +5 V pins
 circ(d, X(45.2), Y(-2.6), 3.15 * K, fill=(40, 52, 104, 255), outline=SILK + (255,), width=2)
 body(42.05, -5.75, 48.35, 0.55, 'C1')
 tpad(43.95, -2.6, square=True, ring=1.8, drill=0.8, name='C1'); tpad(46.45, -2.6, ring=1.8, drill=0.8, name='C1')
 silk(45.2, -0.9, "C1", 8)
-cap(13.6, -0.7, 16.14, -0.7, "C2", 14.87, -0.7, name='C2')
+cap(8.2, 2.2, 8.2, 4.74, "C2", 8.2, 3.47, name='C2')
 
 # ================================================================= right of the XIAO: two rows of resistors, 3.0 mm apart
 for i, name in enumerate(["R25", "R26", "R1", "R2", "R3", "R34", "R35"]):
