@@ -352,6 +352,7 @@ X22. **Done 2026-12-14:** J8 is a plain 1 x 4 strip (mark pin 1).
 X23. **To measure before manufacturing (2026-12-14):** on the FPC adapter, the distance from its hole to its left edge (2.7 mm assumed) and to its header edge and pins (16.3 and 13.0 / 10.5 mm assumed): the post at (6.5, 59) leaves no freedom, so J5 must match. Also the diameter and usable thread depth of that post, then the spacer and screw lengths (stack: adapter 1.6 + spacer about 11 + carrier 1.6 mm + thread), and the 0.3 mm between the adapter and the front-left corner post.
 X25. **Interconnect board redrawn on 2026-12-14** with the notes of 2026-12-10 in `docs/decisions.md` (JST XH 2-pin, controls on the right, SSRs above the spares, 5 V under the ribbon, spacers).
 X24. **Enclosure openings (2026-12-14):** back (ribbon), front (display, encoder, PT100), right (J9): read from the orientation of the connectors on Vivien's sketch, to confirm before cutting.
+X26. **Crimp terminals of the JST XH 2-pin plugs (2026-12-14, to check before ordering):** the XH contacts take wire up to 0.34 mm² (AWG 22). Check the wire range printed on each 6.35 mm female spade terminal (blue is usually too large for AWG 22; red is borderline), and the wire size of the machine's switches and SSR, before ordering. Label every plug and header: all ten are identical (see "Interconnect board and ribbon").
 Points 3, 7 (VDIM, GPIO 40, R29), 14 (regulator of the ESP32-S3 Nano), 17 and 19 below are about `main` and do not apply to this branch.
 
 ### main
