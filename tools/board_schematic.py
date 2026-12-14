@@ -49,15 +49,15 @@ tbs = [("TB1 +5V | GND", RED), ("TB2 pump + | −", BRN), ("TB3 boiler + | −",
        ("TB5 ON/OFF | GND", MAG), ("TB6 start | GND", MAG), ("TB7 select | GND", MAG), ("TB8 steam | GND", MAG)]
 for i, (lab, col) in enumerate(tbs):
     pin(60 + (i % 4) * 186, 360 + (i // 4) * 44, lab, col, 12, 180, 38)
-j8 = [("VCC 3V3P", VIO), ("GND", DK), ("SDA", VIO), ("SCL", VIO), ("key", LG)]
+j8 = [("VCC 3V3P", VIO), ("GND", DK), ("SDA", VIO), ("SCL", VIO)]
 j10 = [("3V3P", RED), ("level", BLU), ("key", LG), ("GND", DK)]
 for i, (lab, col) in enumerate(j8):
     pin(60 + i * 80, 460, lab, col, 11 if i == 0 else 13, 76, 34)
 for i, (lab, col) in enumerate(j10):
     pin(470 + i * 80, 460, lab, col, 13, 76, 34)
-T(60, 512, "J8 dimmer (pin 5 out, hole 5 blocked) · J10 water level (pin 3 out). SSR '+' on +5 V, '−' on the collector.", F(14), GRY, 'lm')
+T(60, 512, "J8 dimmer (1 x 4, no key: mark pin 1) · J10 water level (pin 3 out). SSR '+' on +5 V, '−' on the collector.", F(14), GRY, 'lm')
 T(60, 534, "Spare inputs (JST XH): J14 / J15 +5V | SIG | GND (4.7 k to +5 V, 10 k + 18 k divider, P0_4 / P0_5), J16 3V3P | SIG | GND", F(14), GRY, 'lm')
-T(60, 556, "(1 k, 10 k pull-up, P0_6). Outputs TB9 / TB10 +5V | − (Q6 / Q7 on P1_1 / P1_2, 1N4148). J13: P0_7, P1_3-P1_7.", F(14), GRY, 'lm')
+T(60, 556, "(1 k, 10 k pull-up, P0_6). Outputs TB9 / TB10 +5V | − (Q6 / Q7 on P1_1 / P1_2, 1N4148). J13 3 x 7: 3V3P | SIG | GND.", F(14), GRY, 'lm')
 
 # ---- JST XH (vertical, plugs up) on the carrier
 head(60, 586, "JST XH: J11 encoder, J9 pressure (carrier); J3, J4 flows (interconnect board)")
@@ -69,7 +69,7 @@ for k, (name, x, yy) in enumerate([("J11  encoder", 60, 616), ("J3  flow In (J12
 T(60, 738, "J11 in the module's order (GA, GB, VCC, GND). Check the wire order of every JST XH cable (X10).", F(14), RED, 'lm')
 
 # ---- J5
-head(60, 790, "J5: 2 x 4 socket for your FPC adapter board (8 pins)", "odd row 1, 3, 5, 7 on the FPC connector side, even row 2, 4, 6, 8 behind; connector towards the right wall")
+head(60, 790, "J5: 2 x 4 socket for your FPC adapter board (8 pins)", "odd row 1, 3, 5, 7 on the FPC connector side, even row 2, 4, 6, 8 behind; connector towards the front wall")
 fpc_top = [("1", "BLK"), ("3", "DC"), ("5", "SDA"), ("7", "VCC")]
 fpc_bot = [("2", "CS"), ("4", "RES"), ("6", "SCL"), ("8", "GND")]
 for i, (n, sg) in enumerate(fpc_top):
@@ -224,9 +224,9 @@ notes = [
     "The three SSRs stay on direct GPIOs: a reset of the ESP32 floats them and the base pull-downs switch them off.",
     "The pump dimmer stays on the mains side: only its 4-wire I2C cable comes to J8 (interconnect board). No power switch (Q5 removed).",
     "Interconnect board: AW9523, SSR stages, buttons, TB1-TB10, J3 / J4 flows, spares J14-J16, J8, J10, J13; 5 V in on TB1, to the carrier on J12.",
-    "Carrier: a ground plane, 4 mounting holes (45 x 50 mm); cables leave through the right wall, the USB-C through the left one.",
-    "Silkscreen: name of each connector, pin 1 mark, signal of each pin; keys: J12 / J20 shrouds, J8 pin 5, J10 pin 3.",
-    "Test points TP1 +5 V, TP2 3V3P, TP3 GND near the left edge. C10 10 µF + C11 100 nF at the XIAO 3V3 castellation.",
+    "Carrier: a ground plane, 3 screws, the one at (6.5, 59) also holds the FPC adapter. Ribbon: back wall; display, J11, PT100: front; J9: right; USB-C: left.",
+    "Silkscreen: name of each connector, pin 1 mark, signal of each pin; keys: J12 / J20 shrouds, J10 pin 3 (J8 has none).",
+    "Test points TP1 +5 V, TP2 3V3P, TP3 GND near the right edge. C10 10 µF + C11 100 nF at the XIAO 3V3 castellation.",
 ]
 for i, t in enumerate(notes):
     T(60, 1176 + i * 30, "• " + t, F(16), INK, 'lm')

@@ -26,12 +26,12 @@ Same split as below (Reichelt + Funduino), redone for the XIAO board, and for th
 | JST-XH 3-pin PCB header, straight (F23108046) | **6** | J9 (carrier); J3, J4 (flows) and J14 to J16 (spare inputs) on the interconnect board: the board headers (you have the sensor cables, not these) |
 | JST-XH 3-pin housing + crimps (to find) | **3** | plugs for the spare inputs J14 to J16 |
 | **JST-XH 4-pin PCB header, straight**, with a 4-pin housing and crimps (to find) | **1** | J11, encoder (interconnect board of 2026-12-10) |
-| Male header 40 pins, breakable (F23106712) | **2** | FPC adapter 2 x 4; J8 (1 x 5, pin 5 pulled out), J10 (1 x 4, pin 3 pulled out), J13 (2 x 5, two rows side by side) on the interconnect board |
+| Male header 40 pins, breakable (F23106712) | **2** | FPC adapter 2 x 4; J8 (1 x 4), J10 (1 x 4, pin 3 pulled out), J13 (3 x 7 = 21 pins, three rows side by side) on the interconnect board: 37 pins in all, plus the AW9523 headers if they are not supplied |
 | 2 x 5 female header (11 mm pins) | 1 | J5, cut to 2 x 4 |
 | Ceramic capacitor 1 nF (F23106557) | 2 | C3, C4 |
 | 220 µF 10 V radial (F23106917) | 1 | C1 (see the note on C1 below) |
 
-**Still to find:** low 1 x 8 socket for the MAX31865 (square 0.64 mm pins); 2 M2.5 nylon standoffs and their screws (FPC adapter, MAX31865); M2.5 screws for the four mounting holes (nylon preferred at (51.5, 9), next to the J12 shroud); 4 M3 standoffs and screws for the interconnect board.
+**Still to find:** low 1 x 8 socket for the MAX31865 (square 0.64 mm pins); 1 M2.5 nylon standoff of 3 mm with 2 screws (MAX31865); 1 plain spacer for M2.5 of about 11 mm and 1 M2.5 screw of about 18 mm (FPC adapter, into the enclosure post: measure first, X23); 2 M2.5 screws for the other mounting holes; 4 M3 standoffs and screws for the interconnect board.
 
 ---
 
