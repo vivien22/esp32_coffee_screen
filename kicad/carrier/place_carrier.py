@@ -146,6 +146,7 @@ for i, (ty, lab) in enumerate([(50.0, "+5V"), (54.0, "3V3P"), (58.0, "GND")]):
 for f_ in board.GetFootprints():
     r_ = f_.Reference()
     r_.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8))); r_.SetTextThickness(mm(0.12))
+    r_.SetLayer(pcbnew.F_SilkS); r_.SetMirrored(False)
     f_.Value().SetVisible(False)
 for ref in ["MH1", "MH2", "MH3", "MH4", "J12", "J9", "J6", "J5", "J11", "TP1", "TP2", "TP3", "U1"]:
     f_ = board.FindFootprintByReference(ref)
@@ -163,20 +164,15 @@ for ref in ["R9", "R10", "R19", "R20", "R23", "R24"]:
     ref_at(ref, P[ref][1] + 3.81, P[ref][2], 0)
 for ref in ["R33", "R21", "R22", "R18"]:
     ref_at(ref, P[ref][1] + 5.08, P[ref][2], 0)
-# capacitor names: beside the pads, not between them (the names of R / C are on the bottom silkscreen, see below)
-for ref, dx in [("C3", -2.0), ("C4", -2.0), ("C5", -2.0), ("C6", 2.0), ("C2", -2.0)]:
-    ref_at(ref, P[ref][1] + dx, P[ref][2] + 1.27, 90)
+# names of the resistors and capacitors: on the top silkscreen, UNDER the part (centred on its body, hidden by it once soldered, readable
+# on the bare board); capacitors get a smaller text that fits between their two pads (0.9 mm gap)
+for ref in ["C3", "C4", "C5", "C6", "C2", "C7", "C8"]:
+    ref_at(ref, P[ref][1], P[ref][2] + 1.27, 0)
+    f_ = board.FindFootprintByReference(ref); f_.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.6), mm(0.6))); f_.Reference().SetTextThickness(mm(0.1))
 for ref in ["C10", "C11"]:
-    ref_at(ref, P[ref][1] + 1.27, P[ref][2] - 1.9, 0)
-ref_at("C7", 45.2, 18.87, 90); ref_at("C8", 55.8, 21.9, 0)
+    ref_at(ref, P[ref][1] + 1.27, P[ref][2], 90)
+    f_ = board.FindFootprintByReference(ref); f_.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.6), mm(0.6))); f_.Reference().SetTextThickness(mm(0.1))
 ref_at("C1", 39.2, -2.6, 0); ref_at("D2", 2.6, 3.8, 0); ref_at("U3", 51.5, 16.0, 0)
-# resistors and capacitors: the part hides its own top silkscreen once soldered, so their names go on the BOTTOM silkscreen (mirrored,
-# readable from underneath, where the pins are soldered); C1, D2, U3 keep a visible name on top
-for f_ in board.GetFootprints():
-    ref = f_.GetReference()
-    if (ref.startswith("R") or ref.startswith("C")) and ref != "C1":
-        r_ = f_.Reference()
-        r_.SetLayer(pcbnew.B_SilkS); r_.SetMirrored(True)
 
 
 

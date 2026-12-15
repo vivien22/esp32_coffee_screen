@@ -98,15 +98,14 @@
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C7"
-			(at 1.27 2 90)
-			(layer "B.SilkS")
+			(at 1.27 0 0)
+			(layer "F.SilkS")
 			(uuid "c5be114f-babf-47aa-b44b-69aed4cb717c")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "1u"
@@ -264,6 +263,65 @@
 			)
 		)
 	)
+	(footprint ""
+		(layer "F.Cu")
+		(uuid "048ce08b-5c13-4b65-b32f-b374c4101ad5")
+		(at 101.5 119)
+		(property "Reference" "MH3"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "392efac8-9b1e-4a12-942d-d559a6cdbe09")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "M2.5 screw on the post (51.5, 59)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd815b04-7a4f-454b-b088-9682556c8fc9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3658df7d-0c9f-4cd3-bb60-49d722680206")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dde835e6-61af-444e-a2b8-996a160753c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 2.7 2.7)
+			(drill 2.7)
+			(layers "*.Cu" "*.Mask")
+			(uuid "11143166-b2d6-49bd-bdd2-f468d1e9878f")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "0881e12d-a508-418f-b286-b2af28ff3ae8")
@@ -272,14 +330,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R34"
 			(at 3.81 0 90)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "24a8be5a-ef2a-4bd6-85b4-6c36ebf6b64d")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "100"
@@ -484,15 +541,14 @@
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C10"
-			(at 1.27 -1.9 0)
-			(layer "B.SilkS")
+			(at 1.27 0 90)
+			(layer "F.SilkS")
 			(uuid "ae51427c-c692-4680-9392-4b2e810d2edf")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "10u"
@@ -755,6 +811,65 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint ""
+		(layer "F.Cu")
+		(uuid "0e6da7f0-5c13-4c08-bae4-d4e4e495cd52")
+		(at 56.5 69)
+		(property "Reference" "MH1"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "36847a8e-0603-4bfc-9e34-6356f374aee8")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "M2.5 screw on the post (6.5, 9)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "88153472-4705-4691-8633-4f6c57ee1063")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ac567419-4632-4f7c-ab32-69ad05a54d37")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d663ebc9-c7e8-4e92-9169-016c74abbc6e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 2.7 2.7)
+			(drill 2.7)
+			(layers "*.Cu" "*.Mask")
+			(uuid "1fa3bf0f-4280-4ec1-84ef-39238fd15819")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "136b601a-679e-4e6f-a4f9-85e822c2cc35")
@@ -763,14 +878,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R18"
 			(at 5.08 0 0)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "a63dba0b-84cd-4ffb-afaa-a02cccf86190")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "1k"
@@ -947,14 +1061,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R13"
 			(at 3.81 0 90)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "3b5d2a59-be80-49dc-a255-034558505f80")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "18k"
@@ -1160,14 +1273,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R3"
 			(at 3.81 0 90)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "bd750a08-e33c-473a-a5d4-c91adaeea3f1")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "1k"
@@ -1373,14 +1485,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R1"
 			(at 3.81 0 90)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "4c8c9264-e3e2-4a08-8f8a-7fdb4e6fe079")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "1k"
@@ -1578,65 +1689,6 @@
 			)
 		)
 	)
-	(footprint ""
-		(layer "F.Cu")
-		(uuid "2adcc5de-bd74-4d5c-a512-579888abfaa8")
-		(at 101.5 119)
-		(property "Reference" "MH3"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "7cf616bf-95fc-4b78-aef5-9e04847964d5")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Value" "M2.5 screw on the post (51.5, 59)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8afe6761-d3fa-4d39-ad71-e88267593b6f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "27bf0561-cfe4-4bda-bd9a-ef09d58bf1d2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ea6c7abe-d429-4dc6-bcad-23abc2698582")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 2.7 2.7)
-			(drill 2.7)
-			(layers "*.Cu" "*.Mask")
-			(uuid "f73ad8e9-6894-4fe1-8eb1-7c526ff26744")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "2e7256b4-a23c-4e53-9e23-28816797b4c7")
@@ -1645,14 +1697,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R33"
 			(at 5.08 0 0)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "9accce32-492d-416a-b7ac-104e6f1955a0")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "10k"
@@ -1829,14 +1880,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R26"
 			(at 3.81 0 90)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "74b15407-2d33-447e-9791-b8cb75efd1f3")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "33"
@@ -2042,14 +2092,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R20"
 			(at 3.809999 0 0)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "15241a05-1bf7-43f7-a36b-8347e19545fe")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "12k"
@@ -4180,14 +4229,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R25"
 			(at 3.81 0 90)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "85c7fe0e-dda0-41e8-bfb1-65a21c422c50")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "33"
@@ -4393,14 +4441,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R10"
 			(at 3.809999 0 0)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "9205b429-d152-45cd-987c-ebbb98c5811a")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "1k"
@@ -4606,14 +4653,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R21"
 			(at 5.08 0 0)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "91dc11c8-343f-4ae8-b119-ce97d1a54888")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "4.7k"
@@ -5335,14 +5381,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R14"
 			(at 3.81 0 90)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "14e81eaa-81c5-4ae8-a288-94852509abb0")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "4.7k"
@@ -5548,14 +5593,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R16"
 			(at 3.81 0 90)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "41ffaff7-c53e-4899-afdb-17a61998d616")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "18k"
@@ -6048,65 +6092,6 @@
 			)
 		)
 	)
-	(footprint ""
-		(layer "F.Cu")
-		(uuid "7d8fae65-03a6-4ab8-bbee-0ee6ed86fd6b")
-		(at 56.5 119)
-		(property "Reference" "MH2"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "edbdb414-2ce8-4e8c-9ccc-2b2d34c89229")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Value" "M2.5 screw on the post (6.5, 59), also holds the FPC adapter"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ded42a9d-f430-4329-9a67-5fdb65330f82")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9bbffb52-41f1-4ee7-ab0e-b3968009a5a4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c7a48f80-2e7a-47d2-aabb-e4191a2e6582")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 2.7 2.7)
-			(drill 2.7)
-			(layers "*.Cu" "*.Mask")
-			(uuid "52e48b90-abb1-4def-9fa5-b756ffa6a57a")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 		(layer "F.Cu")
 		(uuid "8689909b-36b0-47d7-96a7-d487e5cb5ba4")
@@ -6114,15 +6099,14 @@
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C5"
-			(at 1.27 2 90)
-			(layer "B.SilkS")
+			(at 1.27 0 0)
+			(layer "F.SilkS")
 			(uuid "96028dba-f456-47dc-9e1e-fcef6272a4bd")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "100n"
@@ -6280,65 +6264,6 @@
 			)
 		)
 	)
-	(footprint ""
-		(layer "F.Cu")
-		(uuid "8c2b052e-e403-4870-8485-e0fc1c3c4f6d")
-		(at 56.5 69)
-		(property "Reference" "MH1"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "ee9a346e-0ffc-4bc1-8aea-e0400033525e")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Value" "M2.5 screw on the post (6.5, 9)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "64b72629-0187-4274-bbcd-07efde50ab65")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bd54e84a-211b-45c4-aecf-94b15a12324f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "964ad893-5e74-489e-b9ad-0ac108c5fb22")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 2.7 2.7)
-			(drill 2.7)
-			(layers "*.Cu" "*.Mask")
-			(uuid "4705c63c-8aab-409d-802b-bc488f8bc47c")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 		(layer "F.Cu")
 		(uuid "8e3b5af6-84c4-4ef7-b950-e5a59c668fbc")
@@ -6346,15 +6271,14 @@
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C6"
-			(at 1.27 -2 90)
-			(layer "B.SilkS")
+			(at 1.27 0 0)
+			(layer "F.SilkS")
 			(uuid "709007dc-22bd-4be3-8a52-468d085f02ba")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "100n"
@@ -6729,14 +6653,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R24"
 			(at 3.809999 0 0)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "94b9fb11-b847-4069-ae8d-2ad97eac5e62")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "12k"
@@ -6933,6 +6856,65 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint ""
+		(layer "F.Cu")
+		(uuid "a07a6141-8b01-402a-a362-391859667330")
+		(at 82.539999 124.7)
+		(property "Reference" "MH4"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a1c0b628-0b4c-4907-a83a-d6e0b0836d56")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "MAX31865 nylon standoff (3 mm)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "611873c0-31eb-43ff-8cf9-8eaef2896c37")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "55bd7fb6-33bc-4960-8e7a-6ecdb4772e26")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d3aabb44-836d-4f07-bc28-670fd8e8464e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 2.7 2.7)
+			(drill 2.7)
+			(layers "*.Cu" "*.Mask")
+			(uuid "83792d3e-1722-486e-ac08-787dbded2488")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Package_TO_SOT_THT:TO-92"
 		(layer "F.Cu")
@@ -7157,14 +7139,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R23"
 			(at 3.809999 0 0)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "7273ec30-3fa2-43f8-b623-7aa960a61563")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "10k"
@@ -7370,14 +7351,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R22"
 			(at 5.08 0 0)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "f5127a6e-38be-42b9-ac61-a0ea6ccf04ee")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "4.7k"
@@ -7553,15 +7533,14 @@
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C4"
-			(at 1.27 2 90)
-			(layer "B.SilkS")
+			(at 1.27 0 0)
+			(layer "F.SilkS")
 			(uuid "7d826bbd-a841-4f9f-84e7-fa67ab74030f")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "1n"
@@ -7726,15 +7705,14 @@
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C11"
-			(at 1.27 -1.9 0)
-			(layer "B.SilkS")
+			(at 1.27 0 90)
+			(layer "F.SilkS")
 			(uuid "8c417062-69b8-42b1-8b47-fdf95303812f")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "100n"
@@ -7899,15 +7877,14 @@
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C8"
-			(at 4.3 0 0)
-			(layer "B.SilkS")
+			(at 1.27 0 0)
+			(layer "F.SilkS")
 			(uuid "67860e85-5b15-48dd-9f49-2eec46c27e0d")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "10u"
@@ -8064,65 +8041,6 @@
 				(xyz 0 0 0)
 			)
 		)
-	)
-	(footprint ""
-		(layer "F.Cu")
-		(uuid "cd3e6c60-0f2c-4331-889f-e0da8086e5fc")
-		(at 82.539999 124.7)
-		(property "Reference" "MH4"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "e7923967-cb6e-481d-8815-33de94276bc4")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Value" "MAX31865 nylon standoff (3 mm)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2860a528-d7c5-4bd6-8a3d-f87cbad53344")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "73f4d72e-bd76-4f77-9e88-b460967d2461")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d359b1ab-b3ed-4aee-abad-7ef331cc131f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 2.7 2.7)
-			(drill 2.7)
-			(layers "*.Cu" "*.Mask")
-			(uuid "445fe9a1-1dc8-4f81-a058-9084d63812d0")
-		)
-		(embedded_fonts no)
 	)
 	(footprint "carrier:XIAO_ESP32S3_Plus_SMD"
 		(layer "F.Cu")
@@ -8504,6 +8422,65 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint ""
+		(layer "F.Cu")
+		(uuid "d0df9fcc-532b-4447-92b1-af8d5cec5fde")
+		(at 56.5 119)
+		(property "Reference" "MH2"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "83ee7cad-4964-4bbd-8455-da4012057201")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "M2.5 screw on the post (6.5, 59), also holds the FPC adapter"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "baa18e0b-2c66-4e6a-bfd4-c073dc08c1a7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9fe26c51-7837-407b-b33d-91b7f1f129d9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "df8d5c17-d448-4e31-bddb-c1ad5c534e3a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 2.7 2.7)
+			(drill 2.7)
+			(layers "*.Cu" "*.Mask")
+			(uuid "28ba4c52-d387-4a2b-b875-41ea631de3c4")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "d8ea5d09-efdd-4bf2-8b88-16239bc53a40")
@@ -8512,14 +8489,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R15"
 			(at 3.81 0 90)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "5e7f9690-e1f5-431c-8c16-8fcac1429c24")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "10k"
@@ -8725,14 +8701,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R12"
 			(at 3.81 0 90)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "b99d936b-7cb9-4b1e-bb7b-5908cbaec948")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "10k"
@@ -9252,15 +9227,14 @@
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C2"
-			(at 1.27 2 90)
-			(layer "B.SilkS")
+			(at 1.27 0 0)
+			(layer "F.SilkS")
 			(uuid "dbe42c88-2e7b-4b19-b59e-2ad7eca6eda9")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "100n"
@@ -9426,14 +9400,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R2"
 			(at 3.81 0 90)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "4b4eb710-24e3-4e42-b890-0a58a2060453")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "1k"
@@ -9639,14 +9612,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R35"
 			(at 3.81 0 90)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "abc7f70d-82f8-476a-95b1-2e217e0da9aa")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "100"
@@ -10138,15 +10110,14 @@
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C3"
-			(at 1.27 2 90)
-			(layer "B.SilkS")
+			(at 1.27 0 0)
+			(layer "F.SilkS")
 			(uuid "1a52ae7b-d700-41c1-a712-e83c657a22ae")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.1)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "1n"
@@ -10312,14 +10283,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R19"
 			(at 3.809999 0 0)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "b7c43620-7743-4219-b65b-d83a40e06ce0")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "10k"
@@ -10525,14 +10495,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R11"
 			(at 3.81 0 90)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "2bcffc9d-004f-4f24-9052-41ca3be402c4")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "4.7k"
@@ -10738,14 +10707,13 @@
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R9"
 			(at 3.809999 0 0)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "bdd0070c-79be-4e17-b35a-96c6d87e4511")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "1k"
@@ -11057,7 +11025,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "517d6020-e5d1-47ac-826d-7a1e8f342bbd")
+		(uuid "7099cdad-06fd-4544-bb77-20544a128c76")
 	)
 	(gr_circle
 		(center 56.5 119)
@@ -11068,7 +11036,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "d64c1945-de2a-4dcb-8293-e01071283a48")
+		(uuid "7069ef8a-871b-48ae-b51f-55a8138f554a")
 	)
 	(gr_circle
 		(center 82.539999 124.7)
@@ -11079,7 +11047,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "92b57a71-fc5c-4687-b3c3-e4cc88a3291f")
+		(uuid "fe549fe0-1498-478e-951f-ee2de99304d8")
 	)
 	(gr_circle
 		(center 101.5 119)
@@ -11090,7 +11058,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "94504f87-ea8f-49ac-93ed-2e325faeb525")
+		(uuid "779f4d87-3d4a-4503-969c-245b63660cfb")
 	)
 	(gr_arc
 		(start 50 62.5)
@@ -11101,7 +11069,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "4a2ad892-3010-4142-bffc-350dfadd63fa")
+		(uuid "88c01c0e-da51-4ba4-9d15-2bffc7b69180")
 	)
 	(gr_line
 		(start 50 125.5)
@@ -11111,7 +11079,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "4fc31373-04f9-43e0-b995-add31ed985e1")
+		(uuid "e09a6044-491c-469a-b78f-fee618b92cb3")
 	)
 	(gr_line
 		(start 52.5 60)
@@ -11121,7 +11089,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "14fc2b3d-db27-4eff-8b0c-f751ab8aa1a1")
+		(uuid "bafec357-9298-40f2-86e6-6bcfd0400cd8")
 	)
 	(gr_arc
 		(start 52.5 128)
@@ -11132,7 +11100,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "c70be90b-45f4-4f3a-af03-7436db8a1e09")
+		(uuid "b59c3899-9246-495a-b5ca-59160434b77b")
 	)
 	(gr_line
 		(start 58 53)
@@ -11142,7 +11110,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "93e06a4d-cce6-459b-b1dd-12a2f01fd3ba")
+		(uuid "4e845cd1-8b04-439b-8c99-266bd5713315")
 	)
 	(gr_line
 		(start 58 60)
@@ -11152,7 +11120,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "4e708f2c-2299-427f-801e-cfefbd86bdb6")
+		(uuid "e86e3314-6fde-46c5-95f4-02012d1de059")
 	)
 	(gr_line
 		(start 58 128)
@@ -11162,7 +11130,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "50ec0cfc-ffcd-49a7-bbd0-df09b7e11a75")
+		(uuid "6302c614-0207-4206-9ce3-deb994791916")
 	)
 	(gr_line
 		(start 58 135)
@@ -11172,7 +11140,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "fadaed60-170c-4ae5-89ab-35a4001a447a")
+		(uuid "0f18b914-7555-406a-aa9c-892d653f9c6f")
 	)
 	(gr_line
 		(start 100 53)
@@ -11182,7 +11150,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "97e4df07-aa7b-464c-bc94-3abcfdbeac73")
+		(uuid "e7218b07-8516-475a-bd8e-0dc76e0fb39e")
 	)
 	(gr_line
 		(start 100 60)
@@ -11192,7 +11160,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "b61affcc-0a42-49ab-a677-eb643520ab11")
+		(uuid "ac01f2bb-8fec-4712-950e-987cf1518bd3")
 	)
 	(gr_line
 		(start 100 128)
@@ -11202,7 +11170,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "3ae64e92-0847-413b-8d7a-9f09aae3d44d")
+		(uuid "5da6b533-c7b1-480b-be8e-284bf1106fb4")
 	)
 	(gr_line
 		(start 100 135)
@@ -11212,7 +11180,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "89b30c42-51e4-4499-b23b-c08a039e1f36")
+		(uuid "39f0a93e-98b5-4376-bfeb-f4cf626212c1")
 	)
 	(gr_arc
 		(start 105.5 60)
@@ -11223,7 +11191,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "5b9966fa-6194-4339-96f1-04bdce8cdde8")
+		(uuid "73eb0e8f-91c3-4131-8482-1fa018cc555a")
 	)
 	(gr_line
 		(start 105.5 128)
@@ -11233,7 +11201,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "c4539d5d-d100-4aaa-98e9-8f8c760f7c5d")
+		(uuid "efd05236-95f8-4e4d-bddb-9a142ebb2879")
 	)
 	(gr_line
 		(start 108 62.5)
@@ -11243,7 +11211,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8f86a258-37c9-433c-8735-8353663257c1")
+		(uuid "d9a8ba38-344d-455f-9f5e-5ecf76efd7d0")
 	)
 	(gr_arc
 		(start 108 125.5)
@@ -11254,12 +11222,12 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "57c677fd-e6f3-42ca-af80-db5481a2871f")
+		(uuid "486aa3ce-1714-4480-b957-b9d40c511b75")
 	)
 	(gr_text "TP1 +5V"
 		(at 76.7 110 0)
 		(layer "F.SilkS")
-		(uuid "5d56a4e6-7c1b-4f10-90e4-22e9a70405d1")
+		(uuid "ad538f09-fc71-4b4d-b546-dc2b8d28cccb")
 		(effects
 			(font
 				(size 0.7 0.7)
@@ -11271,7 +11239,7 @@
 	(gr_text "TP2 3V3P"
 		(at 76.7 114 0)
 		(layer "F.SilkS")
-		(uuid "3009ec6d-04c0-4645-8508-1b007fc26e21")
+		(uuid "4c2f4b7f-21d4-4921-9e14-675957e59444")
 		(effects
 			(font
 				(size 0.7 0.7)
@@ -11283,7 +11251,7 @@
 	(gr_text "TP3 GND"
 		(at 76.7 118 0)
 		(layer "F.SilkS")
-		(uuid "ac40a8e0-ba90-440e-b3dd-149d0f786441")
+		(uuid "221a75d3-6700-4031-a929-4acd22a01c60")
 		(effects
 			(font
 				(size 0.7 0.7)
@@ -11295,7 +11263,7 @@
 	(gr_text "J11 ENCODER"
 		(at 87.4 129.5 0)
 		(layer "F.SilkS")
-		(uuid "dcc0f4f5-f8a7-49a9-877f-9259bfc9f790")
+		(uuid "00eaa46a-9a05-4ecb-9955-255ca72f0650")
 		(effects
 			(font
 				(size 0.7 0.7)
@@ -11307,7 +11275,7 @@
 	(gr_text "GA GB 3V3P GND"
 		(at 87.4 130.8 0)
 		(layer "F.SilkS")
-		(uuid "9e1de19e-167d-4a9f-a74f-68d90bd2913a")
+		(uuid "f23aa4f6-3d34-4b54-aecd-0d2c52b43b02")
 		(effects
 			(font
 				(size 0.7 0.7)
@@ -11319,7 +11287,7 @@
 	(gr_text "XIAO ESP32-S3 Plus"
 		(at 61.8 86.4 0)
 		(layer "F.SilkS")
-		(uuid "70e31187-759a-44a0-906b-c74a26484950")
+		(uuid "3dc276d9-83d2-4f31-92bd-89b898fca2c8")
 		(effects
 			(font
 				(size 0.7 0.7)
@@ -11330,7 +11298,7 @@
 	(gr_text "USB-C: left wall"
 		(at 61.8 87.7 0)
 		(layer "F.SilkS")
-		(uuid "00ed559d-d7fe-49a4-8a6b-606e473ba2b7")
+		(uuid "2aa89443-8eff-4b88-a7ff-b6d6517d93e6")
 		(effects
 			(font
 				(size 0.7 0.7)
@@ -11341,7 +11309,7 @@
 	(gr_text "J5 FPC ADAPTER"
 		(at 62.3 102.6 0)
 		(layer "F.SilkS")
-		(uuid "17eb8743-2ddb-42f6-b067-6378f8d8790e")
+		(uuid "dcaecd1d-cb58-4934-a9d5-9097e28e37d2")
 		(effects
 			(font
 				(size 0.7 0.7)
@@ -11352,7 +11320,7 @@
 	(gr_text "red wire = pin 1 (front left)"
 		(at 76.85 59.3 0)
 		(layer "F.SilkS")
-		(uuid "0877d765-98f8-4742-a5d5-800870c0ae53")
+		(uuid "9c0171bd-c2bf-4a3f-b600-3ec1a72b4c4f")
 		(effects
 			(font
 				(size 0.7 0.7)
@@ -11363,7 +11331,7 @@
 	(gr_text "J6 MAX31865 (VIN right)"
 		(at 91 104.5 0)
 		(layer "F.SilkS")
-		(uuid "c12af2ad-3278-45df-b48f-13121769bf0e")
+		(uuid "caa2caaa-6954-4e8f-9ecf-20b4a03468dd")
 		(effects
 			(font
 				(size 0.7 0.7)
@@ -11374,7 +11342,7 @@
 	(gr_text "U3 3V3P"
 		(at 101.5 82.4 0)
 		(layer "F.SilkS")
-		(uuid "bbdf948f-eac4-4601-9969-b911c8948a94")
+		(uuid "e44107fa-e076-4951-91fc-81b962154573")
 		(effects
 			(font
 				(size 0.7 0.7)
@@ -11385,7 +11353,7 @@
 	(gr_text "J9 PRESS +5V SIG GND"
 		(at 103.6 69 90)
 		(layer "F.SilkS")
-		(uuid "7cba364e-3bbe-44ad-85ad-e8ca1f9547bc")
+		(uuid "2d870056-91b6-4ffc-95b9-5c9d54f6efcc")
 		(effects
 			(font
 				(size 0.7 0.7)
@@ -11396,7 +11364,7 @@
 	(gr_text "J12 RIBBON: 20 wires"
 		(at 76.85 57.9 0)
 		(layer "F.SilkS")
-		(uuid "37e74b2f-6cb8-45f3-ba0a-c1e2d209577e")
+		(uuid "20e56a4c-1db3-4e13-b27e-92195582cd38")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -15790,7 +15758,7 @@
 	)
 	(zone
 		(layer "F.Cu")
-		(uuid "408f004e-8749-451c-b3b5-65f30f2e0f05")
+		(uuid "37ba3345-921f-4168-8313-2365242cd4dc")
 		(name "XIAO keepout")
 		(hatch edge 0.5)
 		(connect_pads
@@ -15822,7 +15790,7 @@
 	(zone
 		(net "/GND")
 		(layer "F.Cu")
-		(uuid "a2bacb7f-756c-49b6-9f71-c9e519eff60a")
+		(uuid "ed9d6fec-f6d7-4b9b-be80-d7cd210df440")
 		(hatch edge 0.5)
 		(connect_pads yes
 			(clearance 0.3)
@@ -17120,7 +17088,7 @@
 	(zone
 		(net "/GND")
 		(layer "B.Cu")
-		(uuid "58b09d84-6d93-4ade-997e-420da8ae1087")
+		(uuid "db63a74c-6847-4d43-a87b-bb303d5da417")
 		(hatch edge 0.5)
 		(connect_pads yes
 			(clearance 0.3)
