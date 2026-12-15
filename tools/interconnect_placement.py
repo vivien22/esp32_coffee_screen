@@ -209,19 +209,23 @@ cap_v(20.4, 16.5, "C13 10µ", 'C13')
 cap_v(24.4, 37.6, "C12", 'C12')
 
 # ================================================================= J8 dimmer (plain 1 x 4, X22) and J10 water level (1 x 4, pin 3 out)
-def strip(x0, yy, labels, key, title):
+def strip(x0, y0, labels, key, title):
+    # vertical 1 x n strip (turned 90 degrees on 2026-12-15): pin 1 at the top, pitch along y, labels to the right
     n = len(labels)
-    body(x0 - 1.4, yy - 1.4, x0 + (n - 1) * 2.54 + 1.4, yy + 1.4, title.split()[0])
+    body(x0 - 1.4, y0 - 1.4, x0 + 1.4, y0 + (n - 1) * 2.54 + 1.4, title.split()[0])
     for i in range(n):
+        yy = y0 + i * 2.54
         if i == key:
-            circ(d, X(x0 + i * 2.54), Y(yy), 1.15 * K, fill=None, outline=(250, 200, 60, 255), width=2)
+            circ(d, X(x0), Y(yy), 1.15 * K, fill=None, outline=(250, 200, 60, 255), width=2)
         else:
-            tpad(x0 + i * 2.54, yy, square=(i == 0), ring=1.7, drill=1.0, name=title)
-        d.text((px(X(x0 + i * 2.54)), px(Y(yy - 2.0))), labels[i], font=F(5.5, True), fill=SILK, anchor='mm')
-    rect(d, X(x0 - 1.4), Y(yy - 1.4), X(x0 + (n - 1) * 2.54 + 1.4), Y(yy + 1.4), outline=SILK + (255,), width=2)
-    text(d, X(x0 + (n - 1) * 1.27), Y(yy + 2.6), title, 7.5, SILK, True)
-strip(19.6, 30.0, ["VCC", "GND", "SDA", "SCL"], None, "J8 dimmer")
-strip(32.0, 30.0, ["3V3", "LVL", "key", "GND"], 2, "J10 level")
+            tpad(x0, yy, square=(i == 0), ring=1.7, drill=1.0, name=title)
+        d.text((px(X(x0 + 2.2)), px(Y(yy))), labels[i], font=F(5.5, True), fill=SILK, anchor='lm')
+    rect(d, X(x0 - 1.4), Y(y0 - 1.4), X(x0 + 1.4), Y(y0 + (n - 1) * 2.54 + 1.4), outline=SILK + (255,), width=2)
+    ref_, what_ = title.split()
+    text(d, X(x0 + 5.2), Y(y0 + 3.8), ref_, 8, SILK, True, 'lm')
+    text(d, X(x0 + 5.2), Y(y0 + 5.8), what_, 7, SILK, False, 'lm')
+strip(20.0, 25.0, ["VCC", "GND", "SDA", "SCL"], None, "J8 dimmer")
+strip(33.0, 25.0, ["3V3", "LVL", "key", "GND"], 2, "J10 level")
 
 # ================================================================= J13: 3 x 7 male header (X16): one column per free expander pin
 # (3V3P / SIG / GND from top to bottom, a ready 3-pin plug), and a last column of supplies (3V3P / +5 V / GND)
