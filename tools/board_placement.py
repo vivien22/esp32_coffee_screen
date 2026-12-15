@@ -273,27 +273,27 @@ for i, name in enumerate(["R4", "R8"]):
 to92(54.7, 30.0, "", name='Q4')
 silk(54.7, 32.0, "Q4 opt.", 7)
 # test points on the right edge
-for i, (ty, lab) in enumerate([(39.0, "5V"), (43.0, "3V3P"), (47.0, "GND")]):
+for i, (ty, lab) in enumerate([(33.0, "5V"), (35.5, "3V3P"), (38.0, "GND")]):
     tpad(55.5, ty, ring=1.6, drill=1.0, name='TP%d' % (i + 1))
     text(d, X(54.2), Y(ty), "TP%d %s" % (i + 1, lab), 7, SILK, True, 'rm')
 
 # ================================================================= J11 (encoder) at the front edge, between the display ribbon
 # (up to x 15.55) and the wire entries of the PT100 terminal block (from x 28.9)
-xh4(22.4, 71.7, "", 0, 'J11')
+xh4(29.8, 71.7, "", 0, 'J11')
 for i, lab in enumerate(["GA", "GB", "3V3P", "GND"]):
-    text(d, X(22.4 + (i - 1.5) * 2.5), Y(73.7), lab, 5.5, SILK, True)
-silk(22.4, 69.8, "J11 encoder", 7)
+    text(d, X(29.8 + (i - 1.5) * 2.5), Y(73.7), lab, 5.5, SILK, True)
+silk(29.8, 69.8, "J11 encoder", 7)
 
-# ================================================================= FPC adapter (18.5 x 25.5, measured) on its 2 x 4 socket J5, 8.5 mm,
-# header at the back, connector towards the front wall. Its left hole (2.7 / 16.3 mm from the left / header edges) falls on the
+# ================================================================= FPC adapter (19.5 x 26.5, caliper 2026-12-15) on its 2 x 4 socket J5, 8.5 mm,
+# header at the back, connector towards the front wall. Its left hole (3.0 / 17.0 mm from the left / header edges) falls on the
 # enclosure post at (6.5, 59): this fixes the place of the board.
-FX0, FY0 = 6.5 - 2.7, 59.0 - 16.3                      # 3.8, 42.7
-FX1, FY1 = FX0 + 18.5, FY0 + 25.5
-for c_, dy in enumerate((3.3, 5.8)):
+FX0, FY0 = 6.5 - 3.0, 59.0 - 17.0                      # 3.5, 42.0
+FX1, FY1 = FX0 + 19.5, FY0 + 26.5
+for c_, dy in enumerate((3.5, 6.0)):
     for r_ in range(4):
-        tpad(FX1 - 9.25 - (r_ - 1.5) * 2.54, FY0 + dy, square=(c_ == 1 and r_ == 0), ring=1.7, drill=1.0, name='J5')
-rect(d, X(FX1 - 9.25 - 5.3), Y(FY0 + 1.8), X(FX1 - 9.25 + 5.3), Y(FY0 + 7.3), outline=SILK + (255,), width=2)
-body(FX1 - 9.25 - 5.3, FY0 + 1.8, FX1 - 9.25 + 5.3, FY0 + 7.3, 'J5')
+        tpad(FX1 - 9.75 - (r_ - 1.5) * 2.54, FY0 + dy, square=(c_ == 1 and r_ == 0), ring=1.7, drill=1.0, name='J5')
+rect(d, X(FX1 - 9.75 - 5.3), Y(FY0 + 1.8), X(FX1 - 9.75 + 5.3), Y(FY0 + 7.3), outline=SILK + (255,), width=2)
+body(FX1 - 9.75 - 5.3, FY0 + 1.8, FX1 - 9.75 + 5.3, FY0 + 7.3, 'J5')
 silk(FX1 - 1.9, FY0 + 4.5, "J5", 9)
 # dividers of the two ADC inputs, flat under the adapter (2.4 mm tall, 8.5 mm free)
 for i, name in enumerate(["R19", "R20", "R23", "R24"]):
@@ -302,7 +302,7 @@ for i, name in enumerate(["R19", "R20", "R23", "R24"]):
 # ================================================================= MAX31865 (25.4 x 27.94) on its low 1 x 8 socket (3 mm): header at
 # the back (pin 1 on the right), PT100 terminal blocks towards the front wall. Positions from Adafruit's Eagle board: header 2.67 mm
 # from the back edge, two 2.5 mm holes 2.54 mm from the front and side edges (the left one is used), block leads at 24.26 mm.
-MX0, MY0 = 23.3, 39.3
+MX0, MY0 = 30.0, 39.3
 MX1, MY1 = MX0 + 25.4, MY0 + 27.94
 for i in range(8):
     tpad(MX1 - 3.81 - i * 2.54, MY0 + 2.67, square=(i == 0), ring=1.7, drill=1.0, name='J6')
@@ -315,19 +315,19 @@ circ(d, X(MSX), Y(MSY), 2.75 * K, outline=SILK + (255,), width=2)
 HEADS.append((MSX, MSY, 2.75, 'MAX standoff'))
 # flat resistors under the module (3 mm clearance), clear of the header and of the block leads (y 63.6)
 for i, name in enumerate(["R33", "R21", "R22", "R18"]):
-    axial(36.0, 47.2 + i * 3.0, pitch=10.16, label=name, name=name)
+    axial(MX0 + 12.7, 47.2 + i * 3.0, pitch=10.16, label=name, name=name)
 
 # ================================================================= the raised boards, translucent
 def board(x0, y0, x1, y1, fill, outl):
     rrect(o, px(X(x0)) / SS, px(Y(y0)) / SS, px(X(x1)) / SS, px(Y(y1)) / SS, 6, fill=fill, outline=outl, width=3)
 def orect(x0, y0, x1, y1, **k): rect(o, X(x0), Y(y0), X(x1), Y(y1), **k)
 board(FX0, FY0, FX1, FY1, (22, 150, 80, 110), (150, 240, 190, 255))
-text(o, X(13.05), Y(43.6), "FPC board 18.5 x 25.5 (at 8.5 mm)", 7, (230, 255, 240), True)
-orect(FX1 - 14.75, FY0 + 20.0, FX1 - 3.75, FY0 + 25.0, fill=(236, 236, 228, 220), outline=(120, 120, 110, 255), width=2)
-orect(FX1 - 11.75, FY0 + 25.0, FX1 - 6.75, 79.5, fill=(232, 160, 48, 160), outline=(232, 160, 48, 255), width=2)
-text(o, X(13.05), Y(71.5), "display", 8, (70, 38, 6), True); text(o, X(13.05), Y(72.9), "ribbon", 8, (70, 38, 6), True)
+text(o, X(13.25), Y(43.6), "FPC board 19.5 x 26.5 (at 8.5 mm)", 7, (230, 255, 240), True)
+orect(FX1 - 14.25, FY0 + 19.5, FX1 - 5.25, FY0 + 26.5, fill=(236, 236, 228, 220), outline=(120, 120, 110, 255), width=2)
+orect(FX1 - 12.25, FY0 + 26.5, FX1 - 7.25, 79.5, fill=(232, 160, 48, 160), outline=(232, 160, 48, 255), width=2)
+text(o, X(13.25), Y(71.5), "display", 8, (70, 38, 6), True); text(o, X(13.25), Y(72.9), "ribbon", 8, (70, 38, 6), True)
 board(MX0, MY0, MX1, MY1, (20, 80, 170, 130), (150, 190, 250, 255))
-text(o, X(36.0), Y(44.4), "MAX31865 25.4 x 27.9 (at 3 mm)", 9, (235, 240, 255), True)
+text(o, X(MX0 + 12.7), Y(44.4), "MAX31865 25.4 x 27.9 (at 3 mm)", 9, (235, 240, 255), True)
 orect(MX1 - 19.8, MY0 + 20.6, MX1 - 5.8, MY0 + 27.8, fill=(46, 104, 180, 215), outline=(180, 210, 250, 255), width=2)
 for ex in (7.47, 10.97, 14.46, 17.96):
     circ(o, X(MX1 - ex), Y(MY0 + 23.6), 1.1 * K, fill=(170, 174, 180, 255), outline=(60, 60, 66, 255), width=1)
@@ -403,9 +403,9 @@ text(d, lx, 990, "Points to check:", 18, (190, 40, 40), True, 'lm')
 chk = [
     "FPC screw: adapter + plain spacer + carrier + post at (6.5, 59): M2.5 x about 18 mm, measure first;",
     "FPC board 0.3 mm from the front-left corner post (its place is fixed by the post at (6.5, 59));",
-    "measure the hole of your FPC adapter: 2.7 / 16.3 mm from its left / header edges (read on photos);",
+    "measure the hole of your FPC adapter: 3.0 / 17.0 mm from its left / header edges (caliper);",
     "openings: USB-C left (y 19.9 to 29.9), ribbon back (x 13 to 40.7), J9 right (y 3 to 11.5),",
-    "      display, encoder and PT100 front (x 9.5 to 43.5);",
+    "      display, encoder and PT100 front (x 9.5 to 50);",
     "J12: real heights of the box header and the IDC plug (shroud 9 mm assumed);",
     "check the JST XH wire order of every cable (point X10).",
 ]

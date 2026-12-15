@@ -173,29 +173,29 @@ cuboid(CX0 + J12X - 12.7, Y_BACK, RIB_Z, 25.4, CY0 + J12Y + 3.6 - Y_BACK, 0.9, (
 cuboid(CX0 + J12X - 12.7, Y_BACK, RIB_Z + 0.02, 1.27, CY0 + J12Y + 3.6 - Y_BACK, 0.9, (200, 40, 40))     # red wire = pin 1
 
 # JST XH vertical headers with their plugs: J11 (4-pin) at the front edge, J9 (3-pin, pins along y) at the back right
-J11X, J11Y, J9X, J9Y = 22.4, 71.7, 47.6, 7.26
+J11X, J11Y, J9X, J9Y = 29.8, 71.7, 47.6, 7.26
 cuboid(*C(J11X - 6.2, J11Y - 2.9), top, 12.4, 5.8, 5.8, WHITE)
 cuboid(*C(J11X - 5.9, J11Y - 2.6), top + 5.8, 11.8, 5.2, 6.0, CREAM)
 cuboid(*C(J9X - 2.9, J9Y - 4.95), top, 5.8, 9.9, 5.8, WHITE)
 cuboid(*C(J9X - 2.6, J9Y - 4.65), top + 5.8, 5.2, 9.3, 6.0, CREAM)
 
-# FPC adapter board (18.5 x 25.5, measured) on its 2 x 4 socket J5 (8.5 mm), connector towards the front wall; its screw goes
+# FPC adapter board (19.5 x 26.5, caliper 2026-12-15) on its 2 x 4 socket J5 (8.5 mm), connector towards the front wall; its screw goes
 # through a spacer and the carrier into the enclosure post at (6.5, 59)
 HDR = 8.5
-ax0, ay0 = C(3.8, 42.7)
-cuboid(*C(13.05 - 5.08, 47.25 - 2.54), top, 10.16, 5.08, HDR, BLACK)
+ax0, ay0 = C(3.5, 42.0)
+cuboid(*C(13.25 - 5.08, 46.75 - 2.54), top, 10.16, 5.08, HDR, BLACK)
 for k in range(4):
     res_h(15.6, 52.2 + k * 3.0)                                                         # R19, R20, R23, R24
 cyl(CX0 + 6.5, CY0 + 59.0, 2.5, top, HDR, (110, 110, 118))                               # the spacer
-cuboid(ax0, ay0, top + HDR, 18.5, 25.5, 1.6, (22, 130, 70))
-cuboid(ax0 + 3.75, ay0 + 19.5, top + HDR + 1.6, 11.0, 5.5, 2.6, WHITE)                  # its FPC connector
+cuboid(ax0, ay0, top + HDR, 19.5, 26.5, 1.6, (22, 130, 70))
+cuboid(ax0 + 5.25, ay0 + 19.5, top + HDR + 1.6, 9.0, 7.0, 2.6, WHITE)                  # its FPC connector
 cyl(CX0 + 6.5, CY0 + 59.0, 2.25, top + HDR + 1.6, 1.6, (214, 60, 50))                    # its screw (drawn red)
 
 # MAX31865 (25.4 x 27.9) on its low 1 x 8 socket (3 mm): header at the back, PT100 terminal blocks towards the front wall
-mx, my = C(23.3, 39.3)
+mx, my = C(30.0, 39.3)
 cuboid(mx + 2.5, my + 1.4, top, 20.4, 2.6, 3.0, BLACK)
 for k in range(4):
-    res_h(36.0, 47.2 + k * 3.0)                                                         # R33, R21, R22, R18
+    res_h(42.7, 47.2 + k * 3.0)                                                         # R33, R21, R22, R18
 cuboid(mx, my, top + 3.0, 25.4, 27.94, 1.6, (130, 30, 40))
 cuboid(mx + 5.6, my + 20.6, top + 4.6, 14.0, 7.2, 8.5, (46, 120, 190))                   # PT100 terminal blocks
 cuboid(mx + 9.5, my + 9.0, top + 4.6, 6, 6, 1.2, BLACK)                                  # the chip
@@ -203,7 +203,7 @@ cyl(mx + 2.54, my + 25.4, 2.25, top + 4.6, 1.6, (214, 60, 50))                  
 
 # FPC ribbon: leaves the connector towards the front and runs straight out
 RZ0 = top + HDR + 1.6 + 1.2
-cuboid(ax0 + 6.75, ay0 + 25.0, RZ0, 5.0, Y_END - (ay0 + 25.0), 0.4, (232, 160, 48))
+cuboid(ax0 + 7.25, ay0 + 26.5, RZ0, 5.0, Y_END - (ay0 + 26.5), 0.4, (232, 160, 48))
 
 # ---------------------------------------------------------------- cables: small flat ribbons, 1.5 mm per wire, 1.3 mm thick
 WIRE = 1.5
