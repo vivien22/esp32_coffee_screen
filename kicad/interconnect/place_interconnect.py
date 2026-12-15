@@ -132,7 +132,7 @@ def legend(x, y, txt, size=0.8, align="c", rot=0, bold=False):
     t.SetPosition(pt(x, y)); t.SetTextAngleDegrees(rot)
     board.Add(t)
 
-legend(2.0, 44.2, "J20 RIBBON TO CARRIER J12", 0.7, "l", 0, True)
+legend(2.0, 44.2, "J20 TO CARRIER", 0.7, "l", 0, True)
 legend(5.4, 55.2, "5V IN", 0.8, "c", 0, True)
 legend(9.6, 49.15, "+5V", 0.6, "l"); legend(9.6, 51.65, "GND", 0.6, "l")
 for tb, cx, name in [("TB2", 17.0, "SSR PUMP"), ("TB3", 31.0, "SSR BOILER"), ("TB4", 45.0, "SSR VALVE")]:
@@ -160,7 +160,8 @@ for x, name, pins in [(20.0, "J8 DIMMER", ("VCC", "GND", "SDA", "SCL")), (33.0, 
     legend(x - 1.0, 22.4, name, 0.7, "l", 0, True)
 for i, pn in enumerate(["P0_7", "P1_3", "P1_4", "P1_5", "P1_6", "P1_7", "+5V"]):
     legend(46.0 + i * 2.54, 25.8, pn, 0.55, "c", 0, i == 6)
-legend(50.5, 36.4, "J13 FREE PINS (3V3P / SIG / GND)", 0.8, "l", 0, True)
+legend(50.5, 36.4, "J13 FREE PINS", 0.8, "l", 0, True)
+legend(50.5, 37.8, "(3V3P / SIG / GND)", 0.8, "l", 0, True)
 legend(43.0, 14.0, "AW9523 MODULE (on sockets U4A / U4B)", 0.8, "c", 0, True)
 
 # ---------------------------------------------------------------- legibility: reference fields (0.8 mm), where they do not collide
@@ -193,7 +194,7 @@ rc.SetStart(pt(46.0 - 1.4, 28.4 - 1.4)); rc.SetEnd(pt(46.0 + 6 * 2.54 + 1.4, 28.
 
 # ---------------------------------------------------------------- coffee cup logo (silkscreen, top left): coffee_logo.png, bright = solid, medium = stripes
 from PIL import Image
-LX, LY, LW = 13.5, 1.5, 15.5                 # top-left corner and width on the board (mm)
+LX, LY, LW = 12.5, 1.5, 15.5                 # top-left corner and width on the board (mm)
 PXMM = 0.15                                  # one logo pixel = 0.15 mm (stripes are 2 pixels = 0.3 mm wide)
 img = Image.open(os.path.join(HERE, "coffee_logo.png")).convert("L")
 nx = int(round(LW / PXMM)); ny = int(round(LW * img.size[1] / img.size[0] / PXMM))
