@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="763" font-family="Arial" font-size="13">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="28" font-size="18" font-weight="bold">FPC adapter board, 8 pins: top view (back at the top, front at the bottom). Caliper measurements of 2026-12-15</text>
+<text x="20" y="48" fill="#555">Red letters = dimensions, values in the table. Dashed = not yet measured (L, M, N, post).</text>
+<rect x="150" y="70" width="429.0" height="583.0" fill="#2e7d32" fill-opacity=".25" stroke="#1b5e20" stroke-width="2"/>
+<circle cx="216.0" cy="444.0" r="33.0" fill="white" stroke="black" stroke-width="2"/>
+<circle cx="513.0" cy="444.0" r="33.0" fill="white" stroke="black" stroke-width="2"/>
+<rect x="275.67999999999995" y="142.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="331.56" y="142.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="387.44" y="142.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="443.32" y="142.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="275.67999999999995" y="197.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="331.56" y="197.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="387.44" y="197.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="443.32" y="197.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="244.74" y="136.0" width="240" height="77.0" fill="none" stroke="#333" stroke-dasharray="4 3"/>
+<rect x="265.5" y="499.0" width="198" height="154" fill="#ddd" stroke="#333" stroke-dasharray="5 3" stroke-width="2"/>
+<text x="364.5" y="580.0" text-anchor="middle" fill="#333">FPC connector (opens to the front)</text>
+<text x="364.5" y="96.4" text-anchor="middle" fill="#333">2 x 4 header (back)</text>
+<defs><marker id="m" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><circle cx="3" cy="3" r="2" fill="#c62828"/></marker></defs>
+<line x1="150" y1="48" x2="579.0" y2="48" stroke="#c62828" stroke-width="1.5" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="364.5" y="42" fill="#c62828" font-weight="bold" font-size="16" text-anchor="middle">A</text>
+<line x1="110" y1="70" x2="110" y2="653.0" stroke="#c62828" stroke-width="1.5" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="100" y="361.5" fill="#c62828" font-weight="bold" font-size="16" text-anchor="end">B</text>
+<line x1="150" y1="396.0" x2="216.0" y2="396.0" stroke="#c62828" stroke-width="1.5" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="183.0" y="390.0" fill="#c62828" font-weight="bold" font-size="16" text-anchor="middle">C</text>
+<line x1="609.0" y1="70" x2="609.0" y2="444.0" stroke="#c62828" stroke-width="1.5" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="619.0" y="257.0" fill="#c62828" font-weight="bold" font-size="16" text-anchor="start">D</text>
+<line x1="216.0" y1="484.0" x2="519.6" y2="484.0" stroke="#c62828" stroke-width="1.5" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="364.5" y="478.0" fill="#c62828" font-weight="bold" font-size="16" text-anchor="middle">F</text>
+<line x1="132" y1="70" x2="132" y2="147.0" stroke="#c62828" stroke-width="1.5" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="126" y="109.6" fill="#c62828" font-weight="bold" font-size="16" text-anchor="end">G</text>
+<line x1="132" y1="70" x2="132" y2="202.0" stroke="#c62828" stroke-width="1.5" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="126" y="198.4" fill="#c62828" font-weight="bold" font-size="16" text-anchor="end">H</text>
+<text x="252.0" y="448.0" fill="#c62828" font-weight="bold" font-size="16">E (Ø)</text>
+<line x1="265.5" y1="675.0" x2="463.5" y2="675.0" stroke="#c62828" stroke-width="1.5" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="364.5" y="693.0" fill="#c62828" font-weight="bold" font-size="16" text-anchor="middle">J</text>
+<line x1="609.0" y1="499.0" x2="609.0" y2="653.0" stroke="#c62828" stroke-width="1.5" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="619.0" y="576.0" fill="#c62828" font-weight="bold" font-size="16" text-anchor="start">K</text>
+<text x="600" y="76" font-weight="bold" font-size="15">Dimensions (caliper)</text>
+<text x="600" y="90" fill="#c62828" font-weight="bold" font-size="16">A</text><text x="625" y="90">board width</text><text x="1000" y="90" font-weight="bold">19.5 mm</text>
+<text x="600" y="120" fill="#c62828" font-weight="bold" font-size="16">B</text><text x="625" y="120">board length</text><text x="1000" y="120" font-weight="bold">26.5 mm</text>
+<text x="600" y="150" fill="#c62828" font-weight="bold" font-size="16">C</text><text x="625" y="150">hole centre to nearest long edge</text><text x="1000" y="150" font-weight="bold">3.0 mm</text>
+<text x="600" y="180" fill="#c62828" font-weight="bold" font-size="16">D</text><text x="625" y="180">hole centre to back edge (header side)</text><text x="1000" y="180" font-weight="bold">17.0 mm</text>
+<text x="600" y="210" fill="#c62828" font-weight="bold" font-size="16">E</text><text x="625" y="210">hole diameter</text><text x="1000" y="210" font-weight="bold">3.0 mm</text>
+<text x="600" y="240" fill="#c62828" font-weight="bold" font-size="16">F</text><text x="625" y="240">distance between the two holes</text><text x="1000" y="240" font-weight="bold">13.5 mm</text>
+<text x="600" y="270" fill="#c62828" font-weight="bold" font-size="16">G</text><text x="625" y="270">back edge to 1st row of header pins</text><text x="1000" y="270" font-weight="bold">3.5 mm</text>
+<text x="600" y="300" fill="#c62828" font-weight="bold" font-size="16">H</text><text x="625" y="300">back edge to 2nd row of header pins</text><text x="1000" y="300" font-weight="bold">6.0 mm</text>
+<text x="600" y="330" fill="#c62828" font-weight="bold" font-size="16">J</text><text x="625" y="330">FPC connector width</text><text x="1000" y="330" font-weight="bold">9.0 mm</text>
+<text x="600" y="360" fill="#c62828" font-weight="bold" font-size="16">K</text><text x="625" y="360">FPC connector depth (from the front edge)</text><text x="1000" y="360" font-weight="bold">7.0 mm</text>
+<text x="600" y="405" font-weight="bold">Still to measure (side view and post):</text>
+<text x="600" y="429" >L  board thickness (1.6 ?)</text>
+<text x="600" y="453" >M  height of the FPC connector above the board</text>
+<text x="600" y="477" >N  height of the male header above the board, and pin length below</text>
+<text x="600" y="501" >P  enclosure post at (6.5, 59): diameter, usable thread depth, height</text>
+<text x="600" y="525" >Pin 1 of the header: side still to note</text>
+</svg>
