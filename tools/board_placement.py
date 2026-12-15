@@ -273,9 +273,9 @@ for i, name in enumerate(["R4", "R8"]):
 to92(54.7, 30.0, "", name='Q4')
 silk(54.7, 32.0, "Q4 opt.", 7)
 # test points on the right edge
-for i, (ty, lab) in enumerate([(33.0, "5V"), (35.5, "3V3P"), (38.0, "GND")]):
-    tpad(55.5, ty, ring=1.6, drill=1.0, name='TP%d' % (i + 1))
-    text(d, X(54.2), Y(ty), "TP%d %s" % (i + 1, lab), 7, SILK, True, 'rm')
+for i, (ty, lab) in enumerate([(50.0, "5V"), (54.0, "3V3P"), (58.0, "GND")]):
+    tpad(25.0, ty, ring=1.6, drill=1.0, name='TP%d' % (i + 1))
+    text(d, X(26.7), Y(ty), "TP%d %s" % (i + 1, lab), 6, SILK, True, 'lm')
 
 # ================================================================= J11 (encoder) at the front edge, between the display ribbon
 # (up to x 15.55) and the wire entries of the PT100 terminal block (from x 28.9)

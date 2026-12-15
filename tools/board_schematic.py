@@ -226,7 +226,7 @@ notes = [
     "Interconnect board: AW9523, SSR stages, buttons, TB1-TB10, J3 / J4 flows, spares J14-J16, J8, J10, J13; 5 V in on TB1, to the carrier on J12.",
     "Carrier: a ground plane, 3 screws, the one at (6.5, 59) also holds the FPC adapter. Ribbon: back wall; display, J11, PT100: front; J9: right; USB-C: left.",
     "Silkscreen: name of each connector, pin 1 mark, signal of each pin; keys: J12 / J20 shrouds, J10 pin 3 (J8 has none).",
-    "Test points TP1 +5 V, TP2 3V3P, TP3 GND near the right edge. C10 10 µF + C11 100 nF at the XIAO 3V3 castellation.",
+    "Test points TP1 +5 V, TP2 3V3P, TP3 GND between the FPC adapter and the MAX31865. C10 10 µF + C11 100 nF at the XIAO 3V3 castellation.",
 ]
 for i, t in enumerate(notes):
     T(60, 1176 + i * 30, "• " + t, F(16), INK, 'lm')
