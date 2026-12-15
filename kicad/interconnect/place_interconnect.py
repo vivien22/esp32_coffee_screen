@@ -88,7 +88,7 @@ if j10 is not None:
 
 # outline, rounded corners 2.5 mm, and holes: remove what a previous run drew
 for ref in [f.GetReference() for f in board.GetFootprints()]:
-    if ref.startswith("MH"):
+    if ref.startswith(("MH", "LOGO")):
         board.RemoveNative(board.FindFootprintByReference(ref))
 for dr in list(board.GetDrawings()):
     if dr.GetLayer() == pcbnew.Edge_Cuts:
@@ -121,7 +121,7 @@ for n, (hx, hy) in enumerate([(4.0, 4.0), (82.0, 4.0), (4.0, 74.0), (82.0, 74.0)
 
 # ---------------------------------------------------------------- silkscreen legends: what every connector is (English, like the docs)
 for dr in list(board.GetDrawings()):
-    if dr.GetClass() == "PCB_TEXT" and dr.GetLayer() == pcbnew.F_SilkS:
+    if dr.GetClass() in ("PCB_TEXT", "PCB_SHAPE") and dr.GetLayer() == pcbnew.F_SilkS:
         board.RemoveNative(dr)
 
 def legend(x, y, txt, size=0.8, align="c", rot=0, bold=False):
@@ -133,35 +133,94 @@ def legend(x, y, txt, size=0.8, align="c", rot=0, bold=False):
     board.Add(t)
 
 legend(2.0, 44.2, "J20 RIBBON TO CARRIER J12", 0.7, "l", 0, True)
-legend(5.4, 55.5, "5V IN", 0.8, "c", 0, True)
-legend(5.4, 53.6, "+5V  GND", 0.6)
+legend(5.4, 55.2, "5V IN", 0.8, "c", 0, True)
+legend(9.6, 49.15, "+5V", 0.6, "l"); legend(9.6, 51.65, "GND", 0.6, "l")
 for tb, cx, name in [("TB2", 17.0, "SSR PUMP"), ("TB3", 31.0, "SSR BOILER"), ("TB4", 45.0, "SSR VALVE")]:
-    legend(cx - 1.25, 53.6, "+5V", 0.6); legend(cx + 1.25, 53.6, "-", 0.6)
-    legend(cx, 54.9, name, 0.8, "c", 0, True)
+    legend(cx - 1.25, 54.5, "+5V", 0.6); legend(cx + 1.25, 54.5, "-", 0.6)
+    legend(cx, 55.9, name, 0.8, "c", 0, True)
 for k, name in enumerate(["START", "ON/OFF", "STEAM", "SELECT"]):
     yy = 13.0 + k * 9.6
-    legend(85.3, yy - 5.2, name + " SIG/GND", 0.7, "r", 0, True)
+    legend(85.3, yy - 5.2, ["TB6", "TB5", "TB8", "TB7"][k] + " " + name + " SIG/GND", 0.7, "r", 0, True)
 for x, name in [(58.4, "J3 FLOW IN"), (70.6, "J4 FLOW OUT")]:
     for dx, pn in [(-2.5, "+5V"), (0.0, "SIG"), (2.5, "GND")]:
-        legend(x + dx, 53.6, pn, 0.6)
-    legend(x, 55.0, name, 0.8, "c", 0, True)
+        legend(x + dx, 53.5, pn, 0.6)
+    legend(x, 54.7, name, 0.8, "c", 0, True)
 for ref, cx, name, pins in [("J14", 17.0, "J14 IN1 5V (P0_4)", ("+5V", "SIG", "GND")), ("J15", 31.0, "J15 IN2 5V (P0_5)", ("+5V", "SIG", "GND")),
                             ("J16", 45.0, "J16 IN3 3V3 (P0_6)", ("3V3", "SIG", "GND"))]:
     for dx, pn in zip((-2.5, 0.0, 2.5), pins):
-        legend(cx + dx, 69.3, pn, 0.6)
-    legend(cx, 67.9, name, 0.8, "c", 0, True)
+        legend(cx + dx, 69.8, pn, 0.6)
+    legend(cx, 68.2, name, 0.8, "c", 0, True)
 for tb, x0, name in [("TB9", 53.3, "TB9 OUT1 5V (P1_1)"), ("TB10", 68.0, "TB10 OUT2 5V (P1_2)")]:
     cx = x0 + 6.0
-    legend(cx - 1.25, 69.3, "+5V", 0.6); legend(cx + 1.25, 69.3, "-", 0.6)
-    legend(cx, 67.9, name, 0.8, "c", 0, True)
+    legend(cx - 1.25, 69.8, "+5V", 0.6); legend(cx + 1.25, 69.8, "-", 0.6)
+    legend(cx, 68.2, name, 0.8, "c", 0, True)
 for x, name, pins in [(20.0, "J8 DIMMER", ("VCC", "GND", "SDA", "SCL")), (33.0, "J10 WATER LEVEL", ("3V3", "LVL", "key", "GND"))]:
     for i, pn in enumerate(pins):
         legend(x + 2.2, 25.0 + i * 2.54, pn, 0.6, "l")
-    legend(x - 1.0, 23.2, name, 0.7, "l", 0, True)
+    legend(x - 1.0, 22.4, name, 0.7, "l", 0, True)
 for i, pn in enumerate(["P0_7", "P1_3", "P1_4", "P1_5", "P1_6", "P1_7", "+5V"]):
-    legend(46.0 + i * 2.54, 26.6, pn, 0.55, "c", 0, i == 6)
+    legend(46.0 + i * 2.54, 25.8, pn, 0.55, "c", 0, i == 6)
 legend(50.5, 36.4, "J13 FREE PINS (3V3P / SIG / GND)", 0.8, "l", 0, True)
 legend(43.0, 14.0, "AW9523 MODULE (on sockets U4A / U4B)", 0.8, "c", 0, True)
+
+# ---------------------------------------------------------------- legibility: reference fields (0.8 mm), where they do not collide
+for f_ in board.GetFootprints():
+    r_ = f_.Reference()
+    r_.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8))); r_.SetTextThickness(mm(0.12))
+for ref in ["MH1", "MH2", "MH3", "MH4", "TB5", "TB6", "TB7", "TB8"]:
+    f_ = board.FindFootprintByReference(ref)
+    if f_ is not None:
+        f_.Reference().SetVisible(False)
+def ref_at(ref, x, y, ang=0):
+    f_ = board.FindFootprintByReference(ref)
+    r_ = f_.Reference()
+    r_.SetVisible(True); r_.SetPosition(pt(x, y)); r_.SetTextAngleDegrees(ang)
+    r_.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
+ref_at("C12", 24.4, 35.3, 0)
+ref_at("C9", 63.0, 25.7, 90)
+for ref in ["R39", "R40", "R41", "R42", "R43", "R44", "R45", "R46", "R47", "R48", "R49", "R50", "D3", "D4"]:
+    pin, x, y, rot = P[ref]
+    ref_at(ref, x, 66.5, 0)
+
+# J13: seven adjacent 1 x 3 footprints: no silk / courtyard of their own, one outline for the block
+for c in "ABCDEFG":
+    f_ = board.FindFootprintByReference("J13" + c)
+    for g in list(f_.GraphicalItems()):
+        if g.GetLayer() in (pcbnew.F_SilkS, pcbnew.F_CrtYd):
+            f_.RemoveNative(g)
+rc = pcbnew.PCB_SHAPE(board); rc.SetShape(pcbnew.SHAPE_T_RECT); rc.SetLayer(pcbnew.F_SilkS); rc.SetWidth(mm(0.15))
+rc.SetStart(pt(46.0 - 1.4, 28.4 - 1.4)); rc.SetEnd(pt(46.0 + 6 * 2.54 + 1.4, 28.4 + 5.08 + 1.4)); board.Add(rc)
+
+# ---------------------------------------------------------------- coffee cup logo (silkscreen, top left): coffee_logo.png, bright = solid, medium = stripes
+from PIL import Image
+LX, LY, LW = 13.5, 1.5, 15.5                 # top-left corner and width on the board (mm)
+PXMM = 0.15                                  # one logo pixel = 0.15 mm (stripes are 2 pixels = 0.3 mm wide)
+img = Image.open(os.path.join(HERE, "coffee_logo.png")).convert("L")
+nx = int(round(LW / PXMM)); ny = int(round(LW * img.size[1] / img.size[0] / PXMM))
+img = img.resize((nx, ny), Image.LANCZOS)
+lg = pcbnew.FOOTPRINT(board)
+lg.SetReference("LOGO1"); lg.SetValue("coffee cup (silkscreen)")
+lg.Reference().SetVisible(False); lg.Value().SetVisible(False)
+lg.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES | pcbnew.FP_BOARD_ONLY)
+lg.SetPosition(pt(LX, LY))
+board.Add(lg)
+npoly = 0
+for j in range(ny):
+    row = [img.getpixel((i, j)) for i in range(nx)]
+    on = [(v > 150) or (110 < v <= 150 and j % 4 < 2) for v in row]
+    i = 0
+    while i < nx:
+        if on[i]:
+            k = i
+            while k < nx and on[k]: k += 1
+            x0, x1, y0, y1 = LX + i * PXMM, LX + k * PXMM, LY + j * PXMM, LY + (j + 1) * PXMM
+            sh = pcbnew.PCB_SHAPE(lg); sh.SetShape(pcbnew.SHAPE_T_RECT); sh.SetLayer(pcbnew.F_SilkS)
+            sh.SetFilled(True); sh.SetWidth(0)
+            sh.SetStart(pt(x0, y0)); sh.SetEnd(pt(x1, y1)); lg.Add(sh); npoly += 1
+            i = k
+        else:
+            i += 1
+print("logo:", nx, "x", ny, "px,", npoly, "rectangles")
 
 for ref in ["J8", "J10", "J3", "J4", "J14", "J15", "J16", "TB9", "TB10"] + ["J13" + c for c in "ABCDEFG"]:
     f_ = board.FindFootprintByReference(ref)
