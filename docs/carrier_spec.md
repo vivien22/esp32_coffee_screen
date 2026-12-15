@@ -348,7 +348,7 @@ X18. **Done 2026-12-14:** R35 is now at (43.8, 18.8), far from the MAX31865 scre
 X19. **Done 2026-12-14:** J11 is at the front edge; three mounting holes. The dropped one is the back right (51.5, 9), as on Vivien's sketch, not the front right first written here.
 X20. **Done 2026-12-14:** nothing closer than 2.2 mm to the side of the XIAO; R11 is 5.4 mm away.
 X21. **Done 2026-12-14:** FPC adapter to MAX31865 1.0 mm, the most the width allows between the post at (6.5, 59) and the screw at (51.5, 59); XIAO to both 3.9 mm or more.
-X22. **Done 2026-12-14:** J8 is a plain 1 x 4 strip (mark pin 1).
+X22. **Done 2026-12-14:** J8 is a plain 1 x 4 strip (mark pin 1). **2026-12-15 (Vivien):** J8 and J10 are turned 90 degrees on the interconnect board (vertical strips, pin 1 at the top, side by side).
 X23. **To measure before manufacturing (2026-12-14):** on the FPC adapter, the distance from its hole to its left edge (measured 2026-12-15: 3.0 mm) and to its header edge and pins (17.0 and 13.5 / 11.0 mm measured): the post at (6.5, 59) leaves no freedom, so J5 must match. Also the diameter and usable thread depth of that post, then the spacer and screw lengths (stack: adapter 1.6 + spacer about 11 + carrier 1.6 mm + thread), and the 0.3 mm between the adapter and the front-left corner post.
 X25. **Interconnect board redrawn on 2026-12-14** with the notes of 2026-12-10 in `docs/decisions.md` (JST XH 2-pin, controls on the right, SSRs above the spares, 5 V under the ribbon, spacers).
 X24. **Enclosure openings (2026-12-14):** back (ribbon), front (display, encoder, PT100), right (J9): read from the orientation of the connectors on Vivien's sketch, to confirm before cutting.
