@@ -4,7 +4,7 @@
 Steps used on 2026-12-15 (KiCad's Python, Java 21, Freerouting 2.1.0 in ~/.kicad-mcp/freerouting.jar):
   1. export the DSN:  pcbnew.ExportSpecctraDSN(board, "in.dsn")   (default net class: track 0.3 mm, clearance 0.25 mm, via 1.0 / 0.5)
   2. java -jar freerouting.jar -de in.dsn -do out.ses -mp 40
-  3. "C:/Program Files/KiCad/10.0/bin/python.exe" import_routing.py out.ses
+  3. "C:/Program Files/KiCad/10.0/bin/python.exe" import_routing.py out.ses   (also refreshes pcb.png at the end)
 """
 import os, sys
 import pcbnew
@@ -35,3 +35,9 @@ for layer in (pcbnew.B_Cu, pcbnew.F_Cu):
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 pcbnew.SaveBoard(PCB, board)
 print("saved")
+
+# last step: refresh pcb.png (3D render, top view) with kicad-cli, next to the board
+import subprocess
+KCLI = os.path.join(os.path.dirname(sys.executable), "kicad-cli.exe")
+subprocess.run([KCLI, "pcb", "render", "--side", "top", "--width", "2000", "--height", "1700", "-o", os.path.join(HERE, "pcb.png"), PCB], check=True)
+print("pcb.png updated")

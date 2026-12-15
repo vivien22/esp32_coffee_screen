@@ -21720,7 +21720,7 @@
 	(zone
 		(net "/GND")
 		(layer "F.Cu")
-		(uuid "04ae4957-962f-49b0-93e8-4553c2b1f1d5")
+		(uuid "1448a122-4b56-4e1f-a0b1-92fcb70fb7a9")
 		(hatch edge 0.5)
 		(connect_pads yes
 			(clearance 0.3)
@@ -23490,7 +23490,7 @@
 	(zone
 		(net "/GND")
 		(layer "B.Cu")
-		(uuid "a80fefce-f681-4c0a-a53b-4a040c1656e5")
+		(uuid "ae11d72d-37db-4d93-a55b-f06f324dad52")
 		(hatch edge 0.5)
 		(connect_pads yes
 			(clearance 0.3)
