@@ -1,0 +1,5 @@
+
+# KiCad: backups of the MCP server, local view state
+kicad/**/.mcp-backups/
+kicad/**/*.kicad_prl
+kicad/**/fp-info-cache
