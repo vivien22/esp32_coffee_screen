@@ -279,7 +279,7 @@ for i, (ty, lab) in enumerate([(50.0, "5V"), (54.0, "3V3P"), (58.0, "GND")]):
 
 # ================================================================= J11 (encoder) at the front edge, between the display ribbon
 # (up to x 15.55) and the wire entries of the PT100 terminal block (from x 28.9)
-xh4(29.8, 71.7, "", 0, 'J11')
+xh4(29.8, 71.1, "", 0, 'J11')
 for i, lab in enumerate(["GA", "GB", "3V3P", "GND"]):
     text(d, X(29.8 + (i - 1.5) * 2.5), Y(73.7), lab, 5.5, SILK, True)
 silk(29.8, 69.8, "J11 encoder", 7)
