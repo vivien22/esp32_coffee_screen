@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Imports a Freerouting session (.ses) into carrier.kicad_pcb with its own small parser (pcbnew's ImportSpecctraSES and the MCP
-import_ses both returned False on 2026-12-15), adds the GND pours (B.Cu, and F.Cu with the XIAO keep-out) and refreshes pcb.png.
+import_ses both returned False on 2026-12-15), adds the GND pours (B.Cu, and F.Cu with the XIAO keep-out) and refreshes the PNG renders (render_carrier.py).
 
 Steps (KiCad's Python, Java 21, Freerouting 2.1.0 in ~/.kicad-mcp/freerouting.jar):
   1. place_carrier.py                       (placement, outline, legends, keep-out)
@@ -139,6 +139,4 @@ pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 pcbnew.SaveBoard(PCB, board)
 print("saved")
 
-KCLI = os.path.join(os.path.dirname(sys.executable), "kicad-cli.exe")
-subprocess.run([KCLI, "pcb", "render", "--side", "top", "--width", "1600", "--height", "1500", "-o", os.path.join(HERE, "pcb.png"), PCB], check=True)
-print("pcb.png updated")
+subprocess.run([sys.executable, os.path.join(HERE, "render_carrier.py")], check=True)
