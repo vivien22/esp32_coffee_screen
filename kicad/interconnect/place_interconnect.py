@@ -141,34 +141,34 @@ def legend(x, y, txt, size=0.8, align="c", rot=0, bold=False):
     t.SetPosition(pt(x, y)); t.SetTextAngleDegrees(rot)
     board.Add(t)
 
-legend(2.0, 44.2, "J20 TO CARRIER", 0.7, "l", 0, True)
+legend(2.0, 44.2, "J20 TO CARRIER", 0.8, "l", 0, True)
 legend(5.4, 55.2, "5V IN", 0.8, "c", 0, True)
-legend(9.6, 49.15, "+5V", 0.6, "l"); legend(9.6, 51.65, "GND", 0.6, "l")
+legend(9.6, 49.15, "+5V", 0.8, "l"); legend(9.6, 51.65, "GND", 0.8, "l")
 for tb, cx, name in [("TB2", 17.0, "SSR PUMP"), ("TB3", 31.0, "SSR BOILER"), ("TB4", 45.0, "SSR VALVE")]:
-    legend(cx - 1.25, 54.5, "+5V", 0.6); legend(cx + 1.25, 54.5, "-", 0.6)
+    legend(cx - 1.25, 54.5, "+5V", 0.8); legend(cx + 1.25, 54.5, "-", 0.8)
     legend(cx, 55.9, name, 0.8, "c", 0, True)
 for k, name in enumerate(["START", "ON/OFF", "STEAM", "SELECT"]):
     yy = 13.0 + k * 9.6
-    legend(85.3, yy - 5.2, ["TB6", "TB5", "TB8", "TB7"][k] + " " + name + " SIG/GND", 0.7, "r", 0, True)
+    legend(85.3, yy - 5.2, ["TB6", "TB5", "TB8", "TB7"][k] + " " + name + " SIG/GND", 0.8, "r", 0, True)
 for x, name in [(58.4, "J3 FLOW IN"), (70.6, "J4 FLOW OUT")]:
     for dx, pn in [(-2.5, "+5V"), (0.0, "SIG"), (2.5, "GND")]:
-        legend(x + dx, 53.5, pn, 0.6)
+        legend(x + dx, 53.5, pn, 0.8)
     legend(x, 54.7, name, 0.8, "c", 0, True)
 for ref, cx, name, pins in [("J14", 17.0, "J14 IN1 5V (P0_4)", ("+5V", "SIG", "GND")), ("J15", 31.0, "J15 IN2 5V (P0_5)", ("+5V", "SIG", "GND")),
                             ("J16", 45.0, "J16 IN3 3V3 (P0_6)", ("3V3", "SIG", "GND"))]:
     for dx, pn in zip((-2.5, 0.0, 2.5), pins):
-        legend(cx + dx, 69.8, pn, 0.6)
+        legend(cx + dx, 69.8, pn, 0.8)
     legend(cx, 68.2, name, 0.8, "c", 0, True)
 for tb, x0, name in [("TB9", 53.3, "TB9 OUT1 5V (P1_1)"), ("TB10", 68.0, "TB10 OUT2 5V (P1_2)")]:
     cx = x0 + 6.0
-    legend(cx - 1.25, 69.8, "+5V", 0.6); legend(cx + 1.25, 69.8, "-", 0.6)
+    legend(cx - 1.25, 69.8, "+5V", 0.8); legend(cx + 1.25, 69.8, "-", 0.8)
     legend(cx, 68.2, name, 0.8, "c", 0, True)
 for x, name, pins in [(20.0, "J8 DIMMER", ("VCC", "GND", "SDA", "SCL")), (33.0, "J10 WATER LEVEL", ("3V3", "LVL", "key", "GND"))]:
     for i, pn in enumerate(pins):
-        legend(x + 2.2, 25.0 + i * 2.54, pn, 0.6, "l")
-    legend(x - 1.0, 22.4, name, 0.7, "l", 0, True)
+        legend(x + 2.2, 25.0 + i * 2.54, pn, 0.8, "l")
+    legend(x - 1.0, 22.4, name, 0.8, "l", 0, True)
 for i, pn in enumerate(["P0_7", "P1_3", "P1_4", "P1_5", "P1_6", "P1_7", "+5V"]):
-    legend(46.0 + i * 2.54, 25.8, pn, 0.55, "c", 0, i == 6)
+    legend(46.0 + i * 2.54, 25.8, pn, 0.8, "c", 0, i == 6)
 legend(50.5, 36.4, "J13 FREE PINS", 0.8, "l", 0, True)
 legend(50.5, 37.8, "(3V3P / SIG / GND)", 0.8, "l", 0, True)
 legend(43.0, 14.0, "AW9523 MODULE (on sockets U4A / U4B)", 0.8, "c", 0, True)
