@@ -113,7 +113,7 @@ for (px, py) in [(WALL, WALL), (BX - WALL - 8, WALL), (WALL, BY - WALL - 8), (BX
 
 # ---------------------------------------------------------------- the carrier and what it holds
 CX0, CY0 = WALL + 1.0, WALL + 8.5     # origin of the carrier (58 x 68)
-PCB_Z = FLOOR + 3.0                   # on the four small standoffs of 3 mm
+PCB_Z = FLOOR + 4.0                   # on the small posts of 4 mm (measured 2026-12-15)
 PCBT = 1.6
 top = PCB_Z + PCBT
 GOLD = (214, 178, 70)
@@ -187,9 +187,9 @@ cuboid(*C(13.25 - 5.08, 46.75 - 2.54), top, 10.16, 5.08, HDR, BLACK)
 for k in range(4):
     res_h(15.6, 52.2 + k * 3.0)                                                         # R19, R20, R23, R24
 cyl(CX0 + 6.5, CY0 + 59.0, 2.5, top, HDR, (110, 110, 118))                               # the spacer
-cuboid(ax0, ay0, top + HDR, 19.5, 26.5, 1.6, (22, 130, 70))
-cuboid(ax0 + 5.25, ay0 + 19.5, top + HDR + 1.6, 9.0, 7.0, 2.6, WHITE)                  # its FPC connector
-cyl(CX0 + 6.5, CY0 + 59.0, 2.25, top + HDR + 1.6, 1.6, (214, 60, 50))                    # its screw (drawn red)
+cuboid(ax0, ay0, top + HDR, 19.5, 26.5, 1.5, (22, 130, 70))
+cuboid(ax0 + 5.25, ay0 + 19.5, top + HDR + 1.5, 9.0, 7.0, 2.5, WHITE)                  # its FPC connector
+cyl(CX0 + 6.5, CY0 + 59.0, 2.25, top + HDR + 1.5, 1.6, (214, 60, 50))                    # its screw (drawn red)
 
 # MAX31865 (25.4 x 27.9) on its low 1 x 8 socket (3 mm): header at the back, PT100 terminal blocks towards the front wall
 mx, my = C(30.0, 39.3)
@@ -202,7 +202,7 @@ cuboid(mx + 9.5, my + 9.0, top + 4.6, 6, 6, 1.2, BLACK)                         
 cyl(mx + 2.54, my + 25.4, 2.25, top + 4.6, 1.6, (214, 60, 50))                           # its screw (drawn red)
 
 # FPC ribbon: leaves the connector towards the front and runs straight out
-RZ0 = top + HDR + 1.6 + 1.2
+RZ0 = top + HDR + 1.5 + 1.2
 cuboid(ax0 + 7.25, ay0 + 26.5, RZ0, 5.0, Y_END - (ay0 + 26.5), 0.4, (232, 160, 48))
 
 # ---------------------------------------------------------------- cables: small flat ribbons, 1.5 mm per wire, 1.3 mm thick
@@ -318,10 +318,10 @@ for i, (n, lab, col) in enumerate(entries):
 
 # the stack of heights
 text(1560, 760, "Usable height: 25 mm", 22, (30, 30, 36), True)
-text(1560, 796, "posts 3 + board 1.6 = 4.6 mm", 18, (60, 60, 66))
+text(1560, 796, "posts 4 + board 1.6 = 5.6 mm", 18, (60, 60, 66))
 text(1560, 822, "XIAO flat: USB-C centre at about 9 mm", 18, (60, 60, 66))
-text(1560, 848, "FPC board 17.7 mm, J12 plug about 17 mm", 18, (60, 60, 66))
-text(1560, 874, "MAX31865 (3 sockets): 22.6 mm, margin 2.4 mm", 18, (20, 110, 60), True)
+text(1560, 848, "FPC board 18.1 mm, J12 plug about 18 mm", 18, (60, 60, 66))
+text(1560, 874, "MAX31865 (3 sockets): 23.6 mm, margin 1.4 mm", 18, (20, 110, 60), True)
 text(1560, 910, "Electrolytic C1: about 15 mm", 18, (60, 60, 66))
 
 im = im.resize((W, H), Image.LANCZOS)

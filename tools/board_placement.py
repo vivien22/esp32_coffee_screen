@@ -389,11 +389,11 @@ for i, t in enumerate(comp):
 
 text(d, lx, 770, "Heights (enclosure floor = 0)", 22, INK, True, 'lm')
 hs = [
-    "posts 3 + board 1.6 = 4.6 mm",
+    "posts 4 + board 1.6 = 5.6 mm",
     "XIAO soldered flat: about 8 mm at the USB-C",
-    "FPC board on 8.5 mm sockets: about 16 to 18 mm",
-    "MAX31865 on 3 mm sockets: 22.6 mm",
-    "J12 shroud 9 mm, IDC plug top and ribbon about 16.6 to 18 mm",
+    "FPC board on 8.5 mm sockets: about 18 to 20.5 mm",
+    "MAX31865 on 3 mm sockets: 23.6 mm",
+    "J12 shroud 9 mm, IDC plug top and ribbon about 17.6 to 19 mm",
     "JST XH plugs 16.4 mm, cables up to about 20 mm; usable depth 25 mm",
 ]
 for i, t in enumerate(hs):
@@ -401,7 +401,7 @@ for i, t in enumerate(hs):
 
 text(d, lx, 990, "Points to check:", 18, (190, 40, 40), True, 'lm')
 chk = [
-    "FPC screw: adapter + plain spacer + carrier + post at (6.5, 59): M2.5 x about 18 mm, measure first;",
+    "FPC screw: adapter + plain spacer + carrier + post at (6.5, 59), hole 3 to 3.5 mm deep: length = 3.1 + spacer + 2.5 to 3 mm, measure first;",
     "FPC board 0.3 mm from the front-left corner post (its place is fixed by the post at (6.5, 59));",
     "measure the hole of your FPC adapter: 3.0 / 17.0 mm from its left / header edges (caliper);",
     "openings: USB-C left (y 19.9 to 29.9), ribbon back (x 13 to 40.7), J9 right (y 3 to 11.5),",
