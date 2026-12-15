@@ -246,7 +246,7 @@ o.line([(px(X(J12X - 12.7 + 0.635)), px(Y(-11.5))), (px(X(J12X - 12.7 + 0.635)),
 text(o, X(J12X), Y(-5.0), "20-wire ribbon", 9, (20, 20, 24), True)
 
 # J9 (pressure), pins along y, pin 1 at the back; its cable leaves to the right
-xh3_v(47.6, 7.26, "J9 bar", 'J9')
+xh3_v(48.1, 7.26, "J9 bar", 'J9')
 # back tab: C1 470 uF (6.3 mm, 11 mm tall: beside the ribbon, not under it); C2 100 nF left of J12, near its +5 V pins
 circ(d, X(45.2), Y(-2.6), 3.15 * K, fill=(40, 52, 104, 255), outline=SILK + (255,), width=2)
 body(42.05, -5.75, 48.35, 0.55, 'C1')

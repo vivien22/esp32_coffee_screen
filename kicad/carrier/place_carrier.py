@@ -26,7 +26,7 @@ def put(ref, pin, x, y, rot): P[ref] = (pin, x, y, rot)
 # XIAO: footprint centre (11.86, 24.94), turned 180 degrees (USB-C to the left wall); pin 1 (D0) lands at (4.24, 33.83)
 put("U1", "1", 4.24, 33.83, 180)
 put("J12", "1", 15.42, 6.77, 90)            # 2 x 10 box header along the back, pin 1 front left, odd row at the front
-put("J9", "1", 47.6, 4.76, 270)             # pins along y, pin 1 at the back
+put("J9", "1", 48.1, 4.76, 270)             # pins along y, pin 1 at the back
 put("J11", "1", 26.05, 71.1, 0)             # JST XH 4-pin at the front edge, pin 1 left
 put("J5", "1", 17.06, 48.0, 0)              # 2 x 4 socket (custom numbering: pin 1 front right, odd row in front)
 put("J6", "1", 51.59, 41.97, 270)           # 1 x 8 socket, pin 1 (VIN) on the right, pins towards -x
@@ -69,7 +69,7 @@ def where(ref, pin):
     p = board.FindFootprintByReference(ref).FindPadByNumber(pin).GetPosition()
     return (round(pcbnew.ToMM(p.x) - OX, 2), round(pcbnew.ToMM(p.y) - OY, 2))
 print("checks: J12/2", where("J12", "2"), "(15.42, 4.23); J12/3", where("J12", "3"), "(17.96, 6.77); J6/2", where("J6", "2"),
-      "(49.05, 41.97); J9/3", where("J9", "3"), "(47.6, 9.76); U1/14", where("U1", "14"), "(4.24, 16.05); U1/7", where("U1", "7"),
+      "(49.05, 41.97); J9/3", where("J9", "3"), "(48.1, 9.76); U1/14", where("U1", "14"), "(4.24, 16.05); U1/7", where("U1", "7"),
       "(19.48, 33.83); U1/20", where("U1", "20"), "(18.21, 33.83); J5/2", where("J5", "2"), "(17.06, 45.46); U3/3", where("U3", "3"), "(52.77, 19.6)")
 
 # ---------------------------------------------------------------- outline, holes: remove what a previous run drew
@@ -192,6 +192,9 @@ d2 = board.FindFootprintByReference("D2")
 for it in list(d2.GraphicalItems()):
     if it.GetClass() == "PCB_TEXT" and it.GetText() == "K":
         d2.RemoveNative(it)
+for ref in ("J9", "J11"):                           # JST XH pads 1.8 x 1.8 (the 1.7 x 1.95 ovals were misread by Freerouting: tracks through the pads)
+    for pad in board.FindFootprintByReference(ref).Pads():
+        pad.SetSize(pcbnew.VECTOR2I(mm(1.8), mm(1.8)))
 for f_ in board.GetFootprints():                    # ceramic capacitors: pads 1.5 mm so that the 0.8 mm name fits between the two pads
     if str(f_.GetFPID().GetLibItemName()).startswith("C_Disc"):
         for pad in f_.Pads():

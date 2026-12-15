@@ -173,7 +173,7 @@ cuboid(CX0 + J12X - 12.7, Y_BACK, RIB_Z, 25.4, CY0 + J12Y + 3.6 - Y_BACK, 0.9, (
 cuboid(CX0 + J12X - 12.7, Y_BACK, RIB_Z + 0.02, 1.27, CY0 + J12Y + 3.6 - Y_BACK, 0.9, (200, 40, 40))     # red wire = pin 1
 
 # JST XH vertical headers with their plugs: J11 (4-pin) at the front edge, J9 (3-pin, pins along y) at the back right
-J11X, J11Y, J9X, J9Y = 29.8, 71.7, 47.6, 7.26
+J11X, J11Y, J9X, J9Y = 29.8, 71.7, 48.1, 7.26
 cuboid(*C(J11X - 6.2, J11Y - 2.9), top, 12.4, 5.8, 5.8, WHITE)
 cuboid(*C(J11X - 5.9, J11Y - 2.6), top + 5.8, 11.8, 5.2, 6.0, CREAM)
 cuboid(*C(J9X - 2.9, J9Y - 4.95), top, 5.8, 9.9, 5.8, WHITE)
