@@ -47,7 +47,14 @@ Same split as below (Reichelt + Funduino), redone for the XIAO board, and for th
 
 Reichelt / Funduino references for the spacers and screws are **not checked** (names to look up: "Abstandshülse M2,5", plastic screws M2.5 self-tapping).
 
-**Still to find:** low 1 x 8 socket for the MAX31865 (square 0.64 mm pins).
+**Found on 2026-12-15 (Reichelt web search, prices and stock not verified, to check in the cart):**
+| Item | Candidate | Note |
+|---|---|---|
+| 1 x 8 female socket for the MAX31865 (square 0.64 mm pins) | **FIS BL1 08 Z** (Fischer, separable, 0.635 mm pin receptacle; the family of the BL1 20 Z already ordered for the AW9523) | listed as available only from 2027-01-09. Alternative: BKL 10120949 (stamped female header 1 x 8, about 0.85 EUR); FIS MK 01 8G (1.50 EUR, gold, for round 0.5 mm wires: **not** for square pins). **The spec wants a LOW socket (3 mm): the height of these sockets is not confirmed, check the data sheet; a taller one changes the module height and the standoff** |
+| plain spacer for M2.5, 10 / 11 / 12 mm | **not found as such.** Reichelt has "Distanzhülsen" (category 8644: https://www.reichelt.de/Distanzhuelsen/2/index.html?ACTION=2&GROUPID=8644 ), AH 11,1 and AH2 11,1 (polyamide, 11.1 mm, 7.1 / 4.6 mm diameter, probably clip-in board spacers: bore to check), the FREI Raspberry Pi M2.5 plastic spacer kits (threaded, 6 / 8 / 10 / 12 / 15 mm) | a threaded female-female standoff of 10 or 12 mm also works as a plain spacer (the screw passes through it); 11 mm can be made with 10 mm + a 1 mm plastic washer |
+| self-tapping M2.5 screws, 16 / 18 mm | **not found on Reichelt** (only M2.5 DIN 84 steel screws, e.g. SZK M2,5X20-200, pack of 200, and M3 plastic ones) | ask at a hardware store: M2.5 x 16 / 18 mm cylinder-head or pan-head screws; a standard M2.5 machine screw also cuts its own thread in a 2 mm plastic hole (a few insertions only) |
+
+**Still to find:** the confirmed height of the MAX31865 socket (3 mm wanted).
 
 ---
 
