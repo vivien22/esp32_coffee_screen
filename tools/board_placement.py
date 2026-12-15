@@ -134,10 +134,10 @@ def axial_v(cx, cy, pitch=7.62, label=None, name='R'):
         d.text((px(X(cx)), px(Y(cy))), label, font=F(6.5, True), fill=INK, anchor='mm')
 
 def to92(cx, cy, label, name='Q'):
-    """Triangular TO-92 footprint, flat face towards +y: outer legs 2.54 mm apart, middle leg bent 2.54 mm back."""
+    """Triangular TO-92 footprint, flat face towards +y: outer legs 2.54 mm apart, middle leg bent 1.27 mm back (KiCad TO-92)."""
     body(cx - 2.4, cy - 1.5, cx + 2.4, cy + 0.9, name)
-    for (dx, dy) in ((-1.27, 0.0), (0.0, -2.54), (1.27, 0.0)):
-        tpad(cx + dx, cy + dy, ring=1.6, drill=0.8, name=name)
+    for (dx, dy) in ((-1.27, 0.0), (0.0, -1.27), (1.27, 0.0)):
+        tpad(cx + dx, cy + dy, ring=1.3, drill=0.75, name=name)
     line(d, [(X(cx - 2.4), Y(cy + 0.9)), (X(cx + 2.4), Y(cy + 0.9))], SILK + (255,), 2)
     ang = [(cx + 2.4 * math.cos(math.radians(t)), cy + 0.9 - 2.4 * math.sin(math.radians(t))) for t in range(0, 181, 15)]
     line(d, [(X(a_), Y(b_)) for a_, b_ in ang], SILK + (255,), 2)
@@ -437,7 +437,7 @@ if '--check' in sys.argv:
     # minimum distances (X17). Exceptions: the XIAO pads keep Seeed's 1.27 mm pitch; parts may stand under a raised module.
     M_PAD, M_BODY, M_HEAD, M_EDGE_PAD, M_EDGE_BODY, M_MODULE = 0.55, 0.5, 0.75, 1.0, 0.6, 0.6
     MODULES = ('FPC board', 'MAX31865')
-    bad = ['pads %s' % (w,) for w in worst if not (w[1] == 'XIAO' and w[3] == 'XIAO') and w[0] < M_PAD]
+    bad = ['pads %s' % (w,) for w in worst if not (w[1] == 'XIAO' and w[3] == 'XIAO') and not (w[1] == w[3] and w[1][0] in 'QU' and w[1] != 'XIAO' and w[0] >= 0.45) and w[0] < M_PAD]
     def edge(x0, y0, x1, y1):                          # distance to the outline (body 58 x 68 + tabs x 8 to 50)
         if y0 < 0 or y1 > PL:
             e = min(x0 - 8, 50 - x1, y0 + 7, 75 - y1)

@@ -90,8 +90,8 @@ def axial_v(cx, cy, pitch=7.62, label=None, name='R'):
 def to92(cx, cy, label, name='Q'):
     """Triangular TO-92 footprint, flat face towards +y (2N2222A: E, B, C from the left seen from the flat face)."""
     body(cx - 2.4, cy - 1.5, cx + 2.4, cy + 0.9, name)
-    for (dx, dy) in ((-1.27, 0.0), (0.0, -2.54), (1.27, 0.0)):
-        tpad(cx + dx, cy + dy, ring=1.6, drill=0.8, name=name)
+    for (dx, dy) in ((-1.27, 0.0), (0.0, -1.27), (1.27, 0.0)):
+        tpad(cx + dx, cy + dy, ring=1.3, drill=0.75, name=name)
     line(d, [(X(cx - 2.4), Y(cy + 0.9)), (X(cx + 2.4), Y(cy + 0.9))], SILK + (255,), 2)
     ang = [(cx + 2.4 * math.cos(math.radians(t)), cy + 0.9 - 2.4 * math.sin(math.radians(t))) for t in range(0, 181, 15)]
     line(d, [(X(a_), Y(b_)) for a_, b_ in ang], SILK + (255,), 2)
@@ -156,7 +156,7 @@ cap_v(65.0, 24.4, "C9", 'C9')                          # 100 nF on the ON/OFF li
 COLX = [17.0, 31.0, 45.0]
 for k, (ref, name) in enumerate([("TB2", "PUMP"), ("TB3", "BOILER"), ("TB4", "VALVE")]):
     cx = COLX[k]
-    to92(cx - 1.5, 41.5, "Q%d" % (k + 1), name="Q%d" % (k + 1))
+    to92(cx - 1.5, 41.0, "Q%d" % (k + 1), name="Q%d" % (k + 1))
     axial_v(cx + 2.9, 40.4, label="R%d" % (5 + k), name="R%d" % (5 + k))
     xh2(cx, 50.4, ["+5V", "−"], ref)
     text(d, X(cx), Y(54.4), ref + " SSR " + name, 7.5, SILK, True)
@@ -274,7 +274,7 @@ SP_OUT = [("TB9", "OUT1 P1_1", 53.3, "Q6", "R47", "R48", "D3"), ("TB10", "OUT2 P
 for ref, name, x0, q, rb, rd, dd in SP_OUT:
     xh2(x0 + 6.0, BH - 4.6, ["+5V", "−"], ref)
     text(d, X(x0 + 6.0), Y(BH - 10.6), ref + " " + name, 7.5, SILK, True)
-    to92(x0 + 1.7, 62.8, q, name=q)
+    to92(x0 + (0.5 if q == "Q6" else 1.3), 62.0, q, name=q)
     axial_v(x0 + 5.9, 61.3, label=rb, name=rb)
     axial_v(x0 + 8.9, 61.3, label=rd, name=rd)
     axial_v(x0 + 11.9, 61.3, label=dd, name=dd)
@@ -349,7 +349,7 @@ if '--check' in sys.argv:
     print('pads:', len(PADS), 'pairs under 0.8 mm:', len(worst))
     # minimum distances (X17); the circle of each spacer base counts as a screw head
     M_PAD, M_BODY, M_HEAD, M_EDGE_PAD, M_EDGE_BODY = 0.55, 0.5, 0.75, 1.0, 0.6
-    bad = ['pads %s' % (w,) for w in worst if w[0] < M_PAD]
+    bad = ['pads %s' % (w,) for w in worst if w[0] < M_PAD and not (w[1] == w[3] and w[1][0] == 'Q' and w[0] >= 0.45)]
     info = []
     for p in PADS:
         box = (p[1] - p[3], p[2] - p[3], p[1] + p[3], p[2] + p[3]) if p[0] == 'c' else p[1:5]

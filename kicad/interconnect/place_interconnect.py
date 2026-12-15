@@ -30,7 +30,7 @@ put("C9", "1", 65.0, 24.4, 270)
 # SSR stages: columns at x 17, 31, 45
 for k, (tb, q, r) in enumerate([("TB2", "Q1", "R5"), ("TB3", "Q2", "R6"), ("TB4", "Q3", "R7")]):
     cx = [17.0, 31.0, 45.0][k]
-    put(q, "2", cx - 1.5, 41.0, 0)
+    put(q, "1", cx - 2.77, 41.0, 0)
     put(r, "1", cx + 2.9, 36.59, 270)
     put(tb, "1", cx - 1.25, 50.4, 0)
 # buttons on the right edge
@@ -59,7 +59,7 @@ put("R46", "1", 46.5, 57.49, 270)
 # spare outputs
 for tb, x0, q, rb, rd, dd in [("TB9", 53.3, "Q6", "R47", "R48", "D3"), ("TB10", 68.0, "Q7", "R49", "R50", "D4")]:
     put(tb, "1", x0 + 6.0 - 1.25, 73.4, 0)
-    put(q, "2", x0 + (0.5 if q == "Q6" else 1.3), 62.0, 0)
+    put(q, "1", x0 + (-0.77 if q == "Q6" else 0.03), 62.0, 0)
     put(rb, "1", x0 + 5.9, 57.49, 270)
     put(rd, "1", x0 + 8.9, 57.49, 270)
     put(dd, "1", x0 + 11.9, 57.49, 270)
@@ -78,6 +78,15 @@ for ref, (pin, x, y, rot) in P.items():
 left = [f.GetReference() for f in board.GetFootprints() if f.GetReference() not in P and not f.GetReference().startswith("MH")]
 print("missing from the board:", missing)
 print("on the board but not placed:", left)
+
+# 2N2222A: staggered TO-92 (middle pad 1.27 mm back, round 1.3 mm pads) so that the pads stay 0.5 mm apart (inline 1.27 mm pitch: 0.22 mm)
+for q in ("Q1", "Q2", "Q3", "Q6", "Q7"):
+    f_ = board.FindFootprintByReference(q)
+    if f_ is None: continue
+    p1, p2 = f_.FindPadByNumber("1"), f_.FindPadByNumber("2")
+    p2.SetPosition(pcbnew.VECTOR2I(p2.GetPosition().x, p1.GetPosition().y - mm(1.27)))
+    for pd in f_.Pads():
+        pd.SetShape(pcbnew.PAD_SHAPE_CIRCLE); pd.SetSize(pcbnew.VECTOR2I(mm(1.3), mm(1.3)))
 
 # J10 pin 3 is pulled out (key)
 j10 = board.FindFootprintByReference("J10")

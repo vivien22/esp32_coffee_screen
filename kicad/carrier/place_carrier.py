@@ -30,7 +30,7 @@ put("J9", "1", 48.1, 4.76, 270)             # pins along y, pin 1 at the back
 put("J11", "1", 26.05, 71.1, 0)             # JST XH 4-pin at the front edge, pin 1 left
 put("J5", "1", 17.06, 48.0, 0)              # 2 x 4 socket (custom numbering: pin 1 front right, odd row in front)
 put("J6", "1", 51.59, 41.97, 270)           # 1 x 8 socket, pin 1 (VIN) on the right, pins towards -x
-put("D2", "1", 2.6, 13.4, 90)               # cathode (pin 1) at the front end, next to the XIAO 5V castellation
+put("D2", "1", 2.2, 13.4, 90)               # cathode (pin 1) at the front end, next to the XIAO 5V castellation
 put("C1", "1", 43.95, -2.6, 0)              # 470 uF radial, + on pin 1
 put("C2", "1", 8.2, 2.2, 270)
 put("C10", "1", 10.6, 12.5, 0); put("C11", "1", 16.2, 12.5, 0)
@@ -172,7 +172,7 @@ for ref in ["C3", "C4", "C5", "C6", "C2", "C7", "C8"]:
 for ref in ["C10", "C11"]:
     ref_at(ref, P[ref][1] + 1.27, P[ref][2], 90)
     f_ = board.FindFootprintByReference(ref); f_.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8))); f_.Reference().SetTextThickness(mm(0.12))
-ref_at("C1", 39.2, -2.6, 0); ref_at("D2", 2.6, 3.8, 0); ref_at("U3", 51.5, 16.0, 0)
+ref_at("C1", 39.2, -2.6, 0); ref_at("D2", 2.2, 3.8, 0); ref_at("U3", 51.5, 16.0, 0)
 
 
 
@@ -195,6 +195,10 @@ for it in list(d2.GraphicalItems()):
 for ref in ("J9", "J11"):                           # JST XH pads 1.8 x 1.8 (the 1.7 x 1.95 ovals were misread by Freerouting: tracks through the pads)
     for pad in board.FindFootprintByReference(ref).Pads():
         pad.SetSize(pcbnew.VECTOR2I(mm(1.8), mm(1.8)))
+# U3 (staggered TO-92): square pad 1 is 1.15 mm so that it stays 0.3 mm from pad 2 (1.3 mm round)
+for pad in board.FindFootprintByReference("U3").Pads():
+    if pad.GetNumber() == "1":
+        pad.SetSize(pcbnew.VECTOR2I(mm(1.15), mm(1.15)))
 for f_ in board.GetFootprints():                    # ceramic capacitors: pads 1.5 mm so that the 0.8 mm name fits between the two pads
     if str(f_.GetFPID().GetLibItemName()).startswith("C_Disc"):
         for pad in f_.Pads():
