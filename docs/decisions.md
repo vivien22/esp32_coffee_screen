@@ -164,3 +164,15 @@ No 0.1 % resistors: keep the ordinary ones, **read R19, R20, R23 and R24 with th
 
 - Same meter, same 20 k range, same session (only the ratios matter); do not touch both leads with the fingers. Keep track of which resistor goes where.
 - Firmware: kS = R20 / (R19 + R20), kR = R24 / (R23 + R24), ratio = (ADC(GPIO 1) / kS) / (ADC(GPIO 2) / kR), pressure in bar = (ratio - 0.1) / 0.8 x 12.
+
+## Remarks on the two boards before ordering (2026-12-16)
+
+DRC and ERC passed at the review of 2026-12-15 (`review_kicad_2026-12-15.md`), but **do not order yet**.
+
+- **Redo for the changes of 2026-12-16:** carrier: display RES on GPIO 43 through R18, flow Out on GPIO 39, J12 15 / 16 to GND. Interconnect: J20 15 / 16 to GND, J13 3 x 8 with P1_0, J10.
+- **J10:** keep it as a spare I2C connector (3V3P, GND, SDA, SCL), used by an I2C level sensor or left free. The level sensor is not chosen.
+- **J5 against the FPC adapter (X23):** the riskiest point, one screw goes through adapter and carrier, so J5 must fall exactly.
+- **Print both boards at scale 1** and lay them out with the modules and the enclosure: the 3D fit and the keying of the ribbon are not checked.
+- **Small defects of the review:** D2 0.65 mm from the screw head (0.75 wanted), J11 0.35 mm from the edge (0.4 wanted), net classes missing from the KiCad projects.
+- **Labels:** the ten JST XH 2-pin plugs are identical; label each plug and header (a mistake can short the 5 V).
+- **Backlight:** Q4 stays out (decision of 2026-12-15, BLK on GPIO 10 directly). No schematic of the module found online (2026-12-16): before ordering, measure the current into BLK (multimeter in series between 3.3 V and BLK, module powered); a few mA at most confirms the on-board transistor.
