@@ -6,7 +6,7 @@ its ribbon leaves through the BACK wall; the FPC adapter and the MAX31865 stand 
 wall, with J3; J6 leaves through the RIGHT wall, the USB-C through the LEFT one. The FPC adapter's screw goes through the carrier
 into the enclosure post at (6.5, 59).
 Changes of 2026-12-16 (docs/decisions.md), drawn here only: J6, R33, R34, R35, R36, C9, C10 moved to the interconnect board (ADS1115),
-so the right wall opening is gone; GPIO 1 / 2 take the water level sensor (HC-SR04 Trig / Echo, R13 / R14 1 kOhm right of R11, J4 15 / 16); J1 0.5 mm to the right; J3 right angle (S4B-XH-A) under the display
+so the right wall opening is gone; GPIO 1 / 2 take the water level sensor (HC-SR04P Trig / Echo, R13 / R14 1 kOhm right of R11, J4 15 / 16); J1 0.5 mm to the right; J3 right angle (S4B-XH-A) under the display
 ribbon, partly under the FPC adapter (wanted); MAX31865 on a standard-height socket with a right-angle JST XH 2-pin instead of its
 terminal blocks; display RES on GPIO 43 through R12, flow Out on GPIO 39; optional backlight stage (former R4 / R8 / Q4) left out (2026-12-15). Renumbered without gaps
 (2026-12-16): carrier first, then the interconnect board.

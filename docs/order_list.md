@@ -1,13 +1,13 @@
 # What to order (2026-12-16): everything from Reichelt
 
-Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for what Reichelt does not have. Funduino: only the water level sensor (table below), kept as small as possible. Estimate: parts about 30 EUR + 7.90 delivery, **about 38 to 40 EUR**. Names come from web search results, not from a cart: prices and stock not verified. A `*` marks a name deduced from the series, to check.
+Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for what Reichelt does not have. Funduino: only the water level sensor HC-SR04P and its two mounts (table below); the Reichelt HC-SR04 is dropped (Vivien, 2026-12-16). Estimate: parts about 30 EUR + 7.90 delivery, **about 38 to 40 EUR**. Names come from web search results, not from a cart: prices and stock not verified. A `*` marks a name deduced from the series, to check.
 
 | Reichelt article | Qty | Use |
 |---|---|---|
 | PN 2222A CD | 6 | Q1 to Q3, Q6, Q7, 1 spare |
 | 1N 4148 | 2 | D3, D4 |
 | 1N 5819 | 1 | D2 |
-| METALL 33,0 / 100 / 1,00K / 4,70K / 10,0K / 12,0K / 18,0K | 2 / 2 / 23 / 6 / 26 / 2 / 5 | resistors, new numbering R1 to R64 (recounted 2026-12-16): the boards take 2 / 2 / 22 / 6 / 25 / 2 / 5, plus one spare 1 kΩ and 10 kΩ. Includes the 14 resistors of J12 (7 x 1 kΩ, 7 x 10 kΩ, fitted pin by pin), R13 / R14 (1 kΩ, carrier) and R63 / R64 (10 kΩ / 18 kΩ, Echo divider) |
+| METALL 33,0 / 100 / 1,00K / 4,70K / 10,0K / 12,0K / 18,0K | 2 / 2 / 23 / 6 / 26 / 2 / 4 | resistors, new numbering R1 to R64 (recounted 2026-12-16): the boards take 2 / 2 / 22 / 6 / 25 / 2 / 4, plus one spare 1 kΩ and 10 kΩ. Includes the 14 resistors of J12 (7 x 1 kΩ, 7 x 10 kΩ, fitted pin by pin), R13 / R14 (1 kΩ, carrier) and R63 (10 kΩ, in series with Echo); R64 (18 kΩ) is not fitted with the HC-SR04P, not ordered |
 | Z5U-2,5 100N | 7 | C2, C5, C6, C9, C11, C12 (names before the renumbering), and C14 next to J11 LEVEL (2026-12-16) |
 | KERKO 1,0N | 2 | C3, C4 |
 | TANTAL 10/16 | 3 | C8, C10, C13 (3.3 V). **Polarised: + towards the supply, - towards GND** (instead of the ceramic, not found leaded) |
@@ -33,15 +33,14 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | Flat female terminal 6.35 mm, blue (FREI) * | 10 | the second colour. Made for 1.5 to 2.5 mm2: fold the stripped end several times and pull-test |
 | AHS 4,8 | 4 | interconnect board |
 | RPI ADC (Joy-it COM-KY053ADC, EAN 4250236815985, 8.90 EUR on reichelt.com/de, in stock 2026-12-16) | 1 | ADS1115 module on the interconnect board (pressure and 5 V rail, address 0x48), 18 x 28 mm, 2.0 to 5.5 V |
-| DEBO SEN ULTRA (HC-SR04 = Joy-it SEN-US01, EAN 4250236810256, 3.45 EUR, in stock 2026-12-16) | 1 | water level, Trig / Echo on GPIO 1 / 2. Its data sheet (2017) says 5 V only, so Echo gives 5 V. **Both options kept (Vivien, 2026-12-16):** the solder jumper JP1 puts J11 VCC on +5 V (classic HC-SR04, Echo through R63 10 kΩ / R64 18 kΩ, about 3.2 V) or on 3V3P (HC-SR04P, as in the Joy-it manual of 2024: R63 a wire link, R64 left out). Read the module silkscreen on delivery. R63 / R64 are counted in the resistors line above |
 
-**Funduino** (4.68 EUR + 7.90 delivery, about 12.60 EUR)
+**Funduino** (about 4.68 EUR + 7.90 delivery, about 12.60 EUR; prices noted earlier, not checked again)
 
 | Item | Ref. | Qty | Use |
 |---|---|---|---|
-| HC-SR04P ultrasonic sensor, 3.3 to 5 V (RCWL-9610A) | F25111295 | 1 | water level, **not needed any more:** the Reichelt HC-SR04 above was chosen (2026-12-16). Kept for the record |
-| Mount for HC-SR04, plastic, swivel (1.12 EUR, /en/products/mount-for-hc-sr04-ultrasonic-sensor) | 1 | level sensor holder |
-| Mount for HC-SR04, plastic, swivel (1.19 EUR, /en/products/ultrasonic-sensor-hc-sr04-holder-1) | 1 | level sensor holder, the other model |
+| [HC-SR04P ultrasonic sensor, 3.3 to 5 V](https://funduino.com/fr/products/capteur-a-ultrasons-hc-sr04p-3-3-v-a-5-v-pour-arduino-esp32-et-raspberry-pi?variant=66045632676189) (RCWL-9610A) | F25111295 | 1 | water level, on 3.3 V: JP1 pads 2-3, R63 10 kΩ fitted, R64 left out. Trig / Echo on GPIO 1 / 2 |
+| [Mount for HC-SR04, plastic, swivel](https://funduino.com/fr/products/support-pour-capteur-a-ultrasons-hc-sr04-1?variant=65997936755037) | | 1 | level sensor holder |
+| [Mount for HC-SR04, plastic, swivel](https://funduino.com/fr/products/support-pour-capteur-a-ultrasons-hc-sr04?variant=65997925384541) | | 1 | level sensor holder, the other model |
 
 **Hardware store (not found at Reichelt nor Funduino):** self-tapping M2.5 screws 16 / 18 mm and 6 to 8 mm, plain M2.5 spacer 10 / 11 mm, one M2.5 hex spacer as tall as the ADS1115 socket (about 8.5 mm) with 2 screws, M2.5 nylon standoff of about 11 mm with 2 screws (MAX31865, measure on the assembled stack).
 

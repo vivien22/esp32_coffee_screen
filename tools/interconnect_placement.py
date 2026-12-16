@@ -259,6 +259,7 @@ for k, (ref, name) in enumerate([("TB2", "PUMP"), ("TB3", "BOILER"), ("TB4", "VA
 # ================================================================= J10 "I2C" (3V3P / SCL / SDA / GND) and J11 "LEVEL" (same order as the sensor
 # pins VCC / Trig / Echo / GND: a straight cable fits), straight 1 x 4. Two options (2026-12-16, Vivien), chosen once the module is received:
 # R63 10 kOhm (in series with Echo) is fitted in both cases, only R64 18 kOhm (to GND) changes:
+# Chosen: HC-SR04P from Funduino, on 3.3 V.
 # - HC-SR04 (5 V only): JP1 pads 1-2 bridged (+5V), R64 fitted: Echo 5 V divided to about 3.2 V;
 # - HC-SR04P (3 to 5.5 V): JP1 pads 2-3 bridged (3V3P), R64 left out: Echo 3.3 V through R63 + R14 = 11 kOhm into a high
 #   impedance input (time constant about 0.55 us for 50 pF).
@@ -382,7 +383,7 @@ onb = ["TB1  supply in, +5 V and GND of the IRM-30-5ST; J9  pump dimmer (3V3P, G
        "U5  ADS1115 (Joy-it COM-KY053ADC, 28 x 18 x 12) on a 1 x 10 socket and one M2.5 spacer (right hole): VDD 3V3P, ADDR GND; A0 = J6 through",
        "      R33 10 kΩ / R34 12 kΩ + C9 100 nF, A1 = +5 V rail through R35 10 kΩ / R36 12 kΩ + C10 100 nF (measure them before soldering)",
        "U4  Adafruit AW9523 on two 1 x 11 sockets;  J10 'I2C' (3V3P / SCL / SDA / GND);  J11 'LEVEL' (VCC / TRIG / ECHO / GND), C14 100 nF;",
-       "      R63 10 kΩ always fitted; JP1 sets VCC: HC-SR04 on +5V with R64 18 kΩ (Echo 3.2 V), or HC-SR04P on 3V3P without R64",
+       "      R63 10 kΩ always fitted; JP1 sets VCC: HC-SR04 on +5V with R64 18 kΩ (Echo 3.2 V), or HC-SR04P on 3V3P without R64 (chosen)",
        "J12  3 x 8 header, 3V3P / SIG / GND per row: P0_7, P1_0, P1_3 to P1_7, supply row last (3V3P / +5 V / GND); on each SIG",
        "      1 kΩ in series and 10 kΩ pull-up to 3V3P (R49 to R62, under U4; fit them pin by pin); C12 100 nF (dimmer), C13 10 µF (3V3P)",
        "J13, J14  spare inputs for 5 V sensors: 4.7 kΩ to +5 V (R37, R40), 10 kΩ series (R38, R41), 18 kΩ to GND (R39, R42), to P0_4 / P0_5;",

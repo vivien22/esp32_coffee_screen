@@ -273,3 +273,10 @@ carrier) is in series before GPIO 2. ESP32-S3 input: VIH 2.48 V minimum, 3.6 V m
 - Why one value for both: at 3.3 V the 10 kΩ drives a high impedance input, 0.55 µs does not disturb the measurement.
 - Trig is 3.3 V from GPIO 1 through R13 in every case (no resistor to change); at 5 V, test it on the bench.
 - Check JP1 against R64 before powering: pads 1-2 and R64 go together.
+
+## Level sensor chosen: HC-SR04P from Funduino, 3.3 V (2026-12-16, Vivien)
+
+- **HC-SR04P (RCWL-9610A), Funduino F25111295**, with the two Funduino mounts: sure to work on 3.3 V. The Reichelt HC-SR04
+  (DEBO SEN ULTRA) is **not ordered**. This replaces the Reichelt choice of the sections above.
+- Fitting: **JP1 pads 2-3 (3V3P), R63 10 kΩ, R64 left out**.
+- The boards do not change: JP1 and the R64 footprint stay, so a 5 V sensor remains possible.
