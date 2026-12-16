@@ -280,8 +280,14 @@ for k in (9,):                                         # one spacer hole, under 
 # module, left of its spacer
 for i, name in enumerate(["R33", "R34", "R35", "R36"]):
     axial_v(26.0 + i * 2.9, 25.8, label=name, name=name)
-cap_h(24.3, 32.0, "C9", 'C9')
-cap_h(32.3, 32.0, "C10", 'C10')
+cap_h(24.85, 32.0, "", 'C9'); silk(26.12, 32.0, "C9", 5)
+cap_h(32.85, 32.0, "", 'C10'); silk(34.12, 32.0, "C10", 5)
+# the two analogue inputs on the top rows of J12: A2 (3.3 V sensor, R65 1 kOhm in series, C15) and A3 (5 V sensor, R66 10 kOhm /
+# R67 12 kOhm divider as for the pressure, C16)
+for name, xx in (("R66", 20.05), ("R67", 23.05), ("R65", 37.6)):
+    axial_v(xx, 25.8, label=name, name=name)
+cap_h(19.3, 32.0, "", 'C16'); silk(20.57, 32.0, "C16", 5)
+cap_h(38.4, 32.0, "", 'C15'); silk(39.67, 32.0, "C15", 5)
 
 # ================================================================= field row: J6 (pressure), J7 / J8 (flows), TB2 to TB4 (SSRs)
 FY = 46.0
@@ -329,16 +335,24 @@ J13X, J13Y = 75.0, 23.6
 J12 = J13_PINS + ["PWR"]
 for i in range(8):
     for c_ in range(3):
-        tpad(J13X + c_ * 2.54, J13Y + i * 2.54, square=(c_ == 0 and i == 0), ring=1.7, drill=1.0, name='J12')
+        tpad(J13X + c_ * 2.54, J13Y + i * 2.54, square=False, ring=1.7, drill=1.0, name='J12')
     d.text((px(X(J13X + 6.6)), px(Y(J13Y + i * 2.54))), J12[i], font=F(5.5, True), fill=ORNG if i == 7 else SILK, anchor='lm')
-for c_, lab in enumerate(("3V3P", "SIG", "GND")):
-    d.text((px(X(J13X + c_ * 2.54)), px(Y(J13Y - 2.0))), lab, font=F(5, True), fill=SILK, anchor='mm')
+for c_, lab in enumerate(("V+", "SIG", "GND")):
+    d.text((px(X(J13X + c_ * 2.54)), px(Y(J13Y - 2 * 2.54 - 2.0))), lab, font=F(5, True), fill=SILK, anchor='mm')
 d.text((px(X(J13X + 2.54)), px(Y(J13Y + 7 * 2.54 + 2.0))), "3V3P  +5V  GND", font=F(5, True), fill=ORNG, anchor='mm')
-JB = (J13X - 1.4, J13Y - 1.4, J13X + 5.08 + 1.4, J13Y + 7 * 2.54 + 1.4)
+# the two ADC rows above P0_7 (3 x 10 in all): 5 V input at the top, then 3.3 V; supply / signal / GND like the others
+for j, (name, supply) in enumerate((("A3 5V", "+5V"), ("A2 3V3", "3V3P"))):
+    yy = J13Y - (2 - j) * 2.54
+    for c_ in range(3):
+        tpad(J13X + c_ * 2.54, yy, square=(c_ == 0 and j == 0), ring=1.7, drill=1.0, name='J12')
+    d.text((px(X(J13X - 1.7)), px(Y(yy))), supply, font=F(5.5, True), fill=ORNG, anchor='rm')
+    d.text((px(X(J13X + 6.6)), px(Y(yy))), name, font=F(5.5, True), fill=ORNG, anchor='lm')
+line(d, [(X(J13X - 1.4), Y(J13Y - 1.27)), (X(J13X + 6.48), Y(J13Y - 1.27))], ORNG + (255,), 2)
+JB = (J13X - 1.4, J13Y - 2 * 2.54 - 1.4, J13X + 5.08 + 1.4, J13Y + 7 * 2.54 + 1.4)
 rect(d, X(JB[0]), Y(JB[1]), X(JB[2]), Y(JB[3]), outline=SILK + (255,), width=2)
 line(d, [(X(JB[0]), Y(J13Y + 6.5 * 2.54)), (X(JB[2]), Y(J13Y + 6.5 * 2.54))], ORNG + (255,), 2)
 body(*JB, 'J12')
-silk(J13X + 2.54, J13Y - 3.4, "J12 free pins", 7)
+silk(J13X + 2.54, J13Y - 2 * 2.54 - 3.4, "J12 free pins + ADC", 7)
 
 # ================================================================= the controls: JST XH right angle on the right edge (dry contacts,
 # SIG / GND), opening to the edge. Each has its 1 kOhm series resistor and 10 kOhm pull-up to 3V3P; the pairs of ON/OFF, STEAM and
@@ -423,7 +437,7 @@ onb = ["TB1  supply in, +5 V and GND of the IRM-30-5ST; J9  pump dimmer (3V3P, G
        "      R33 10 kΩ / R34 12 kΩ + C9 100 nF, A1 = +5 V rail through R35 10 kΩ / R36 12 kΩ + C10 100 nF (measure them before soldering)",
        "U4  Adafruit AW9523 on two 1 x 11 sockets;  J10 'I2C' (3V3P / SCL / SDA / GND);  J11 'LEVEL' (VCC / TRIG / ECHO / GND), C14 100 nF;",
        "      R63 10 kΩ always fitted; JP1 sets VCC: HC-SR04 on +5V with R64 18 kΩ (Echo 3.2 V), or HC-SR04P on 3V3P without R64 (chosen)",
-       "J12  3 x 8 header, 3V3P / SIG / GND per row: P0_7, P1_0, P1_3 to P1_7, supply row last (3V3P / +5 V / GND); on each SIG",
+       "J12  3 x 10 header, supply / SIG / GND per row: top A3 (5 V sensor, R66 / R67 + C16) and A2 (3.3 V, R65 + C15), then P0_7, P1_0, P1_3 to P1_7, supply row last (3V3P / +5 V / GND); on each SIG",
        "      1 kΩ in series and 10 kΩ pull-up to 3V3P (R49 to R62, under U4; fit them pin by pin); C12 100 nF (dimmer), C13 10 µF (3V3P)",
        "J13, J14  spare inputs for 5 V sensors: 4.7 kΩ to +5 V (R37, R40), 10 kΩ series (R38, R41), 18 kΩ to GND (R39, R42), to P0_4 / P0_5;",
        "      J15  spare input for a 3.3 V sensor: 1 kΩ (R43) to P0_6, 10 kΩ (R44);  TB9, TB10  spare outputs, +5 V and '−' (Q4 / Q5 from",

@@ -60,7 +60,7 @@ Carrier placement of 2026-12-14 (after a sketch by Vivien), revised by the decis
 - **U5, ADS1115** (Joy-it COM-KY053ADC, 28 x 18 mm envelope) on a 1 x 10 socket below U4 (x 18.4 to 46.4), held at the back by one M2.5 hex spacer (about 11 mm) under its right hole; **R33 to R36 and C9 / C10** flat under it. See "ADS1115 (U5)".
 - **Field row** (y 46, from left to right): **J6** pressure, **J7** flow In, **J8** flow Out (JST XH 3-pin, +5 V / SIG / GND), **TB2 / TB3 / TB4** pump / boiler / valve SSR (JST XH 2-pin); above TB2 to TB4, **Q1 to Q3** (2N2222A) with **R22 to R24**.
 - **J10 "I2C"** (PSS 254/4G, straight, with friction lock) and **J11 "LEVEL"** (straight 1 x 4 male header) side by side (y 25); **JP1**, **C14**, **R63 / R64** next to J11; **C13** (10 µF tantalum, 3V3P) below J10. See "J10 and J11".
-- **J12**, **3 x 8 male header** turned 90 degrees, between R24 and R29 (x 75 to 80.1): one row per free expander pin. See "J12".
+- **J12**, **3 x 10 male header** turned 90 degrees (two ADC rows on top), between R24 and R29 (x 75 to 80.1): one row per free expander pin. See "J12".
 - **Right edge, controls:** **TB6, TB5, TB8, TB7** (start, ON/OFF, steam, select) from top to bottom, **right-angle JST XH 2-pin** opening towards the right edge; their resistor pairs in the gaps above them (start's above the column); **C11** 100 nF on the ON/OFF line.
 - **Bottom edge, spares:** **J13 / J14** (5 V inputs), **J15** (3.3 V input), JST XH 3-pin; **TB9 / TB10** (outputs, JST XH 2-pin) with Q4 / Q5, D2 / D3.
 - **Silkscreen:** a coffee cup logo right of U4; the function and pin names next to every connector; under JP1, "5V: 1-2 + R64 / 3V3: 2-3, no R64".
@@ -74,8 +74,8 @@ Carrier placement of 2026-12-14 (after a sketch by Vivien), revised by the decis
   - Examples for J13 to J15: tank float or reed switch, drip tray contact, one more button, a Hall or infrared module.
   - **TB9 / TB10**, JST XH 2-pin **+5 V / −**: the '−' is the collector of **Q4 / Q5** (2N2222A), driven by **P1_1 / P1_2** (push-pull) through **1 kΩ** (R45, R47), **10 kΩ base to GND** (R46, R48), and a **1N4148** (D2, D3) from the collector to +5 V across the load, for a small relay coil. About 2.6 mA of base current, so **100 mA at most** (a 5 V relay coil of 70 to 90 mA, a buzzer, a LED with its resistor). At power-up and after a reset the AW9523 makes every port an output at 0 when AD1 = AD0 = GND, the 0x58 of the Adafruit board (data sheet, table 1), so these outputs stay off; J13 to J15 are outputs at 0 until the firmware makes them inputs (at most 0.33 mA through their resistors).
 
-### J12 (free expander pins, 3 x 8 header)
-**3 x 8 male header** (2026-12-16, was 3 x 7: P1_0 joined it when the display RES moved to GPIO 43), turned 90 degrees, one **row per pin, 3V3P / SIG / GND**: rows 1 to 7 are **P0_7, P1_0, P1_3, P1_4, P1_5, P1_6, P1_7**, each ready for a 3-pin plug; row 8 is **3V3P / +5 V / GND** (supplies: its middle pin is +5 V, never plug a 3.3 V sensor there). **Each SIG has a 1 kΩ series resistor and a 10 kΩ pull-up to 3V3P** (R49 / R50 for P0_7, R51 / R52 for P1_0 ... R61 / R62 for P1_7; odd = 1 kΩ, even = 10 kΩ), flat under U4, so each pin takes a dry contact; dry contact or powered sensor is chosen pin by pin (leave a pull-up unfitted, or the series resistor replaced by a link, where a pin does not want it). 3.3 V slow signals only (no ADC, no counting); P0 is open drain and P1 push-pull by default.
+### J12 (free expander pins and two ADC inputs, 3 x 10 header)
+**Two ADC rows at the top (2026-12-16, Vivien):** from the top, **A3 = +5V / SIG / GND** for a 5 V sensor (SIG → R66 10 kΩ → A3, R67 12 kΩ and C16 100 nF to GND: 5 V gives 2.73 V, ratio 0.545, about 22 kΩ load on the sensor) and **A2 = 3V3P / SIG / GND** for a 3.3 V sensor (SIG → R65 1 kΩ → A2, C15 100 nF to GND; never more than 3.3 V). Then the expander rows: **3 x 8 male header** part (2026-12-16, was 3 x 7: P1_0 joined it when the display RES moved to GPIO 43), turned 90 degrees, one **row per pin, 3V3P / SIG / GND**: rows 1 to 7 are **P0_7, P1_0, P1_3, P1_4, P1_5, P1_6, P1_7**, each ready for a 3-pin plug; row 8 is **3V3P / +5 V / GND** (supplies: its middle pin is +5 V, never plug a 3.3 V sensor there). **Each SIG has a 1 kΩ series resistor and a 10 kΩ pull-up to 3V3P** (R49 / R50 for P0_7, R51 / R52 for P1_0 ... R61 / R62 for P1_7; odd = 1 kΩ, even = 10 kΩ), flat under U4, so each pin takes a dry contact; dry contact or powered sensor is chosen pin by pin (leave a pull-up unfitted, or the series resistor replaced by a link, where a pin does not want it). 3.3 V slow signals only (no ADC, no counting); P0 is open drain and P1 push-pull by default.
 
 ### J10 and J11 (I2C port and water level sensor)
 Straight 1 x 4 male headers, all pins kept (no key).
@@ -113,7 +113,7 @@ Straight 1 x 4 male headers, all pins kept (no key).
 | J9 | **PSS 254 4-pin, right angle** (PSS 254/4W) | pump dimmer (3V3P, GND, SDA, SCL) |
 | J10 | **PSS 254 4-pin, straight** (PSS 254/4G) | spare I2C port (3V3P, SCL, SDA, GND) |
 | J11 | 1 x 4 male header | water level sensor (VCC, TRIG, ECHO, GND); VCC chosen by JP1 |
-| J12 | 3 x 8 male header | free expander pins (3V3P / SIG / GND per row) |
+| J12 | 3 x 10 male header | two ADC inputs (5 V, 3.3 V), then free expander pins (supply / SIG / GND per row) |
 | J13 / J14 | JST XH 3-pin, straight | spare inputs for 5 V sensors (P0_4 / P0_5) |
 | J15 | JST XH 3-pin, straight | spare input for a 3.3 V sensor (P0_6) |
 | TB1 | JST XH 2-pin, right angle | 5 V in (IRM-30-5ST) |
@@ -286,7 +286,8 @@ SSRs on GPIO 6, 7 and 8: these pins must not glitch **high** at power-up. As far
 |---|---|
 | A0 | pressure (J6 through R33 / R34, C9) |
 | A1 | +5 V rail (R35 / R36, C10) |
-| A2, A3 | free (not broken out) |
+| A2 | 3.3 V input on J12 (R65, C15) |
+| A3 | 5 V input on J12 (R66 / R67, C16) |
 
 ## AW9523 I/O expander (U4)
 - **On the interconnect board** (option B), next to the switches it reads; it reaches the XIAO through the ribbon (SDA, SCL, INT on pins 10, 12, 14). R19 (INT pull-up) and R15 / R16 (I2C pull-ups) stay on the carrier, next to the XIAO.
@@ -351,14 +352,14 @@ The order list with Reichelt article names and quantities is `docs/order_list.md
 | 6 | **JST XH 3-pin, straight** (B3B-XH-A) | J6, J7, J8, J13, J14, J15 |
 | 2 | **PSS 254/4W** (right angle) + PSK 254/4W housings and PSK contacts | J3 (carrier), J9 (interconnect) |
 | 1 | **PSS 254/4G** (straight) + PSK 254/4W housing and contacts | J10 (interconnect) |
-| | straight 2.54 mm male header strip | J11 (1 x 4), J12 (3 x 8), FPC adapter (2 x 4) |
+| | straight 2.54 mm male header strip | J11 (1 x 4), J12 (3 x 10), FPC adapter (2 x 4) |
 | 1 | **1N5819** | D1, carrier |
 | 2 | **1N4148** | D2, D3, interconnect |
 | 5 (+1 spare) | **2N2222A** (PN2222A) | Q1 to Q3 (SSRs), Q4 / Q5 (spare outputs), interconnect |
 | 1 | **LD1117V33** (ST, TO-220; **GND, VOUT, VIN**; tab = VOUT) | U3, carrier |
-| 64 positions, 63 fitted | axial resistors: **carrier R1 to R21** (1 kΩ: R1 to R5, R12 to R14; 4.7 kΩ: R6, R9, R15, R16; 10 kΩ: R7, R10, R19; 18 kΩ: R8, R11; 33 Ω: R17, R18; 100 Ω: R20, R21); **interconnect R22 to R64** (10 kΩ: R22 to R24, R26, R28, R30, R32, R33, R35, R38, R41, R44, R46, R48, the even R50 to R62, R63; 1 kΩ: R25, R27, R29, R31, R43, R45, R47, the odd R49 to R61; 4.7 kΩ: R37, R40; 12 kΩ: R34, R36; 18 kΩ: R39, R42, R64, **R64 not fitted** with the HC-SR04P). Totals fitted: 33 Ω x2, 100 Ω x2, 1 kΩ x22, 4.7 kΩ x6, 10 kΩ x25, 12 kΩ x2, 18 kΩ x4 | both |
+| 67 positions, 66 fitted (plus R65 1 kΩ, R66 10 kΩ, R67 12 kΩ for the ADC rows of J12) | axial resistors: **carrier R1 to R21** (1 kΩ: R1 to R5, R12 to R14; 4.7 kΩ: R6, R9, R15, R16; 10 kΩ: R7, R10, R19; 18 kΩ: R8, R11; 33 Ω: R17, R18; 100 Ω: R20, R21); **interconnect R22 to R64** (10 kΩ: R22 to R24, R26, R28, R30, R32, R33, R35, R38, R41, R44, R46, R48, the even R50 to R62, R63; 1 kΩ: R25, R27, R29, R31, R43, R45, R47, the odd R49 to R61; 4.7 kΩ: R37, R40; 12 kΩ: R34, R36; 18 kΩ: R39, R42, R64, **R64 not fitted** with the HC-SR04P). Totals fitted: 33 Ω x2, 100 Ω x2, 1 kΩ x22, 4.7 kΩ x6, 10 kΩ x25, 12 kΩ x2, 18 kΩ x4 | both |
 | 1 | 220 µF 10 V radial, 6.3 mm, 2.5 mm pitch (FR-A 220U 10) | C1 |
-| 7 | 100 nF ceramic, 2.5 mm pitch | C2, C8 (carrier); C9 to C12, C14 (interconnect) |
+| 9 | 100 nF ceramic, 2.5 mm pitch | C2, C8 (carrier); C9 to C12, C14 to C16 (interconnect) |
 | 2 | 1 nF ceramic | C3, C4 |
 | 1 | 1 µF ceramic (5 mm pitch, legs bent to 2.5 mm) | C5 |
 | 3 | 10 µF 16 V tantalum (polarised: + towards the supply) | C6, C7 (carrier), C13 (interconnect) |

@@ -350,6 +350,13 @@ KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = 
   puts SCL to GND.
 - **LD1117V33:** tab (= 3V3P) clear of anything metallic; height of the standing part under the closed cover.
 
+## Two ADC inputs on J12 (2026-12-16, Vivien)
+
+- J12 becomes 3 x 10: at the top A3 (+5V / SIG / GND, divider R66 10 k / R67 12 k + C16 100 nF, 5 V -> 2.73 V), then A2
+  (3V3P / SIG / GND, R65 1 k + C15 100 nF). ADS1115 A2 / A3 were free. The parts lie under the ADS1115 module.
+- A 5 V sensor on the A2 row would damage the ADS1115: check the silkscreen ("A2 3V3") before plugging.
+- **To do in KiCad (step 2).**
+
 ## J3, J9, J10 = PSS 254 (2026-12-16, Vivien)
 
 - PSS 254/4W (right angle) for J3 and J9, PSS 254/4G (straight) for J10, instead of JST XH 4-pin and the bare 1 x 4 strip:

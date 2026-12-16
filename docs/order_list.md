@@ -11,12 +11,12 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | 1N 5819 (DO-41, LUNSURE) | Datasheet (LSCE): 40 V, 1 A Schottky; drawing body 5.2 x 2.7 mm, lead 0.5 to 0.75 mm | 1 | 0.05 | OK. Footprint: DO-41, pitch 7.62 mm |
 | METALL 33,0 (MF0207FTE52-33R) | 0207, 1 %, 0.6 W | 2 | 0.07 | OK |
 | METALL 100 (MF0207FTE52-100R) | 0207, 1 %, 0.6 W, in stock 1 to 2 days | 2 | 0.09 | OK |
-| METALL 1,00K (MF0207FTE52-1K) | 0207, 1 %, 0.6 W | 23 | 0.08 | OK (22 on the boards + 1 spare) |
+| METALL 1,00K (MF0207FTE52-1K) | 0207, 1 %, 0.6 W | 24 | 0.08 | OK (23 on the boards + 1 spare) |
 | METALL 4,70K (MF0207FTE52-4K7) | 0207, 1 %, 0.6 W | 6 | 0.10 | OK |
-| METALL 10,0K (MF0207FTE52-10K) | 0207, 1 %, 0.6 W | 26 | 0.07 | OK (25 + 1 spare) |
-| METALL 12,0K (MF0207FTE52-12K) | 0207, 1 %, 0.6 W | 2 | 0.07 | OK |
+| METALL 10,0K (MF0207FTE52-10K) | 0207, 1 %, 0.6 W | 27 | 0.07 | OK (26 + 1 spare) |
+| METALL 12,0K (MF0207FTE52-12K) | 0207, 1 %, 0.6 W | 3 | 0.07 | OK |
 | METALL 18,0K (MF0207FTE52-18K) | 0207, 1 %, 0.6 W | 4 | 0.10 | OK (R8, R11, R39, R42) |
-| Z5U-2,5 100N (article 22977, KERKO) | 100 nF, 50 to 100 V, pitch 2.5 mm (text also says 2.54) | 7 | 0.05 | OK |
+| Z5U-2,5 100N (article 22977, KERKO) | 100 nF, 50 to 100 V, pitch 2.5 mm (text also says 2.54) | 9 | 0.05 | OK |
 | KERKO 1,0N (article 9257) | 1 nF, pitch 2.5 mm, voltage 50 V in the specs, 63 V in the text | 2 | 0.06 | OK (both voltages suit). Datasheet not read |
 | TANTAL 10/16 (FREI, drip) | 10 µF, 16 V, pitch 2.5 mm. Diameter, height and polarity not stated on the page | 3 | 0.23 | OK for the pitch. **Polarity and body size unverified**: check on arrival, + on the supply side |
 | Z5U-5 1,0µ (article 22985) | 1 µF, 50 V, pitch 5 mm (not 2.5: bend the legs) | 1 | 0.25 | OK. The Reichelt name is "Z5U-5 1,0µ", not "22985" |

@@ -62,7 +62,7 @@ for name, x, labs in groups:
     T(x, 454, name, F(12, True), INK, 'lm')
 T(60, 516, "J11 VCC by JP1: 2-3 = 3V3P (HC-SR04P, chosen: R63 fitted, R64 out); 1-2 = +5 V (HC-SR04: + R64 18 k). C14 100 nF.", F(14), GRY, 'lm')
 T(60, 538, "Spares: J13 / J14 +5V | SIG | GND (R37-R42: 4.7 k to +5 V, 10 k + 18 k, P0_4 / P0_5); J15 3V3P | SIG | GND (R43 1 k,", F(14), GRY, 'lm')
-T(60, 560, "R44 10 k, P0_6); TB9 / TB10 +5V | − (Q4 / Q5 on P1_1 / P1_2, D2 / D3 1N4148); J12 3 x 8 (R49-R62: 1 k + 10 k per pin).", F(14), GRY, 'lm')
+T(60, 560, "R44 10 k, P0_6); TB9 / TB10 +5V | − (Q4 / Q5 on P1_1 / P1_2, D2 / D3 1N4148); J12 3 x 10 (R49-R62; ADC rows R65-R67).", F(14), GRY, 'lm')
 
 # ---- JST XH: J3 on the carrier, J6 to J8 on the interconnect board
 head(60, 594, "J3 encoder (PSS 254, carrier); JST XH: J6, J7 / J8")
@@ -109,7 +109,7 @@ for i, (a, b, col) in enumerate(rows):
     T(gx + 192, y + 12, b, F(14), INK, 'lm')
 T(gx, 646, "AW9523 U4 (0x58), interconnect board: P0_0 start, P0_1 select,", F(14, True), MAG, 'lm')
 T(gx, 666, "P0_2 steam, P0_3 ON/OFF (inputs, 10 k to 3V3P); spares J13-J15,", F(14), MAG, 'lm')
-T(gx, 686, "TB9, TB10; J12: P0_7, P1_0, P1_3-P1_7. ADS1115 U5 (0x48): A0, A1.", F(14), MAG, 'lm')
+T(gx, 686, "TB9, TB10; J12: P0_7, P1_0, P1_3-P1_7. ADS1115 U5 (0x48): A0, A1; A2 3V3, A3 5V on J12.", F(14), MAG, 'lm')
 T(gx, 706, "All AW9523 ports start as outputs at 0 at 0x58 (data sheet, table 1).", F(13), GRY, 'lm')
 
 # ================================================================ 2b. input circuits (chains)
