@@ -59,7 +59,7 @@ Carrier placement of 2026-12-14 (after a sketch by Vivien), revised by the decis
 - **U4, Adafruit AW9523** on two 1 x 11 sockets at the top (x 20 to 58.1), address 0x58, VIN on 3V3P. **Under it, flat: the 14 resistors of J12** (R49 to R62).
 - **U5, ADS1115** (Joy-it COM-KY053ADC, 28 x 18 mm envelope) on a 1 x 10 socket below U4 (x 18.4 to 46.4), held at the back by one M2.5 hex spacer (about 11 mm) under its right hole; **R33 to R36 and C9 / C10** flat under it. See "ADS1115 (U5)".
 - **Field row** (y 46, from left to right): **J6** pressure, **J7** flow In, **J8** flow Out (JST XH 3-pin, +5 V / SIG / GND), **TB2 / TB3 / TB4** pump / boiler / valve SSR (JST XH 2-pin); above TB2 to TB4, **Q1 to Q3** (2N2222A) with **R22 to R24**.
-- **J10 "I2C"** (PSS 254/4G, straight, with friction lock) and **J11 "LEVEL"** (straight 1 x 4 male header) side by side (y 25); **JP1**, **C14**, **R63 / R64** next to J11; **C13** (10 µF tantalum, 3V3P) below J10. See "J10 and J11".
+- **J10 "I2C"** (PSS 254/4G, straight, with friction lock) and **J11 "LEVEL"** (PSS 254/4G too) side by side (y 25); **JP1**, **C14**, **R63 / R64** next to J11; **C13** (10 µF tantalum, 3V3P) below J10. See "J10 and J11".
 - **J12**, **3 x 10 male header** turned 90 degrees (two ADC rows on top), between R24 and R29 (x 75 to 80.1): one row per free expander pin. See "J12".
 - **Right edge, controls:** **TB6, TB5, TB8, TB7** (start, ON/OFF, steam, select) from top to bottom, **right-angle JST XH 2-pin** opening towards the right edge; their resistor pairs in the gaps above them (start's above the column); **C11** 100 nF on the ON/OFF line.
 - **Bottom edge, spares:** **J13 / J14** (5 V inputs), **J15** (3.3 V input), JST XH 3-pin; **TB9 / TB10** (outputs, JST XH 2-pin) with Q4 / Q5, D2 / D3.
@@ -112,7 +112,7 @@ Straight 1 x 4 male headers, all pins kept (no key).
 | J7 / J8 | JST XH 3-pin, straight | flow In / flow Out (+5 V, SIG, GND) to ribbon 18 / 20 |
 | J9 | **PSS 254 4-pin, right angle** (PSS 254/4W) | pump dimmer (3V3P, GND, SDA, SCL) |
 | J10 | **PSS 254 4-pin, straight** (PSS 254/4G) | spare I2C port (3V3P, SCL, SDA, GND) |
-| J11 | 1 x 4 male header | water level sensor (VCC, TRIG, ECHO, GND); VCC chosen by JP1 |
+| J11 | **PSS 254 4-pin, straight** (PSS 254/4G) | water level sensor (VCC, TRIG, ECHO, GND); VCC chosen by JP1 |
 | J12 | 3 x 10 male header | two ADC inputs (5 V, 3.3 V), then free expander pins (supply / SIG / GND per row) |
 | J13 / J14 | JST XH 3-pin, straight | spare inputs for 5 V sensors (P0_4 / P0_5) |
 | J15 | JST XH 3-pin, straight | spare input for a 3.3 V sensor (P0_6) |
@@ -351,8 +351,8 @@ The order list with Reichelt article names and quantities is `docs/order_list.md
 | 5 + 7 | **JST XH 2-pin**: right angle (S2B-XH-A) for TB1, TB5 to TB8 and the PT100, straight (B2B-XH-A) for TB2 to TB4, TB9, TB10 (+ spares), housings and crimps | interconnect, MAX31865 |
 | 6 | **JST XH 3-pin, straight** (B3B-XH-A) | J6, J7, J8, J13, J14, J15 |
 | 2 | **PSS 254/4W** (right angle) + PSK 254/4W housings and PSK contacts | J3 (carrier), J9 (interconnect) |
-| 1 | **PSS 254/4G** (straight) + PSK 254/4W housing and contacts | J10 (interconnect) |
-| | straight 2.54 mm male header strip | J11 (1 x 4), J12 (3 x 10), FPC adapter (2 x 4) |
+| 2 | **PSS 254/4G** (straight) + PSK 254/4W housings and contacts | J10, J11 (interconnect) |
+| | straight 2.54 mm male header strip | J12 (3 x 10), FPC adapter (2 x 4) |
 | 1 | **1N5819** | D1, carrier |
 | 2 | **1N4148** | D2, D3, interconnect |
 | 5 (+1 spare) | **2N2222A** (PN2222A) | Q1 to Q3 (SSRs), Q4 / Q5 (spare outputs), interconnect |

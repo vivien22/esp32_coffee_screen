@@ -359,6 +359,7 @@ KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = 
 
 ## J3, J9, J10 = PSS 254 (2026-12-16, Vivien)
 
+- Later the same day: **J11 too** (PSS 254/4G). The HC-SR04P end of its cable needs a Dupont female plug (male pins on the sensor).
 - PSS 254/4W (right angle) for J3 and J9, PSS 254/4G (straight) for J10, instead of JST XH 4-pin and the bare 1 x 4 strip:
   cheaper (about 1 EUR for the three links), keyed, friction lock, crimped with Vivien's pliers (from AWG24). Pin orders
   unchanged. Grove was priced too (about 3.40 EUR), kept in mind.

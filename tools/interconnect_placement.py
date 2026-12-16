@@ -302,7 +302,7 @@ for k, (ref, name) in enumerate([("TB2", "PUMP"), ("TB3", "BOILER"), ("TB4", "VA
     silk(cx, FY + 4.0, ref + " " + name)
 
 # ================================================================= J10 "I2C" (3V3P / SCL / SDA / GND) and J11 "LEVEL" (same order as the sensor
-# pins VCC / Trig / Echo / GND: a straight cable fits), straight 1 x 4. Two options (2026-12-16, Vivien), chosen once the module is received:
+# pins VCC / Trig / Echo / GND: a straight cable fits), both PSS 254/4G. Two options (2026-12-16, Vivien), chosen once the module is received:
 # R63 10 kOhm (in series with Echo) is fitted in both cases, only R64 18 kOhm (to GND) changes:
 # Chosen: HC-SR04P from Funduino, on 3.3 V.
 # - HC-SR04 (5 V only): JP1 pads 1-2 bridged (+5V), R64 fitted: Echo 5 V divided to about 3.2 V;
@@ -310,7 +310,7 @@ for k, (ref, name) in enumerate([("TB2", "PUMP"), ("TB3", "BOILER"), ("TB4", "VA
 #   impedance input (time constant about 0.55 us for 50 pF).
 # Trig is 3.3 V from GPIO 1 in both cases. C14 100 nF on the sensor supply, next to J11.
 pss4_v(49.0, 25.0, ["3V3P", "SCL", "SDA", "GND"], "J10 I2C")
-strip_h(61.5, 25.0, ["VCC", "TRIG", "ECHO", "GND"], "J11 LEVEL")
+pss4_v(61.5, 25.0, ["VCC", "TRIG", "ECHO", "GND"], "J11 LEVEL")
 # JP1: 3-pad solder jumper (KiCad SolderJumper_3_Open, pads 1.0 x 1.5 mm, pitch 1.3 mm): 1 = +5V, 2 = J11 VCC, 3 = 3V3P
 JPX, JPY = 59.6, 29.4
 body(JPX - 1.8, JPY - 0.95, JPX + 4.4, JPY + 0.95, 'JP1')
@@ -322,7 +322,7 @@ rect(d, X(JPX - 0.8), Y(JPY - 1.05), X(JPX + 3.4), Y(JPY + 1.05), outline=SILK +
 d.text((px(X(JPX - 1.0)), px(Y(JPY))), "JP1  5V", font=F(5.5, True), fill=SILK, anchor='rm')
 d.text((px(X(JPX + 3.6)), px(Y(JPY))), "3V3", font=F(5.5, True), fill=SILK, anchor='lm')
 silk(57.9, 31.7, "5V: 1-2 + R64 / 3V3: 2-3, no R64", 5.5)
-cap_h(66.4, 29.4, "C14", 'C14')                         # 100 nF on the J11 supply
+cap_h(66.4, 29.7, "C14", 'C14')                         # 100 nF on the J11 supply
 axial_h(56.5, 20.4, label="R63", name="R63")
 axial_h(66.5, 20.4, label="R64", name="R64")
 # 3V3P reservoir, near the I2C ports and the modules. Tantalum: square pad = + on the 3V3P side (exact side to be confirmed
