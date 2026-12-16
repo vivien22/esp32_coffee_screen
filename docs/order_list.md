@@ -11,7 +11,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | Z5U-2,5 100N | 6 | C2, C5, C6, C9, C11, C12 |
 | KERKO 1,0N | 2 | C3, C4 |
 | TANTAL 10/16 | 3 | C8, C10, C13 (3.3 V). **Polarised: + towards the supply, - towards GND** (instead of the ceramic, not found leaded) |
-| TANTAL 1,0/35 | 1 | C7 (5 V). Polarised, same rule |
+| Multi-layer ceramic 1.0 µF 50 V Z5U, 5 mm pitch (article 22985) | 1 | C7 (5 V): bend the legs to 2.5 mm |
 | FR-A 220U 10 (6.3 mm, pitch 2.5) | 1 | C1 |
 | MCP 1702-3302 (TO-92) | 1 | U3, instead of the MCP1700 (only in SOT-23 there): same pin order GND, VIN, VOUT |
 | WSL 20G | 2 | J12, J20 |
@@ -28,7 +28,8 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | JST XH4P BU | 2 | their plugs |
 | JST XH1 CKS (crimp contacts) | 50 | 41 needed at most |
 | LITZE SWGNRTBL (10 m, 4 x 0.25 mm2, black / green / red / blue) | 1 | 5 V, SSRs, controls (red and black are not sold alone in this size) |
-| Flat female terminal 6.35 mm, red (FREI, article 7913) | 20 | switches and buttons; fold the stripped end of 0.25 mm2 wire |
+| Flat female terminal 6.35 mm, red (FREI, article 7913) | 10 | switches and buttons; fold the stripped end of 0.25 mm2 wire |
+| Flat female terminal 6.35 mm, blue (FREI) * | 10 | the second colour. Made for 1.5 to 2.5 mm2: fold the stripped end several times and pull-test |
 | AHS 4,8 | 4 | interconnect board |
 
 **Hardware store (not found at Reichelt nor Funduino):** self-tapping M2.5 screws 16 / 18 mm and 6 to 8 mm, plain M2.5 spacer 10 / 11 mm, M2.5 nylon standoff 3 mm with 2 screws.
