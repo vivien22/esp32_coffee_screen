@@ -21,7 +21,6 @@ Same split as below (Reichelt + Funduino), redone for the XIAO board, and for th
 | **wire, red and black**, AWG 22 (0.34 mm², the largest the XH contacts take) | 5 m each (length to check) | 5 V, SSRs, controls |
 | **6.35 mm female spade crimp terminals**, red and black (blue if black is not in stock) | 10 + 10 | switches and buttons (2 each). Check the wire range: red is usually 0.5 to 1.5 mm² and blue 1.5 to 2.5 mm², too large for AWG 22 unless the stripped end is folded back; prefer a size that takes 0.34 mm² |
 | **self-adhesive spacer AHS 4,8** (about 0.29 €) | **4** | mounting of the interconnect board (4.0 mm holes) |
-| **DELOCK 18406** (cable markers with a writing field, set of 10 colours, cable up to 4 mm; 5.57 € VAT included, seen 2026-12-16) | 1 | labels of the ten identical JST XH 2-pin plugs TB1 to TB10 |
 
 **Not needed any more on this branch:** the BC 327-25 (Q5), the JST SM 2-pin pair (the supply now goes to TB1 of the interconnect board).
 
