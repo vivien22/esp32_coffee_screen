@@ -147,3 +147,19 @@ All ten connectors TB1 to TB10 change, the spare outputs included; they keep the
 - **Review fixes (2026-12-15):** **U3** (carrier): pad 1 reduced to 1.15 mm, so pads 1 / 2 are 0.33 mm apart (were 0.23). **Q1 to Q3, Q6, Q7** (interconnect): staggered TO-92 (middle pad 1.27 mm back) with round 1.3 mm pads, 0.5 mm between pads (inline 1.27 mm pitch gave 0.22 mm); `tools/*.py` draw the same and `--check` accepts 0.45 mm between the legs of one TO-92; tracks of FIN and P0_6 near Q3 re-drawn by hand. **D2** back at x 2.2 as in the spec (the board had 2.6: body 0.25 mm from the screw head at (6.5, 9), now about 0.65 mm). DRC 0 error, 0 unconnected on both boards; no pad-to-pad gap under 0.3 mm. Not re-routed with Freerouting: tracks were edited in place. The "J12 / J9 courtyard" remark above is out of date: the DRC no longer reports it.
 - **Interconnect silkscreen enlarged (2026-12-15, Vivien):** all texts are now 0.8 mm high, 0.15 mm stroke (PCBWay advises at least 0.8 / 0.15; they were 0.55 to 0.7). The J13 column names (P0_7 ... +5V) are turned 90 degrees, and the TB5 to TB8 legends lose "SIG/GND" (the pin order stays in the spec). These last two changes were made on the board file only, not in `place_interconnect.py`: **re-running that script loses them.** Finish chosen for PCBWay: lead-free HASL. DRC: 0 error, 0 silkscreen warning.
 - **Fixes before the PCBWay order (2026-12-15, Vivien):** silkscreen strokes of both boards raised to 0.15 mm (carrier references were 0.12 mm); the JST XH drill stays 0.95 mm (JST's recommended value, not too tight); BLK stays driven directly by GPIO 10, so R4 / R8 / Q4 stay out and no solder jumper is added. Order sheet: `fabrication/pcbway/commande.md`.
+
+## Display RES on the XIAO, water level on I2C (2026-12-16, Vivien) - decided, NOT applied yet
+
+Nothing is regenerated for now: spec tables, placement and schematic images, scripts, KiCad boards, Gerbers and order files still show the former wiring.
+
+- **Display RES** goes from GPIO 39 (D12) straight to J5 pin 4, on the carrier. AW9523 P1_0 becomes free.
+- **Water level** moves to the I2C bus, on the interconnect board (J10: 3V3P, GND, SDA, SCL to be laid out). R18 is removed. The sensor module is still to choose and check.
+- **Ribbon:** wires 15 (display RES) and 16 (water level) are freed and **tied to GND on both boards** (J12 and J20): GND is then pins 4, 5, 9, 11, 13, 15, 16, 19.
+- **J13:** P1_0 joins the free pins: the header goes from 3 x 7 to 3 x 8 (3V3P / SIG / GND), the supply column staying last. To fit, start it one column (2.54 mm) further left, C9 being close on the right: to check with --check and on the KiCad board.
+
+## TODO before soldering: measure the pressure divider resistors (2026-12-16, Vivien)
+
+No 0.1 % resistors: keep the ordinary ones, **read R19, R20, R23 and R24 with the multimeter before soldering them** and enter the four values in the firmware.
+
+- Same meter, same 20 k range, same session (only the ratios matter); do not touch both leads with the fingers. Keep track of which resistor goes where.
+- Firmware: kS = R20 / (R19 + R20), kR = R24 / (R23 + R24), ratio = (ADC(GPIO 1) / kS) / (ADC(GPIO 2) / kR), pressure in bar = (ratio - 0.1) / 0.8 x 12.
