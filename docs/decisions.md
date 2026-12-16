@@ -197,3 +197,9 @@ DRC and ERC passed at the review of 2026-12-15 (`review_kicad_2026-12-15.md`), b
 ## TODO next PCB iteration: capacitor polarity on the silkscreen (2026-12-16, Vivien)
 
 Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic), C8, C10, C13 (tantalum in `order_list.md`), and C7 (ceramic today, a tantalum would also fit). + towards the supply, - towards GND. Not applied yet. Until then, check each polarised part against the GND pad before soldering.
+
+## MAX31865 terminal blocks and right-angle JST XH (2026-12-16, Vivien) - decided, NOT applied yet
+
+- **MAX31865 module:** desolder its PT100 terminal blocks and fit one JST XH 2-pin right angle (S2B-XH-A) in the two middle holes (RTD+ / RTD-; legs spread 0.5 mm each, 2.5 against 3.5 mm pitch). 2-wire mode: before removing the blocks, check that the two solder jumpers join F+ to RTD+ and RTD- to F-.
+- **Socket J6:** standard height (offcut of a FIS BL1 20 Z) instead of the low 3 mm one. Estimated top of the plug: 8.5 + 2.5 + 1.6 + 6.1 = 18.7 mm above the carrier for 19.4 available (estimates, measure). The standoff becomes about 11 mm instead of 3 mm. Check the room towards the front wall for the right-angle plug.
+- **Interconnect board:** TB1 (5 V), TB5 to TB8 (ON/OFF, start, select, steam) and the dimmer JST XH 4-pin become **right angle** (S2B-XH-A / S4B-XH-A), opening towards the board edge. Change the footprints and check the room (the dimmer is the tightest, next to a mounting hole). TB2 to TB4, TB9, TB10 and J11 stay straight.
