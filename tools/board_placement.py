@@ -67,8 +67,8 @@ text(d, bx0 - 1.5 * K, Y(24.9), "USB", 9, (230, 230, 235), True)
 # BACK wall: the 20-wire ribbon (J4). FRONT wall: display ribbon, encoder (J3), PT100 (no J6 opening any more: J6 is on the
 # interconnect board)
 rect(d, X(15.15), by0 - 3 * K, X(42.85), by0, fill=SLOT, outline=SLOT_O, width=2)
-rect(d, X(9.5), by1, X(43.5), by1 + 3 * K, fill=SLOT, outline=SLOT_O, width=2)
-text(d, X(26.5), by1 + 1.5 * K, "CABLES:  display  ·  J3 encoder  ·  PT100", 9, (230, 230, 235), True)
+rect(d, X(8.3), by1, X(47.0), by1 + 3 * K, fill=SLOT, outline=SLOT_O, width=2)
+text(d, X(27.65), by1 + 1.5 * K, "CABLES:  display  ·  J3 encoder  ·  PT100", 9, (230, 230, 235), True)
 for (xa, xb, ya, yb) in [(-1, 7, -8.5, -0.5), (51, 59, -8.5, -0.5), (-1, 7, 68.5, 76.5), (51, 59, 68.5, 76.5)]:
     circ(d, (X(xa) + X(xb)) / 2, (Y(ya) + Y(yb)) / 2, 4.0 * K, fill=(30, 30, 34, 255), outline=(120, 120, 128, 255), width=3)
     circ(d, (X(xa) + X(xb)) / 2, (Y(ya) + Y(yb)) / 2, 1.6 * K, fill=(70, 70, 78, 255))
@@ -110,6 +110,7 @@ def silk(x, y, s, sz=12, a='mm'):
 # mounting holes on the enclosure's small posts (45 x 50, centred). Three only (X19): the one at (51.5, 9) is dropped. The one at
 # (6.5, 59) is shared: the FPC adapter's screw goes through a plain spacer and the carrier into the post.
 HEAD = 4.5                                             # M2.5 screw head
+POSTS = [(51.5, 9.0, 2.5, 'post (51.5, 9)')]           # no screw, but the post is under the board: radius to measure
 MH = [(6.5, 9.0, 4.5), (6.5, 59.0, 6.0), (51.5, 59.0, 4.5)]
 for (cx, cy, hd) in MH:
     hole(cx, cy, 2.7, 5.0 if hd < 5 else 5.6, 'MH')
@@ -127,13 +128,13 @@ def axial(cx, cy, pitch=10.16, label=None, lab_dx=None, name='R'):
     if label:
         text(d, X(cx), Y(cy), label, 7, INK, True)
 
-def axial_v(cx, cy, pitch=7.62, label=None, name='R'):
+def axial_v(cx, cy, pitch=7.62, label=None, name='R', hw=1.2, ring=1.8):
     y0, y1 = cy - pitch / 2, cy + pitch / 2
-    body(cx - 1.2, cy - 3.15, cx + 1.2, cy + 3.15, name)
+    body(cx - hw, cy - 3.15, cx + hw, cy + 3.15, name)
     line(d, [(X(cx), Y(y0)), (X(cx), Y(y1))], (190, 190, 196, 255), 2)
-    rrect(d, X(cx) - 1.2 * K, Y(cy) - 3.15 * K, X(cx) + 1.2 * K, Y(cy) + 3.15 * K, 6, fill=(214, 190, 140, 255), outline=(120, 90, 40, 255), width=1)
+    rrect(d, X(cx) - hw * K, Y(cy) - 3.15 * K, X(cx) + hw * K, Y(cy) + 3.15 * K, 6, fill=(214, 190, 140, 255), outline=(120, 90, 40, 255), width=1)
     for yy in (y0, y1):
-        tpad(cx, yy, ring=1.8, drill=0.8, name=name)
+        tpad(cx, yy, ring=ring, drill=0.8 if ring == 1.8 else 1.1, name=name)
     if label:
         d.text((px(X(cx)), px(Y(cy))), label, font=F(6.5, True), fill=INK, anchor='mm')
 
@@ -148,14 +149,17 @@ def to92(cx, cy, label, name='Q'):
     if label:
         text(d, X(cx), Y(cy + 2.1), label, 9, SILK, True)
 
-def cap(x0, y0, x1, y1, label, lx, ly, a='mm', name='C'):
-    """Ceramic capacitor: body about 5.0 x 2.5 mm, centred between its pads."""
+def cap(x0, y0, x1, y1, label, lx, ly, a='mm', name='C', plus=None):
+    """Capacitor: body about 5.0 x 2.5 mm, centred between its pads. plus = (x, y) of the "+" mark for a polarised one
+    (tantalum): the first pad (x0, y0) is then the square + pad."""
     hx, hy = (2.5, 1.25) if y0 == y1 else (1.25, 2.5)
     mx_, my_ = (x0 + x1) / 2, (y0 + y1) / 2
     body(mx_ - hx, my_ - hy, mx_ + hx, my_ + hy, name)
     rrect(d, X(mx_ - hx), Y(my_ - hy), X(mx_ + hx), Y(my_ + hy), 8, fill=(196, 128, 60, 255), outline=(110, 66, 24, 255), width=1)
-    tpad(x0, y0, ring=1.6, drill=0.8, name=name); tpad(x1, y1, ring=1.6, drill=0.8, name=name)
+    tpad(x0, y0, square=plus is not None, ring=1.6, drill=0.8, name=name); tpad(x1, y1, ring=1.6, drill=0.8, name=name)
     text(d, X(lx), Y(ly), label, 7, SILK, True, a)
+    if plus:
+        silk(plus[0], plus[1], "+", 11)
 
 def xh3(cx, cy, label, ly, name):
     """JST XH 3-pin vertical (B3B-XH-A), pins along x, real pitch 2.5 mm, footprint 9.9 (x) x 5.8 (y); pin 1 on the left."""
@@ -194,7 +198,7 @@ def cast(lx, top, lab):
     ye = XY0 if top else XY1
     smd(xc - 0.4, ye - 1.0, xc + 0.4, ye + 1.0, 'XIAO')
     d.text((px(X(xc)), px(Y(ye + (1.9 if top else -1.9)))), lab, font=F(5, True), fill=SILK, anchor='mm')
-for i, lab in enumerate(["D0", "D1", "D1", "D2", "D3", "D5", "D6"]):          # bottom edge (front), from the USB end
+for i, lab in enumerate(["D0", "D1", "D2", "D3", "D4", "D5", "D6"]):          # bottom edge (front), from the USB end
     cast(7.62 - i * 2.54, False, lab)
 for i, lab in enumerate(["5V", "GND", "3V3", "D10", "D9", "D8", "D7"]):       # top edge (back), from the USB end
     cast(7.62 - i * 2.54, True, lab)
@@ -210,10 +214,13 @@ silk(14.6, 25.5, "soldered flat, half-holes", 8)
 silk(14.6, 27.6, "U.FL: external antenna", 8)
 
 # D1 1N5819 (rail -> XIAO 5V pin) along the left edge, cathode next to the 5V castellation (4.24, 17.75)
-axial_v(1.95, 9.6, pitch=7.62, label="D1", name='D1')
-line(d, [(X(0.75), Y(12.2)), (X(3.15), Y(12.2))], (235, 235, 235, 255), 3)          # cathode band towards the XIAO
+# KiCad D_DO-41_SOD81_P7.62mm_Horizontal: pads 2.2 mm, body 2.7 mm across
+axial_v(2.1, 9.6, pitch=7.62, label="D1", name='D1', hw=1.35, ring=2.2)
+line(d, [(X(0.75), Y(12.2)), (X(3.45), Y(12.2))], (235, 235, 235, 255), 3)          # cathode band towards the XIAO
 # C7 10 uF + C8 100 nF: decoupling of the XIAO 3V3 (castellation at x 9.32 on the top edge)
-cap(10.6, 12.5, 13.14, 12.5, "C7", 11.87, 12.5, name='C7')
+# C6 (at U3) and C7 are tantalums (order_list.md): square pad = +, on the supply side (C7: the XIAO's 3V3; C6: U3's output).
+# The exact side is to be confirmed at routing.
+cap(10.6, 12.5, 13.14, 12.5, "C7", 11.87, 12.5, name='C7', plus=(10.6, 14.5))
 cap(16.2, 12.5, 18.74, 12.5, "C8", 17.47, 12.5, name='C8')
 # between the XIAO and the FPC adapter: R4 / R5 (encoder series, GPIO 4 / 5)
 axial(15.6, 37.3, pitch=7.62, label="R4", name='R4')
@@ -248,13 +255,15 @@ for k in range(1, 20):
 o.line([(px(X(J12X - 12.7 + 0.635)), px(Y(-11.5))), (px(X(J12X - 12.7 + 0.635)), px(Y(SH[1] - 0.3)))], fill=(200, 40, 40, 220), width=2 * SS)   # red wire = pin 1
 text(o, X(J12X), Y(-5.0), "20-wire ribbon", 9, (20, 20, 24), True)
 
-# C1 470 uF (6.3 mm, 11 mm tall) right of J4 (2026-12-16, was on the back tab); C2 100 nF left of J4, near its +5 V pins, moved
-# away from the screw at (6.5, 9) into the room freed by centring J4; D1 0.25 mm further left for the same screw
+# C1 220 uF (6.3 mm, 11 mm tall) right of J4 (2026-12-16, was on the back tab); C2 100 nF left of J4, near its +5 V pins, moved
+# away from the screw at (6.5, 9) into the room freed by centring J4; D1 at x 2.1 for the same screw: pads 1.0 mm from the edge,
+# body 0.75 mm from it and 0.8 mm from the screw head
 C1X, C1Y = 49.3, 5.5
 circ(d, X(C1X), Y(C1Y), 3.15 * K, fill=(40, 52, 104, 255), outline=SILK + (255,), width=2)
 body(C1X - 3.15, C1Y - 3.15, C1X + 3.15, C1Y + 3.15, 'C1')
 tpad(C1X - 1.25, C1Y, square=True, ring=1.8, drill=0.8, name='C1'); tpad(C1X + 1.25, C1Y, ring=1.8, drill=0.8, name='C1')
 silk(C1X, C1Y + 4.2, "C1", 8)
+silk(C1X - 1.25, C1Y - 3.9, "+", 11)
 cap(10.4, 2.2, 10.4, 4.74, "C2", 10.4, 3.47, name='C2')
 
 # ================================================================= right of the XIAO: two rows of resistors, 3.0 mm apart
@@ -267,11 +276,11 @@ cap(25.8, 31.4, 25.8, 33.94, "C4", 25.8, 32.67, name='C4')
 # J4 15 / 16 (the cable end)
 for i, name in enumerate(["R6", "R7", "R8", "R9", "R10", "R11", "R13", "R14"]):
     axial_v(28.9 + i * 3.0, 30.0, pitch=7.62, label=name, name=name)
-# U3 MCP1700 (3V3P) with C5 / C6
+# U3 MCP1702 (3V3P) with C5 / C6
 cap(47.2, 17.6, 47.2, 20.14, "C5", 47.2, 18.87, name='C5')
 to92(51.5, 19.6, "", name='U3')
 silk(51.5, 22.0, "U3 3V3P", 7)
-cap(55.8, 17.6, 55.8, 20.14, "C6", 55.8, 18.87, name='C6')
+cap(55.8, 20.14, 55.8, 17.6, "C6", 55.8, 18.87, name='C6', plus=(55.8, 22.2))
 # test points on the right edge
 for i, (ty, lab) in enumerate([(50.0, "5V"), (54.0, "3V3P"), (58.0, "GND")]):
     tpad(25.0, ty, ring=1.6, drill=1.0, name='TP%d' % (i + 1))
@@ -386,7 +395,7 @@ comp = [
     "R6 to R11, C3, C4: flow In / Out (J4 18 / 20, GPIO 44 / 39)  ·  R12: display RES (GPIO 43)",
     "R13, R14: level sensor Trig / Echo, 1 kΩ (GPIO 1 / 2, J4 15 / 16)",
     "R15, R16: I2C pull-ups  ·  R20, R21: 100 Ω to J4  ·  R19: INT  ·  R17, R18: display SPI 33 Ω",
-    "U3 MCP1700 (3V3P), C5, C6  ·  C1, C2: +5 V rail  ·  C7, C8: XIAO 3V3  ·  TP1 to TP3",
+    "U3 MCP1702 (3V3P), C5, C6  ·  C1, C2: +5 V rail  ·  C7, C8: XIAO 3V3  ·  TP1 to TP3",
 ]
 for i, t in enumerate(comp):
     text(d, lx, 492 + i * 24, t, 15, INK, False, 'lm')
@@ -398,24 +407,27 @@ hs = [
     "FPC board on 8.5 mm sockets: about 18 to 20.5 mm",
     "MAX31865 on a standard socket: PT100 plug top about 24.3 mm (estimate)",
     "J4 shroud 9 mm, IDC plug top and ribbon about 17.6 to 19 mm",
-    "JST XH plugs 16.4 mm, cables up to about 20 mm; usable depth 25 mm",
+    "JST XH plugs 16.4 mm, cables up to about 20 mm",
+    "usable height: to measure (28 mm overall, see enclosure_measurements.md)",
 ]
 for i, t in enumerate(hs):
     text(d, lx, 806 + i * 27, t, 15, INK, False, 'lm')
 
-text(d, lx, 990, "Points to check:", 18, (190, 40, 40), True, 'lm')
+text(d, lx, 1006, "Points to check:", 18, (190, 40, 40), True, 'lm')
 chk = [
-    "FPC screw: adapter + plain spacer + carrier + post at (6.5, 59), hole 3 to 3.5 mm deep: length = 3.1 + spacer + 2.5 to 3 mm, measure first;",
+    "FPC screw: adapter + plain spacer + carrier + post at (6.5, 59), hole 3 to 3.5 mm deep:",
+    "      length = 3.1 + spacer + 2.5 to 3 mm, measure first;",
     "FPC board 0.3 mm from the front-left corner post (its place is fixed by the post at (6.5, 59));",
     "measure the hole of your FPC adapter: 3.0 / 17.0 mm from its left / header edges (caliper);",
-    "openings: USB-C left (y 19.9 to 29.9), ribbon back (x 15.15 to 42.85, J4 centred), front (x 9.5 to 43.5): the PT100 plug",
-    "      reaches x 46.4, and the mated J3 / PT100 plugs may need to enter the front opening (measure);",
+    "openings: USB-C left (y 19.9 to 29.9), ribbon back (x 15.15 to 42.85, J4 centred),",
+    "      front (x 8.3 to 47): J3 starts at x 8.8, the PT100 plug ends at x 46.4; the mated",
+    "      plugs may need to enter the front opening (measure);",
     "J3 under the display ribbon: room between the mated plug, the ribbon and the front wall;",
     "J4: real heights of the box header and the IDC plug (shroud 9 mm assumed);",
     "check the JST XH wire order of every cable (point X10).",
 ]
 for i, t in enumerate(chk):
-    text(d, lx, 1022 + i * 26, t, 15, INK, False, 'lm')
+    text(d, lx, 1038 + i * 26, t, 15, INK, False, 'lm')
 
 # ---------------------------------------------------------------- pad clearance check
 def gap(a, b):
@@ -461,10 +473,15 @@ if '--check' in sys.argv:
         for (hx, hy, hr, hn) in HEADS:
             g = gap(('c', hx, hy, hr, ''), p)
             if p[-1] not in ('MH', 'MAX_standoff') and g < M_HEAD: bad.append('pad-screw %.2f %s %s' % (g, p[-1], hn))
+        # posts without a screw: only the solder joints under the board matter; a small gap is reported, a contact fails
+        for (hx, hy, hr, hn) in POSTS:
+            g = round(gap(('c', hx, hy, hr, ''), p), 2)
+            if g < M_HEAD: info.append((g, 'pad-post', p[-1] + ' / ' + hn + ' (radius to measure)'))
+            if g <= 0: bad.append('pad-post %.2f %s %s' % (g, p[-1], hn))
     for i, a in enumerate(BODIES):
         if a[4] not in MODULES + ('U1',):
             e = edge(*a[:4]); info.append((round(e, 2), 'body-edge', a[4]))
-            if round(e, 2) < (0.4 if a[4] == 'J3' else M_EDGE_BODY): bad.append('body-edge %.2f %s' % (e, a[4]))
+            if round(e, 2) < M_EDGE_BODY: bad.append('body-edge %.2f %s' % (e, a[4]))
         for (hx, hy, hr, hn) in HEADS:
             g = gap(('c', hx, hy, hr, ''), ('r',) + tuple(a[:4]))
             if a[4] in MODULES:                        # a module over its own screw, or the edge of the MAX31865 above a screw head
@@ -479,7 +496,7 @@ if '--check' in sys.argv:
                 info.append((round(rgap(a, b), 2), 'module', 'J3 / FPC board (overlap wanted)')); continue
             info.append((round(g, 2), 'module' if m else 'body-body', a[4] + ' / ' + b[4]))
             if round(g, 2) < (M_MODULE if m else M_BODY): bad.append('body-body %.2f %s %s' % (g, a[4], b[4]))
-    for kind in ('pad-edge', 'body-edge', 'body-screw', 'module-screw', 'body-body', 'module'):
+    for kind in ('pad-edge', 'pad-post', 'body-edge', 'body-screw', 'module-screw', 'body-body', 'module'):
         print(kind, sorted(x for x in info if x[1] == kind)[:5])
     print('CLEARANCES:', 'OK' if not bad else 'FAILED')
     for b in bad: print('  ', b)

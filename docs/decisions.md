@@ -249,7 +249,27 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 The Joy-it manual of 2024 shows an HC-SR04P on 3.3 V, but Reichelt may still ship the older 5 V only HC-SR04: Vivien prefers to keep both options rather than bet on the version.
 - **JP1**, 3-pad solder jumper (SolderJumper_3_Open, pads 1.0 x 1.5 mm, pitch 1.3 mm), below J11: pad 1 = +5V, pad 2 = J11 pin 1 (now named **VCC**), pad 3 = 3V3P.
 - **Classic HC-SR04 (5 V):** bridge pads 1-2; fit R63 10 kΩ and R64 18 kΩ (Echo about 3.2 V).
-- **HC-SR04P (3.3 V):** bridge pads 2-3; replace R63 by a wire link and leave R64 out (with R64 fitted, Echo would be 3.3 x 18 / 28 = 2.12 V, under VIH 2.48 V: no reading, no damage). The other wrong combination, 5 V with the link and no R64, sends 5 V to GPIO 2 through R14 1 kΩ (about 1.4 mA into the clamp diode): avoid it, check JP1 against R63 / R64 before powering.
+- *(Superseded: see "Level sensor resistors" below.)* **HC-SR04P (3.3 V):** bridge pads 2-3; replace R63 by a wire link and leave R64 out (with R64 fitted, Echo would be 3.3 x 18 / 28 = 2.12 V, under VIH 2.48 V: no reading, no damage). The other wrong combination, 5 V with the link and no R64, sends 5 V to GPIO 2 through R14 1 kΩ (about 1.4 mA into the clamp diode): avoid it, check JP1 against R63 / R64 before powering.
 - **C14, 100 nF** on J11 VCC to GND, right of JP1 (the burst of the sensor; 3V3P also feeds the AW9523, the ADS1115 and the dimmer).
 - Trig stays 3.3 V from GPIO 1 in both cases (native at 3.3 V; at 5 V, test it on the bench, see the section above).
 - Applied in `tools/interconnect_placement.py` (`--check`: CLEARANCES OK; the 0.3 mm gaps inside JP1 are exempted, they are meant to be bridged) and `docs/order_list.md` (Z5U 100N 6 > 7). Not yet in the spec, the schematic image or KiCad.
+
+## Level sensor resistors: the possible fittings (2026-12-16, Vivien)
+
+**Retained: R63 (10 kΩ) is fitted in both cases, only R64 (18 kΩ) changes, no wire link.** This replaces the "R63 wire link"
+of the section above. R63 is in series between J11 ECHO and ribbon wire 16, R64 goes from that node to GND; R14 (1 kΩ, on the
+carrier) is in series before GPIO 2. ESP32-S3 input: VIH 2.48 V minimum, 3.6 V maximum.
+
+| Module and JP1 | R63 | R64 | At GPIO 2 with Echo high | Verdict |
+|---|---|---|---|---|
+| HC-SR04 (5 V), pads 1-2 | 10 kΩ | 18 kΩ | about 3.2 V (3.03 to 3.40 V), source 6.4 kΩ + 1 kΩ, about 0.4 µs | **retained, 5 V** |
+| HC-SR04P (3.3 V), pads 2-3 | 10 kΩ | not fitted | about 3.3 V through 11 kΩ, about 0.55 µs with 50 pF | **retained, 3.3 V** |
+| HC-SR04P (3.3 V), pads 2-3 | wire link | not fitted | 3.3 V through 1 kΩ | works, dropped: a link to remember |
+| HC-SR04P (3.3 V), pads 2-3 | 10 kΩ | 18 kΩ | 2.12 V, under VIH | no reading, no damage |
+| HC-SR04 (5 V), pads 1-2 | 10 kΩ | not fitted | 5 V through 11 kΩ: about 0.13 mA into the clamp diode | wrong: the worst case left |
+| HC-SR04 (5 V), pads 1-2 | wire link | not fitted or 18 kΩ | 5 V through 1 kΩ: about 1.4 mA into the clamp diode | wrong: cannot happen without a link |
+
+- R63 not fitted and no link: ECHO is open, no reading (R64, if fitted, holds GPIO 2 low).
+- Why one value for both: at 3.3 V the 10 kΩ drives a high impedance input, 0.55 µs does not disturb the measurement.
+- Trig is 3.3 V from GPIO 1 through R13 in every case (no resistor to change); at 5 V, test it on the bench.
+- Check JP1 against R64 before powering: pads 1-2 and R64 go together.
