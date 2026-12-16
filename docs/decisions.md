@@ -217,3 +217,11 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 - **J9 (pressure sensor) moves to the interconnect board** with it. Power the ADS from **3V3P** (SDA / SCL are 3.3 V), so the **10 k / 12 k dividers stay** (inputs max VDD + 0.3 V), for the sensor and for the 5 V rail (two channels, ratio as today). R19, R20, R23, R24, C5, C6 leave the carrier with J9; GPIO 1 / 2 become free. Measure the four resistors before soldering (TODO above, now for the ADS inputs).
 - **Board size: 100 x 70 mm** (was 86 x 78). Still within PCBWay's 100 x 100 mm first price (check the quote).
 - **To do when applied:** `tools/interconnect_placement.py` and `place_interconnect.py` (8 mm less height: the rows must be rearranged; corner holes move), schematics of both boards, carrier placement (J9 and dividers removed, right wall opening for J9 no longer needed), re-route, DRC, images, spec, order list, `fabrication/pcbway/`. Check that 100 x 70 fits in the machine (X12).
+
+## Interconnect board layout, 100 x 70 mm (2026-12-16, Vivien) - noted, NOT applied yet
+
+- **J13 resistors:** on all its signal pins (proposed: 10 kΩ pull-up to 3V3P and 1 kΩ series, as on TB5 to TB8, so that each pin takes a dry contact).
+- **TB2, TB3, TB4** (SSRs) shift to the right; **J3 and J4** (flows) go to their left; **J9** (pressure) goes left of J3.
+- **J13** moves between R7 and R37 (Vivien: it becomes smaller; final shape still open).
+- **J8** (dimmer) and **J10** (level, I2C) may be turned 90 degrees if it helps.
+- References may be renumbered freely so that the numbering stays consistent.
