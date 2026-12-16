@@ -1,3 +1,42 @@
+# What to order (2026-12-16): everything from Reichelt
+
+Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for what Reichelt does not have. After the search of that day, **nothing is left for Funduino**. Estimate: parts about 30 EUR + 7.90 delivery, **about 38 to 40 EUR**. Names come from web search results, not from a cart: prices and stock not verified. A `*` marks a name deduced from the series, to check.
+
+| Reichelt article | Qty | Use |
+|---|---|---|
+| PN 2222A CD | 6 | Q1 to Q3, Q6, Q7, 1 spare |
+| 1N 4148 | 2 | D3, D4 |
+| 1N 5819 | 1 | D2 |
+| METALL 33,0 / 100 / 1,00K / 4,70K / 10,0K / 12,0K / 18,0K | 2 / 2 / 14 / 6 / 18 / 2 / 4 | resistors |
+| Z5U-2,5 100N | 6 | C2, C5, C6, C9, C11, C12 |
+| KERKO 1,0N | 2 | C3, C4 |
+| TANTAL 10/16 | 3 | C8, C10, C13 (3.3 V). **Polarised: + towards the supply, - towards GND** (instead of the ceramic, not found leaded) |
+| TANTAL 1,0/35 | 1 | C7 (5 V). Polarised, same rule |
+| FR-A 220U 10 (6.3 mm, pitch 2.5) | 1 | C1 |
+| MCP 1702-3302 (TO-92) | 1 | U3, instead of the MCP1700 (only in SOT-23 there): same pin order GND, VIN, VOUT |
+| WSL 20G | 2 | J12, J20 |
+| PFL 20 | 5 | ribbon ends + 3 spares |
+| SL 1X40G 2,54 | 2 | FPC adapter 2 x 4, J8, J10, J13 |
+| MPE 094-2-008 (female 2 x 4) | 1 | J5 |
+| FIS BL1 20 Z | 2 | AW9523 sockets |
+| FIS BL1 08 Z | 1 | MAX31865 socket (from 2027-01-09; height to check) |
+| JST XH2P ST | 12 | TB1 to TB10, 2 spares |
+| JST XH2P BU | 12 | their plugs |
+| JST XH3P ST * | 6 | J9, J3, J4, J14 to J16 |
+| JST XH3P BU * | 3 | plugs of J14 to J16 |
+| JST XH4P ST * | 2 | J11, dimmer |
+| JST XH4P BU | 2 | their plugs |
+| JST XH1 CKS (crimp contacts) | 50 | 41 needed at most |
+| LITZE SWGNRTBL (10 m, 4 x 0.25 mm2, black / green / red / blue) | 1 | 5 V, SSRs, controls (red and black are not sold alone in this size) |
+| Flat female terminal 6.35 mm, red (FREI, article 7913) | 20 | switches and buttons; fold the stripped end of 0.25 mm2 wire |
+| AHS 4,8 | 4 | interconnect board |
+
+**Hardware store (not found at Reichelt nor Funduino):** self-tapping M2.5 screws 16 / 18 mm and 6 to 8 mm, plain M2.5 spacer 10 / 11 mm, M2.5 nylon standoff 3 mm with 2 screws.
+
+---
+
+# Older lists (history)
+
 # Branch xiao: what to order (2026-12-10, updated 2026-12-16)
 
 **Update of 2026-12-16:** quantities checked against the two KiCad schematics, plus the decisions of that day (dimmer on a JST XH 4-pin, two generic I2C ports, J13 3 x 8). **Estimate, prices not verified in a cart:** Reichelt about 20 EUR + 7.90 delivery, Funduino about 4 EUR + 7.90 delivery, **about 40 EUR for both**. Not included: screws and spacer (hardware store, about 3 to 5 EUR), XIAO + AW9523 (about 16 EUR before delivery), bare boards at PCBWay (about 15 to 30 EUR; do not order them yet, see `decisions.md`), the I2C water level sensor (not chosen).
