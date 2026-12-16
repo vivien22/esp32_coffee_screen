@@ -66,7 +66,7 @@ rect(d, bx0 - 3 * K, Y(19.9), bx0, Y(29.9), fill=SLOT, outline=SLOT_O, width=2)
 text(d, bx0 - 1.5 * K, Y(24.9), "USB", 9, (230, 230, 235), True)
 # BACK wall: the 20-wire ribbon (J4). FRONT wall: display ribbon, encoder (J3), PT100 (no J6 opening any more: J6 is on the
 # interconnect board)
-rect(d, X(13.0), by0 - 3 * K, X(40.7), by0, fill=SLOT, outline=SLOT_O, width=2)
+rect(d, X(15.15), by0 - 3 * K, X(42.85), by0, fill=SLOT, outline=SLOT_O, width=2)
 rect(d, X(9.5), by1, X(43.5), by1 + 3 * K, fill=SLOT, outline=SLOT_O, width=2)
 text(d, X(26.5), by1 + 1.5 * K, "CABLES:  display  ·  J3 encoder  ·  PT100", 9, (230, 230, 235), True)
 for (xa, xb, ya, yb) in [(-1, 7, -8.5, -0.5), (51, 59, -8.5, -0.5), (-1, 7, 68.5, 76.5), (51, 59, 68.5, 76.5)]:
@@ -210,8 +210,8 @@ silk(14.6, 25.5, "soldered flat, half-holes", 8)
 silk(14.6, 27.6, "U.FL: external antenna", 8)
 
 # D1 1N5819 (rail -> XIAO 5V pin) along the left edge, cathode next to the 5V castellation (4.24, 17.75)
-axial_v(2.2, 9.6, pitch=7.62, label="D1", name='D1')
-line(d, [(X(1.0), Y(12.2)), (X(3.4), Y(12.2))], (235, 235, 235, 255), 3)          # cathode band towards the XIAO
+axial_v(1.95, 9.6, pitch=7.62, label="D1", name='D1')
+line(d, [(X(0.75), Y(12.2)), (X(3.15), Y(12.2))], (235, 235, 235, 255), 3)          # cathode band towards the XIAO
 # C7 10 uF + C8 100 nF: decoupling of the XIAO 3V3 (castellation at x 9.32 on the top edge)
 cap(10.6, 12.5, 13.14, 12.5, "C7", 11.87, 12.5, name='C7')
 cap(16.2, 12.5, 18.74, 12.5, "C8", 17.47, 12.5, name='C8')
@@ -224,7 +224,7 @@ axial(15.6, 40.3, pitch=7.62, label="R5", name='R5')
 
 # ================================================================= J4: straight 2 x 10 box header (keyed shroud) along the back.
 # Pin 1 at the front left (odd row towards the XIAO, key notch too); the ribbon leaves the plug flat towards the back wall (no fold).
-J12X, J12Y = 26.85, 5.5                                # centre; pins 2.54 apart
+J12X, J12Y = 29.0, 5.5                                 # centred on the board (2026-12-16, was 26.85); pins 2.54 apart
 J12_SIG = ["+5V", "+5V", "+5V", "GND", "GND", "PUMP", "BOIL", "VALV", "GND", "SDA",
            "GND", "SCL", "GND", "INT", "TRIG", "ECHO", "3V3P", "FIN", "GND", "FOUT"]
 SH = (J12X - 16.5, J12Y - 4.45, J12X + 16.5, J12Y + 4.45)            # shroud 33.0 x 8.9
@@ -251,12 +251,14 @@ for k in range(1, 20):
 o.line([(px(X(J12X - 12.7 + 0.635)), px(Y(-11.5))), (px(X(J12X - 12.7 + 0.635)), px(Y(SH[1] - 0.3)))], fill=(200, 40, 40, 220), width=2 * SS)   # red wire = pin 1
 text(o, X(J12X), Y(-5.0), "20-wire ribbon", 9, (20, 20, 24), True)
 
-# back tab: C1 470 uF (6.3 mm, 11 mm tall: beside the ribbon, not under it); C2 100 nF left of J4, near its +5 V pins
-circ(d, X(45.2), Y(-2.6), 3.15 * K, fill=(40, 52, 104, 255), outline=SILK + (255,), width=2)
-body(42.05, -5.75, 48.35, 0.55, 'C1')
-tpad(43.95, -2.6, square=True, ring=1.8, drill=0.8, name='C1'); tpad(46.45, -2.6, ring=1.8, drill=0.8, name='C1')
-silk(45.2, -0.9, "C1", 8)
-cap(8.2, 2.2, 8.2, 4.74, "C2", 8.2, 3.47, name='C2')
+# C1 470 uF (6.3 mm, 11 mm tall) right of J4 (2026-12-16, was on the back tab); C2 100 nF left of J4, near its +5 V pins, moved
+# away from the screw at (6.5, 9) into the room freed by centring J4; D1 0.25 mm further left for the same screw
+C1X, C1Y = 49.3, 5.5
+circ(d, X(C1X), Y(C1Y), 3.15 * K, fill=(40, 52, 104, 255), outline=SILK + (255,), width=2)
+body(C1X - 3.15, C1Y - 3.15, C1X + 3.15, C1Y + 3.15, 'C1')
+tpad(C1X - 1.25, C1Y, square=True, ring=1.8, drill=0.8, name='C1'); tpad(C1X + 1.25, C1Y, ring=1.8, drill=0.8, name='C1')
+silk(C1X, C1Y + 4.2, "C1", 8)
+cap(10.4, 2.2, 10.4, 4.74, "C2", 10.4, 3.47, name='C2')
 
 # ================================================================= right of the XIAO: two rows of resistors, 3.0 mm apart
 for i, name in enumerate(["R17", "R18", "R1", "R2", "R3", "R20", "R21"]):
@@ -407,7 +409,7 @@ chk = [
     "FPC screw: adapter + plain spacer + carrier + post at (6.5, 59), hole 3 to 3.5 mm deep: length = 3.1 + spacer + 2.5 to 3 mm, measure first;",
     "FPC board 0.3 mm from the front-left corner post (its place is fixed by the post at (6.5, 59));",
     "measure the hole of your FPC adapter: 3.0 / 17.0 mm from its left / header edges (caliper);",
-    "openings: USB-C left (y 19.9 to 29.9), ribbon back (x 13 to 40.7), front (x 9.5 to 43.5): the PT100 plug",
+    "openings: USB-C left (y 19.9 to 29.9), ribbon back (x 15.15 to 42.85, J4 centred), front (x 9.5 to 43.5): the PT100 plug",
     "      reaches x 46.4, and the mated J3 / PT100 plugs may need to enter the front opening (measure);",
     "J3 under the display ribbon: room between the mated plug, the ribbon and the front wall;",
     "J4: real heights of the box header and the IDC plug (shroud 9 mm assumed);",

@@ -214,7 +214,7 @@ for i in range(14):
     axial_v(AX0 + AWW / 2 + (i - 6.5) * 2.9, AY0 + AWH / 2, label="R%d" % (49 + i), name="R%d" % (49 + i))
 
 # ================================================================= ADS1115 module (Joy-it COM-KY053ADC, 28 x 18 x 12 mm) on a 1 x 10 socket
-# along its front long edge, held at the back by two M2.5 spacers. Joy-it's drawing (sensorkit.joy-it.net, KY-053.svg, scaled by the
+# along its front long edge, held at the back by ONE M2.5 spacer (right hole only, board hole 3.2 mm: one dimension to match, +/- 0.35 mm of play). Joy-it's drawing (sensorkit.joy-it.net, KY-053.svg, scaled by the
 # 2.54 mm pitch): pin row centred on the long edge, two 2.7 mm holes in line with pins 1 and 10, 10.46 mm behind the row. The same
 # drawing gives a 26.2 x 13.5 mm board, not 28 x 18: the 28 x 18 envelope is kept, the row assumed 2.0 mm from the edge (measure).
 UX0, UY0 = 18.4, 19.6
@@ -227,14 +227,15 @@ for i in range(10):
     d.text((px(X(xx)), px(Y(UPY - 1.85))), ADS[i], font=F(5, True), fill=SILK, anchor='mm')
 rect(d, X(UX0 + UW / 2 - 12.7), Y(UPY - 1.27), X(UX0 + UW / 2 + 12.7), Y(UPY + 1.27), outline=SILK + (255,), width=2)
 body(UX0 + UW / 2 - 12.7, UPY - 1.27, UX0 + UW / 2 + 12.7, UPY + 1.27, 'U5 socket')
-for k in (0, 9):                                       # the two spacer holes (M2.5 hex spacer, 5 mm across flats, as tall as the socket)
+for k in (9,):                                         # one spacer hole, under the module's right hole (M2.5 hex spacer, 5 mm across flats,
+                                                       # as tall as the socket); the left hole of the module stays free
     hx, hy = UX0 + UW / 2 + (k - 4.5) * 2.54, UPY - 10.46
-    circ(d, X(hx), Y(hy), 1.35 * K, fill=HOLE + (255,), outline=(120, 120, 126, 255), width=1)
+    circ(d, X(hx), Y(hy), 1.6 * K, fill=HOLE + (255,), outline=(120, 120, 126, 255), width=1)
     circ(d, X(hx), Y(hy), 2.75 * K, outline=SILK + (255,), width=2)
-    reg_c(hx, hy, 1.35, 'U5_hole')
+    reg_c(hx, hy, 1.6, 'U5_hole')
     HEADS.append((hx, hy, 2.75, 'U5 spacer (%g, %g)' % (round(hx, 2), round(hy, 2))))
 # dividers 10 kOhm / 12 kOhm (R33 / R34: pressure sensor to A0, R35 / R36: +5 V rail to A1) and 100 nF C9 / C10, flat under the
-# module, between its two spacers
+# module, left of its spacer
 for i, name in enumerate(["R33", "R34", "R35", "R36"]):
     axial_v(26.0 + i * 2.9, 25.8, label=name, name=name)
 cap_h(24.3, 32.0, "C9", 'C9')
@@ -354,7 +355,7 @@ onb = ["TB1  supply in, +5 V and GND of the IRM-30-5ST; J9  pump dimmer (3V3P, G
        "TB5 to TB8  dry contacts ON/OFF, start, select, steam (JST XH right angle to the right edge), to P0_3, P0_0, P0_1, P0_2: 1 kΩ in",
        "      series R25, R27, R29, R31 and 10 kΩ pull-up to 3V3P R26, R28, R30, R32; C11 100 nF on the ON/OFF line",
        "J6  pressure sensor, J7 / J8  flow sensors In / Out (JST XH 3-pin, +5 V / SIG / GND); +5 V from TB1, flows to ribbon wires 18 / 20",
-       "U5  ADS1115 (Joy-it COM-KY053ADC, 28 x 18 x 12) on a 1 x 10 socket and two M2.5 spacers: VDD 3V3P, ADDR GND; A0 = J6 through",
+       "U5  ADS1115 (Joy-it COM-KY053ADC, 28 x 18 x 12) on a 1 x 10 socket and one M2.5 spacer (right hole): VDD 3V3P, ADDR GND; A0 = J6 through",
        "      R33 10 kΩ / R34 12 kΩ + C9 100 nF, A1 = +5 V rail through R35 10 kΩ / R36 12 kΩ + C10 100 nF (measure them before soldering)",
        "U4  Adafruit AW9523 on two 1 x 11 sockets;  J10 'I2C' (3V3P / SCL / SDA / GND);  J11 'LEVEL' HC-SR04P (3V3P / TRIG / ECHO / GND)",
        "J12  3 x 8 header, 3V3P / SIG / GND per row: P0_7, P1_0, P1_3 to P1_7, supply row last (3V3P / +5 V / GND); on each SIG",

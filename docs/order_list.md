@@ -32,16 +32,18 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | Flat female terminal 6.35 mm, red (FREI, article 7913) | 10 | switches and buttons; fold the stripped end of 0.25 mm2 wire |
 | Flat female terminal 6.35 mm, blue (FREI) * | 10 | the second colour. Made for 1.5 to 2.5 mm2: fold the stripped end several times and pull-test |
 | AHS 4,8 | 4 | interconnect board |
+| RPI ADC (Joy-it COM-KY053ADC, EAN 4250236815985, 8.90 EUR on reichelt.com/de, in stock 2026-12-16) | 1 | ADS1115 module on the interconnect board (pressure and 5 V rail, address 0x48), 18 x 28 mm, 2.0 to 5.5 V |
+| DEBO SEN ULTRA (HC-SR04 = Joy-it SEN-US01, EAN 4250236810256, 3.45 EUR, in stock 2026-12-16) | 1 | water level, Trig / Echo on GPIO 1 / 2. **Its data sheet (2017) says 5 V only, so Echo gives 5 V: it needs the level port at +5 V and a divider on Echo, which the drawings do not have** (they assume the 3.3 V HC-SR04P below). Not decided |
 
 **Funduino** (4.68 EUR + 7.90 delivery, about 12.60 EUR)
 
 | Item | Ref. | Qty | Use |
 |---|---|---|---|
-| HC-SR04P ultrasonic sensor, 3.3 to 5 V (RCWL-9610A) | F25111295 | 1 | water level. I2C mode wanted on J10: the product page only describes Trig / Echo; check on the module how the RCWL-9610A mode is selected. J10 = 3V3P, SCL, SDA, GND, same order as the module |
+| HC-SR04P ultrasonic sensor, 3.3 to 5 V (RCWL-9610A) | F25111295 | 1 | water level, the 3.3 V version the drawings assume: Trig / Echo on GPIO 1 / 2 (decision of 2026-12-16, the I2C mode is dropped), level port = 3V3P, TRIG, ECHO, GND, same order as the module. Not needed if the Reichelt HC-SR04 above is chosen |
 | Mount for HC-SR04, plastic, swivel (1.12 EUR, /en/products/mount-for-hc-sr04-ultrasonic-sensor) | 1 | level sensor holder |
 | Mount for HC-SR04, plastic, swivel (1.19 EUR, /en/products/ultrasonic-sensor-hc-sr04-holder-1) | 1 | level sensor holder, the other model |
 
-**Hardware store (not found at Reichelt nor Funduino):** self-tapping M2.5 screws 16 / 18 mm and 6 to 8 mm, plain M2.5 spacer 10 / 11 mm, M2.5 nylon standoff of about 11 mm with 2 screws (MAX31865, measure on the assembled stack).
+**Hardware store (not found at Reichelt nor Funduino):** self-tapping M2.5 screws 16 / 18 mm and 6 to 8 mm, plain M2.5 spacer 10 / 11 mm, one M2.5 hex spacer as tall as the ADS1115 socket (about 8.5 mm) with 2 screws, M2.5 nylon standoff of about 11 mm with 2 screws (MAX31865, measure on the assembled stack).
 
 ---
 
