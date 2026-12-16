@@ -6,7 +6,7 @@ its ribbon leaves through the BACK wall; the FPC adapter and the MAX31865 stand 
 wall, with J3; J6 leaves through the RIGHT wall, the USB-C through the LEFT one. The FPC adapter's screw goes through the carrier
 into the enclosure post at (6.5, 59).
 Changes of 2026-12-16 (docs/decisions.md), drawn here only: J6, R33, R34, R35, R36, C9, C10 moved to the interconnect board (ADS1115),
-so the right wall opening is gone; GPIO 1 / 2 take the water level sensor (HC-SR04P Trig / Echo, R13 / R14 1 kOhm, J4 15 / 16); J1 0.5 mm to the right; J3 right angle (S4B-XH-A) under the display
+so the right wall opening is gone; GPIO 1 / 2 take the water level sensor (HC-SR04 Trig / Echo, R13 / R14 1 kOhm right of R11, J4 15 / 16); J1 0.5 mm to the right; J3 right angle (S4B-XH-A) under the display
 ribbon, partly under the FPC adapter (wanted); MAX31865 on a standard-height socket with a right-angle JST XH 2-pin instead of its
 terminal blocks; display RES on GPIO 43 through R12, flow Out on GPIO 39; optional backlight stage (former R4 / R8 / Q4) left out (2026-12-15). Renumbered without gaps
 (2026-12-16): carrier first, then the interconnect board.
@@ -215,10 +215,7 @@ line(d, [(X(0.75), Y(12.2)), (X(3.15), Y(12.2))], (235, 235, 235, 255), 3)      
 # C7 10 uF + C8 100 nF: decoupling of the XIAO 3V3 (castellation at x 9.32 on the top edge)
 cap(10.6, 12.5, 13.14, 12.5, "C7", 11.87, 12.5, name='C7')
 cap(16.2, 12.5, 18.74, 12.5, "C8", 17.47, 12.5, name='C8')
-# between the XIAO and the FPC adapter: R4 / R5 (encoder series, GPIO 4 / 5); R13 / R14, 1 kOhm in series with the level
-# sensor's Trig (GPIO 1, D0) and Echo (GPIO 2, D1), to J4 15 / 16
-axial_v(3.9, 40.2, pitch=7.62, label="R13", name='R13')
-axial_v(7.0, 40.2, pitch=7.62, label="R14", name='R14')
+# between the XIAO and the FPC adapter: R4 / R5 (encoder series, GPIO 4 / 5)
 axial(15.6, 37.3, pitch=7.62, label="R4", name='R4')
 axial(15.6, 40.3, pitch=7.62, label="R5", name='R5')
 
@@ -266,7 +263,9 @@ for i, name in enumerate(["R17", "R18", "R1", "R2", "R3", "R20", "R21"]):
 # C3 / C4 (1 nF) on the GPIO 44 / 43 side, then the flow input conditioning R6 to R11
 cap(25.8, 25.8, 25.8, 28.34, "C3", 25.8, 27.07, name='C3')
 cap(25.8, 31.4, 25.8, 33.94, "C4", 25.8, 32.67, name='C4')
-for i, name in enumerate(["R6", "R7", "R8", "R9", "R10", "R11"]):
+# R13 / R14 right of R11 (2026-12-16): 1 kOhm in series with the level sensor's Trig (GPIO 1, D0) and Echo (GPIO 2, D1), near
+# J4 15 / 16 (the cable end)
+for i, name in enumerate(["R6", "R7", "R8", "R9", "R10", "R11", "R13", "R14"]):
     axial_v(28.9 + i * 3.0, 30.0, pitch=7.62, label=name, name=name)
 # U3 MCP1700 (3V3P) with C5 / C6
 cap(47.2, 17.6, 47.2, 20.14, "C5", 47.2, 18.87, name='C5')

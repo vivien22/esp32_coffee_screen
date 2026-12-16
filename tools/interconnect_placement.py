@@ -10,7 +10,8 @@ Board origin at the top-left corner, x to the right, y down (mm). Run with --che
 Fourth placement (2026-12-16, sections of that date in docs/decisions.md): board 100 x 70 mm; field row J6, J7, J8, TB2, TB3,
 TB4 from left to right; ADS1115 (U5) on a 1 x 10 socket above J6 / J7 / J8 with its dividers under it; J12 3 x 8 turned 90 degrees
 between R24 and R29, its 14 resistors under the AW9523; TB1, TB5 to TB8 and the dimmer plug J9 right angle, opening to the edge;
-J10 "I2C" (3V3P, SCL, SDA, GND) and J11 "LEVEL" (HC-SR04P: 3V3P, TRIG, ECHO, GND on ribbon wires 15 / 16 to GPIO 1 / 2),
+J10 "I2C" (3V3P, SCL, SDA, GND) and J11 "LEVEL" (HC-SR04 at 5 V: +5V, TRIG, ECHO, GND on ribbon wires 15 / 16 to GPIO 1 / 2; Echo through a
+10 k / 18 k divider, R63 / R64),
 straight 1 x 4. Renumbered without gaps (2026-12-16): carrier first, then this board. --check tests the distances between pads, bodies, spacer
 bases and board edges (exit code 1 if one is under its minimum); low parts may stand under the two raised modules.
 """
@@ -253,10 +254,13 @@ for k, (ref, name) in enumerate([("TB2", "PUMP"), ("TB3", "BOILER"), ("TB4", "VA
     xh(cx, FY, ["+5V", "−"], ref)
     silk(cx, FY + 4.0, ref + " " + name)
 
-# ================================================================= J10 "I2C" (3V3P / SCL / SDA / GND) and J11 "LEVEL" (HC-SR04P, same order as
-# its pins VCC / Trig / Echo / GND: a straight cable fits), straight 1 x 4
+# ================================================================= J10 "I2C" (3V3P / SCL / SDA / GND) and J11 "LEVEL" (HC-SR04 at 5 V, same order
+# as its pins VCC / Trig / Echo / GND: a straight cable fits), straight 1 x 4. Echo is 5 V: R63 10 kOhm in series, R64 18 kOhm to GND
+# (about 3.2 V) before ribbon wire 16; Trig stays 3.3 V (enough for the HC-SR04)
 strip_h(49.0, 25.0, ["3V3P", "SCL", "SDA", "GND"], "J10 I2C")
-strip_h(61.5, 25.0, ["3V3P", "TRIG", "ECHO", "GND"], "J11 LEVEL")
+strip_h(61.5, 25.0, ["+5V", "TRIG", "ECHO", "GND"], "J11 LEVEL")
+axial_h(56.5, 20.4, label="R63", name="R63")
+axial_h(66.5, 20.4, label="R64", name="R64")
 cap_h(49.0, 29.8, "C13 10µ", 'C13')                     # 3V3P reservoir, near the I2C ports and the modules
 
 # ================================================================= J12: 3 x 8 male header turned 90 degrees, between R24 and R29:
@@ -343,8 +347,8 @@ text(d, 80, ty, "Ribbon (J5 here = J4 on the carrier, same numbering; IDC plugs 
 rib = ["1-3  +5 V (the supply, from TB1, to the carrier)", "4, 5, 9, 11, 13, 19  GND",
        "6, 7, 8  SSR commands pump, boiler, valve (GPIO 6 / 7 / 8, 1 kΩ on the carrier)",
        "10, 12  SDA, SCL (GPIO 40 / 41, 100 Ω on the carrier): AW9523 0x58, ADS1115 0x48, dimmer 0x50, J10",
-       "14  AW9523 INT (10 kΩ pull-up on the carrier)", "15, 16  level sensor Trig / Echo (J11 here; R13 / R14 1 kΩ on the carrier, GPIO 1 / 2)",
-       "17  3V3P (from U3 on the carrier: AW9523, ADS1115, pull-ups, dimmer, J10, J11, J15, J12)",
+       "14  AW9523 INT (10 kΩ pull-up on the carrier)", "15, 16  level sensor Trig / Echo (J11 here, Echo divided by R63 / R64; R13 / R14 1 kΩ on the carrier, GPIO 1 / 2)",
+       "17  3V3P (from U3 on the carrier: AW9523, ADS1115, pull-ups, dimmer, J10, J15, J12)",
        "18, 20  flow In / flow Out pulses (J7 / J8 here; R6 to R11, C3, C4 on the carrier, GPIO 44 / 39)"]
 for i, t in enumerate(rib):
     text(d, 100, ty + 34 + i * 24, t, 15, INK, False, 'lm')
@@ -357,7 +361,8 @@ onb = ["TB1  supply in, +5 V and GND of the IRM-30-5ST; J9  pump dimmer (3V3P, G
        "J6  pressure sensor, J7 / J8  flow sensors In / Out (JST XH 3-pin, +5 V / SIG / GND); +5 V from TB1, flows to ribbon wires 18 / 20",
        "U5  ADS1115 (Joy-it COM-KY053ADC, 28 x 18 x 12) on a 1 x 10 socket and one M2.5 spacer (right hole): VDD 3V3P, ADDR GND; A0 = J6 through",
        "      R33 10 kΩ / R34 12 kΩ + C9 100 nF, A1 = +5 V rail through R35 10 kΩ / R36 12 kΩ + C10 100 nF (measure them before soldering)",
-       "U4  Adafruit AW9523 on two 1 x 11 sockets;  J10 'I2C' (3V3P / SCL / SDA / GND);  J11 'LEVEL' HC-SR04P (3V3P / TRIG / ECHO / GND)",
+       "U4  Adafruit AW9523 on two 1 x 11 sockets;  J10 'I2C' (3V3P / SCL / SDA / GND);  J11 'LEVEL' HC-SR04 (+5V / TRIG / ECHO / GND),",
+       "      Echo 5 V divided to about 3.2 V: R63 10 kΩ in series, R64 18 kΩ to GND",
        "J12  3 x 8 header, 3V3P / SIG / GND per row: P0_7, P1_0, P1_3 to P1_7, supply row last (3V3P / +5 V / GND); on each SIG",
        "      1 kΩ in series and 10 kΩ pull-up to 3V3P (R49 to R62, under U4; fit them pin by pin); C12 100 nF (dimmer), C13 10 µF (3V3P)",
        "J13, J14  spare inputs for 5 V sensors: 4.7 kΩ to +5 V (R37, R40), 10 kΩ series (R38, R41), 18 kΩ to GND (R39, R42), to P0_4 / P0_5;",
