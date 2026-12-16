@@ -24,7 +24,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | LD1117V33 (ST, TO-220) | 3.3 V, 800 mA; pin order GND, VOUT, VIN, tab = VOUT (ST datasheet read) | 1 | 0.34 | OK, in stock. Replaces the MCP1702-3302 (sold out; decided 2026-12-16) |
 | WSL 20G (ID 22825) | 2 x 10 box header, straight, pitch 2.54, 33.02 x 8.85 x 8.83 mm. Datasheet BH1S-XX-L read | 2 | 0.17 | OK |
 | PFL 20 (ID 14574) | 2 x 10 IDC socket, 1.27 mm ribbon, 29.96 x 7.00 x 15.5 mm, strain relief | 5 | 0.18 | OK |
-| SL 1X40G 2,54 (ID 19506) | 1 x 40 straight, 2.54 | 2 | 0.30 | **BLOCKED**: restock date printed (8/2/2027, US format), not in stock. **ALT**: ECON SL40G1E (ID 404310, 1 x 40, straight, gold, title 13.8 mm, 0.67, in stock 1 to 2 days) or BKL 10120183 (ID 235641, 1 x 40, gold, height 10.8 mm, 0.85, in stock). Pin lengths not stated on either page |
+| BKL 10120183 (ID 235641) | 1 x 40 straight male header, 2.54, square pin 0.64, mating 5.8 / plastic 2.5 / solder 2.5 mm, 10.8 mm in all, gold (BKL datasheet read), board hole 1.02 | 2 | 0.85 | OK in stock. Replaces SL 1X40G (restock 2 August 2027) and ECON SL40G1E (13.8 mm, pin lengths not stated); decided 2026-12-16 |
 | MPE 094-2-008 (Garry 094, ID 119928) | Female 2 x 4, 2.54, height 8.50 mm, 0.64 mm square mating pin. Datasheet read | 1 | 0.34 | OK |
 | FIS BL1 20 Z (ID 283794) | Female 1 x 20, separable, for 0.635 mm square pins, height 11.3 mm on the page (datasheet drawing shows an 8 mm body, read roughly). Quantity limited | 3 | 1.56 | OK. Check the total height of the MAX31865 stack |
 | JST XH2P ST (B2B-XH-A, ID 185073) | 2-pin straight header, pitch 2.5, body 7.4 x 7.0 x 5.75 mm | 7 | 0.17 | OK |
