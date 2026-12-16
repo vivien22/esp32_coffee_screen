@@ -2,7 +2,7 @@
 
 Carrier board that moves the espresso machine (firmware: [coffee_screen](https://github.com/vivien22/coffee_screen)) from an Arduino Nano to an **ESP32-S3 Nano (N16R8)**, inside the existing plastic enclosure.
 
-> **Branch `xiao`:** first draft with a Seeed XIAO ESP32-S3 Plus and an Adafruit AW9523 expander, without the dimmer power switch, J8 on a Dupont strip of its own and the backlight dimmed by PWM on GPIO 10. Placement redone (2026-12-14): **ribbon through the back wall, display, encoder and PT100 through the front one, pressure cable through the right one**, USB-C through the left one; three screws, one of them shared with the FPC adapter; the images below show the branch. **Interconnect board (2026-12-10):** the AW9523, the SSR stages, the buttons, the dimmer and water level headers and the machine wiring (JST XH 2-pin connectors) move to a second board in the machine, joined to the carrier by a keyed 20-wire ribbon (J12); the 5 V supply comes through it, and so do the pulses of the two flow sensors (J3 / J4 on that board). Order list for the branch: top of `docs/order_farnell.md`.
+> **Branch `xiao`:** first draft with a Seeed XIAO ESP32-S3 Plus and an Adafruit AW9523 expander, without the dimmer power switch, J8 on a Dupont strip of its own and the backlight dimmed by PWM on GPIO 10. Placement redone (2026-12-14): **ribbon through the back wall, display, encoder and PT100 through the front one, pressure cable through the right one**, USB-C through the left one; three screws, one of them shared with the FPC adapter; the images below show the branch. **Interconnect board (2026-12-10):** the AW9523, the SSR stages, the buttons, the dimmer and water level headers and the machine wiring (JST XH 2-pin connectors) move to a second board in the machine, joined to the carrier by a keyed 20-wire ribbon (J12); the 5 V supply comes through it, and so do the pulses of the two flow sensors (J3 / J4 on that board). Order list for the branch: top of `docs/order_list.md`.
 
 Status: **working design, nothing has been manufactured.** Placement is to scale; both boards are now placed and routed in KiCad (see the renders below), still to be reviewed.
 
@@ -40,7 +40,7 @@ Bottom view, with the parts and bare:
 ## Contents
 - `docs/carrier_spec.md`: full specification (dimensions, connectors, pin assignment, circuits, bill of materials, open points).
 - `docs/decisions.md`: why each design choice was made, and what was considered and rejected.
-- `docs/order_farnell.md`: parts list with Farnell order codes (quick-paste ready).
+- `docs/order_list.md`: parts list with Farnell order codes (quick-paste ready).
 - `docs/AW9523B_datasheet_Awinic_V1.1.1.pdf` and `docs/Adafruit_AW9523_PCB/` (Eagle files, CC BY-SA 3.0, see `SOURCE.md`): the expander chip and its Adafruit breakout (branch xiao).
 - `kicad/carrier/`, `kicad/interconnect/`: the KiCad projects with their placement, routing and render scripts (`place_*.py`, `route_carrier.py`, `import_routing.py`, `render_carrier.py`).
 - `CLAUDE.md`: working notes for Claude Code sessions on this repository.
