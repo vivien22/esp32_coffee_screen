@@ -8,7 +8,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | 1N 4148 | 2 | D3, D4 |
 | 1N 5819 | 1 | D2 |
 | METALL 33,0 / 100 / 1,00K / 4,70K / 10,0K / 12,0K / 18,0K | 2 / 2 / 23 / 6 / 26 / 2 / 5 | resistors, new numbering R1 to R64 (recounted 2026-12-16): the boards take 2 / 2 / 22 / 6 / 25 / 2 / 5, plus one spare 1 kΩ and 10 kΩ. Includes the 14 resistors of J12 (7 x 1 kΩ, 7 x 10 kΩ, fitted pin by pin), R13 / R14 (1 kΩ, carrier) and R63 / R64 (10 kΩ / 18 kΩ, Echo divider) |
-| Z5U-2,5 100N | 6 | C2, C5, C6, C9, C11, C12 |
+| Z5U-2,5 100N | 7 | C2, C5, C6, C9, C11, C12 (names before the renumbering), and C14 next to J11 LEVEL (2026-12-16) |
 | KERKO 1,0N | 2 | C3, C4 |
 | TANTAL 10/16 | 3 | C8, C10, C13 (3.3 V). **Polarised: + towards the supply, - towards GND** (instead of the ceramic, not found leaded) |
 | Multi-layer ceramic 1.0 µF 50 V Z5U, 5 mm pitch (article 22985) | 1 | C7 (5 V): bend the legs to 2.5 mm |
@@ -33,7 +33,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | Flat female terminal 6.35 mm, blue (FREI) * | 10 | the second colour. Made for 1.5 to 2.5 mm2: fold the stripped end several times and pull-test |
 | AHS 4,8 | 4 | interconnect board |
 | RPI ADC (Joy-it COM-KY053ADC, EAN 4250236815985, 8.90 EUR on reichelt.com/de, in stock 2026-12-16) | 1 | ADS1115 module on the interconnect board (pressure and 5 V rail, address 0x48), 18 x 28 mm, 2.0 to 5.5 V |
-| DEBO SEN ULTRA (HC-SR04 = Joy-it SEN-US01, EAN 4250236810256, 3.45 EUR, in stock 2026-12-16) | 1 | water level, Trig / Echo on GPIO 1 / 2. Its data sheet (2017) says 5 V only, so Echo gives 5 V. **Chosen (Vivien, 2026-12-16):** the level port J11 is on +5 V and Echo goes through R63 10 kΩ / R64 18 kΩ (about 3.2 V) on the interconnect board: both are counted in the resistors line above |
+| DEBO SEN ULTRA (HC-SR04 = Joy-it SEN-US01, EAN 4250236810256, 3.45 EUR, in stock 2026-12-16) | 1 | water level, Trig / Echo on GPIO 1 / 2. Its data sheet (2017) says 5 V only, so Echo gives 5 V. **Both options kept (Vivien, 2026-12-16):** the solder jumper JP1 puts J11 VCC on +5 V (classic HC-SR04, Echo through R63 10 kΩ / R64 18 kΩ, about 3.2 V) or on 3V3P (HC-SR04P, as in the Joy-it manual of 2024: R63 a wire link, R64 left out). Read the module silkscreen on delivery. R63 / R64 are counted in the resistors line above |
 
 **Funduino** (4.68 EUR + 7.90 delivery, about 12.60 EUR)
 

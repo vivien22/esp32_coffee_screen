@@ -243,3 +243,13 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 - **Consequence, open (Vivien to decide):** J11 on +5 V with R63 / R64 still works for Echo (both versions), but Trig at 3.3 V on a 5 V module is unproven. With J11 on 3V3P instead (the manual's own wiring, HC-SR04P version only), Echo is 3.3 V and the divider must go (3.3 x 18 / 28 = 2.12 V, under VIH 2.48 V): R63 replaced by a wire link, R64 not fitted. Check the silkscreen of the module received (HC-SR04P or HC-SR04) and test it on the bench before soldering.
 - **Placement:** R63 / R64 fit (`interconnect_placement.py --check`: CLEARANCES OK, nearest pads R63 / R64 0.58 mm).
 - **Order list:** the resistor line was older than the J12 resistors, R13 / R14 and R63 / R64. Recounted on R1 to R64, the boards take 2 / 2 / 22 / 6 / 25 / 2 / 5 (33 Ω / 100 Ω / 1 k / 4.7 k / 10 k / 12 k / 18 k); ordered 2 / 2 / 23 / 6 / 26 / 2 / 5 (one spare 1 k and 10 k).
+
+## Level sensor supply: both options on the board, JP1 (2026-12-16, Vivien)
+
+The Joy-it manual of 2024 shows an HC-SR04P on 3.3 V, but Reichelt may still ship the older 5 V only HC-SR04: Vivien prefers to keep both options rather than bet on the version.
+- **JP1**, 3-pad solder jumper (SolderJumper_3_Open, pads 1.0 x 1.5 mm, pitch 1.3 mm), below J11: pad 1 = +5V, pad 2 = J11 pin 1 (now named **VCC**), pad 3 = 3V3P.
+- **Classic HC-SR04 (5 V):** bridge pads 1-2; fit R63 10 kΩ and R64 18 kΩ (Echo about 3.2 V).
+- **HC-SR04P (3.3 V):** bridge pads 2-3; replace R63 by a wire link and leave R64 out (with R64 fitted, Echo would be 3.3 x 18 / 28 = 2.12 V, under VIH 2.48 V: no reading, no damage). The other wrong combination, 5 V with the link and no R64, sends 5 V to GPIO 2 through R14 1 kΩ (about 1.4 mA into the clamp diode): avoid it, check JP1 against R63 / R64 before powering.
+- **C14, 100 nF** on J11 VCC to GND, right of JP1 (the burst of the sensor; 3V3P also feeds the AW9523, the ADS1115 and the dimmer).
+- Trig stays 3.3 V from GPIO 1 in both cases (native at 3.3 V; at 5 V, test it on the bench, see the section above).
+- Applied in `tools/interconnect_placement.py` (`--check`: CLEARANCES OK; the 0.3 mm gaps inside JP1 are exempted, they are meant to be bridged) and `docs/order_list.md` (Z5U 100N 6 > 7). Not yet in the spec, the schematic image or KiCad.
