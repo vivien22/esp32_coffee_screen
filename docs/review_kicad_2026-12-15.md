@@ -1,6 +1,6 @@
 # Independent review of the two KiCad boards (2026-12-15, commit e71cceb)
 
-Boards: `kicad/carrier/` and `kicad/interconnect/`. Method: kicad-cli (DRC with `--severity-all --all-track-errors`, ERC), pcbnew scripts on copies, `tools/*.py --check`, renders compared pixel by pixel. "Tool" = checked by a tool, "read" = only read.
+Boards: `fabrication/kicad/carrier/` and `fabrication/kicad/interconnect/`. Method: kicad-cli (DRC with `--severity-all --all-track-errors`, ERC), pcbnew scripts on copies, `tools/*.py --check`, renders compared pixel by pixel. "Tool" = checked by a tool, "read" = only read.
 
 ## Result at e71cceb
 - DRC: carrier 0 violation, interconnect 0 error (8 `lib_footprint_mismatch` on J10 / J13A-G, expected). 0 unconnected on both. ERC 0 on both. Parity warnings: MH1 to MH4 (extra footprints) and J10 pin 3 (key), expected. (tool)

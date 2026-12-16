@@ -1,6 +1,6 @@
 # PCBWay order sheet (2026-12-15)
 
-Two boards, **5 of each**, standard lead time, ordered separately (a second design in the same order costs about 5 $ more, see `docs/carrier_spec.md`). Values were read from the KiCad files (`kicad/carrier/`, `kicad/interconnect/`): drill files exported with `kicad-cli pcb export drill`, widths and sizes read with pcbnew, minimum clearance found by running the DRC at rising limits. Gerbers are not part of this sheet.
+Two boards, **5 of each**, standard lead time, ordered separately (a second design in the same order costs about 5 $ more, see `docs/carrier_spec.md`). Values were read from the KiCad files (`fabrication/kicad/carrier/`, `fabrication/kicad/interconnect/`): drill files exported with `kicad-cli pcb export drill`, widths and sizes read with pcbnew, minimum clearance found by running the DRC at rising limits. Gerbers are not part of this sheet.
 
 ## Common to both boards
 | PCBWay field | Value |
@@ -18,7 +18,7 @@ Two boards, **5 of each**, standard lead time, ordered separately (a second desi
 | Quantity | 5 |
 | Lead time | Standard |
 
-## Board 1: carrier (`kicad/carrier/carrier.kicad_pcb`)
+## Board 1: carrier (`fabrication/kicad/carrier/carrier.kicad_pcb`)
 | Field | Value |
 |---|---|
 | Size (bounding rectangle) | **58 x 82 mm** (outline with the back tab and the slot, so the real area is smaller) |
@@ -31,7 +31,7 @@ Two boards, **5 of each**, standard lead time, ordered separately (a second desi
 | Vias | 172, pad 0.6 mm / drill 0.3 mm (annular ring 0.15 mm), covered |
 | Copper | GND pours on both faces |
 
-## Board 2: interconnect (`kicad/interconnect/interconnect.kicad_pcb`)
+## Board 2: interconnect (`fabrication/kicad/interconnect/interconnect.kicad_pcb`)
 | Field | Value |
 |---|---|
 | Size (bounding rectangle) | **86 x 78 mm** (under 100 x 100 mm) |
