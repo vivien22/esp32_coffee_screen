@@ -158,6 +158,15 @@ Nothing is regenerated for now: spec tables, placement and schematic images, scr
 - **Ribbon:** wires 15 (display RES) and 16 (water level) are freed and **tied to GND on both boards** (J12 and J20): GND is then pins 4, 5, 9, 11, 13, 15, 16, 19.
 - **J13:** P1_0 joins the free pins: the header goes from 3 x 7 to 3 x 8 (3V3P / SIG / GND), the supply column staying last. To fit, start it one column (2.54 mm) further left, C9 being close on the right: to check with --check and on the KiCad board.
 
+## Interconnect: dimmer on a JST XH 4-pin, two generic I2C ports (2026-12-16, Vivien) - decided, NOT applied yet
+
+The rest of the placement should hardly change. Applies once the water level is on I2C (section above).
+
+- **5 V input (TB1)** moves down.
+- **Pump dimmer:** its own **JST XH 4-pin** just above TB1 (same pinout as J8: 3V3P, GND, SDA, SCL).
+- **Two generic I2C ports, numbered**, straight 1 x 4 headers (3V3P, GND, SDA, SCL): one at the present place of the dimmer strip (J8, left), the other at J10 (right). The silkscreen names them as I2C ports (I2C 1, I2C 2), no longer "dimmer" and "water level". J10 loses its pulled-out pin (all 4 pins used).
+- To check when placing: room between J20 and the lower left mounting hole (the XH 4-pin body is 12.4 x 5.75 mm, probably upright like TB1, since TB2 is close on the right); where C12 (100 nF, now next to J8) goes; label the dimmer plug, J11 (encoder, on the carrier) being the same XH 4-pin.
+
 ## TODO before soldering: measure the pressure divider resistors (2026-12-16, Vivien)
 
 No 0.1 % resistors: keep the ordinary ones, **read R19, R20, R23 and R24 with the multimeter before soldering them** and enter the four values in the firmware.
@@ -170,7 +179,7 @@ No 0.1 % resistors: keep the ordinary ones, **read R19, R20, R23 and R24 with th
 DRC and ERC passed at the review of 2026-12-15 (`review_kicad_2026-12-15.md`), but **do not order yet**.
 
 - **Redo for the changes of 2026-12-16:** carrier: display RES on GPIO 43 through R18, flow Out on GPIO 39, J12 15 / 16 to GND. Interconnect: J20 15 / 16 to GND, J13 3 x 8 with P1_0, J10.
-- **J10:** keep it as a spare I2C connector (3V3P, GND, SDA, SCL), used by an I2C level sensor or left free. The level sensor is not chosen.
+- **J10:** keep it as a spare I2C connector (3V3P, GND, SDA, SCL), used by an I2C level sensor or left free. The level sensor is not chosen. See also "dimmer on a JST XH 4-pin, two generic I2C ports" above (TB1, J8, J10).
 - **J5 against the FPC adapter (X23):** the riskiest point, one screw goes through adapter and carrier, so J5 must fall exactly.
 - **Print both boards at scale 1** and lay them out with the modules and the enclosure: the 3D fit and the keying of the ribbon are not checked.
 - **Small defects of the review:** D2 0.65 mm from the screw head (0.75 wanted), J11 0.35 mm from the edge (0.4 wanted), net classes missing from the KiCad projects.
