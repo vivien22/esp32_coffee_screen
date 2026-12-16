@@ -18,8 +18,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | PFL 20 | 5 | ribbon ends + 3 spares |
 | SL 1X40G 2,54 | 2 | FPC adapter 2 x 4, J8, J10, J13 |
 | MPE 094-2-008 (female 2 x 4) | 1 | J5 |
-| FIS BL1 20 Z | 2 | AW9523 sockets |
-| FIS BL1 08 Z | 1 | MAX31865 socket (from 2027-01-09; height to check) |
+| FIS BL1 20 Z | 2 | AW9523 sockets (1 x 11 each); MAX31865 socket (1 x 8) from an offcut. Taller than the 3 mm of the spec: measure the standoff |
 | JST XH2P ST | 12 | TB1 to TB10, 2 spares |
 | JST XH2P BU | 12 | their plugs |
 | JST XH3P ST * | 6 | J9, J3, J4, J14 to J16 |
