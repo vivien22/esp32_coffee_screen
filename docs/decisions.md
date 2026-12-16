@@ -150,6 +150,8 @@ All ten connectors TB1 to TB10 change, the spare outputs included; they keep the
 
 ## Display RES on the XIAO, water level on I2C (2026-12-16, Vivien) - decided, NOT applied yet
 
+*Applied in the spec (2026-12-16, phase 3) for the display RES (GPIO 43, now through R12) and the flow Out (GPIO 39); the water level on I2C and the GND on wires 15 / 16 were superseded by "Water level back to Trig / Echo" below.*
+
 Nothing is regenerated for now: spec tables, placement and schematic images, scripts, KiCad boards, Gerbers and order files still show the former wiring.
 
 - **Display RES** goes from GPIO 43 (D6) to J5 pin 4, on the carrier, **through R18 (1 kΩ in series, kept)**. AW9523 P1_0 becomes free.
@@ -160,6 +162,8 @@ Nothing is regenerated for now: spec tables, placement and schematic images, scr
 
 ## Interconnect: dimmer on a JST XH 4-pin, two generic I2C ports (2026-12-16, Vivien) - decided, NOT applied yet
 
+*Applied in the spec (2026-12-16, phase 3): dimmer J9 (XH 4-pin, right angle) above TB1, J10 "I2C"; the second I2C port became J11 "LEVEL" (Trig / Echo).*
+
 The rest of the placement should hardly change. Applies once the water level is on I2C (section above).
 
 - **5 V input (TB1)** moves down.
@@ -168,6 +172,8 @@ The rest of the placement should hardly change. Applies once the water level is 
 - To check when placing: room between J20 and the lower left mounting hole (the XH 4-pin body is 12.4 x 5.75 mm, probably upright like TB1, since TB2 is close on the right); where C12 (100 nF, now next to J8) goes; label the dimmer plug, J11 (encoder, on the carrier) being the same XH 4-pin.
 
 ## I2C port pinout and names (2026-12-16, Vivien) - decided, NOT applied yet
+
+*Applied in the spec (2026-12-16, phase 3) for J10 "I2C" (3V3P, SCL, SDA, GND); the "I2C LVL" port became J11 "LEVEL".*
 
 - **J10 and J8: 3V3P, SCL, SDA, GND**, both the same. It is the order of the HC-SR04P pins (VCC, Trig, Echo, GND), so a straight cable fits. Confirmed by Vivien (2026-12-16): in I2C mode, Trig = SCL and Echo = SDA.
 - **Silkscreen:** J10 = **I2C LVL**, J8 = **I2C**. Write the pin names next to both.
@@ -200,11 +206,15 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 
 ## MAX31865 terminal blocks and right-angle JST XH (2026-12-16, Vivien) - decided, NOT applied yet
 
+*Applied in the spec (2026-12-16, phase 3).*
+
 - **MAX31865 module:** desolder its PT100 terminal blocks and fit one JST XH 2-pin right angle (S2B-XH-A) in the two middle holes (RTD+ / RTD-; legs spread 0.5 mm each, 2.5 against 3.5 mm pitch). 2-wire mode: before removing the blocks, check that the two solder jumpers join F+ to RTD+ and RTD- to F-.
 - **Socket J6:** standard height (offcut of a FIS BL1 20 Z) instead of the low 3 mm one. Estimated top of the plug: 8.5 + 2.5 + 1.6 + 6.1 = 18.7 mm above the carrier for 19.4 available (estimates, measure). The standoff becomes about 11 mm instead of 3 mm. Check the room towards the front wall for the right-angle plug.
 - **Interconnect board:** TB1 (5 V), TB5 to TB8 (ON/OFF, start, select, steam) and the dimmer JST XH 4-pin become **right angle** (S2B-XH-A / S4B-XH-A), opening towards the board edge. Change the footprints and check the room (the dimmer is the tightest, next to a mounting hole). TB2 to TB4, TB9, TB10 and J11 stay straight.
 
 ## J11 (encoder) right angle, under the display ribbon (2026-12-16, Vivien) - decided, NOT applied yet
+
+*Applied in the spec (2026-12-16, phase 3), as J3 (new name). KiCad not changed.*
 
 - **J11** becomes a **right-angle JST XH 4-pin (S4B-XH-A)**, mating face towards the front wall, moved left under the display ribbon and partly under the FPC adapter: centre x 15.0 (was 29.8), pins y 65.2 (was 71.1), so pin 1 at x 11.25 in `fabrication/kicad/carrier/place_carrier.py` (was 26.05). Body about 12.4 x 11.5 x 6.1 mm, x 8.8 to 21.2, y 62.9 to 74.4.
 - This replaces "J11 stays straight" in the section above. The MAX31865 does not move.
@@ -213,12 +223,16 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 
 ## ADS1115 on the interconnect board, board 100 x 70 mm (2026-12-16, Vivien) - decided, NOT applied yet
 
+*Applied in the spec (2026-12-16, phase 3): U5, J6, R33 to R36, C9 / C10. KiCad not changed.*
+
 - **ADS1115 module** (Joy-it COM-KY053ADC, Reichelt, 18 x 28 mm) on the **interconnect board**, address 0x48 (ADDR to GND; no clash with AW9523 0x58 or dimmer 0x50), on the I2C already in the ribbon. Why: the ESP32 ADC is disturbed by the radio; no free 18 x 28 mm area on the carrier.
 - **J9 (pressure sensor) moves to the interconnect board** with it. Power the ADS from **3V3P** (SDA / SCL are 3.3 V), so the **10 k / 12 k dividers stay** (inputs max VDD + 0.3 V), for the sensor and for the 5 V rail (two channels, ratio as today). R19, R20, R23, R24, C5, C6 leave the carrier with J9; GPIO 1 / 2 become free. Measure the four resistors before soldering (TODO above, now for the ADS inputs).
 - **Board size: 100 x 70 mm** (was 86 x 78). Still within PCBWay's 100 x 100 mm first price (check the quote).
 - **To do when applied:** `tools/interconnect_placement.py` and `place_interconnect.py` (8 mm less height: the rows must be rearranged; corner holes move), schematics of both boards, carrier placement (J9 and dividers removed, right wall opening for J9 no longer needed), re-route, DRC, images, spec, order list, `fabrication/pcbway/`. Check that 100 x 70 fits in the machine (X12).
 
 ## Interconnect board layout, 100 x 70 mm (2026-12-16, Vivien) - noted, NOT applied yet
+
+*Applied in the spec (2026-12-16, phase 3), as drawn in `tools/interconnect_placement.py`.*
 
 - **J13 resistors:** on all its signal pins (proposed: 10 kΩ pull-up to 3V3P and 1 kΩ series, as on TB5 to TB8, so that each pin takes a dry contact).
 - **TB2, TB3, TB4** (SSRs) shift to the right; **J3 and J4** (flows) go to their left; **J9** (pressure) goes left of J3.
@@ -227,6 +241,8 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 - References may be renumbered freely so that the numbering stays consistent.
 
 ## Water level back to Trig / Echo on GPIO 1 / 2, references without gaps (2026-12-16, Vivien) - drawn in the two placement images only
+
+*Applied in the spec and the schematic image (2026-12-16, phase 3); KiCad keeps the old names.*
 
 - **Water level:** HC-SR04P in normal mode, **Trig on GPIO 1 (D0), Echo on GPIO 2 (D1)**, freed by the ADS1115. Replaces "water level on the I2C bus" above. Echo must stay on a direct GPIO (pulse 150 µs to 25 ms timed to the µs; the AW9523 over I2C cannot time it); Trig could go on the expander but GPIO 1 / 2 are free anyway.
 - **Ribbon wires 15 / 16 = TRIG / ECHO** (no longer GND); 1 kΩ in series on the carrier for each (new R13 / R14, next to D0 / D1). GND stays on 4, 5, 9, 11, 13, 19.
@@ -252,7 +268,7 @@ The Joy-it manual of 2024 shows an HC-SR04P on 3.3 V, but Reichelt may still shi
 - *(Superseded: see "Level sensor resistors" below.)* **HC-SR04P (3.3 V):** bridge pads 2-3; replace R63 by a wire link and leave R64 out (with R64 fitted, Echo would be 3.3 x 18 / 28 = 2.12 V, under VIH 2.48 V: no reading, no damage). The other wrong combination, 5 V with the link and no R64, sends 5 V to GPIO 2 through R14 1 kΩ (about 1.4 mA into the clamp diode): avoid it, check JP1 against R63 / R64 before powering.
 - **C14, 100 nF** on J11 VCC to GND, right of JP1 (the burst of the sensor; 3V3P also feeds the AW9523, the ADS1115 and the dimmer).
 - Trig stays 3.3 V from GPIO 1 in both cases (native at 3.3 V; at 5 V, test it on the bench, see the section above).
-- Applied in `tools/interconnect_placement.py` (`--check`: CLEARANCES OK; the 0.3 mm gaps inside JP1 are exempted, they are meant to be bridged) and `docs/order_list.md` (Z5U 100N 6 > 7). Not yet in the spec, the schematic image or KiCad.
+- Applied in `tools/interconnect_placement.py` (`--check`: CLEARANCES OK; the 0.3 mm gaps inside JP1 are exempted, they are meant to be bridged) and `docs/order_list.md` (Z5U 100N 6 > 7). Applied in the spec and the schematic image on 2026-12-16 (phase 3); not yet in KiCad.
 
 ## Level sensor resistors: the possible fittings (2026-12-16, Vivien)
 
