@@ -45,6 +45,10 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 
 # Older lists (history)
 
+
+
+---
+
 # Branch xiao: what to order (2026-12-10, updated 2026-12-16)
 
 **Update of 2026-12-16:** quantities checked against the two KiCad schematics, plus the decisions of that day (dimmer on a JST XH 4-pin, two generic I2C ports, J13 3 x 8). **Estimate, prices not verified in a cart:** Reichelt about 20 EUR + 7.90 delivery, Funduino about 4 EUR + 7.90 delivery, **about 40 EUR for both**. Not included: screws and spacer (hardware store, about 3 to 5 EUR), XIAO + AW9523 (about 16 EUR before delivery), bare boards at PCBWay (about 15 to 30 EUR; do not order them yet, see `decisions.md`), the I2C water level sensor (not chosen).
