@@ -210,3 +210,10 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 - This replaces "J11 stays straight" in the section above. The MAX31865 does not move.
 - Checked on a temporary copy of `tools/board_placement.py`: the only clearance flag is the overlap with the FPC adapter, wanted (adapter at 8.5 mm, connector 6.1 mm). The KiCad board has not been checked.
 - **To do when applied:** footprint and position (`place_carrier.py`, `board_placement.py`, the "J11 ENCODER" legend), spec, images, re-route and DRC, `images/carrier_1to1.pdf`, `fabrication/pcbway/`. Measure the room between the mated plug, the display ribbon and the front wall (the plug may have to reach into the front opening), and check the wire order (X10).
+
+## ADS1115 on the interconnect board, board 100 x 70 mm (2026-12-16, Vivien) - decided, NOT applied yet
+
+- **ADS1115 module** (Joy-it COM-KY053ADC, Reichelt, 18 x 28 mm) on the **interconnect board**, address 0x48 (ADDR to GND; no clash with AW9523 0x58 or dimmer 0x50), on the I2C already in the ribbon. Why: the ESP32 ADC is disturbed by the radio; no free 18 x 28 mm area on the carrier.
+- **J9 (pressure sensor) moves to the interconnect board** with it. Power the ADS from **3V3P** (SDA / SCL are 3.3 V), so the **10 k / 12 k dividers stay** (inputs max VDD + 0.3 V), for the sensor and for the 5 V rail (two channels, ratio as today). R19, R20, R23, R24, C5, C6 leave the carrier with J9; GPIO 1 / 2 become free. Measure the four resistors before soldering (TODO above, now for the ADS inputs).
+- **Board size: 100 x 70 mm** (was 86 x 78). Still within PCBWay's 100 x 100 mm first price (check the quote).
+- **To do when applied:** `tools/interconnect_placement.py` and `place_interconnect.py` (8 mm less height: the rows must be rearranged; corner holes move), schematics of both boards, carrier placement (J9 and dividers removed, right wall opening for J9 no longer needed), re-route, DRC, images, spec, order list, `fabrication/pcbway/`. Check that 100 x 70 fits in the machine (X12).
