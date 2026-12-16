@@ -203,3 +203,10 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 - **MAX31865 module:** desolder its PT100 terminal blocks and fit one JST XH 2-pin right angle (S2B-XH-A) in the two middle holes (RTD+ / RTD-; legs spread 0.5 mm each, 2.5 against 3.5 mm pitch). 2-wire mode: before removing the blocks, check that the two solder jumpers join F+ to RTD+ and RTD- to F-.
 - **Socket J6:** standard height (offcut of a FIS BL1 20 Z) instead of the low 3 mm one. Estimated top of the plug: 8.5 + 2.5 + 1.6 + 6.1 = 18.7 mm above the carrier for 19.4 available (estimates, measure). The standoff becomes about 11 mm instead of 3 mm. Check the room towards the front wall for the right-angle plug.
 - **Interconnect board:** TB1 (5 V), TB5 to TB8 (ON/OFF, start, select, steam) and the dimmer JST XH 4-pin become **right angle** (S2B-XH-A / S4B-XH-A), opening towards the board edge. Change the footprints and check the room (the dimmer is the tightest, next to a mounting hole). TB2 to TB4, TB9, TB10 and J11 stay straight.
+
+## J11 (encoder) right angle, under the display ribbon (2026-12-16, Vivien) - decided, NOT applied yet
+
+- **J11** becomes a **right-angle JST XH 4-pin (S4B-XH-A)**, mating face towards the front wall, moved left under the display ribbon and partly under the FPC adapter: centre x 15.0 (was 29.8), pins y 65.2 (was 71.1), so pin 1 at x 11.25 in `kicad/carrier/place_carrier.py` (was 26.05). Body about 12.4 x 11.5 x 6.1 mm, x 8.8 to 21.2, y 62.9 to 74.4.
+- This replaces "J11 stays straight" in the section above. The MAX31865 does not move.
+- Checked on a temporary copy of `tools/board_placement.py`: the only clearance flag is the overlap with the FPC adapter, wanted (adapter at 8.5 mm, connector 6.1 mm). The KiCad board has not been checked.
+- **To do when applied:** footprint and position (`place_carrier.py`, `board_placement.py`, the "J11 ENCODER" legend), spec, images, re-route and DRC, `images/carrier_1to1.pdf`, `fabrication/pcbway/`. Measure the room between the mated plug, the display ribbon and the front wall (the plug may have to reach into the front opening), and check the wire order (X10).
