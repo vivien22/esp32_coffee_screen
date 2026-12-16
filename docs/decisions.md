@@ -222,6 +222,6 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 
 - **J13 resistors:** on all its signal pins (proposed: 10 kΩ pull-up to 3V3P and 1 kΩ series, as on TB5 to TB8, so that each pin takes a dry contact).
 - **TB2, TB3, TB4** (SSRs) shift to the right; **J3 and J4** (flows) go to their left; **J9** (pressure) goes left of J3.
-- **J13** moves between R7 and R37 (Vivien: it becomes smaller; final shape still open).
+- **J13** moves between R7 and R37 (Vivien). It keeps its three rows 3V3P / SIG / GND (2026-12-16); dry contact or powered sensor is chosen later, pin by pin (leave a pull-up unfitted if a pin does not want it).
 - **J8** (dimmer) and **J10** (level, I2C) may be turned 90 degrees if it helps.
 - References may be renumbered freely so that the numbering stays consistent.
