@@ -35,7 +35,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 
 | Item | Ref. | Qty | Use |
 |---|---|---|---|
-| HC-SR04P ultrasonic sensor, 3.3 to 5 V (RCWL-9610A) | F25111295 | 1 | water level. I2C mode wanted on J10: the product page only describes Trig / Echo; check on the module how the RCWL-9610A mode is selected |
+| HC-SR04P ultrasonic sensor, 3.3 to 5 V (RCWL-9610A) | F25111295 | 1 | water level. I2C mode wanted on J10: the product page only describes Trig / Echo; check on the module how the RCWL-9610A mode is selected. J10 = 3V3P, SCL, SDA, GND, same order as the module |
 
 **Hardware store (not found at Reichelt nor Funduino):** self-tapping M2.5 screws 16 / 18 mm and 6 to 8 mm, plain M2.5 spacer 10 / 11 mm, M2.5 nylon standoff 3 mm with 2 screws.
 

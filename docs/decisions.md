@@ -164,8 +164,14 @@ The rest of the placement should hardly change. Applies once the water level is 
 
 - **5 V input (TB1)** moves down.
 - **Pump dimmer:** its own **JST XH 4-pin** just above TB1 (same pinout as J8: 3V3P, GND, SDA, SCL).
-- **Two generic I2C ports, numbered**, straight 1 x 4 headers (3V3P, GND, SDA, SCL): one at the present place of the dimmer strip (J8, left), the other at J10 (right). The silkscreen names them as I2C ports (I2C 1, I2C 2), no longer "dimmer" and "water level". J10 loses its pulled-out pin (all 4 pins used).
+- **Two I2C ports**, straight 1 x 4 headers (**3V3P, SCL, SDA, GND**, see below): one at the present place of the dimmer strip (J8, left), the other at J10 (right). The silkscreen names them **I2C LVL** (J10, level sensor) and **I2C** (J8), no longer "dimmer" and "water level", nor I2C 1 / I2C 2. J10 loses its pulled-out pin (all 4 pins used).
 - To check when placing: room between J20 and the lower left mounting hole (the XH 4-pin body is 12.4 x 5.75 mm, probably upright like TB1, since TB2 is close on the right); where C12 (100 nF, now next to J8) goes; label the dimmer plug, J11 (encoder, on the carrier) being the same XH 4-pin.
+
+## I2C port pinout and names (2026-12-16, Vivien) - decided, NOT applied yet
+
+- **J10 and J8: 3V3P, SCL, SDA, GND**, both the same. It is the order of the HC-SR04P pins (VCC, Trig, Echo, GND), so a straight cable fits. To check on the module received: in I2C mode, Trig = SCL and Echo = SDA.
+- **Silkscreen:** J10 = **I2C LVL**, J8 = **I2C**. Write the pin names next to both.
+- **Dimmer JST XH 4-pin:** unchanged (3V3P, GND, SDA, SCL, the order of the dimmer module).
 
 ## TODO before soldering: measure the pressure divider resistors (2026-12-16, Vivien)
 
