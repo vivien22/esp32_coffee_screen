@@ -216,6 +216,20 @@ J13_PINS = ["P0_7", "P1_0", "P1_3", "P1_4", "P1_5", "P1_6", "P1_7"]
 for i in range(14):
     axial_v(AX0 + AWW / 2 + (i - 6.5) * 2.9, AY0 + AWH / 2, label="R%d" % (49 + i), name="R%d" % (49 + i))
 
+# coffee cup logo (silkscreen), right of the AW9523, between its sockets and R27 / R28, above R63 / R64: fabrication/kicad/interconnect/
+# coffee_logo.png, drawn as in place_interconnect.py (bright = solid, medium = stripes 0.3 mm wide, every 0.6 mm)
+LGX, LGY, LGW = 58.8, 3.4, 16.0                       # top-left corner and width of the png (mm; the cup itself is about 11 x 10)
+lg_img = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fabrication', 'kicad', 'interconnect',
+                                 'coffee_logo.png')).convert('L')
+LGH = LGW * lg_img.size[1] / lg_img.size[0]
+lw, lh = int(round(px(LGW * K))), int(round(px(LGH * K)))
+lg_img = lg_img.resize((lw, lh), Image.LANCZOS)
+stripe = px(0.3 * K)
+lg_mask = Image.new('L', (lw, lh), 0)
+lg_mask.putdata([255 if (v > 150 or (110 < v <= 150 and int((n // lw) / stripe) % 2 == 0)) else 0
+                 for n, v in enumerate(lg_img.tobytes())])
+base.paste(Image.new('RGBA', (lw, lh), SILK + (255,)), (int(px(X(LGX))), int(px(Y(LGY)))), lg_mask)
+
 # ================================================================= ADS1115 module (Joy-it COM-KY053ADC, 28 x 18 x 12 mm) on a 1 x 10 socket
 # along its front long edge, held at the back by ONE M2.5 spacer (right hole only, board hole 3.2 mm: one dimension to match, +/- 0.35 mm of play). Joy-it's drawing (sensorkit.joy-it.net, KY-053.svg, scaled by the
 # 2.54 mm pitch): pin row centred on the long edge, two 2.7 mm holes in line with pins 1 and 10, 10.46 mm behind the row. The same
