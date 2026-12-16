@@ -1,14 +1,16 @@
-# Branch xiao: what to order (2026-12-10)
+# Branch xiao: what to order (2026-12-10, updated 2026-12-16)
+
+**Update of 2026-12-16:** quantities checked against the two KiCad schematics, plus the decisions of that day (dimmer on a JST XH 4-pin, two generic I2C ports, J13 3 x 8). **Estimate, prices not verified in a cart:** Reichelt about 20 EUR + 7.90 delivery, Funduino about 4 EUR + 7.90 delivery, **about 40 EUR for both**. Not included: screws and spacer (hardware store, about 3 to 5 EUR), XIAO + AW9523 (about 16 EUR before delivery), bare boards at PCBWay (about 15 to 30 EUR; do not order them yet, see `decisions.md`), the I2C water level sensor (not chosen).
 
 Same split as below (Reichelt + Funduino), redone for the XIAO board, and for the **interconnect board** (option B, 2026-12-10: box headers, IDC sockets, JST XH 2-pin and 4-pin; the 3 x 40 angled header is no longer needed). **Bought elsewhere by you, not in these carts:** XIAO ESP32-S3 Plus and Adafruit AW9523. **Owned:** MAX31865 module, FPC adapter, sensor cables with their JST XH plugs, Dupont housings and contacts. Article names and prices are those of the `main` list where the part is the same; the new parts are **not checked on the sites yet**: search them at order time.
 
 **Reichelt**
 | Article | Qty | Use |
 |---|---|---|
-| PN 2222A CD | **6** | Q1 to Q4 (Q4 optional), Q6 / Q7 (spare outputs, interconnect board) |
+| PN 2222A CD | **6** | Q1 to Q3, Q6 / Q7 (spare outputs, interconnect board), 1 spare (Q4 is not on the board) |
 | **1N 4148** | **2** | D3, D4, across the spare outputs (interconnect board) |
 | **1N 5819** (Schottky, DO-41) | 1 | D2, +5 V rail to the XIAO 5V pin (new) |
-| METALL 33,0 / **100** / 1,00K / 4,70K / 10,0K / 12,0K / 18,0K | 2 / **2** / **14** / **6** / **18** / 2 / **4** | all resistors (R1 to R50 without R29 / R30). Against `main`: + 2 x 100 Ω (R34, R35), + 3 x 1 kΩ (R36 to R38), − 1 x 4.7 kΩ (R29 gone), + R39 to R50 (spare inputs and outputs: 3 x 1 kΩ, 2 x 4.7 kΩ, 5 x 10 kΩ, 2 x 18 kΩ) |
+| METALL 33,0 / **100** / 1,00K / 4,70K / 10,0K / 12,0K / 18,0K | 2 / **2** / **14** / **6** / **18** / 2 / **4** | all resistors (R1 to R50 without R29 / R30; the boards take 13 x 1 kΩ and 17 x 10 kΩ, one of each is spare since R4 / R8 are not fitted). Against `main`: + 2 x 100 Ω (R34, R35), + 3 x 1 kΩ (R36 to R38), − 1 x 4.7 kΩ (R29 gone), + R39 to R50 (spare inputs and outputs: 3 x 1 kΩ, 2 x 4.7 kΩ, 5 x 10 kΩ, 2 x 18 kΩ) |
 | Z5U-2,5 100N (2.5 mm pitch) | **6** | C2, C5, C6, C9, C11, C12 (C11, C12 new; C9 and C12 on the interconnect board) |
 | ceramic **10 µF**, 10 V or more, 2.54 mm pitch | **3** | C8, C10, C13 (C10, C13 new; C13 on the interconnect board) |
 | ceramic 1 µF, 2.54 mm pitch | 1 | C7 |
@@ -29,8 +31,8 @@ Same split as below (Reichelt + Funduino), redone for the XIAO board, and for th
 |---|---|---|
 | JST-XH 3-pin PCB header, straight (F23108046) | **6** | J9 (carrier); J3, J4 (flows) and J14 to J16 (spare inputs) on the interconnect board: the board headers (you have the sensor cables, not these) |
 | JST-XH 3-pin housing + crimps (to find) | **3** | plugs for the spare inputs J14 to J16 |
-| **JST-XH 4-pin PCB header, straight**, with a 4-pin housing and crimps (to find) | **1** | J11, encoder (interconnect board of 2026-12-10) |
-| Male header 40 pins, breakable (F23106712) | **2** | FPC adapter 2 x 4; J8 (1 x 4), J10 (1 x 4, pin 3 pulled out), J13 (3 x 7 = 21 pins, three rows side by side) on the interconnect board: 37 pins in all, plus the AW9523 headers if they are not supplied |
+| **JST-XH 4-pin PCB header, straight**, with a 4-pin housing and crimps (to find) | **2** | J11 (encoder, carrier); pump dimmer (interconnect board, 2026-12-16) |
+| Male header 40 pins, breakable (F23106712) | **2** | FPC adapter 2 x 4; J8 and J10 (I2C 1 / I2C 2, 1 x 4 each, all pins kept), J13 (3 x 8 = 24 pins, three rows side by side) on the interconnect board: 40 pins in all, plus the AW9523 headers if they are not supplied |
 | 2 x 5 female header (11 mm pins) | 1 | J5, cut to 2 x 4 |
 | Ceramic capacitor 1 nF (F23106557) | 2 | C3, C4 |
 | 220 µF 10 V radial (F23106917) | 1 | C1 (see the note on C1 below) |
