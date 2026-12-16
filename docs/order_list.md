@@ -1,45 +1,55 @@
 # What to order (2026-12-16): everything from Reichelt
 
-Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for what Reichelt does not have. Funduino: only the water level sensor HC-SR04P and its two mounts (table below); the Reichelt HC-SR04 is dropped (Vivien, 2026-12-16). Estimate: parts about 30 EUR + 7.90 delivery, **about 38 to 40 EUR**. Names come from web search results, not from a cart: prices and stock not verified. A `*` marks a name deduced from the series, to check.
+Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for what Reichelt does not have. Funduino: only the water level sensor HC-SR04P and its two mounts (not checked again on 2026-12-16: the Funduino pages answered 429 earlier). The Reichelt HC-SR04 is dropped (Vivien, 2026-12-16).
 
-| Reichelt article | Qty | Use |
-|---|---|---|
-| PN 2222A CD | 6 | Q1 to Q5, 1 spare |
-| 1N 4148 | 2 | D2, D3 |
-| 1N 5819 | 1 | D1 |
-| METALL 33,0 / 100 / 1,00K / 4,70K / 10,0K / 12,0K / 18,0K | 2 / 2 / 23 / 6 / 26 / 2 / 4 | resistors, new numbering R1 to R64 (recounted 2026-12-16): the boards take 2 / 2 / 22 / 6 / 25 / 2 / 4, plus one spare 1 kΩ and 10 kΩ. Includes the 14 resistors of J12 (7 x 1 kΩ, 7 x 10 kΩ, fitted pin by pin), R13 / R14 (1 kΩ, carrier) and R63 (10 kΩ, in series with Echo); R64 (18 kΩ) is not fitted with the HC-SR04P, not ordered |
-| Z5U-2,5 100N | 7 | C2, C8, C9, C10, C11, C12, C14 |
-| KERKO 1,0N | 2 | C3, C4 |
-| TANTAL 10/16 | 3 | C6, C7, C13 (3.3 V). **Polarised: + towards the supply, - towards GND** (instead of the ceramic, not found leaded) |
-| Multi-layer ceramic 1.0 µF 50 V Z5U, 5 mm pitch (article 22985) | 1 | C5 (5 V): bend the legs to 2.5 mm |
-| FR-A 220U 10 (6.3 mm, pitch 2.5) | 1 | C1 |
-| MCP 1702-3302 (TO-92) | 1 | U3, instead of the MCP1700 (only in SOT-23 there). **Pin order GND, VOUT, VIN, not the MCP1700's** (`MCP1702-DS22008D.pdf`, table 3-1) |
-| WSL 20G | 2 | J4, J5 |
-| PFL 20 | 5 | ribbon ends + 3 spares |
-| SL 1X40G 2,54 | 2 | FPC adapter 2 x 4, J10, J11, J12 |
-| MPE 094-2-008 (female 2 x 4) | 1 | J1 |
-| FIS BL1 20 Z | 3 | AW9523 sockets (1 x 11 each), ADS1115 socket (1 x 10), MAX31865 socket (1 x 8, standard height: fits once the module terminal blocks are desoldered). Cut 11 + 8 from the first strip, 11 from the second, 10 from the third: two strips leave only 9 pins after 11 + 8 + 11 |
-| JST XH2P ST | 7 | TB2 to TB4, TB9, TB10, 2 spares |
-| JST XH2P ST90 (right angle) | 6 | TB1, TB5 to TB8, and the PT100 on the MAX31865 module |
-| JST XH2P BU | 12 | plugs of TB1 to TB10 and of the PT100, 1 spare |
-| JST XH3P ST * | 6 | J6, J7, J8, J13 to J15 |
-| JST XH3P BU * | 3 | plugs of J13 to J15 |
-| JST XH4P ST90 (right angle) | 2 | J3 (encoder, carrier, S4B-XH-A) and J9 (dimmer, interconnect board) |
-| JST XH4P BU | 2 | their plugs |
-| JST XH1 CKS (crimp contacts) | 50 | 41 needed at most |
-| LITZE SWGNRTBL (10 m, 4 x 0.25 mm2, black / green / red / blue) | 1 | 5 V, SSRs, controls (red and black are not sold alone in this size) |
-| Flat female terminal 6.35 mm, red (FREI, article 7913) | 10 | switches and buttons; fold the stripped end of 0.25 mm2 wire |
-| Flat female terminal 6.35 mm, blue (FREI) * | 10 | the second colour. Made for 1.5 to 2.5 mm2: fold the stripped end several times and pull-test |
-| AHS 4,8 | 4 | interconnect board |
-| RPI ADC (Joy-it COM-KY053ADC, EAN 4250236815985, 8.90 EUR on reichelt.com/de, in stock 2026-12-16) | 1 | ADS1115 module on the interconnect board (pressure and 5 V rail, address 0x48), 18 x 28 mm, 2.0 to 5.5 V |
+**Check of 2026-12-16 (order task, step 1).** Article numbers, prices and availability were read on the French shop of reichelt.com (page text, prices incl. 20 % VAT, shipping extra). Datasheets were read only where stated. Status: **OK** = in stock, matches the spec as far as read; **ALT** = a replacement is proposed, not yet chosen; **BLOCKED** = not orderable now. Dates on Reichelt are US-style (12/19/2026 = 19 December 2026). Nothing is in the cart: no order placed, no payment.
 
-**Funduino** (about 4.68 EUR + 7.90 delivery, about 12.60 EUR; prices noted earlier, not checked again)
+| Reichelt article | Checked data | Qty | Unit price | Status and note |
+|---|---|---|---|---|
+| PN 2222A CD (CDIL, TO-92) | Product page: TO-92, 40 V, 0.6 A. Datasheet title says "CBE", pin list 1 Collector, 2 Base, 3 Emitter, but its package drawing labels read E B C | 6 | 0.07 | **BLOCKED for the footprint**: the spec and the footprint need E-B-C (Q1 to Q5), this maker gives C-B-E. Decide (measure on a sample, or another maker) before ordering |
+| 1N 4148 (DO-35, FREI) | Datasheet (Olitech): DO-35, body about 4.5 x 2.0 mm, lead 0.5 mm | 2 | 0.02 | OK |
+| 1N 5819 (DO-41, LUNSURE) | Datasheet (LSCE): 40 V, 1 A Schottky; drawing body 5.2 x 2.7 mm, lead 0.5 to 0.75 mm | 1 | 0.05 | OK. Footprint: DO-41, pitch 7.62 mm |
+| METALL 33,0 (MF0207FTE52-33R) | 0207, 1 %, 0.6 W | 2 | 0.07 | OK |
+| METALL 100 (MF0207FTE52-100R) | 0207, 1 %, 0.6 W, in stock 1 to 2 days | 2 | 0.09 | OK |
+| METALL 1,00K (MF0207FTE52-1K) | 0207, 1 %, 0.6 W | 23 | 0.08 | OK (22 on the boards + 1 spare) |
+| METALL 4,70K (MF0207FTE52-4K7) | 0207, 1 %, 0.6 W | 6 | 0.10 | OK |
+| METALL 10,0K (MF0207FTE52-10K) | 0207, 1 %, 0.6 W | 26 | 0.07 | OK (25 + 1 spare) |
+| METALL 12,0K (MF0207FTE52-12K) | 0207, 1 %, 0.6 W | 2 | 0.07 | OK |
+| METALL 18,0K (MF0207FTE52-18K) | 0207, 1 %, 0.6 W | 4 | 0.10 | OK (R8, R11, R39, R42) |
+| Z5U-2,5 100N (article 22977, KERKO) | 100 nF, 50 to 100 V, pitch 2.5 mm (text also says 2.54) | 7 | 0.05 | OK |
+| KERKO 1,0N (article 9257) | 1 nF, pitch 2.5 mm, voltage 50 V in the specs, 63 V in the text | 2 | 0.06 | OK (both voltages suit). Datasheet not read |
+| TANTAL 10/16 (FREI, drip) | 10 µF, 16 V, pitch 2.5 mm. Diameter, height and polarity not stated on the page | 3 | 0.23 | OK for the pitch. **Polarity and body size unverified**: check on arrival, + on the supply side |
+| Z5U-5 1,0µ (article 22985) | 1 µF, 50 V, pitch 5 mm (not 2.5: bend the legs) | 1 | 0.25 | OK. The Reichelt name is "Z5U-5 1,0µ", not "22985" |
+| RAD FC 220/10 (Panasonic FC, ID 84634) | 220 µF, 10 V, 105 °C, pitch 2.5 mm, diameter 6.0 mm, height 11.0 mm | 1 | 0.30 | **ALT for C1**: its diameter is 6.0 mm, the footprint 6.3 mm. Verified on the page. The FR-A 220U 10 (6.3 mm, 11.2 mm) was seen only in a search snippet (in stock, not opened) |
+| MCP 1702-3302 (MCP1702-3302E/TO, TO-92) | 3.3 V, 250 mA, TO-92; pin order GND, VOUT, VIN (datasheet DS22008D) | 1 | 0.80 | **BLOCKED**: "Actuellement épuisé" (sold out), with a stock-alert option. The MCP1700-3302E/TO search gives no result. Decide: wait, or another supplier. The LP2950-3.3 (0.1 A) is also unavailable and too weak |
+| WSL 20G (ID 22825) | 2 x 10 box header, straight, pitch 2.54, 33.02 x 8.85 x 8.83 mm. Datasheet BH1S-XX-L read | 2 | 0.17 | OK |
+| PFL 20 (ID 14574) | 2 x 10 IDC socket, 1.27 mm ribbon, 29.96 x 7.00 x 15.5 mm, strain relief | 5 | 0.18 | OK |
+| SL 1X40G 2,54 (ID 19506) | 1 x 40 straight, 2.54 | 2 | 0.30 | **BLOCKED**: restock date printed (8/2/2027, US format), not in stock. **ALT**: ECON SL40G1E (ID 404310, 1 x 40, straight, gold, title 13.8 mm, 0.67, in stock 1 to 2 days) or BKL 10120183 (ID 235641, 1 x 40, gold, height 10.8 mm, 0.85, in stock). Pin lengths not stated on either page |
+| MPE 094-2-008 (Garry 094, ID 119928) | Female 2 x 4, 2.54, height 8.50 mm, 0.64 mm square mating pin. Datasheet read | 1 | 0.34 | OK |
+| FIS BL1 20 Z (ID 283794) | Female 1 x 20, separable, for 0.635 mm square pins, height 11.3 mm on the page (datasheet drawing shows an 8 mm body, read roughly). Quantity limited | 3 | 1.56 | OK. Check the total height of the MAX31865 stack |
+| JST XH2P ST (B2B-XH-A, ID 185073) | 2-pin straight header, pitch 2.5, body 7.4 x 7.0 x 5.75 mm | 7 | 0.17 | OK |
+| JST XH2P ST90 (S2B-XH-A, ID 185079) | 2-pin right angle, body 7.4 x 6.1 x 7.0 mm | 6 | 0.23 | OK |
+| JST XH2P BU (XHP-2, ID 185085) | 2-pin crimp housing | 12 | 0.05 | OK |
+| JST XH3P ST (B3B-XH-A, ID 185074) | 3-pin straight header, body 9.9 x 7.0 x 5.75 mm | 6 | 0.21 | OK |
+| JST XH3P BU (XHP-3, ID 185086) | 3-pin crimp housing | 3 | 0.09 | OK |
+| JST XH4P ST90 (S4B-XH-A, ID 185081) | 4-pin right angle, body 12.4 x 6.1 x 7.0 mm | 2 | 0.25 | **BLOCKED**: restock date printed 1/2/2027 (2 January 2027). ALT: none checked yet |
+| JST XH4P BU (XHP-4, ID 185087) | 4-pin crimp housing | 2 | 0.07 | OK |
+| JST XH1 CKS (SXH-001T-P0.6, ID 405981) | Crimp contact, female, tin, 0.08 to 0.34 mm² (28 to 22 AWG) | 50 | 0.04 | OK (41 needed) |
+| LITZE SWGNRTBL (DONAU 419-010, ID 245114) | 10 m, 4 x 0.25 mm², black / green / red / blue | 1 | 10.79 | OK |
+| Red flat female terminal, FREI, article 7913 (FSH-R-6,35) | 6.35 mm, red, 0.5 to 1.5 mm² | 10 | 0.06 | **BLOCKED**: restock 12/19/2026. **ALT** not yet checked: FREI FS-R-6,35 (ID 7896, same width and wire range) |
+| Blue flat female terminal, VOGT (FSH-B-6,35, ID 231337) | 6.35 mm, blue, **1.5 to 2.5 mm²** (too large for 0.34 mm²: fold the stripped end and pull-test) | 10 | 0.11 | OK in stock, wire range to decide |
+| AHS 4,8 (FREI, ID 53729) | Self-adhesive spacer, height 4.8 mm, base Ø 7.1 mm, hole Ø 4.0 mm | 4 | 0.35 | OK |
+| RPI ADC (Joy-it COM-KY053ADC, EAN 4250236815985, ID 226847) | 18 x 28 mm, 2.0 to 5.5 V, I2C, 16 bit, 4 inputs, pin header; pin order VDD, GND, SCL, SDA, ADDR, ALRT, A0 to A3 (as in the script) | 1 | 9.07 (incl. 0.10 WEEE) | OK. The drawing gives 26.2 x 13.5 mm and hole positions were not read: measure the module |
+
+**Total, Reichelt, at the unit prices above (no bulk tier), before delivery: about 45 EUR** (the Litze, the ADS1115 module and the FIS sockets make most of it), plus 7.90 EUR delivery. The earlier "about 30 EUR" estimate was too low. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
+
+**Funduino** (not checked again on 2026-12-16)
 
 | Item | Ref. | Qty | Use |
 |---|---|---|---|
-| [HC-SR04P ultrasonic sensor, 3.3 to 5 V](https://funduino.com/fr/products/capteur-a-ultrasons-hc-sr04p-3-3-v-a-5-v-pour-arduino-esp32-et-raspberry-pi?variant=66045632676189) (RCWL-9610A) | F25111295 | 1 | water level, on 3.3 V: JP1 pads 2-3, R63 10 kΩ fitted, R64 left out. Trig / Echo on GPIO 1 / 2 |
-| [Mount for HC-SR04, plastic, swivel](https://funduino.com/fr/products/support-pour-capteur-a-ultrasons-hc-sr04-1?variant=65997936755037) | | 1 | level sensor holder |
-| [Mount for HC-SR04, plastic, swivel](https://funduino.com/fr/products/support-pour-capteur-a-ultrasons-hc-sr04?variant=65997925384541) | | 1 | level sensor holder, the other model |
+| HC-SR04P ultrasonic sensor, 3.3 to 5 V (RCWL-9610A) | F25111295 | 1 | water level, on 3.3 V: JP1 pads 2-3, R63 10 kΩ fitted, R64 left out. Trig / Echo on GPIO 1 / 2 |
+| Mount for HC-SR04, plastic, swivel | | 1 | level sensor holder |
+| Mount for HC-SR04, plastic, swivel (other model) | | 1 | level sensor holder |
 
 **Hardware store (not found at Reichelt nor Funduino):** self-tapping M2.5 screws 16 / 18 mm and 6 to 8 mm, plain M2.5 spacer 10 / 11 mm, one M2.5 hex spacer for the ADS1115, about 11 mm (socket 8.5 + plastic of the module's male header 2.5: measure on the assembled stack) with 2 screws, M2.5 nylon standoff of about 11 mm with 2 screws (MAX31865, measure on the assembled stack).
 
