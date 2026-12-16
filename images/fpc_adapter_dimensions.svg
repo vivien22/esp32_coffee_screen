@@ -5,15 +5,15 @@
 <rect x="150" y="70" width="429.0" height="583.0" fill="#2e7d32" fill-opacity=".25" stroke="#1b5e20" stroke-width="2"/>
 <circle cx="216.0" cy="444.0" r="33.0" fill="white" stroke="black" stroke-width="2"/>
 <circle cx="513.0" cy="444.0" r="33.0" fill="white" stroke="black" stroke-width="2"/>
-<rect x="275.67999999999995" y="142.0" width="10" height="10" fill="#c9a227" stroke="black"/>
-<rect x="331.56" y="142.0" width="10" height="10" fill="#c9a227" stroke="black"/>
-<rect x="387.44" y="142.0" width="10" height="10" fill="#c9a227" stroke="black"/>
-<rect x="443.32" y="142.0" width="10" height="10" fill="#c9a227" stroke="black"/>
-<rect x="275.67999999999995" y="197.0" width="10" height="10" fill="#c9a227" stroke="black"/>
-<rect x="331.56" y="197.0" width="10" height="10" fill="#c9a227" stroke="black"/>
-<rect x="387.44" y="197.0" width="10" height="10" fill="#c9a227" stroke="black"/>
-<rect x="443.32" y="197.0" width="10" height="10" fill="#c9a227" stroke="black"/>
-<rect x="244.74" y="136.0" width="240" height="77.0" fill="none" stroke="#333" stroke-dasharray="4 3"/>
+<rect x="286.67999999999995" y="142.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="342.56" y="142.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="398.44" y="142.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="454.32" y="142.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="286.67999999999995" y="197.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="342.56" y="197.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="398.44" y="197.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="454.32" y="197.0" width="10" height="10" fill="#c9a227" stroke="black"/>
+<rect x="255.74" y="136.0" width="240" height="77.0" fill="none" stroke="#333" stroke-dasharray="4 3"/>
 <rect x="265.5" y="499.0" width="198" height="154" fill="#ddd" stroke="#333" stroke-dasharray="5 3" stroke-width="2"/>
 <text x="364.5" y="580.0" text-anchor="middle" fill="#333">FPC connector (opens to the front)</text>
 <text x="364.5" y="96.4" text-anchor="middle" fill="#333">2 x 4 header (back)</text>

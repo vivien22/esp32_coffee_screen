@@ -15,9 +15,9 @@ for hx in (3.0,W-3.0):
 # header
 for r in (3.5,6.0):
     for i in range(4):
-        x=W/2+(i-1.5)*2.54
+        x=W/2+0.5+(i-1.5)*2.54
         a(f'<rect x="{X(x)-5}" y="{Y(r)-5}" width="10" height="10" fill="#c9a227" stroke="black"/>')
-a(f'<rect x="{X(W/2-5.08)-8}" y="{Y(3.5)-11}" width="{10.16*S/2.54*2.54/1+16-0.0:.0f}" height="{2.5*S+22}" fill="none" stroke="#333" stroke-dasharray="4 3"/>')
+a(f'<rect x="{X(W/2+0.5-5.08)-8}" y="{Y(3.5)-11}" width="{10.16*S/2.54*2.54/1+16-0.0:.0f}" height="{2.5*S+22}" fill="none" stroke="#333" stroke-dasharray="4 3"/>')
 # connector
 cw,cd=9,7
 a(f'<rect x="{X((W-cw)/2)}" y="{Y(L-cd)}" width="{cw*S}" height="{cd*S}" fill="#ddd" stroke="#333" stroke-dasharray="5 3" stroke-width="2"/>')
