@@ -5,6 +5,10 @@ Branch xiao, third placement (2026-12-14, after a sketch by Vivien and the notes
 its ribbon leaves through the BACK wall; the FPC adapter and the MAX31865 stand side by side, both connectors towards the FRONT
 wall, with J11; J9 leaves through the RIGHT wall, the USB-C through the LEFT one. The FPC adapter's screw goes through the carrier
 into the enclosure post at (6.5, 59).
+Changes of 2026-12-16 (docs/decisions.md), drawn here only: J9, R19, R20, R23, R24, C5, C6 moved to the interconnect board (ADS1115),
+so GPIO 1 / 2 are free and the right wall opening is gone; J5 0.5 mm to the right; J11 right angle (S4B-XH-A) under the display
+ribbon, partly under the FPC adapter (wanted); MAX31865 on a standard-height socket with a right-angle JST XH 2-pin instead of its
+terminal blocks; display RES on GPIO 43 through R18, flow Out on GPIO 39, J12 pins 15 / 16 to GND; R4 / R8 / Q4 left out (2026-12-15).
 Run with --check to test every clearance (pads, bodies, screw heads, board edges); exit code 1 if one is under its minimum.
 """
 import math
@@ -59,10 +63,9 @@ SLOT = (20, 20, 24, 255); SLOT_O = (230, 230, 235, 255)
 # USB-C opening in the LEFT wall, in front of the XIAO's USB-C
 rect(d, bx0 - 3 * K, Y(19.9), bx0, Y(29.9), fill=SLOT, outline=SLOT_O, width=2)
 text(d, bx0 - 1.5 * K, Y(24.9), "USB", 9, (230, 230, 235), True)
-# BACK wall: the 20-wire ribbon (J12). RIGHT wall: the pressure cable (J9). FRONT wall: display ribbon, encoder (J11), PT100
+# BACK wall: the 20-wire ribbon (J12). FRONT wall: display ribbon, encoder (J11), PT100 (no J9 opening any more: J9 is on the
+# interconnect board)
 rect(d, X(13.0), by0 - 3 * K, X(40.7), by0, fill=SLOT, outline=SLOT_O, width=2)
-rect(d, bx1, Y(3.0), bx1 + 3 * K, Y(11.5), fill=SLOT, outline=SLOT_O, width=2)
-text(d, bx1 + 1.5 * K, Y(7.25), "J9", 9, (230, 230, 235), True)
 rect(d, X(9.5), by1, X(43.5), by1 + 3 * K, fill=SLOT, outline=SLOT_O, width=2)
 text(d, X(26.5), by1 + 1.5 * K, "CABLES:  display  ·  J11 encoder  ·  PT100", 9, (230, 230, 235), True)
 for (xa, xb, ya, yb) in [(-1, 7, -8.5, -0.5), (51, 59, -8.5, -0.5), (-1, 7, 68.5, 76.5), (51, 59, 68.5, 76.5)]:
@@ -168,13 +171,14 @@ def xh3_v(cx, cy, label, name):
     body(cx - 2.9, cy - 4.95, cx + 2.9, cy + 4.95, name)
     d.text((px(X(cx)), px(Y(cy + 6.0))), label, font=F(8, True), fill=SILK, anchor='mm')
 
-def xh4(cx, cy, label, ly, name):
-    """JST XH 4-pin vertical (B4B-XH-A), pins along x, real pitch 2.5 mm, footprint 12.4 (x) x 5.8 (y); pin 1 on the left."""
+def xh4_ra(cx, py, name):
+    """JST XH 4-pin right angle (S4B-XH-A), pins along x (pin 1 on the left), pitch 2.5 mm, mating face towards the front (+y):
+    body 12.4 (x) x 11.5 (y), the pins 2.3 mm from its back."""
     for i in range(4):
-        tpad(cx + (i - 1.5) * 2.5, cy, square=(i == 0), ring=1.8, drill=1.0, name=name)
-    body(cx - 6.2, cy - 2.9, cx + 6.2, cy + 2.9, name)
-    rect(d, X(cx) - 6.2 * K, Y(cy) - 2.9 * K, X(cx) + 6.2 * K, Y(cy) + 2.9 * K, outline=SILK + (255,), width=2)
-    text(d, X(cx), Y(ly), label, 7, SILK, True)
+        tpad(cx + (i - 1.5) * 2.5, py, square=(i == 0), ring=1.8, drill=1.0, name=name)
+    body(cx - 6.2, py - 2.3, cx + 6.2, py + 9.2, name)
+    rect(d, X(cx) - 6.2 * K, Y(py - 2.3), X(cx) + 6.2 * K, Y(py + 9.2), outline=SILK + (255,), width=2)
+    line(d, [(X(cx - 6.2), Y(py + 9.2)), (X(cx + 6.2), Y(py + 9.2))], (250, 200, 60, 255), 4)     # mating face
 
 # ================================================================= XIAO ESP32-S3 Plus, soldered flat, USB-C to the left wall
 XX0, XX1, XY0, XY1 = 1.2, 22.34, 16.05, 33.83        # module outline 21.14 x 17.78 (Seeed KiCad files of the Plus)
@@ -210,9 +214,7 @@ line(d, [(X(1.0), Y(12.2)), (X(3.4), Y(12.2))], (235, 235, 235, 255), 3)        
 # C10 10 uF + C11 100 nF: decoupling of the XIAO 3V3 (castellation at x 9.32 on the top edge)
 cap(10.6, 12.5, 13.14, 12.5, "C10", 11.87, 12.5, name='C10')
 cap(16.2, 12.5, 18.74, 12.5, "C11", 17.47, 12.5, name='C11')
-# between the XIAO and the FPC adapter: C5 / C6 (filters of GPIO 1 / 2, right under D0 / D1), R9 / R10 (encoder series, GPIO 4 / 5)
-cap(4.24, 37.5, 4.24, 40.04, "C5", 4.24, 38.77, name='C5')
-cap(7.3, 37.5, 7.3, 40.04, "C6", 7.3, 38.77, name='C6')
+# between the XIAO and the FPC adapter: R9 / R10 (encoder series, GPIO 4 / 5). GPIO 1 / 2 (D0 / D1) are free since 2026-12-16.
 axial(15.6, 37.3, pitch=7.62, label="R9", name='R9')
 axial(15.6, 40.3, pitch=7.62, label="R10", name='R10')
 
@@ -220,7 +222,7 @@ axial(15.6, 40.3, pitch=7.62, label="R10", name='R10')
 # Pin 1 at the front left (odd row towards the XIAO, key notch too); the ribbon leaves the plug flat towards the back wall (no fold).
 J12X, J12Y = 26.85, 5.5                                # centre; pins 2.54 apart
 J12_SIG = ["+5V", "+5V", "+5V", "GND", "GND", "PUMP", "BOIL", "VALV", "GND", "SDA",
-           "GND", "SCL", "GND", "INT", "RES", "LVL", "3V3P", "FIN", "GND", "FOUT"]
+           "GND", "SCL", "GND", "INT", "GND", "GND", "3V3P", "FIN", "GND", "FOUT"]
 SH = (J12X - 16.5, J12Y - 4.45, J12X + 16.5, J12Y + 4.45)            # shroud 33.0 x 8.9
 body(*SH, 'J12')
 def vtext(x, y, s, sz):                                # text turned 90 degrees, read from the right
@@ -245,8 +247,6 @@ for k in range(1, 20):
 o.line([(px(X(J12X - 12.7 + 0.635)), px(Y(-11.5))), (px(X(J12X - 12.7 + 0.635)), px(Y(SH[1] - 0.3)))], fill=(200, 40, 40, 220), width=2 * SS)   # red wire = pin 1
 text(o, X(J12X), Y(-5.0), "20-wire ribbon", 9, (20, 20, 24), True)
 
-# J9 (pressure), pins along y, pin 1 at the back; its cable leaves to the right
-xh3_v(48.1, 7.26, "J9 bar", 'J9')
 # back tab: C1 470 uF (6.3 mm, 11 mm tall: beside the ribbon, not under it); C2 100 nF left of J12, near its +5 V pins
 circ(d, X(45.2), Y(-2.6), 3.15 * K, fill=(40, 52, 104, 255), outline=SILK + (255,), width=2)
 body(42.05, -5.75, 48.35, 0.55, 'C1')
@@ -267,41 +267,37 @@ cap(47.2, 17.6, 47.2, 20.14, "C7", 47.2, 18.87, name='C7')
 to92(51.5, 19.6, "", name='U3')
 silk(51.5, 22.0, "U3 3V3P", 7)
 cap(55.8, 17.6, 55.8, 20.14, "C8", 55.8, 18.87, name='C8')
-# optional backlight stage R4, R8, Q4
-for i, name in enumerate(["R4", "R8"]):
-    axial_v(47.4 + i * 3.0, 30.0, pitch=7.62, label=name, name=name)
-to92(54.7, 30.0, "", name='Q4')
-silk(54.7, 32.0, "Q4 opt.", 7)
 # test points on the right edge
 for i, (ty, lab) in enumerate([(50.0, "5V"), (54.0, "3V3P"), (58.0, "GND")]):
     tpad(25.0, ty, ring=1.6, drill=1.0, name='TP%d' % (i + 1))
     text(d, X(26.7), Y(ty), "TP%d %s" % (i + 1, lab), 6, SILK, True, 'lm')
 
-# ================================================================= J11 (encoder) at the front edge, between the display ribbon
-# (up to x 15.55) and the wire entries of the PT100 terminal block (from x 28.9)
-xh4(29.8, 71.1, "", 0, 'J11')
+# ================================================================= J11 (encoder), right angle, mating face towards the front wall,
+# under the display ribbon and partly under the FPC adapter (adapter at 8.5 mm, connector 6.1 mm tall: overlap wanted)
+xh4_ra(15.0, 65.2, 'J11')
 for i, lab in enumerate(["GA", "GB", "3V3P", "GND"]):
-    text(d, X(29.8 + (i - 1.5) * 2.5), Y(73.7), lab, 5.5, SILK, True)
-silk(29.8, 69.8, "J11 encoder", 7)
+    text(d, X(15.0 + (i - 1.5) * 2.5), Y(62.0), lab, 5.5, SILK, True)
+silk(15.0, 60.6, "J11 encoder", 7)
 
 # ================================================================= FPC adapter (19.5 x 26.5, caliper 2026-12-15) on its 2 x 4 socket J5, 8.5 mm,
 # header at the back, connector towards the front wall. Its left hole (3.0 / 17.0 mm from the left / header edges) falls on the
 # enclosure post at (6.5, 59): this fixes the place of the board.
 FX0, FY0 = 6.5 - 3.0, 59.0 - 17.0                      # 3.5, 42.0
 FX1, FY1 = FX0 + 19.5, FY0 + 26.5
+# J5 sits 0.5 mm right of the adapter's centre (its header is off centre: printed template, 2026-12-16)
+J5X = FX1 - 9.75 + 0.5
 for c_, dy in enumerate((3.5, 6.0)):
     for r_ in range(4):
-        tpad(FX1 - 9.75 - (r_ - 1.5) * 2.54, FY0 + dy, square=(c_ == 1 and r_ == 0), ring=1.7, drill=1.0, name='J5')
-rect(d, X(FX1 - 9.75 - 5.3), Y(FY0 + 1.8), X(FX1 - 9.75 + 5.3), Y(FY0 + 7.3), outline=SILK + (255,), width=2)
-body(FX1 - 9.75 - 5.3, FY0 + 1.8, FX1 - 9.75 + 5.3, FY0 + 7.3, 'J5')
-silk(FX1 - 1.9, FY0 + 4.5, "J5", 9)
-# dividers of the two ADC inputs, flat under the adapter (2.4 mm tall, 8.5 mm free)
-for i, name in enumerate(["R19", "R20", "R23", "R24"]):
-    axial(15.6, 52.2 + i * 3.0, pitch=7.62, label=name, name=name)
+        tpad(J5X - (r_ - 1.5) * 2.54, FY0 + dy, square=(c_ == 1 and r_ == 0), ring=1.7, drill=1.0, name='J5')
+rect(d, X(J5X - 5.3), Y(FY0 + 1.8), X(J5X + 5.3), Y(FY0 + 7.3), outline=SILK + (255,), width=2)
+body(J5X - 5.3, FY0 + 1.8, J5X + 5.3, FY0 + 7.3, 'J5')
+silk(FX1 - 1.4, FY0 + 4.5, "J5", 9)
 
-# ================================================================= MAX31865 (25.4 x 27.94) on its low 1 x 8 socket (3 mm): header at
-# the back (pin 1 on the right), PT100 terminal blocks towards the front wall. Positions from Adafruit's Eagle board: header 2.67 mm
-# from the back edge, two 2.5 mm holes 2.54 mm from the front and side edges (the left one is used), block leads at 24.26 mm.
+# ================================================================= MAX31865 (25.4 x 27.94) on a standard-height 1 x 8 socket (offcut of
+# a FIS BL1 20 Z, module about 11 mm over the carrier): header at the back (pin 1 on the right). Its PT100 terminal blocks are removed:
+# one right-angle JST XH 2-pin (S2B-XH-A) in the two middle holes (RTD+ / RTD-), opening towards the front wall. Positions from
+# Adafruit's Eagle board: header 2.67 mm from the back edge, two 2.5 mm holes 2.54 mm from the front and side edges (the left one
+# is used), block leads at 24.26 mm.
 MX0, MY0 = 30.0, 39.3
 MX1, MY1 = MX0 + 25.4, MY0 + 27.94
 for i in range(8):
@@ -309,11 +305,11 @@ for i in range(8):
 rect(d, X(MX0 + 3.81 - 1.3), Y(MY0 + 1.37), X(MX1 - 3.81 + 1.3), Y(MY0 + 3.97), outline=SILK + (255,), width=2)
 body(MX0 + 2.51, MY0 + 1.37, MX1 - 2.51, MY0 + 3.97, 'J6')
 silk(MX0 + 1.3, MY0 + 2.67, "J6", 8)
-MSX, MSY = MX0 + 2.54, MY0 + 25.4                      # its nylon standoff (3 mm)
+MSX, MSY = MX0 + 2.54, MY0 + 25.4                      # its nylon standoff (about 11 mm)
 hole(MSX, MSY, 2.7, 2.7, 'MAX_standoff')
 circ(d, X(MSX), Y(MSY), 2.75 * K, outline=SILK + (255,), width=2)
 HEADS.append((MSX, MSY, 2.75, 'MAX standoff'))
-# flat resistors under the module (3 mm clearance), clear of the header and of the block leads (y 63.6)
+# flat resistors under the module, clear of the header and of the JST XH leads (y 62.9)
 for i, name in enumerate(["R33", "R21", "R22", "R18"]):
     axial(MX0 + 12.7, 47.2 + i * 3.0, pitch=10.16, label=name, name=name)
 
@@ -327,12 +323,14 @@ orect(FX1 - 14.25, FY0 + 19.5, FX1 - 5.25, FY0 + 26.5, fill=(236, 236, 228, 220)
 orect(FX1 - 12.25, FY0 + 26.5, FX1 - 7.25, 79.5, fill=(232, 160, 48, 160), outline=(232, 160, 48, 255), width=2)
 text(o, X(13.25), Y(71.5), "display", 8, (70, 38, 6), True); text(o, X(13.25), Y(72.9), "ribbon", 8, (70, 38, 6), True)
 board(MX0, MY0, MX1, MY1, (20, 80, 170, 130), (150, 190, 250, 255))
-text(o, X(MX0 + 12.7), Y(44.4), "MAX31865 25.4 x 27.9 (at 3 mm)", 9, (235, 240, 255), True)
-orect(MX1 - 19.8, MY0 + 20.6, MX1 - 5.8, MY0 + 27.8, fill=(46, 104, 180, 215), outline=(180, 210, 250, 255), width=2)
-for ex in (7.47, 10.97, 14.46, 17.96):
-    circ(o, X(MX1 - ex), Y(MY0 + 23.6), 1.1 * K, fill=(170, 174, 180, 255), outline=(60, 60, 66, 255), width=1)
-    orect(MX1 - ex - 0.8, MY0 + 26.4, MX1 - ex + 0.8, MY0 + 27.8, fill=(24, 24, 28, 255))
-text(o, X(MX1 - 12.7), Y(MY0 + 21.6), "PT100 (wires to the front)", 7, (235, 240, 255), True)
+text(o, X(MX0 + 12.7), Y(44.4), "MAX31865 25.4 x 27.9 (at about 11 mm)", 9, (235, 240, 255), True)
+PTX, PTY = MX1 - 12.715, MY0 + 23.6                     # JST XH 2-pin right angle in the two middle holes (legs spread to 3.5 mm)
+orect(PTX - 3.7, PTY - 2.3, PTX + 3.7, PTY + 9.2, fill=(236, 236, 228, 225), outline=(120, 120, 110, 255), width=2)
+o.line([(px(X(PTX - 3.7)), px(Y(PTY + 9.2))), (px(X(PTX + 3.7)), px(Y(PTY + 9.2)))], fill=(250, 200, 60, 255), width=4 * SS)
+for ex in (10.97, 14.46):
+    circ(o, X(MX1 - ex), Y(PTY), 0.9 * K, fill=(170, 174, 180, 255), outline=(60, 60, 66, 255), width=1)
+text(o, X(PTX), Y(PTY + 4.4), "PT100", 7, (60, 60, 66), True)
+text(o, X(PTX), Y(PTY + 5.8), "XH 2 RA", 7, (60, 60, 66), True)
 # the two screws that hold the modules (red circles of Vivien's sketch)
 for (cx, cy) in ((6.5, 59.0), (MSX, MSY)):
     circ(o, X(cx), Y(cy), 2.4 * K, outline=(255, 70, 70, 255), width=5)
@@ -362,37 +360,38 @@ leg = [
     ((205, 205, 210), "through-hole pad"),
     ((222, 196, 120), "SMD pad (XIAO half-holes, from Seeed's footprint)"),
     ((240, 240, 232), "silkscreen"),
-    ((20, 80, 170), "MAX31865 module, raised 3 mm"),
+    ((20, 80, 170), "MAX31865 module, raised about 11 mm"),
     ((22, 150, 80), "FPC board, raised 8.5 mm"),
     ((170, 170, 178), "20-wire ribbon (red wire = pin 1)"),
     ((255, 70, 70), "red circles: screws holding the FPC board and the MAX31865"),
+    ((250, 200, 60), "yellow edge: mating face of a right-angle JST XH"),
 ]
 for i, (c, t) in enumerate(leg):
     yy = 180 + i * 32
     rect(d, lx, yy - 10, lx + 26, yy + 10, fill=c, outline=(40, 40, 44), width=1)
     text(d, lx + 40, yy, t, 16, INK, False, 'lm')
 
-text(d, lx, 430, "Components", 22, INK, True, 'lm')
+text(d, lx, 462, "Components", 22, INK, True, 'lm')
 comp = [
     "U1  XIAO ESP32-S3 Plus, soldered flat; D2 1N5819: +5 V rail to its 5V pin",
-    "U2  MAX31865 on a low 1 x 8 socket (J6)  ·  J5  2 x 4 socket: FPC adapter board",
-    "J12  2 x 10 box header (keyed): ribbon to the interconnect board, +5 V in",
-    "J11  JST XH 4-pin: encoder (front edge)  ·  J9  JST XH 3-pin: pressure",
-    "R1 to R3: 1 kΩ to the SSR commands  ·  R4, R8, Q4: backlight stage (optional)",
-    "R11 to R16, C3, C4: flow inputs (J12 18 / 20)  ·  R19, R20, R23, R24, C5, C6: ADC dividers",
-    "R21, R22: I2C pull-ups  ·  R34, R35: 100 Ω to J12  ·  R33: INT  ·  R18: level",
+    "U2  MAX31865 on a standard 1 x 8 socket (J6)  ·  J5  2 x 4 socket: FPC adapter board",
+    "J12  2 x 10 box header (keyed): ribbon to the interconnect board, +5 V in; pins 15 / 16 GND",
+    "J11  JST XH 4-pin right angle: encoder, under the display ribbon",
+    "R1 to R3: 1 kΩ to the SSR commands  ·  GPIO 1 / 2 free (pressure on the interconnect)",
+    "R11 to R16, C3, C4: flow In / Out (J12 18 / 20, GPIO 44 / 39)",
+    "R21, R22: I2C pull-ups  ·  R34, R35: 100 Ω to J12  ·  R33: INT  ·  R18: display RES (GPIO 43)",
     "R9, R10: encoder series  ·  R25, R26: display SPI 33 Ω",
     "U3 MCP1700 (3V3P), C7, C8  ·  C1, C2: +5 V rail  ·  C10, C11: XIAO 3V3  ·  TP1 to TP3",
 ]
 for i, t in enumerate(comp):
-    text(d, lx, 460 + i * 24, t, 15, INK, False, 'lm')
+    text(d, lx, 492 + i * 24, t, 15, INK, False, 'lm')
 
 text(d, lx, 770, "Heights (enclosure floor = 0)", 22, INK, True, 'lm')
 hs = [
     "posts 4 + board 1.6 = 5.6 mm",
     "XIAO soldered flat: about 8 mm at the USB-C",
     "FPC board on 8.5 mm sockets: about 18 to 20.5 mm",
-    "MAX31865 on 3 mm sockets: 23.6 mm",
+    "MAX31865 on a standard socket: PT100 plug top about 24.3 mm (estimate)",
     "J12 shroud 9 mm, IDC plug top and ribbon about 17.6 to 19 mm",
     "JST XH plugs 16.4 mm, cables up to about 20 mm; usable depth 25 mm",
 ]
@@ -404,8 +403,9 @@ chk = [
     "FPC screw: adapter + plain spacer + carrier + post at (6.5, 59), hole 3 to 3.5 mm deep: length = 3.1 + spacer + 2.5 to 3 mm, measure first;",
     "FPC board 0.3 mm from the front-left corner post (its place is fixed by the post at (6.5, 59));",
     "measure the hole of your FPC adapter: 3.0 / 17.0 mm from its left / header edges (caliper);",
-    "openings: USB-C left (y 19.9 to 29.9), ribbon back (x 13 to 40.7), J9 right (y 3 to 11.5),",
-    "      display, encoder and PT100 front (x 9.5 to 50);",
+    "openings: USB-C left (y 19.9 to 29.9), ribbon back (x 13 to 40.7), front (x 9.5 to 43.5): the PT100 plug",
+    "      reaches x 46.4, and the mated J11 / PT100 plugs may need to enter the front opening (measure);",
+    "J11 under the display ribbon: room between the mated plug, the ribbon and the front wall;",
     "J12: real heights of the box header and the IDC plug (shroud 9 mm assumed);",
     "check the JST XH wire order of every cable (point X10).",
 ]
@@ -468,8 +468,10 @@ if '--check' in sys.argv:
             if g < M_HEAD: bad.append('body-screw %.2f %s %s' % (g, a[4], hn))
         for b in BODIES[i + 1:]:
             g = rgap(a, b); m = (a[4] in MODULES) + (b[4] in MODULES)
-            if m == 1 and not {a[4], b[4]} & {'U1', 'J12', 'J9', 'J11', 'C1'}:
+            if m == 1 and not {a[4], b[4]} & {'U1', 'J12', 'J11', 'C1'}:
                 continue                               # low parts may stand under a raised module
+            if {a[4], b[4]} == {'J11', 'FPC board'}:
+                info.append((round(rgap(a, b), 2), 'module', 'J11 / FPC board (overlap wanted)')); continue
             info.append((round(g, 2), 'module' if m else 'body-body', a[4] + ' / ' + b[4]))
             if round(g, 2) < (M_MODULE if m else M_BODY): bad.append('body-body %.2f %s %s' % (g, a[4], b[4]))
     for kind in ('pad-edge', 'body-edge', 'body-screw', 'module-screw', 'body-body', 'module'):
