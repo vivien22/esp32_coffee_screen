@@ -36,13 +36,13 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | PSS 254/4G (straight) | J10, J11 | 2 | 0.15 | OK in stock |
 | PSK-KONTAKTE (crimp contacts, 20 pcs) | AWG30 to AWG22 on the page, AWG30 to AWG24 on the drawing: **use 0.25 mm² (AWG24) wire** | 1 | 0.35 | OK in stock |
 | PSK 254/4W (4-pin crimp housing) | plugs of J3, J9, J10, J11 | 4 | 0.03 | OK in stock (price very low: check in the cart) |
-| JST XH1 CKS (SXH-001T-P0.6, ID 405981) | Crimp contact, female, tin, 0.08 to 0.34 mm² (28 to 22 AWG) | 50 | 0.04 | OK (41 needed) |
+| JST XH1 CKS (SXH-001T-P0.6, ID 405981) | Crimp contact, female, tin, 0.08 to 0.34 mm² (28 to 22 AWG) | 50 | 0.04 | OK (33 needed: 2- and 3-pin XH plugs; the 4-pin links are PSS 254) |
 | Red flat female terminal, FREI, article 7913 (FSH-R-6,35) | 6.35 mm, red, 0.5 to 1.5 mm² | 10 | 0.06 | **BLOCKED**: restock 12/19/2026. **ALT** not yet checked: FREI FS-R-6,35 (ID 7896, same width and wire range) |
 | Blue flat female terminal, VOGT (FSH-B-6,35, ID 231337) | 6.35 mm, blue, **1.5 to 2.5 mm²** (too large for 0.34 mm²: fold the stripped end and pull-test) | 10 | 0.11 | OK in stock, wire range to decide |
 | AHS 4,8 (FREI, ID 53729) | Self-adhesive spacer, height 4.8 mm, base Ø 7.1 mm, hole Ø 4.0 mm | 4 | 0.35 | OK |
 | RPI ADC (Joy-it COM-KY053ADC, EAN 4250236815985, ID 226847) | 18 x 28 mm, 2.0 to 5.5 V, I2C, 16 bit, 4 inputs, pin header; pin order VDD, GND, SCL, SDA, ADDR, ALRT, A0 to A3 (as in the script) | 1 | 9.07 (incl. 0.10 WEEE) | OK. The drawing gives 26.2 x 13.5 mm and hole positions were not read: measure the module |
 
-**Total, Reichelt, at the unit prices above (no bulk tier), before delivery: about 34 EUR** (the ADS1115 module and the FIS sockets make most of it; the 10 m wire for the 5 V, SSR and switch wiring was dropped on 2026-12-16, too expensive), plus 7.90 EUR delivery. The earlier "about 30 EUR" estimate was too low. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
+**Total, Reichelt, at the unit prices above (no bulk tier), before delivery: about 36 EUR** (the ADS1115 module and the FIS sockets make most of it; the 10 m wire for the 5 V, SSR and switch wiring was dropped on 2026-12-16, too expensive), plus 7.90 EUR delivery. The earlier "about 30 EUR" estimate was too low. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
 
 **Funduino** (not checked again on 2026-12-16)
 
