@@ -1,6 +1,6 @@
 # What to order (2026-12-16): everything from Reichelt
 
-Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for what Reichelt does not have. After the search of that day, **nothing is left for Funduino**. Estimate: parts about 30 EUR + 7.90 delivery, **about 38 to 40 EUR**. Names come from web search results, not from a cart: prices and stock not verified. A `*` marks a name deduced from the series, to check.
+Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for what Reichelt does not have. Funduino: only the water level sensor (table below), kept as small as possible. Estimate: parts about 30 EUR + 7.90 delivery, **about 38 to 40 EUR**. Names come from web search results, not from a cart: prices and stock not verified. A `*` marks a name deduced from the series, to check.
 
 | Reichelt article | Qty | Use |
 |---|---|---|
@@ -30,6 +30,12 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | Flat female terminal 6.35 mm, red (FREI, article 7913) | 10 | switches and buttons; fold the stripped end of 0.25 mm2 wire |
 | Flat female terminal 6.35 mm, blue (FREI) * | 10 | the second colour. Made for 1.5 to 2.5 mm2: fold the stripped end several times and pull-test |
 | AHS 4,8 | 4 | interconnect board |
+
+**Funduino** (2.37 EUR + 7.90 delivery, about 10.30 EUR)
+
+| Item | Ref. | Qty | Use |
+|---|---|---|---|
+| HC-SR04P ultrasonic sensor, 3.3 to 5 V (RCWL-9610A) | F25111295 | 1 | water level. I2C mode wanted on J10: the product page only describes Trig / Echo; check on the module how the RCWL-9610A mode is selected |
 
 **Hardware store (not found at Reichelt nor Funduino):** self-tapping M2.5 screws 16 / 18 mm and 6 to 8 mm, plain M2.5 spacer 10 / 11 mm, M2.5 nylon standoff 3 mm with 2 screws.
 
