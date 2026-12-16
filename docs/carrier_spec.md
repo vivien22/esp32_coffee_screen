@@ -212,7 +212,7 @@ VIN (**3V3P**, from U3; the Adafruit board accepts 3 to 5 V), 3Vo (unused), GND,
 
 ## Pins (XIAO + AW9523)
 
-> **Pending change (2026-12-16), not applied to the tables, images or boards:** display RES moves to GPIO 39 (D12), the water level moves to I2C, ribbon wires 15 and 16 go to GND on both boards. See `docs/decisions.md`.
+> **Pending change (2026-12-16), not applied to the tables, images or boards:** display RES moves to GPIO 43 (D6, through R18), flow Out to GPIO 39 (D12), the water level moves to I2C, ribbon wires 15 and 16 go to GND on both boards. See `docs/decisions.md`.
 Rule: on the XIAO, everything that needs an ADC, a pulse counter, an interrupt with fast timing, the SPI bus, the I2C bus itself, and **the three SSRs** (a reset or a hang of the ESP32 lets the GPIOs float, and the base pull-downs switch the SSRs off; an expander would keep its outputs through an ESP32 reset). On the AW9523: the controls operated by hand and two slow lines of the display.
 
 | Pad | GPIO | Use | Notes |

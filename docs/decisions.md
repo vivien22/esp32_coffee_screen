@@ -152,8 +152,9 @@ All ten connectors TB1 to TB10 change, the spare outputs included; they keep the
 
 Nothing is regenerated for now: spec tables, placement and schematic images, scripts, KiCad boards, Gerbers and order files still show the former wiring.
 
-- **Display RES** goes from GPIO 39 (D12) straight to J5 pin 4, on the carrier. AW9523 P1_0 becomes free.
-- **Water level** moves to the I2C bus, on the interconnect board (J10: 3V3P, GND, SDA, SCL to be laid out). R18 is removed. The sensor module is still to choose and check.
+- **Display RES** goes from GPIO 43 (D6) to J5 pin 4, on the carrier, **through R18 (1 kΩ in series, kept)**. AW9523 P1_0 becomes free.
+- **Flow Out** moves from GPIO 43 to **GPIO 39 (D12)** (same R14 to R16 and C4, same ribbon wire 20): GPIO 43 is U0TXD, driven by the boot ROM log, which does not matter for RES (the firmware resets the display afterwards) and no longer opposes the sensor. Check the routing of the two tracks.
+- **Water level** moves to the I2C bus, on the interconnect board (J10: 3V3P, GND, SDA, SCL to be laid out). The sensor module is still to choose and check.
 - **Ribbon:** wires 15 (display RES) and 16 (water level) are freed and **tied to GND on both boards** (J12 and J20): GND is then pins 4, 5, 9, 11, 13, 15, 16, 19.
 - **J13:** P1_0 joins the free pins: the header goes from 3 x 7 to 3 x 8 (3V3P / SIG / GND), the supply column staying last. To fit, start it one column (2.54 mm) further left, C9 being close on the right: to check with --check and on the KiCad board.
 
