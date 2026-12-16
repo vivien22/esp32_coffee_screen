@@ -190,13 +190,16 @@ cuboid(*C(J3X - 5.38, J3Y + 11.25), top + 0.2, 10.76, 7.85, 6.15, CREAM)        
 # FPC adapter board (19.5 x 26.5, caliper 2026-12-15) on its 2 x 4 socket J1 (8.5 mm, 0.5 mm right of the adapter's centre),
 # connector towards the front wall; its screw goes through a spacer and the carrier into the enclosure post at (6.5, 59)
 HDR = 8.5
+PIN_PL = 2.5                         # plastic of the male header soldered under the adapter
+FPC_Z = HDR + PIN_PL                 # underside of the adapter over the carrier (plain spacer 10 / 11 mm, spec)
 ax0, ay0 = C(3.5, 42.0)
 J1X, J1Y = 13.75, 46.75
 cuboid(*C(J1X - 5.3, J1Y - 2.75), top, 10.6, 5.5, HDR, BLACK)
-cyl(CX0 + 6.5, CY0 + 59.0, 2.5, top, HDR, (110, 110, 118))                               # the spacer
-cuboid(ax0, ay0, top + HDR, 19.5, 26.5, 1.5, (22, 130, 70))
-cuboid(ax0 + 5.25, ay0 + 19.5, top + HDR + 1.5, 9.0, 7.0, 2.5, WHITE)                  # its FPC connector
-cyl(CX0 + 6.5, CY0 + 59.0, 2.25, top + HDR + 1.5, 1.6, (214, 60, 50))                    # its screw (drawn red)
+cuboid(*C(J1X - 5.08, J1Y - 2.54), top + HDR, 10.16, 5.08, PIN_PL, (60, 60, 66))         # plastic of the male header
+cyl(CX0 + 6.5, CY0 + 59.0, 2.5, top, FPC_Z, (110, 110, 118))                             # the spacer
+cuboid(ax0, ay0, top + FPC_Z, 19.5, 26.5, 1.5, (22, 130, 70))
+cuboid(ax0 + 5.25, ay0 + 19.5, top + FPC_Z + 1.5, 9.0, 7.0, 2.5, WHITE)                # its FPC connector
+cyl(CX0 + 6.5, CY0 + 59.0, 2.25, top + FPC_Z + 1.5, 1.6, (214, 60, 50))                  # its screw (drawn red)
 
 # U2 MAX31865 (25.4 x 27.9) on a standard-height 1 x 8 socket J2 (8.5 mm + 2.5 mm of the module's male header: about 11 mm), header
 # at the back; its terminal blocks are replaced by a right-angle JST XH 2-pin (S2B-XH-A) for the PT100, opening towards the front
@@ -216,12 +219,15 @@ cuboid(mx + PTX - 3.7, my + PTY - 2.3, mz + 1.6, 7.4, 11.5, 6.1, WHITE)         
 cuboid(mx + PTX - 3.1, my + PTY + 9.2, mz + 2.2, 6.2, 6.0, 4.9, CREAM)                   # its plug
 
 # FPC ribbon: leaves the connector towards the front and runs straight out
-RZ0 = top + HDR + 1.5 + 1.2
+RZ0 = top + FPC_Z + 1.5 + 1.2
 cuboid(ax0 + 7.25, ay0 + 26.5, RZ0, 5.0, Y_END - (ay0 + 26.5), 0.4, (232, 160, 48))
 
 # cover studs (on the cover, removed here): drawn as outlines further down, at their estimated places (enclosure_measurements.md)
 STUDS = [(29.0, 4.5), (29.7, 64.5), (10.0, 34.0), (48.4, 34.0)]
-STUD_R, STUD_TIP, STUD_LEN = 2.0, FLOOR + 25.0, 3.0                                      # diameter to measure; tip 25 mm above the floor
+# tip = inside height - 3 mm. 28 mm overall minus the bottom (FLOOR, 2 mm assumed) and the cover (2 mm assumed): about 24 mm inside,
+# tips about 21 mm above the floor (2026-12-16 review: "28 - 3 = 25" forgot both thicknesses). Not measured.
+COVER = 2.0
+STUD_R, STUD_TIP, STUD_LEN = 2.0, FLOOR + (28.0 - FLOOR - COVER) - 3.0, 3.0              # diameter to measure
 
 # ---------------------------------------------------------------- cables: small flat ribbons, 1.5 mm per wire, 1.3 mm thick
 WIRE = 1.5
@@ -312,8 +318,8 @@ def pl(x, y, z, tx, ty, t, color=(20, 20, 26)):
 
 pl(xx - 1.0, xy + 8.9, top + 2.6, 330, 230, "USB-C: hole in the left wall")
 pl(xx + 12, xy + 9, top + 3.2, 330, 300, "U1 XIAO ESP32-S3 Plus, soldered flat")
-pl(ax0 + 5, ay0 + 8, top + HDR + 1.6, 330, 400, "FPC adapter board on J1 (8.5 mm)")
-pl(CX0 + 6.5, CY0 + 59.0, top + HDR + 3.2, 330, 470, "its screw, into the post")
+pl(ax0 + 5, ay0 + 8, top + FPC_Z + 1.6, 330, 400, "FPC adapter on J1 (8.5 + 2.5 mm)")
+pl(CX0 + 6.5, CY0 + 59.0, top + FPC_Z + 3.2, 330, 470, "its screw, into the post")
 pl(CX0 + J3X - 4, CY0 + J3Y + 7, top + 6.5, 330, 570, "J3 encoder, right angle")
 pl(*FRONT_OPENING[0][:2], FW, 330, 660, "front opening x 8.3 to 47")
 pl(CX0 + J4X + 14, CY0 + J4Y, top + 11.6, 1560, 190, "J4: 2 x 10 ribbon header, centred")
@@ -356,9 +362,10 @@ hs = [
     ("FPC board on J1: about 18 to 20.5 mm", (60, 60, 66), False),
     ("PT100 plug on the MAX31865: about 24.3 mm", (60, 60, 66), False),
     ("U3 (TO-220 standing): about 25 mm", (60, 60, 66), False),
-    ("cover stud tips: about 25 mm (28 - 3)", (200, 40, 40), False),
+    ("cover stud tips: inside height - 3, about 21 mm", (200, 40, 40), False),
     ("Inside height: TO MEASURE", (200, 40, 40), True),
-    ("(28 mm overall includes bottom and cover)", (200, 40, 40), False),
+    ("(about 24 mm if bottom and cover are", (200, 40, 40), False),
+    ("2 mm each: U3 and PT100 plug above it)", (200, 40, 40), False),
 ]
 for i, (t, c, b) in enumerate(hs):
     text(1560, 766 + i * 26, t, 18, c, b)

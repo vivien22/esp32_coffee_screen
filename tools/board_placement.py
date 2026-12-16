@@ -6,7 +6,7 @@ its ribbon leaves through the BACK wall; the FPC adapter and the MAX31865 stand 
 wall, with J3; J6 leaves through the RIGHT wall, the USB-C through the LEFT one. The FPC adapter's screw goes through the carrier
 into the enclosure post at (6.5, 59).
 Changes of 2026-12-16 (docs/decisions.md), drawn here only: J6, R33, R34, R35, R36, C9, C10 moved to the interconnect board (ADS1115),
-so the right wall opening is gone; GPIO 1 / 2 take the water level sensor (HC-SR04P Trig / Echo, R13 / R14 1 kOhm right of R11, J4 15 / 16); J1 0.5 mm to the right; J3 right angle (S4B-XH-A) under the display
+so the right wall opening is gone; GPIO 1 / 2 take the water level sensor (HC-SR04P Trig / Echo, R13 / R14 1 kOhm right of R11, J4 15 / 16); J1 0.5 mm to the right; J3 right angle (PSS 254/4W) under the display
 ribbon, partly under the FPC adapter (wanted); MAX31865 on a standard-height socket with a right-angle JST XH 2-pin instead of its
 terminal blocks; display RES on GPIO 43 through R12, flow Out on GPIO 39; optional backlight stage (former R4 / R8 / Q4) left out (2026-12-15). Renumbered without gaps
 (2026-12-16): carrier first, then the interconnect board.
@@ -185,15 +185,6 @@ def xh3_v(cx, cy, label, name):
     rect(d, X(cx) - 2.9 * K, Y(cy) - 4.95 * K, X(cx) + 2.9 * K, Y(cy) + 4.95 * K, outline=SILK + (255,), width=2)
     body(cx - 2.9, cy - 4.95, cx + 2.9, cy + 4.95, name)
     d.text((px(X(cx)), px(Y(cy + 6.0))), label, font=F(8, True), fill=SILK, anchor='mm')
-
-def xh4_ra(cx, py, name):
-    """JST XH 4-pin right angle (S4B-XH-A), pins along x (pin 1 on the left), pitch 2.5 mm, mating face towards the front (+y):
-    body 12.4 (x) x 11.5 (y), the pins 2.3 mm from its back."""
-    for i in range(4):
-        tpad(cx + (i - 1.5) * 2.5, py, square=(i == 0), ring=1.8, drill=1.0, name=name)
-    body(cx - 6.2, py - 2.3, cx + 6.2, py + 9.2, name)
-    rect(d, X(cx) - 6.2 * K, Y(py - 2.3), X(cx) + 6.2 * K, Y(py + 9.2), outline=SILK + (255,), width=2)
-    line(d, [(X(cx - 6.2), Y(py + 9.2)), (X(cx + 6.2), Y(py + 9.2))], (250, 200, 60, 255), 4)     # mating face
 
 def pss4_ra(cx, py, name):
     """PSS 254/4W (KK 254 type, right angle), pins along x (pin 1 on the left), pitch 2.54 mm, mating face towards +y. From the
@@ -398,7 +389,7 @@ leg = [
     ((22, 150, 80), "FPC board, raised 8.5 mm"),
     ((170, 170, 178), "20-wire ribbon (red wire = pin 1)"),
     ((255, 70, 70), "red circles: screws holding the FPC board and the MAX31865"),
-    ((250, 200, 60), "yellow edge: mating face of a right-angle JST XH"),
+    ((250, 200, 60), "yellow edge: mating face of a right-angle JST XH or PSS 254"),
 ]
 for i, (c, t) in enumerate(leg):
     yy = 180 + i * 32

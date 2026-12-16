@@ -54,8 +54,8 @@ tbs = [("TB1 +5V | GND", RED), ("TB2 pump + | −", BRN), ("TB3 boiler + | −",
 for i, (lab, col) in enumerate(tbs):
     pin(60 + (i % 4) * 186, 360 + (i // 4) * 44, lab, col, 12, 180, 38)
 groups = [("J9 dimmer (PSS 254 RA)", 60, [("3V3P", RED), ("GND", DK), ("SDA", VIO), ("SCL", VIO)]),
-          ("J10 I2C (1 x 4)", 322, [("3V3P", RED), ("SCL", VIO), ("SDA", VIO), ("GND", DK)]),
-          ("J11 LEVEL (1 x 4)", 584, [("VCC", RED), ("TRIG", BLU), ("ECHO", BLU), ("GND", DK)])]
+          ("J10 I2C (PSS 254)", 322, [("3V3P", RED), ("SCL", VIO), ("SDA", VIO), ("GND", DK)]),
+          ("J11 LEVEL (PSS 254)", 584, [("VCC", RED), ("TRIG", BLU), ("ECHO", BLU), ("GND", DK)])]
 for name, x, labs in groups:
     for i, (lab, col) in enumerate(labs):
         pin(x + i * 62, 466, lab, col, 11, 58, 30)
@@ -173,7 +173,7 @@ L([(cx0 - 20, 500), (cx0 + 20, 500)], BRN, 3); T(cx0 - 28, 500, "GPIO", F(12, Tr
 L([(cx0 + 100, 500), (cx0 + 100, 540)], INK, 2)
 RR(cx0 + 88, 540, cx0 + 112, 575, 3, fill=(250, 250, 240), outline=INK, width=2); T(cx0 + 100, 557, "10k", F(11, True))
 L([(cx0 + 100, 575), (cx0 + 100, 590)], INK, 2); T(cx0 + 100, 604, "GND", F(12, True))
-T(cx0 + 20, 628, "1 k (R1-R3) on the carrier; 10 k (R22-R24), 2N2222A", F(13), GRY, 'lm')
+T(cx0 + 20, 628, "1 k (R1-R3) on the carrier; 10 k (R22-R24), PN2222A", F(13), GRY, 'lm')
 T(cx0 + 20, 648, "(Q1-Q3) and SSR on the interconnect board (about 4.8 V)", F(13), GRY, 'lm')
 
 # flow input
@@ -243,7 +243,7 @@ notes = [
     "Display backlight: BLK driven by PWM on GPIO 10 (the module has its own transistor). Display RES on GPIO 43 through R12.",
     "The three SSRs stay on direct GPIOs: a reset of the ESP32 floats them and the base pull-downs switch them off.",
     "Pressure and 5 V rail on the ADS1115 (U5, 0x48) of the interconnect board: the ESP32 ADC is disturbed by the radio.",
-    "Interconnect board: U4, U5, SSR stages, controls, TB1-TB10, J6-J8, J9 dimmer, J10 I2C, J11 level, J12, spares; 5 V in on TB1.",
+    "Interconnect board: U4, U5, SSR stages, controls, TB1-TB10, J6-J8, J9 dimmer, J10 I2C, J11 level, J12, spares; 5 V in on TB1 (C17 220 µF, C18).",
     "Carrier: a ground plane, 3 screws, the one at (6.5, 59) also holds the FPC adapter. Ribbon: back wall; display, J3, PT100: front; USB-C: left.",
     "Silkscreen: name of each connector, pin 1 mark, signal of each pin; keys: J4 / J5 shrouds; label the identical JST XH plugs.",
     "Test points TP1 +5 V, TP2 3V3P, TP3 GND between the FPC adapter and the MAX31865. C7 10 µF + C8 100 nF at the XIAO 3V3 castellation.",

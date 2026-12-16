@@ -388,3 +388,19 @@ KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = 
   `review_kicad_2026-12-15.md` (it was checked against the spec).
 - To look at with the re-routing: C6 (output) now sits next to the VIN pad and C5 (input) on the far side of U3; swapping their
   places would put the input capacitor about 3 mm from VIN. Not changed in the placement.
+
+## 5 V input filter on the interconnect board (2026-12-16, Vivien)
+
+- **Why:** the 5 V wires from the IRM-30-5ST to TB1 pass a few cm from the dimmer (triac phase cut on the inductive pump, fast
+  edges every half period), and the interconnect board had no capacitor on its +5 V: C1 / C2 are on the carrier, 30 cm of ribbon
+  away. The +5 V of this board feeds the SSR inputs, the sensors and the A1 reading of the rail (the pressure ratio).
+- **C17 220 µF 10 V** (Reichelt RAD FC 220/10, 6.3 mm footprint) and **C18 100 nF** right of TB1. The bottom row of spares
+  (J13 to J15, TB9, TB10 and their parts) moved 7 mm to the right to make room (Vivien allowed it). `--check`: CLEARANCES OK.
+- **Wiring** (spec, Circuits): +5 V / GND pair twisted, kept away from the 230 V wires, crossing them at right angles, sleeved near
+  the dimmer's terminals; the ribbon kept away from the dimmer too. Firmware: average the A0 / A1 readings.
+- **To do in KiCad (step 2):** C17 / C18 and the moved row.
+
+## Review of the order list and the two boards (2026-12-16)
+
+Full table and status: `docs/review_2026-12-16.md`. The fixes that needed no choice were applied (spec, order list, scripts,
+images); the measurements and the choices are listed there.

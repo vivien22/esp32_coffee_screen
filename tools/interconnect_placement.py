@@ -12,7 +12,8 @@ TB4 from left to right; ADS1115 (U5) on a 1 x 10 socket above J6 / J7 / J8 with 
 between R24 and R29, its 14 resistors under the AW9523; TB1, TB5 to TB8 and the dimmer plug J9 right angle, opening to the edge;
 J10 "I2C" (3V3P, SCL, SDA, GND) and J11 "LEVEL" (VCC, TRIG, ECHO, GND on ribbon wires 15 / 16 to GPIO 1 / 2; VCC +5 V or 3V3P chosen
 by the solder jumper JP1; R63 10 k is always fitted, R64 18 k only at 5 V (Echo divider)),
-straight 1 x 4. Renumbered without gaps (2026-12-16): carrier first, then this board. --check tests the distances between pads, bodies, spacer
+straight 1 x 4. Renumbered without gaps (2026-12-16): carrier first, then this board. 5 V input filter C17 220 uF + C18 100 nF right of
+TB1 (2026-12-16, the 5 V wires pass a few cm from the dimmer); the bottom row of spares moved 7 mm to the right to make room. --check tests the distances between pads, bodies, spacer
 bases and board edges (exit code 1 if one is under its minimum); low parts may stand under the two raised modules.
 """
 import math
@@ -95,7 +96,8 @@ def axial_h(cx, cy, pitch=7.62, label=None, name='R'):
     text(d, X(cx), Y(cy), label, 6.5, INK, True)
 
 def to92(cx, cy, label, name='Q'):
-    """Staggered TO-92 footprint, flat face towards +y (2N2222A: E, B, C from the left seen from the flat face)."""
+    """Staggered TO-92 footprint, flat face towards +y. The part is a CDIL PN2222A, C-B-E in the schematic (its data sheet
+    contradicts itself: measure one part before soldering); the footprint is the same for either pin order."""
     body(cx - 2.4, cy - 1.5, cx + 2.4, cy + 0.9, name)
     for (dx, dy) in ((-1.27, 0.0), (0.0, -1.27), (1.27, 0.0)):
         tpad(cx + dx, cy + dy, ring=1.3, drill=0.75, name=name)
@@ -151,7 +153,8 @@ def xh_ra(pxx, py0, labs, name, side, title):
 
 def pss4_ra_left(pxx, py0, labs, name, title):
     """PSS 254/4W right angle, pins along y from py0 (pin 1 at the top), pitch 2.54 mm, mating face towards -x. Body 3.05 to
-    11.25 mm from the pins, pin tips 12.65 mm, 10.16 wide."""
+    11.25 mm from the pins, pin tips 12.65 mm, 10.16 wide. At J9 the pin tips overhang the board edge by about 0.8 mm (accepted: the
+    plug mates beyond the edge); --check tests the moulded body only."""
     x0, x1 = pxx - 11.25, pxx + 0.9
     y0, y1 = py0 - 1.27, py0 + 3 * 2.54 + 1.27
     body(x0, y0, x1, y1, name)
@@ -217,6 +220,14 @@ text(o, X(-7.0), Y(J20Y - 14.2), "to J4", 9, INK, True)
 pss4_ra_left(11.86, 39.09, ["3V3P", "GND", "SDA", "SCL"], 'J9', "J9\nDIMMER")
 xh_ra(9.8, 52.25, ["+5V", "GND"], 'TB1', -1, "TB1\n5V IN")
 cap_v(15.0, 38.0, "C12", 'C12', la='right')             # 100 nF next to the dimmer plug
+# 5 V input filter (2026-12-16, Vivien): the 5 V wires pass a few cm from the dimmer, C1 / C2 are 30 cm away on the carrier.
+# C17 220 uF 10 V (radial 6.3 mm footprint, 2.5 mm pitch, square pad = +) and C18 100 nF, right of TB1
+C17X, C17Y = 15.75, 54.0
+circ(d, X(C17X), Y(C17Y), 3.15 * K, fill=(40, 52, 104, 255), outline=SILK + (255,), width=2)
+body(C17X - 3.15, C17Y - 3.15, C17X + 3.15, C17Y + 3.15, 'C17')
+tpad(C17X - 1.25, C17Y, square=True, ring=1.8, drill=0.8, name='C17'); tpad(C17X + 1.25, C17Y, ring=1.8, drill=0.8, name='C17')
+silk(C17X - 1.25, C17Y - 2.0, "+", 9); silk(C17X + 0.6, C17Y + 2.0, "C17", 6)
+cap_h(13.9, 59.6, "", 'C18'); silk(15.17, 59.6, "C18", 5)
 
 # ================================================================= AW9523 breakout (Adafruit 38.1 x 17.78) on two 1 x 11 sockets
 AX0, AY0 = 20.0, 1.2
@@ -370,18 +381,19 @@ cap_v(84.6, 24.6, "C11", 'C11', la='below')               # 100 nF on the ON/OFF
 
 # ================================================================= spare inputs (JST XH 3-pin, bottom edge) and outputs (JST XH 2-pin)
 # J13 / J14, 5 V sensors: +5V / SIG / GND; SIG with 4.7 kOhm to +5 V, then 10 kOhm in series and 18 kOhm to GND, to P0_4 / P0_5.
-# J15, a 3.3 V sensor: 3V3P / SIG / GND; 1 kOhm to P0_6, 10 kOhm pull-up. TB9 / TB10: +5 V and '-' (collector of a 2N2222A from
-# P1_1 / P1_2 through 1 kOhm, 10 kOhm base to GND, 1N4148 across the load).
+# J15, a 3.3 V sensor: 3V3P / SIG / GND; 1 kOhm to P0_6, 10 kOhm pull-up. TB9 / TB10: +5 V and '-' (collector of a PN2222A from
+# P1_1 / P1_2 through 1 kOhm, 10 kOhm base to GND, 1N4148 across the load). The whole row moved 7 mm to the right on 2026-12-16
+# (room for C17 / C18 next to TB1).
 SPY, SRY = 66.0, 55.6
-for ref, name, cx, rr in [("J13", "IN1 5V P0_4", 16.8, ("R37", "R38", "R39")), ("J14", "IN2 5V P0_5", 30.0, ("R40", "R41", "R42"))]:
+for ref, name, cx, rr in [("J13", "IN1 5V P0_4", 23.8, ("R37", "R38", "R39")), ("J14", "IN2 5V P0_5", 37.0, ("R40", "R41", "R42"))]:
     xh(cx, SPY, ["+5V", "SIG", "GND"], ref)
     silk(cx, 60.9, ref + " " + name, 6.5)
     for k, rn in enumerate(rr):
         axial_v(cx - 3.0 + k * 3.0, SRY, label=rn, name=rn)
-xh(42.0, SPY, ["3V3P", "SIG", "GND"], 'J15')
-silk(42.0, 60.9, "J15 IN3 3V3P P0_6", 6.5)
-axial_v(40.5, SRY, label="R43", name="R43"); axial_v(43.5, SRY, label="R44", name="R44")
-for ref, name, x0, q, rb, rd, dd in [("TB9", "OUT1 P1_1", 50.0, "Q4", "R45", "R46", "D2"), ("TB10", "OUT2 P1_2", 67.0, "Q5", "R47", "R48", "D3")]:
+xh(49.0, SPY, ["3V3P", "SIG", "GND"], 'J15')
+silk(49.0, 60.9, "J15 IN3 3V3P P0_6", 6.5)
+axial_v(47.5, SRY, label="R43", name="R43"); axial_v(50.5, SRY, label="R44", name="R44")
+for ref, name, x0, q, rb, rd, dd in [("TB9", "OUT1 P1_1", 57.0, "Q4", "R45", "R46", "D2"), ("TB10", "OUT2 P1_2", 74.0, "Q5", "R47", "R48", "D3")]:
     xh(x0 + 6.0, SPY, ["+5V", "−"], ref)
     silk(x0 + 6.0, 60.9, ref + " " + name, 6.5)
     to92(x0 + 0.5, 56.3, q, name=q)
@@ -428,8 +440,8 @@ for i, t in enumerate(rib):
     text(d, 100, ty + 34 + i * 24, t, 15, INK, False, 'lm')
 ty2 = ty + 34 + len(rib) * 24 + 26
 text(d, 80, ty2, "On this board", 20, INK, True, 'lm')
-onb = ["TB1  supply in, +5 V and GND of the IRM-30-5ST; J9  pump dimmer (3V3P, GND, SDA, SCL): right angle (JST XH S2B, PSS 254/4W), to the left edge",
-       "TB2 to TB4  SSR inputs (JST XH 2-pin): '+' on +5 V, '−' on the collector of Q1 / Q2 / Q3 (2N2222A); R22 to R24, 10 kΩ base to GND",
+onb = ["TB1  supply in (+5 V, GND of the IRM-30-5ST, JST XH right angle), C17 220 µF + C18 100 nF next to it; J9  pump dimmer (3V3P, GND, SDA, SCL), PSS 254/4W",
+       "TB2 to TB4  SSR inputs (JST XH 2-pin): '+' on +5 V, '−' on the collector of Q1 / Q2 / Q3 (PN2222A); R22 to R24, 10 kΩ base to GND",
        "TB5 to TB8  dry contacts ON/OFF, start, select, steam (JST XH right angle to the right edge), to P0_3, P0_0, P0_1, P0_2: 1 kΩ in",
        "      series R25, R27, R29, R31 and 10 kΩ pull-up to 3V3P R26, R28, R30, R32; C11 100 nF on the ON/OFF line",
        "J6  pressure sensor, J7 / J8  flow sensors In / Out (JST XH 3-pin, +5 V / SIG / GND); +5 V from TB1, flows to ribbon wires 18 / 20",

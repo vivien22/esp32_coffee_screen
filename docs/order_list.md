@@ -1,6 +1,6 @@
 # What to order (2026-12-16): everything from Reichelt
 
-Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for what Reichelt does not have. Funduino: only the water level sensor HC-SR04P and its two mounts (not checked again on 2026-12-16: the Funduino pages answered 429 earlier). The Reichelt HC-SR04 is dropped (Vivien, 2026-12-16).
+Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for what Reichelt does not have. Funduino: only the water level sensor HC-SR04P, its two mounts and the crimp terminal set (not checked again on 2026-12-16: the Funduino pages answered 429 earlier). The Reichelt HC-SR04 is dropped (Vivien, 2026-12-16).
 
 **Check of 2026-12-16 (order task, step 1).** Article numbers, prices and availability were read on the French shop of reichelt.com (page text, prices incl. 20 % VAT, shipping extra). Datasheets were read only where stated. Status: **OK** = in stock, matches the spec as far as read; **ALT** = a replacement is proposed, not yet chosen; **BLOCKED** = not orderable now. Dates on Reichelt are US-style (12/19/2026 = 19 December 2026). Nothing is in the cart: no order placed, no payment.
 
@@ -16,11 +16,11 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | METALL 10,0K (MF0207FTE52-10K) | 0207, 1 %, 0.6 W | 27 | 0.07 | OK (26 + 1 spare) |
 | METALL 12,0K (MF0207FTE52-12K) | 0207, 1 %, 0.6 W | 3 | 0.07 | OK |
 | METALL 18,0K (MF0207FTE52-18K) | 0207, 1 %, 0.6 W | 4 | 0.10 | OK (R8, R11, R39, R42) |
-| Z5U-2,5 100N (article 22977, KERKO) | 100 nF, 50 to 100 V, pitch 2.5 mm (text also says 2.54) | 9 | 0.05 | OK |
+| Z5U-2,5 100N (article 22977, KERKO) | 100 nF, 50 to 100 V, pitch 2.5 mm (text also says 2.54) | 10 | 0.05 | OK (C2, C8, C9 to C12, C14 to C16, C18; C18 added 2026-12-16, 5 V input filter) |
 | KERKO 1,0N (article 9257) | 1 nF, pitch 2.5 mm, voltage 50 V in the specs, 63 V in the text | 2 | 0.06 | OK (both voltages suit). Datasheet not read |
 | TANTAL 10/16 (FREI, drip) | 10 µF, 16 V, pitch 2.5 mm. Diameter, height and polarity not stated on the page | 3 | 0.23 | OK for the pitch. **Polarity and body size unverified**: check on arrival, + on the supply side |
 | Z5U-5 1,0µ (article 22985) | 1 µF, 50 V, pitch 5 mm (not 2.5: bend the legs) | 1 | 0.25 | OK. The Reichelt name is "Z5U-5 1,0µ", not "22985" |
-| RAD FC 220/10 (Panasonic FC, ID 84634) | 220 µF, 10 V, 105 °C, pitch 2.5 mm, diameter 6.0 mm, height 11.0 mm | 1 | 0.30 | **ALT for C1**: its diameter is 6.0 mm, the footprint 6.3 mm. Verified on the page. The FR-A 220U 10 (6.3 mm, 11.2 mm) was seen only in a search snippet (in stock, not opened) |
+| RAD FC 220/10 (Panasonic FC, ID 84634) | 220 µF, 10 V, 105 °C, pitch 2.5 mm, diameter 6.0 mm, height 11.0 mm | 2 | 0.30 | One for **C17** (5 V input filter of the interconnect board, added 2026-12-16). **ALT for C1**: its diameter is 6.0 mm, the footprint 6.3 mm. Verified on the page. The FR-A 220U 10 (6.3 mm, 11.2 mm) was seen only in a search snippet (in stock, not opened) |
 | LD1117V33 (ST, TO-220) | 3.3 V, 800 mA; pin order GND, VOUT, VIN, tab = VOUT (ST datasheet read) | 1 | 0.34 | OK, in stock. Replaces the MCP1702-3302 (sold out; decided 2026-12-16) |
 | WSL 20G (ID 22825) | 2 x 10 box header, straight, pitch 2.54, 33.02 x 8.85 x 8.83 mm. Datasheet BH1S-XX-L read | 2 | 0.17 | OK |
 | PFL 20 (ID 14574) | 2 x 10 IDC socket, 1.27 mm ribbon, 29.96 x 7.00 x 15.5 mm, strain relief | 5 | 0.18 | OK |
@@ -40,7 +40,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | AHS 4,8 (FREI, ID 53729) | Self-adhesive spacer, height 4.8 mm, base Ø 7.1 mm, hole Ø 4.0 mm | 4 | 0.35 | OK |
 | RPI ADC (Joy-it COM-KY053ADC, EAN 4250236815985, ID 226847) | 18 x 28 mm, 2.0 to 5.5 V, I2C, 16 bit, 4 inputs, pin header; pin order VDD, GND, SCL, SDA, ADDR, ALRT, A0 to A3 (as in the script) | 1 | 9.07 (incl. 0.10 WEEE) | OK. The drawing gives 26.2 x 13.5 mm and hole positions were not read: measure the module |
 
-**Total, Reichelt, at the unit prices above (no bulk tier), before delivery: about 34 EUR** (the ADS1115 module and the FIS sockets make most of it; the 10 m wire for the 5 V, SSR and switch wiring was dropped on 2026-12-16, too expensive), plus 7.90 EUR delivery. The earlier "about 30 EUR" estimate was too low. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
+**Total, Reichelt, at the unit prices above (no bulk tier), before delivery: about 35 EUR** (34.65 EUR, C17 / C18 included) (the ADS1115 module and the FIS sockets make most of it; the 10 m wire for the 5 V, SSR and switch wiring was dropped on 2026-12-16, too expensive), plus 7.90 EUR delivery. The earlier "about 30 EUR" estimate was too low. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
 
 **Funduino** (not checked again on 2026-12-16)
 
@@ -55,13 +55,13 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 
 ---
 
-# Older lists (history)
+# Older lists (HISTORY: do not order from these; the list in force is the one at the top)
 
 
 
 ---
 
-# Branch xiao: what to order (2026-12-10, updated 2026-12-16)
+# HISTORY - Branch xiao: what to order (2026-12-10, updated 2026-12-16), superseded by the list at the top
 
 **Update of 2026-12-16:** quantities checked against the two KiCad schematics, plus the decisions of that day (dimmer on a JST XH 4-pin, two generic I2C ports, J13 3 x 8). **Estimate, prices not verified in a cart:** Reichelt about 20 EUR + 7.90 delivery, Funduino about 4 EUR + 7.90 delivery, **about 40 EUR for both**. Not included: screws and spacer (hardware store, about 3 to 5 EUR), XIAO + AW9523 (about 16 EUR before delivery), bare boards at PCBWay (about 15 to 30 EUR; do not order them yet, see `decisions.md`), the I2C water level sensor (not chosen).
 
@@ -123,7 +123,7 @@ Reichelt / Funduino references for the spacers and screws are **not checked** (n
 
 ---
 
-# Cheapest option found (2026-11-28): Reichelt + Funduino, about 26 EUR delivered
+# HISTORY - Cheapest option found (2026-11-28): Reichelt + Funduino, about 26 EUR delivered
 
 Farnell (11.99 EUR excl. VAT delivery below 50 EUR) and Mouser (25 EUR delivery below 75 EUR) were compared: both lose, because delivery dominates a 15 EUR parts list. Reichelt (reichelt.com/fr, delivery 7.90 EUR by DPD, 9.95 DHL) and Funduino (7.90 EUR) are the cheapest pair. Prices include VAT.
 
@@ -148,7 +148,7 @@ Farnell (11.99 EUR excl. VAT delivery below 50 EUR) and Mouser (25 EUR delivery 
 
 The Farnell section below is kept as the fallback (it is the only source checked for C1, ECA1AHG331).
 
-# Ordering the carrier board parts (Farnell France)
+# HISTORY - Ordering the carrier board parts (Farnell France)
 
 Prepared on 2026-11-28 from `docs/carrier_spec.md` (bill of materials). Order codes were checked on fr.farnell.com that day, except where noted. Prices and stock change: the cart shows the real total.
 

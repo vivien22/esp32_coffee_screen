@@ -1,5 +1,7 @@
 # Independent review of the two KiCad boards (2026-12-15, commit e71cceb)
 
+> **Superseded on 2026-12-16:** U3 is now an LD1117V33 (TO-220), pins 1 GND, 2 VOUT, 3 VIN (`decisions.md`, "U3 = LD1117V33"). The U3 pinout below (1 GND, 2 VIN, 3 VOUT) was checked against the spec of that day and is wrong for the part ordered. Names below are those before the renumbering of 2026-12-16. Later review: `review_2026-12-16.md`.
+
 Boards: `fabrication/kicad/carrier/` and `fabrication/kicad/interconnect/`. Method: kicad-cli (DRC with `--severity-all --all-track-errors`, ERC), pcbnew scripts on copies, `tools/*.py --check`, renders compared pixel by pixel. "Tool" = checked by a tool, "read" = only read.
 
 ## Result at e71cceb
