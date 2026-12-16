@@ -212,9 +212,11 @@ J13_PINS = ["P0_7", "P1_0", "P1_3", "P1_4", "P1_5", "P1_6", "P1_7"]
 for i in range(14):
     axial_v(AX0 + AWW / 2 + (i - 6.5) * 2.9, AY0 + AWH / 2, label="R%d" % (51 + i), name="R%d" % (51 + i))
 
-# ================================================================= ADS1115 module (Joy-it COM-KY053ADC, 28 x 18) on a 1 x 10 socket along its
-# front long edge; pin positions NOT dimensioned by Joy-it: the row is assumed centred, 2.0 mm from the edge (measure the module)
-UX0, UY0 = 18.1, 19.6
+# ================================================================= ADS1115 module (Joy-it COM-KY053ADC, 28 x 18 x 12 mm) on a 1 x 10 socket
+# along its front long edge, held at the back by two M2.5 spacers. Joy-it's drawing (sensorkit.joy-it.net, KY-053.svg, scaled by the
+# 2.54 mm pitch): pin row centred on the long edge, two 2.7 mm holes in line with pins 1 and 10, 10.46 mm behind the row. The same
+# drawing gives a 26.2 x 13.5 mm board, not 28 x 18: the 28 x 18 envelope is kept, the row assumed 2.0 mm from the edge (measure).
+UX0, UY0 = 18.4, 19.6
 UW, UH = 28.0, 18.0
 ADS = ["VDD", "GND", "SCL", "SDA", "ADDR", "ALRT", "A0", "A1", "A2", "A3"]
 UPY = UY0 + UH - 2.0
@@ -224,11 +226,18 @@ for i in range(10):
     d.text((px(X(xx)), px(Y(UPY - 1.85))), ADS[i], font=F(5, True), fill=SILK, anchor='mm')
 rect(d, X(UX0 + UW / 2 - 12.7), Y(UPY - 1.27), X(UX0 + UW / 2 + 12.7), Y(UPY + 1.27), outline=SILK + (255,), width=2)
 body(UX0 + UW / 2 - 12.7, UPY - 1.27, UX0 + UW / 2 + 12.7, UPY + 1.27, 'U5 socket')
-# dividers 10 kOhm / 12 kOhm (R19 / R20: pressure sensor to A0, R23 / R24: +5 V rail to A1) and 100 nF C5 / C6, flat under the module
+for k in (0, 9):                                       # the two spacer holes (M2.5 hex spacer, 5 mm across flats, as tall as the socket)
+    hx, hy = UX0 + UW / 2 + (k - 4.5) * 2.54, UPY - 10.46
+    circ(d, X(hx), Y(hy), 1.35 * K, fill=HOLE + (255,), outline=(120, 120, 126, 255), width=1)
+    circ(d, X(hx), Y(hy), 2.75 * K, outline=SILK + (255,), width=2)
+    reg_c(hx, hy, 1.35, 'U5_hole')
+    HEADS.append((hx, hy, 2.75, 'U5 spacer (%g, %g)' % (round(hx, 2), round(hy, 2))))
+# dividers 10 kOhm / 12 kOhm (R19 / R20: pressure sensor to A0, R23 / R24: +5 V rail to A1) and 100 nF C5 / C6, flat under the
+# module, between its two spacers
 for i, name in enumerate(["R19", "R20", "R23", "R24"]):
-    axial_h(UX0 + 7.6, UY0 + 2.4 + i * 3.0, label=name, name=name)
-cap_v(UX0 + 15.2, UY0 + 3.0, "C5", 'C5', la='right')
-cap_v(UX0 + 20.2, UY0 + 3.0, "C6", 'C6', la='right')
+    axial_v(26.0 + i * 2.9, 25.8, label=name, name=name)
+cap_h(24.3, 32.0, "C5", 'C5')
+cap_h(32.3, 32.0, "C6", 'C6')
 
 # ================================================================= field row: J9 (pressure), J3 / J4 (flows), TB2 to TB4 (SSRs)
 FY = 46.0
@@ -305,8 +314,8 @@ rrect(o, px(X(AX0)) / SS, px(Y(AY0)) / SS, px(X(AX0 + AWW)) / SS, px(Y(AY0 + AWH
 rrect(o, px(X(AX0 + AWW / 2 - 15.5)) / SS, px(Y(AY0 + AWH / 2 - 1.0)) / SS, px(X(AX0 + AWW / 2 + 15.5)) / SS, px(Y(AY0 + AWH / 2 + 1.0)) / SS, 4, fill=(40, 70, 52, 230))
 text(o, X(AX0 + AWW / 2), Y(AY0 + AWH / 2), "U4  AW9523 breakout 38.1 x 17.8, 0x58, on sockets (J13 resistors under it)", 8, (235, 235, 240), True)
 rrect(o, px(X(UX0)) / SS, px(Y(UY0)) / SS, px(X(UX0 + UW)) / SS, px(Y(UY0 + UH)) / SS, 6, fill=(60, 90, 200, 105), outline=(170, 190, 255, 255), width=3)
-text(o, X(UX0 + 21.5), Y(UY0 + 10.6), "U5 ADS1115", 9, (235, 240, 255), True)
-text(o, X(UX0 + 21.5), Y(UY0 + 12.1), "28 x 18, 0x48", 8, (235, 240, 255), True)
+text(o, X(UX0 + 23.0), Y(UY0 + 11.2), "U5 ADS1115", 9, (235, 240, 255), True)
+text(o, X(UX0 + 23.0), Y(UY0 + 12.7), "0x48", 8, (235, 240, 255), True)
 body(AX0, AY0, AX0 + AWW, AY0 + AWH, 'U4'); body(UX0, UY0, UX0 + UW, UY0 + UH, 'U5')
 base = Image.alpha_composite(base, ov)
 d = ImageDraw.Draw(base)
@@ -342,7 +351,7 @@ onb = ["TB1  supply in, +5 V and GND of the IRM-30-5ST; J21  pump dimmer (3V3P, 
        "TB5 to TB8  dry contacts (ON/OFF, start, select, steam), JST XH right angle to the right edge: SIG through 1 kΩ (R32, R36 to R38)",
        "      to P0_3, P0_0, P0_1, P0_2; 10 kΩ pull-ups to 3V3P (R31, R27, R17, R28); C9 100 nF on the ON/OFF line",
        "J9  pressure sensor, J3 / J4  flow sensors In / Out (JST XH 3-pin, +5 V / SIG / GND); +5 V from TB1, flows to ribbon wires 18 / 20",
-       "U5  ADS1115 (Joy-it COM-KY053ADC) on a 1 x 10 socket: VDD 3V3P, ADDR GND; A0 = J9 through R19 10 kΩ / R20 12 kΩ + C5 100 nF,",
+       "U5  ADS1115 (Joy-it COM-KY053ADC, 28 x 18 x 12) on a 1 x 10 socket and two M2.5 spacers: VDD 3V3P, ADDR GND; A0 = J9 through R19 10 kΩ / R20 12 kΩ + C5 100 nF,",
        "      A1 = +5 V rail through R23 10 kΩ / R24 12 kΩ + C6 100 nF (measure the four resistors before soldering); A2, A3, ALRT free",
        "U4  Adafruit AW9523 on two 1 x 11 sockets; J8 'I2C' and J10 'I2C LVL' (level sensor): straight 1 x 4, 3V3P / SCL / SDA / GND",
        "J13  3 x 8 header, 3V3P / SIG / GND per row: P0_7, P1_0, P1_3 to P1_7, supply row last (3V3P / +5 V / GND); on each SIG",
@@ -388,11 +397,12 @@ if '--check' in sys.argv:
         if p[-1] != 'MH' and e_ < M_EDGE_PAD: bad.append('pad-edge %.2f %s' % (e_, p[-1]))
         for (hx, hy, hr, hn) in HEADS:
             g = gap(('c', hx, hy, hr, ''), p)
-            if p[-1] != 'MH' and g < M_HEAD: bad.append('pad-spacer %.2f %s %s' % (g, p[-1], hn))
+            if p[-1] not in ('MH', 'U5_hole') and g < M_HEAD: bad.append('pad-spacer %.2f %s %s' % (g, p[-1], hn))
     for i, a in enumerate(BODIES):
         e_ = round(min(a[0], a[1], BW - a[2], BH - a[3]), 2); info.append((e_, 'body-edge', a[4]))
         if e_ < M_EDGE_BODY: bad.append('body-edge %.2f %s' % (e_, a[4]))
         for (hx, hy, hr, hn) in HEADS:
+            if a[4] in MODULES: continue               # a module above the spacers (its own, or the board's under its edge)
             g = round(gap(('c', hx, hy, hr, ''), ('r',) + a), 2); info.append((g, 'body-spacer', a[4] + ' / ' + hn))
             if g < M_HEAD: bad.append('body-spacer %.2f %s %s' % (g, a[4], hn))
         for b in BODIES[i + 1:]:
