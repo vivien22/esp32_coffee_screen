@@ -35,13 +35,12 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | JST XH4P ST90 (S4B-XH-A, ID 185081) | 4-pin right angle, body 12.4 x 6.1 x 7.0 mm | 2 | 0.25 | **BLOCKED**: restock date printed 1/2/2027 (2 January 2027). ALT: none checked yet |
 | JST XH4P BU (XHP-4, ID 185087) | 4-pin crimp housing | 2 | 0.07 | OK |
 | JST XH1 CKS (SXH-001T-P0.6, ID 405981) | Crimp contact, female, tin, 0.08 to 0.34 mm² (28 to 22 AWG) | 50 | 0.04 | OK (41 needed) |
-| LITZE SWGNRTBL (DONAU 419-010, ID 245114) | 10 m, 4 x 0.25 mm², black / green / red / blue | 1 | 10.79 | OK |
 | Red flat female terminal, FREI, article 7913 (FSH-R-6,35) | 6.35 mm, red, 0.5 to 1.5 mm² | 10 | 0.06 | **BLOCKED**: restock 12/19/2026. **ALT** not yet checked: FREI FS-R-6,35 (ID 7896, same width and wire range) |
 | Blue flat female terminal, VOGT (FSH-B-6,35, ID 231337) | 6.35 mm, blue, **1.5 to 2.5 mm²** (too large for 0.34 mm²: fold the stripped end and pull-test) | 10 | 0.11 | OK in stock, wire range to decide |
 | AHS 4,8 (FREI, ID 53729) | Self-adhesive spacer, height 4.8 mm, base Ø 7.1 mm, hole Ø 4.0 mm | 4 | 0.35 | OK |
 | RPI ADC (Joy-it COM-KY053ADC, EAN 4250236815985, ID 226847) | 18 x 28 mm, 2.0 to 5.5 V, I2C, 16 bit, 4 inputs, pin header; pin order VDD, GND, SCL, SDA, ADDR, ALRT, A0 to A3 (as in the script) | 1 | 9.07 (incl. 0.10 WEEE) | OK. The drawing gives 26.2 x 13.5 mm and hole positions were not read: measure the module |
 
-**Total, Reichelt, at the unit prices above (no bulk tier), before delivery: about 45 EUR** (the Litze, the ADS1115 module and the FIS sockets make most of it), plus 7.90 EUR delivery. The earlier "about 30 EUR" estimate was too low. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
+**Total, Reichelt, at the unit prices above (no bulk tier), before delivery: about 34 EUR** (the ADS1115 module and the FIS sockets make most of it; the 10 m wire for the 5 V, SSR and switch wiring was dropped on 2026-12-16, too expensive), plus 7.90 EUR delivery. The earlier "about 30 EUR" estimate was too low. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
 
 **Funduino** (not checked again on 2026-12-16)
 
