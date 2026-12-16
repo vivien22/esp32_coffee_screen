@@ -149,6 +149,16 @@ def to92(cx, cy, label, name='Q'):
     if label:
         text(d, X(cx), Y(cy + 2.1), label, 9, SILK, True)
 
+def to220(cx, cy, name='U'):
+    """Standing TO-220, pins in line along y at 2.54 mm (pin 1 = square pad, towards the back), tab towards +x.
+    The body is not centred on the pins: 1.25 mm on the plastic side, 3.15 mm on the tab side (KiCad TO-220-3_Vertical)."""
+    x0, x1, y0, y1 = cx - 1.25, cx + 3.15, cy - 5.2, cy + 5.2
+    body(x0, y0, x1, y1, name)
+    rect(d, X(x0), Y(y0), X(x1), Y(y1), outline=SILK + (255,), width=2)
+    line(d, [(X(x1 - 1.3), Y(y0)), (X(x1 - 1.3), Y(y1))], SILK + (255,), 2)
+    for i in (-1, 0, 1):
+        tpad(cx, cy + i * 2.54, square=(i == -1), ring=1.8, drill=1.1, name=name)
+
 def cap(x0, y0, x1, y1, label, lx, ly, a='mm', name='C', plus=None):
     """Capacitor: body about 5.0 x 2.5 mm, centred between its pads. plus = (x, y) of the "+" mark for a polarised one
     (tantalum): the first pad (x0, y0) is then the square + pad."""
@@ -276,10 +286,10 @@ cap(25.8, 31.4, 25.8, 33.94, "C4", 25.8, 32.67, name='C4')
 # J4 15 / 16 (the cable end)
 for i, name in enumerate(["R6", "R7", "R8", "R9", "R10", "R11", "R13", "R14"]):
     axial_v(28.9 + i * 3.0, 30.0, pitch=7.62, label=name, name=name)
-# U3 MCP1702 (3V3P) with C5 / C6
+# U3 LD1117V33 (3V3P, TO-220 standing) with C5 / C6
 cap(47.2, 17.6, 47.2, 20.14, "C5", 47.2, 18.87, name='C5')
-to92(51.5, 19.6, "", name='U3')
-silk(51.5, 22.0, "U3 3V3P", 7)
+to220(50.8, 19.6, name='U3')
+silk(51.5, 13.4, "U3 3V3P", 7)
 cap(55.8, 20.14, 55.8, 17.6, "C6", 55.8, 18.87, name='C6', plus=(55.8, 22.2))
 # test points on the right edge
 for i, (ty, lab) in enumerate([(50.0, "5V"), (54.0, "3V3P"), (58.0, "GND")]):
@@ -395,7 +405,7 @@ comp = [
     "R6 to R11, C3, C4: flow In / Out (J4 18 / 20, GPIO 44 / 39)  ·  R12: display RES (GPIO 43)",
     "R13, R14: level sensor Trig / Echo, 1 kΩ (GPIO 1 / 2, J4 15 / 16)",
     "R15, R16: I2C pull-ups  ·  R20, R21: 100 Ω to J4  ·  R19: INT  ·  R17, R18: display SPI 33 Ω",
-    "U3 MCP1702 (3V3P), C5, C6  ·  C1, C2: +5 V rail  ·  C7, C8: XIAO 3V3  ·  TP1 to TP3",
+    "U3 LD1117V33 (3V3P), C5, C6  ·  C1, C2: +5 V rail  ·  C7, C8: XIAO 3V3  ·  TP1 to TP3",
 ]
 for i, t in enumerate(comp):
     text(d, lx, 492 + i * 24, t, 15, INK, False, 'lm')
@@ -403,7 +413,7 @@ for i, t in enumerate(comp):
 text(d, lx, 770, "Heights (enclosure floor = 0)", 22, INK, True, 'lm')
 hs = [
     "posts 4 + board 1.6 = 5.6 mm",
-    "XIAO soldered flat: about 8 mm at the USB-C",
+    "XIAO flat: about 8 mm at the USB-C; U3 standing: about 25 mm",
     "FPC board on 8.5 mm sockets: about 18 to 20.5 mm",
     "MAX31865 on a standard socket: PT100 plug top about 24.3 mm (estimate)",
     "J4 shroud 9 mm, IDC plug top and ribbon about 17.6 to 19 mm",

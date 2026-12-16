@@ -348,7 +348,18 @@ KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = 
   Firmware: ignore Echo during Trig; a spurious INT is harmless (the AW9523 is just read again).
 - **Mark the identical JST plugs:** the ten XH 2-pin; J15 on 3.3 V against J6 to J8, J13 and J14 on 5 V; an encoder plug on J9
   puts SCL to GND.
-- **MCP1702 received:** check its pin order (GND, **VOUT, VIN**) against the footprint (see "MCP1702 pin order" below).
+- **LD1117V33:** tab (= 3V3P) clear of anything metallic; height of the standing part under the closed cover.
+
+## U3 = LD1117V33 in TO-220, PN2222A = CDIL (2026-12-16, Vivien)
+
+- **U3:** LD1117V33 (ST, TO-220, Reichelt 0.34 EUR, in stock) instead of the MCP1702-3302 (sold out, no usable TO-92 found).
+  Same pin order 1 GND, 2 VOUT, 3 VIN, so the nets of the spec do not change. The tab is VOUT. Placement: (50.8, 19.6), pins in
+  line along y, pin 1 towards the back, tab towards the right edge; clearances pass. Top about 25 mm above the floor (estimate):
+  the legs can be bent to lean it towards -x.
+- **Q1 to Q5:** CDIL PN 2222A CD kept; the schematic pinout changes to **C-B-E**. Its datasheet contradicts itself: measure one
+  part before soldering.
+- **To do in KiCad (step 2):** TO-220 vertical footprint and symbol with 1 GND, 2 VOUT, 3 VIN for U3; C-B-E for Q1 to Q5. The
+  "MCP1702 pin order" section below is history for U3.
 
 ## MCP1702 pin order (2026-12-16): NOT the MCP1700's
 

@@ -6,7 +6,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 
 | Reichelt article | Checked data | Qty | Unit price | Status and note |
 |---|---|---|---|---|
-| PN 2222A CD (CDIL, TO-92) | Product page: TO-92, 40 V, 0.6 A. Datasheet title says "CBE", pin list 1 Collector, 2 Base, 3 Emitter, but its package drawing labels read E B C | 6 | 0.07 | **BLOCKED for the footprint**: the spec and the footprint need E-B-C (Q1 to Q5), this maker gives C-B-E. Decide (measure on a sample, or another maker) before ordering |
+| PN 2222A CD (CDIL, TO-92) | Product page: TO-92, 40 V, 0.6 A. Datasheet title says "CBE", pin list 1 Collector, 2 Base, 3 Emitter, but its package drawing labels read E B C | 6 | 0.07 | OK (decided 2026-12-16): keep it, the schematic pinout changes to C-B-E (step 2). The datasheet contradicts itself: measure one part before soldering (the two orders differ by a half turn of the part) |
 | 1N 4148 (DO-35, FREI) | Datasheet (Olitech): DO-35, body about 4.5 x 2.0 mm, lead 0.5 mm | 2 | 0.02 | OK |
 | 1N 5819 (DO-41, LUNSURE) | Datasheet (LSCE): 40 V, 1 A Schottky; drawing body 5.2 x 2.7 mm, lead 0.5 to 0.75 mm | 1 | 0.05 | OK. Footprint: DO-41, pitch 7.62 mm |
 | METALL 33,0 (MF0207FTE52-33R) | 0207, 1 %, 0.6 W | 2 | 0.07 | OK |
@@ -21,7 +21,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | TANTAL 10/16 (FREI, drip) | 10 µF, 16 V, pitch 2.5 mm. Diameter, height and polarity not stated on the page | 3 | 0.23 | OK for the pitch. **Polarity and body size unverified**: check on arrival, + on the supply side |
 | Z5U-5 1,0µ (article 22985) | 1 µF, 50 V, pitch 5 mm (not 2.5: bend the legs) | 1 | 0.25 | OK. The Reichelt name is "Z5U-5 1,0µ", not "22985" |
 | RAD FC 220/10 (Panasonic FC, ID 84634) | 220 µF, 10 V, 105 °C, pitch 2.5 mm, diameter 6.0 mm, height 11.0 mm | 1 | 0.30 | **ALT for C1**: its diameter is 6.0 mm, the footprint 6.3 mm. Verified on the page. The FR-A 220U 10 (6.3 mm, 11.2 mm) was seen only in a search snippet (in stock, not opened) |
-| MCP 1702-3302 (MCP1702-3302E/TO, TO-92) | 3.3 V, 250 mA, TO-92; pin order GND, VOUT, VIN (datasheet DS22008D) | 1 | 0.80 | **BLOCKED**: "Actuellement épuisé" (sold out), with a stock-alert option. The MCP1700-3302E/TO search gives no result. Decide: wait, or another supplier. The LP2950-3.3 (0.1 A) is also unavailable and too weak |
+| LD1117V33 (ST, TO-220) | 3.3 V, 800 mA; pin order GND, VOUT, VIN, tab = VOUT (ST datasheet read) | 1 | 0.34 | OK, in stock. Replaces the MCP1702-3302 (sold out; decided 2026-12-16) |
 | WSL 20G (ID 22825) | 2 x 10 box header, straight, pitch 2.54, 33.02 x 8.85 x 8.83 mm. Datasheet BH1S-XX-L read | 2 | 0.17 | OK |
 | PFL 20 (ID 14574) | 2 x 10 IDC socket, 1.27 mm ribbon, 29.96 x 7.00 x 15.5 mm, strain relief | 5 | 0.18 | OK |
 | SL 1X40G 2,54 (ID 19506) | 1 x 40 straight, 2.54 | 2 | 0.30 | **BLOCKED**: restock date printed (8/2/2027, US format), not in stock. **ALT**: ECON SL40G1E (ID 404310, 1 x 40, straight, gold, title 13.8 mm, 0.67, in stock 1 to 2 days) or BKL 10120183 (ID 235641, 1 x 40, gold, height 10.8 mm, 0.85, in stock). Pin lengths not stated on either page |
