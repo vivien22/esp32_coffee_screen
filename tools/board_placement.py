@@ -195,6 +195,16 @@ def xh4_ra(cx, py, name):
     rect(d, X(cx) - 6.2 * K, Y(py - 2.3), X(cx) + 6.2 * K, Y(py + 9.2), outline=SILK + (255,), width=2)
     line(d, [(X(cx - 6.2), Y(py + 9.2)), (X(cx + 6.2), Y(py + 9.2))], (250, 200, 60, 255), 4)     # mating face
 
+def pss4_ra(cx, py, name):
+    """PSS 254/4W (KK 254 type, right angle), pins along x (pin 1 on the left), pitch 2.54 mm, mating face towards +y. From the
+    solder row: moulded body 3.05 to 11.25 mm, pin tips 12.65 mm, 10.16 wide, 6.5 above the board (drawing of the equivalent
+    XKB X9254WR-04)."""
+    for i in range(4):
+        tpad(cx + (i - 1.5) * 2.54, py, square=(i == 0), ring=1.8, drill=1.0, name=name)
+    body(cx - 5.08, py - 0.9, cx + 5.08, py + 12.65, name)
+    rect(d, X(cx - 5.08), Y(py + 3.05), X(cx + 5.08), Y(py + 11.25), outline=SILK + (255,), width=2)
+    line(d, [(X(cx - 5.08), Y(py + 6.25)), (X(cx + 5.08), Y(py + 6.25))], (250, 200, 60, 255), 4)     # mating face
+
 # ================================================================= XIAO ESP32-S3 Plus, soldered flat, USB-C to the left wall
 XX0, XX1, XY0, XY1 = 1.2, 22.34, 16.05, 33.83        # module outline 21.14 x 17.78 (Seeed KiCad files of the Plus)
 body(XX0, XY0, XX1, XY1, 'U1')
@@ -297,11 +307,11 @@ for i, (ty, lab) in enumerate([(50.0, "5V"), (54.0, "3V3P"), (58.0, "GND")]):
     text(d, X(26.7), Y(ty), "TP%d %s" % (i + 1, lab), 6, SILK, True, 'lm')
 
 # ================================================================= J3 (encoder), right angle, mating face towards the front wall,
-# under the display ribbon and partly under the FPC adapter (adapter at 8.5 mm, connector 6.1 mm tall: overlap wanted)
-xh4_ra(15.0, 65.2, 'J3')
+# under the display ribbon and partly under the FPC adapter (adapter at 8.5 mm, connector 6.5 mm tall: overlap wanted)
+pss4_ra(15.4, 59.5, 'J3')
 for i, lab in enumerate(["GA", "GB", "3V3P", "GND"]):
-    text(d, X(15.0 + (i - 1.5) * 2.5), Y(62.0), lab, 5.5, SILK, True)
-silk(15.0, 60.6, "J3 encoder", 7)
+    text(d, X(15.4 + (i - 1.5) * 2.54), Y(57.3), lab, 5.5, SILK, True)
+silk(15.4, 55.9, "J3 encoder", 7)
 
 # ================================================================= FPC adapter (19.5 x 26.5, caliper 2026-12-15) on its 2 x 4 socket J1, 8.5 mm,
 # header at the back, connector towards the front wall. Its left hole (3.0 / 17.0 mm from the left / header edges) falls on the
@@ -400,7 +410,7 @@ comp = [
     "U1  XIAO ESP32-S3 Plus, soldered flat; D1 1N5819: +5 V rail to its 5V pin",
     "U2  MAX31865 on a standard 1 x 8 socket (J2)  ·  J1  2 x 4 socket: FPC adapter board",
     "J4  2 x 10 box header (keyed): ribbon to the interconnect board (J5), +5 V in",
-    "J3  JST XH 4-pin right angle: encoder, under the display ribbon",
+    "J3  PSS 254 4-pin right angle: encoder, under the display ribbon",
     "R1 to R3: 1 kΩ to the SSR commands  ·  R4, R5: encoder series",
     "R6 to R11, C3, C4: flow In / Out (J4 18 / 20, GPIO 44 / 39)  ·  R12: display RES (GPIO 43)",
     "R13, R14: level sensor Trig / Echo, 1 kΩ (GPIO 1 / 2, J4 15 / 16)",
@@ -430,7 +440,7 @@ chk = [
     "FPC board 0.3 mm from the front-left corner post (its place is fixed by the post at (6.5, 59));",
     "measure the hole of your FPC adapter: 3.0 / 17.0 mm from its left / header edges (caliper);",
     "openings: USB-C left (y 19.9 to 29.9), ribbon back (x 15.15 to 42.85, J4 centred),",
-    "      front (x 8.3 to 47): J3 starts at x 8.8, the PT100 plug ends at x 46.4; the mated",
+    "      front (x 8.3 to 47): J3 starts at x 10.3, the PT100 plug ends at x 46.4; the mated",
     "      plugs may need to enter the front opening (measure);",
     "J3 under the display ribbon: room between the mated plug, the ribbon and the front wall;",
     "J4: real heights of the box header and the IDC plug (shroud 9 mm assumed);",

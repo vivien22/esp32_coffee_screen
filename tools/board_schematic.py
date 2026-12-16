@@ -53,7 +53,7 @@ tbs = [("TB1 +5V | GND", RED), ("TB2 pump + | −", BRN), ("TB3 boiler + | −",
        ("TB5 ON/OFF | GND", MAG), ("TB6 start | GND", MAG), ("TB7 select | GND", MAG), ("TB8 steam | GND", MAG)]
 for i, (lab, col) in enumerate(tbs):
     pin(60 + (i % 4) * 186, 360 + (i // 4) * 44, lab, col, 12, 180, 38)
-groups = [("J9 dimmer (XH 4 RA)", 60, [("3V3P", RED), ("GND", DK), ("SDA", VIO), ("SCL", VIO)]),
+groups = [("J9 dimmer (PSS 254 RA)", 60, [("3V3P", RED), ("GND", DK), ("SDA", VIO), ("SCL", VIO)]),
           ("J10 I2C (1 x 4)", 322, [("3V3P", RED), ("SCL", VIO), ("SDA", VIO), ("GND", DK)]),
           ("J11 LEVEL (1 x 4)", 584, [("VCC", RED), ("TRIG", BLU), ("ECHO", BLU), ("GND", DK)])]
 for name, x, labs in groups:
@@ -65,13 +65,13 @@ T(60, 538, "Spares: J13 / J14 +5V | SIG | GND (R37-R42: 4.7 k to +5 V, 10 k + 18
 T(60, 560, "R44 10 k, P0_6); TB9 / TB10 +5V | − (Q4 / Q5 on P1_1 / P1_2, D2 / D3 1N4148); J12 3 x 8 (R49-R62: 1 k + 10 k per pin).", F(14), GRY, 'lm')
 
 # ---- JST XH: J3 on the carrier, J6 to J8 on the interconnect board
-head(60, 594, "JST XH: J3 encoder (carrier); J6 pressure, J7 / J8 flows")
+head(60, 594, "J3 encoder (PSS 254, carrier); JST XH: J6, J7 / J8")
 for k, (name, x, yy) in enumerate([("J3  encoder", 60, 622), ("J7  flow In (J4 18)", 470, 622), ("J8  flow Out (J4 20)", 60, 680), ("J6  pressure (U5 A0)", 470, 680)]):
     labs = [("GA", GRN), ("GB", GRN), ("3V3P", RED), ("GND", DK)] if k == 0 else [("+5 V", RED), ("signal", BLU), ("GND", DK)]
     for i, (lab, col) in enumerate(labs):
         pin(x + i * 72, yy, lab, col, 13, 68, 40)
     T(x + len(labs) * 72 + 8, yy + 20, name, F(15, True), INK, 'lm')
-T(60, 738, "J3 in the module's order (GA, GB, VCC, GND). Check the wire order of every JST XH cable (X10).", F(14), RED, 'lm')
+T(60, 738, "J3 in the module's order (GA, GB, VCC, GND). Check the wire order of every XH and PSS cable (X10).", F(14), RED, 'lm')
 
 # ---- J1
 head(60, 790, "J1: 2 x 4 socket for your FPC adapter board (8 pins)", "odd row 1, 3, 5, 7 on the FPC connector side, even row 2, 4, 6, 8 behind; connector towards the front wall")

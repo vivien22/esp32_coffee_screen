@@ -181,11 +181,11 @@ RIB_Z = top + 11.6
 cuboid(CX0 + J4X - 12.7, Y_BACK, RIB_Z, 25.4, CY0 + J4Y + 3.6 - Y_BACK, 0.9, (176, 176, 184))
 cuboid(CX0 + J4X - 12.7, Y_BACK, RIB_Z + 0.02, 1.27, CY0 + J4Y + 3.6 - Y_BACK, 0.9, (200, 40, 40))     # red wire = pin 1
 
-# J3 (encoder): JST XH 4-pin right angle (S4B-XH-A), body 12.4 x 11.5 x 6.1, pins at y 65.2, mating face towards the front wall,
+# J3 (encoder): PSS 254/4W right angle, body 10.16 x 8.2 x 6.5 from 3.05 mm in front of the pins (y 59.5), mating face towards the front wall,
 # under the display ribbon and partly under the FPC adapter; its plug goes in from the front
-J3X, J3Y = 15.0, 65.2
-cuboid(*C(J3X - 6.2, J3Y - 2.3), top, 12.4, 11.5, 6.1, WHITE)
-cuboid(*C(J3X - 5.6, J3Y + 9.2), top + 0.6, 11.2, 6.0, 4.9, CREAM)                       # its plug
+J3X, J3Y = 15.4, 59.5
+cuboid(*C(J3X - 5.08, J3Y + 3.05), top, 10.16, 8.2, 6.5, WHITE)
+cuboid(*C(J3X - 5.38, J3Y + 11.25), top + 0.2, 10.76, 7.85, 6.15, CREAM)                   # its plug
 
 # FPC adapter board (19.5 x 26.5, caliper 2026-12-15) on its 2 x 4 socket J1 (8.5 mm, 0.5 mm right of the adapter's centre),
 # connector towards the front wall; its screw goes through a spacer and the carrier into the enclosure post at (6.5, 59)
@@ -238,7 +238,7 @@ cable("ribbon to the interconnect board, back wall", "J4", 20, (176, 176, 184), 
 SIZE_LABEL_RIB = len(CABLES)
 # J3 (encoder): straight out of the plug to the front wall, under the display ribbon
 zz, w = top + 3.0 - TH / 2, 4 * WIRE
-cuboid(CX0 + J3X - w / 2, CY0 + J3Y + 15.2, zz, w, Y_END - (CY0 + J3Y + 15.2), TH, (40, 150, 70))
+cuboid(CX0 + J3X - w / 2, CY0 + J3Y + 19.1, zz, w, Y_END - (CY0 + J3Y + 19.1), TH, (40, 150, 70))
 cable("encoder, front wall", "J3", 4, (40, 150, 70), (CX0 + J3X, Y_END, zz))
 # PT100 probe: two thin wires out of the plug, straight to the front wall
 DW = 0.8
@@ -314,7 +314,7 @@ pl(xx - 1.0, xy + 8.9, top + 2.6, 330, 230, "USB-C: hole in the left wall")
 pl(xx + 12, xy + 9, top + 3.2, 330, 300, "U1 XIAO ESP32-S3 Plus, soldered flat")
 pl(ax0 + 5, ay0 + 8, top + HDR + 1.6, 330, 400, "FPC adapter board on J1 (8.5 mm)")
 pl(CX0 + 6.5, CY0 + 59.0, top + HDR + 3.2, 330, 470, "its screw, into the post")
-pl(CX0 + J3X - 4, CY0 + J3Y + 3, top + 6.1, 330, 570, "J3 encoder, right angle")
+pl(CX0 + J3X - 4, CY0 + J3Y + 7, top + 6.5, 330, 570, "J3 encoder, right angle")
 pl(*FRONT_OPENING[0][:2], FW, 330, 660, "front opening x 8.3 to 47")
 pl(CX0 + J4X + 14, CY0 + J4Y, top + 11.6, 1560, 190, "J4: 2 x 10 ribbon header, centred")
 pl(CX0 + C1X, CY0 + C1Y, top + 11.0, 1560, 250, "C1 220 µF, right of J4")

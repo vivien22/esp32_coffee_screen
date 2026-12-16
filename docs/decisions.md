@@ -350,6 +350,15 @@ KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = 
   puts SCL to GND.
 - **LD1117V33:** tab (= 3V3P) clear of anything metallic; height of the standing part under the closed cover.
 
+## J3, J9, J10 = PSS 254 (2026-12-16, Vivien)
+
+- PSS 254/4W (right angle) for J3 and J9, PSS 254/4G (straight) for J10, instead of JST XH 4-pin and the bare 1 x 4 strip:
+  cheaper (about 1 EUR for the three links), keyed, friction lock, crimped with Vivien's pliers (from AWG24). Pin orders
+  unchanged. Grove was priced too (about 3.40 EUR), kept in mind.
+- Geometry from the drawing of the equivalent XKB X9254WR-04 (no PSS 254 drawing was readable): **measure the parts before
+  ordering the boards**. J3 moved back to pin row y 59.5 (the header is longer than the XH one).
+- **To do in KiCad (step 2):** KK 254 footprints (2.54 mm) for J3, J9, J10.
+
 ## U3 = LD1117V33 in TO-220, PN2222A = CDIL (2026-12-16, Vivien)
 
 - **U3:** LD1117V33 (ST, TO-220, Reichelt 0.34 EUR, in stock) instead of the MCP1702-3302 (sold out, no usable TO-92 found).

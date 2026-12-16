@@ -13,13 +13,13 @@ Carrier placement of 2026-12-14 (after a sketch by Vivien), revised by the decis
 - **MAX31865** (U2, 25.4 x 27.94 mm) on a **standard-height 1 x 8 socket J2** (offcut of a FIS BL1 20 Z; the module stands **about 11 mm** over the carrier), **header at the back** (y 41.97, pin 1 VIN on the right at x 51.59): board at x 30.0 to 55.4, y 39.3 to 67.24, above the screw at (51.5, 59) (fit that screw before the module). One M2.5 nylon standoff, **about 11 mm**, under its **front-left hole (32.54, 64.7)** (Adafruit's Eagle file: holes 2.54 mm from the front and side edges). **Its PT100 terminal blocks are removed** (decided 2026-12-16): one **right-angle JST XH 2-pin (S2B-XH-A)** in the two middle holes (RTD+ / RTD-, legs spread to 3.5 mm), mating face towards the front wall; the plug ends at x 46.4. 2-wire mode: before removing the blocks, check that the two solder jumpers join F+ to RTD+ and RTD- to F-.
 - **U1, XIAO ESP32-S3 Plus, soldered flat** at x 1.2 to 22.34, y 16.05 to 33.83 (21.14 x 17.78 mm, Seeed's KiCad files), **USB-C towards the left wall**, opening in that wall at **y 19.9 to 29.9**, about 7 to 12 mm above the enclosure floor. **All the half-holes are on the two long edges, 1.27 mm apart** (Seeed's footprint `MOUDLE23P-XIAO-HALF-HOLE`, `docs/XIAO_ESP32S3_Plus_kicad/`): the back edge carries, from the USB end, 5V, GND, 3V3, D10, GPIO 13, D9, GPIO 12, D8, GPIO 11, D7; the front edge D0, GPIO 38, D1, 39, D2, 40, D3, 41, D4, 42, D5, 10, D6. Carrier pads drawn 0.8 x 2.0 mm centred on the edge (gaps 0.47 mm). Nothing under the module.
 - **J4, straight 2 x 10 box header (keyed shroud, 33.0 x 8.9 mm, about 9 mm tall), centred on the board** at (29.0, 5.5) (2026-12-16, was 26.85): shroud x 12.5 to 45.5, y 1.05 to 9.95; odd pins at y 6.77, even pins at y 4.23, **pin 1 at the front left** (x 17.57, square pad), key notch towards the XIAO. The ribbon (25.4 mm wide, x 16.3 to 41.7) leaves the top of the plug **flat towards the back wall** (no fold), at about 16.6 to 18 mm over the enclosure floor.
-- **J3 (encoder), right-angle JST XH 4-pin (S4B-XH-A)**, mating face towards the front wall, **under the display ribbon and partly under the FPC adapter** (wanted: adapter at 8.5 mm, connector 6.1 mm tall): pins along x at y 65.2, centre x 15.0, pin 1 (GA) on the left at x 11.25; body x 8.8 to 21.2, y 62.9 to 74.4 (0.6 mm from the edge of the front tab). The mated plug may have to enter the front opening: measure.
+- **J3 (encoder), right-angle PSS 254/4W** (KK 254 type, 2.54 mm), mating face towards the front wall, **under the display ribbon and partly under the FPC adapter** (wanted: adapter at 8.5 mm, connector 6.5 mm tall): pins along x at y 59.5, centre x 15.4, pin 1 (GA) on the left at x 11.59; body x 10.3 to 20.5, y 62.55 to 70.75, pin tips at y 72.15. The mated plug may have to enter the front opening: measure. Dimensions from the drawing of the equivalent XKB X9254WR-04 (no PSS drawing found): **check the part before ordering the board**.
 - **Supply:** **C1** (220 µF, 6.3 mm, about 11 mm tall) at (49.3, 5.5), right of J4 (2026-12-16, was on the back tab); **C2** (100 nF) upright left of J4, near its +5 V pins (x 10.4, y 2.2 to 4.74); **D1** (1N5819, real DO-41 size: pads 2.2 mm, body 2.7 mm across) along the left edge, x 2.1, y 5.8 to 13.4, cathode next to the XIAO 5V castellation: pads 1.0 mm from the edge, body 0.75 mm from it and 0.8 mm from the screw head at (6.5, 9); **U3** (MCP1702) at (51.5, 19.6) between **C5** (1 µF, input) and **C6** (10 µF tantalum, output).
 - **Around the XIAO:** **C7** (10 µF tantalum) / **C8** (100 nF) behind it (y 12.5; C7 next to the 3V3 castellation); **R4 / R5** (encoder series) flat between the XIAO and the FPC adapter, at (15.6, 37.3) and (15.6, 40.3).
 - **Right of the XIAO, two rows, 3.0 mm pitch** (nothing closer than 2.2 mm to the XIAO): **R17, R18, R1, R2, R3, R20, R21** at y 18.8 (x 25.8 to 43.8); **C3 / C4** at x 25.8, then **R6 to R11, R13, R14** at y 30.0 (x 28.9 to 49.9). R13 / R14 (Trig / Echo, 1 kΩ) are right of R11.
 - **Under the MAX31865:** **R19, R15, R16, R12** flat (x 42.7, y 47.2 to 56.2), clear of its header and of the JST XH leads (y 62.9). Nothing under the FPC adapter any more (the dividers left with the pressure sensor).
 - **Test points TP1 to TP3** between the FPC adapter and the MAX31865 (x 25.0, y 50, 54 and 58), open to a probe from above.
-- **Openings in the enclosure:** USB-C in the left wall (y 19.9 to 29.9); **back wall: x 15.15 to 42.85** (ribbon); **front wall: x 8.3 to 47** (J3 starts at x 8.8, display ribbon, the PT100 plug ends at x 46.4). **No opening in the right wall any more** (the pressure sensor is on the interconnect board). To confirm with the mated plugs before cutting (X24).
+- **Openings in the enclosure:** USB-C in the left wall (y 19.9 to 29.9); **back wall: x 15.15 to 42.85** (ribbon); **front wall: x 8.3 to 47** (J3 starts at x 10.3, display ribbon, the PT100 plug ends at x 46.4). **No opening in the right wall any more** (the pressure sensor is on the interconnect board). To confirm with the mated plugs before cutting (X24).
 - **Heights above the enclosure floor** (estimates): posts 4 + board 1.6 = 5.6 mm; XIAO about 8 mm at the USB-C; FPC adapter on 8.5 mm sockets about 18 to 20.5 mm; MAX31865 on its standard socket, PT100 plug top about 24.3 mm; U3 (TO-220 standing) about 25 mm; J4 shroud 9 mm, IDC plug top and ribbon about 17.6 to 19 mm; JST XH plugs 16.4 mm, cables up to about 20 mm.
 - **Minimum distances checked by `--check`** (exit code 1 if one fails): pad to pad 0.55 mm (except between neighbouring XIAO half-hole pads, 0.47 mm, Seeed's pitch, and between the legs of one TO-92, 0.5 mm), body to body 0.5 mm, part to screw head or standoff 0.75 mm, pad to board edge 1.0 mm, body to board edge 0.6 mm, raised module to module or tall part 0.6 mm in plan view. Values on 2026-12-16 (`CLEARANCES: OK`): pads to edge 1.0 mm (D1), body to edge 0.6 mm (J3), screw head 0.8 mm (D1), bodies 0.6 mm, FPC adapter to MAX31865 7.0 mm, XIAO to FPC adapter 8.2 mm; J3 overlaps the FPC adapter by design. `tools/interconnect_placement.py --check` does the same for the interconnect board (`CLEARANCES: OK`; spacer bases count as screw heads).
 
@@ -55,11 +55,11 @@ Carrier placement of 2026-12-14 (after a sketch by Vivien), revised by the decis
 
 **On the interconnect board** (**100 x 70 mm**, decided 2026-12-16, was 86 x 78; **four 4.0 mm holes in the corners**, (4, 4), (96, 4), (4, 66), (96, 66), for self-adhesive spacers Reichelt AHS 4,8, base 7.1 mm; `tools/interconnect_placement.py`, `images/interconnect_placement.png`; no mains voltage on it; origin at the top-left corner, y down):
 - **J5**, straight 2 x 10 box header, keyed, at (13.0, 19.6) along y; the ribbon arrives from the left edge.
-- **Left edge, under the ribbon: J9** (pump dimmer, **right-angle JST XH 4-pin, S4B-XH-A**; 3V3P, GND, SDA, SCL, the module's order) with **C12** 100 nF, then **TB1** (5 V in, right-angle JST XH 2-pin), both opening towards the left edge.
+- **Left edge, under the ribbon: J9** (pump dimmer, **right-angle PSS 254/4W**; 3V3P, GND, SDA, SCL, the module's order) with **C12** 100 nF, then **TB1** (5 V in, right-angle JST XH 2-pin), both opening towards the left edge.
 - **U4, Adafruit AW9523** on two 1 x 11 sockets at the top (x 20 to 58.1), address 0x58, VIN on 3V3P. **Under it, flat: the 14 resistors of J12** (R49 to R62).
 - **U5, ADS1115** (Joy-it COM-KY053ADC, 28 x 18 mm envelope) on a 1 x 10 socket below U4 (x 18.4 to 46.4), held at the back by one M2.5 hex spacer (about 11 mm) under its right hole; **R33 to R36 and C9 / C10** flat under it. See "ADS1115 (U5)".
 - **Field row** (y 46, from left to right): **J6** pressure, **J7** flow In, **J8** flow Out (JST XH 3-pin, +5 V / SIG / GND), **TB2 / TB3 / TB4** pump / boiler / valve SSR (JST XH 2-pin); above TB2 to TB4, **Q1 to Q3** (2N2222A) with **R22 to R24**.
-- **J10 "I2C"** and **J11 "LEVEL"**, straight 1 x 4 male headers side by side (y 25); **JP1**, **C14**, **R63 / R64** next to J11; **C13** (10 µF tantalum, 3V3P) below J10. See "J10 and J11".
+- **J10 "I2C"** (PSS 254/4G, straight, with friction lock) and **J11 "LEVEL"** (straight 1 x 4 male header) side by side (y 25); **JP1**, **C14**, **R63 / R64** next to J11; **C13** (10 µF tantalum, 3V3P) below J10. See "J10 and J11".
 - **J12**, **3 x 8 male header** turned 90 degrees, between R24 and R29 (x 75 to 80.1): one row per free expander pin. See "J12".
 - **Right edge, controls:** **TB6, TB5, TB8, TB7** (start, ON/OFF, steam, select) from top to bottom, **right-angle JST XH 2-pin** opening towards the right edge; their resistor pairs in the gaps above them (start's above the column); **C11** 100 nF on the ON/OFF line.
 - **Bottom edge, spares:** **J13 / J14** (5 V inputs), **J15** (3.3 V input), JST XH 3-pin; **TB9 / TB10** (outputs, JST XH 2-pin) with Q4 / Q5, D2 / D3.
@@ -99,7 +99,7 @@ Straight 1 x 4 male headers, all pins kept (no key).
 |---|---|---|
 | J1 | 2 x 4 female socket (8.5 mm) | FPC adapter board (8 pins, ribbon to the remote display) |
 | J2 | 1 x 8 female socket, standard height (FIS BL1 20 Z offcut) | MAX31865 module (U2) |
-| J3 | **JST XH 4-pin, right angle** (S4B-XH-A), under the display ribbon | encoder CJMCU-111 (GA, GB, 3V3P, GND, the module's order) |
+| J3 | **PSS 254 4-pin, right angle** (PSS 254/4W), under the display ribbon | encoder CJMCU-111 (GA, GB, 3V3P, GND, the module's order) |
 | J4 | **2 x 10 box header, straight, keyed shroud** | 20-wire ribbon to the interconnect board: +5 V in, SSR commands, I2C, INT, Trig / Echo, 3V3P, flow pulses (see "Interconnect board and ribbon") |
 | U1 | **XIAO ESP32-S3 Plus soldered flat** (castellations) | the ESP32-S3 |
 
@@ -110,8 +110,8 @@ Straight 1 x 4 male headers, all pins kept (no key).
 | J5 | 2 x 10 box header, straight, keyed | the other end of the ribbon |
 | J6 | JST XH 3-pin, straight | pressure sensor (+5 V, SIG, GND) to U5 A0 |
 | J7 / J8 | JST XH 3-pin, straight | flow In / flow Out (+5 V, SIG, GND) to ribbon 18 / 20 |
-| J9 | **JST XH 4-pin, right angle** (S4B-XH-A) | pump dimmer (3V3P, GND, SDA, SCL) |
-| J10 | 1 x 4 male header | spare I2C port (3V3P, SCL, SDA, GND) |
+| J9 | **PSS 254 4-pin, right angle** (PSS 254/4W) | pump dimmer (3V3P, GND, SDA, SCL) |
+| J10 | **PSS 254 4-pin, straight** (PSS 254/4G) | spare I2C port (3V3P, SCL, SDA, GND) |
 | J11 | 1 x 4 male header | water level sensor (VCC, TRIG, ECHO, GND); VCC chosen by JP1 |
 | J12 | 3 x 8 male header | free expander pins (3V3P / SIG / GND per row) |
 | J13 / J14 | JST XH 3-pin, straight | spare inputs for 5 V sensors (P0_4 / P0_5) |
@@ -149,15 +149,15 @@ Dry contacts to GND, on right-angle JST XH 2-pin connectors (SIG, GND): **TB6 st
 ### Former Dupont strips J7, J11, J10 (history: names of 2026-12-08 to 2026-12-10)
 On `main` (2026-12-08) J7 was a 3 x 4 right-angle header: row A start, select, steam and a common GND; row B the encoder; row C the water level sensor in one-wire mode on GPIO 39 (R18 1 kΩ, powered from 3V3P, pin C3 pulled out as a key). On branch xiao (2026-12-10) these became separate Dupont strips (J7 buttons, J11 encoder, J10 water level stacked over J8 dimmer). The interconnect board replaced them: TB6 to TB8 for the controls, J3 (carrier) for the encoder, J11 (interconnect board) for the level sensor. The mis-plugging analysis of those strips (common GND on pin 1, keys on J10 and J8) no longer applies. *Water level in one-wire mode (history):* Trig and Echo on one line, driven high for 10 µs then read; replaced on 2026-12-16 by Trig / Echo on GPIO 1 / 2 (see J10 and J11).
 
-### J3 (encoder, JST XH 4-pin right angle, carrier) and 5 V input protection
+### J3 (encoder, PSS 254 4-pin right angle, carrier) and 5 V input protection
 | 1 | 2 | 3 | 4 |
 |---|---|---|---|
 | GA (GPIO 4, R4) | GB (GPIO 5, R5) | 3V3P | GND |
 
 The module's own order (GA, GB, VCC, GND), so a straight cable fits. The ESP32-S3 only accepts 3.3 V. **The CJMCU-111 encoder is powered from 3V3P** (U3). Measured on the module: **6.6 kΩ between GA (or GB) and VCC**, made of 3.3 kΩ resistors: pull-up plus series resistor; the module is passive (mechanical contacts and resistors), so it works at 3.3 V even though its data sheet gives 5 V (4.5 to 5.5 V). With a 5 V supply, these 6.6 kΩ in series with a 4.7 kΩ / 10 kΩ divider would only give about 2.3 V at the GPIO, below the ESP32 input-high threshold (about 2.5 V): that is why the encoder is not powered from 5 V. GA and GB go to GPIO 4 / 5 through **1 kΩ series resistors** (R4, R5, protection only, no divider). **Push button of the knob** (on the Nano R4 its long push opens the settings mode and its short push leaves it): with the 3.3 kΩ pull-up and the module's 3 kΩ push resistor, a push only brings GA down to about 1.6 V, which is not a low level: the **0 Ω hack** (bridge the push resistor, pins 4 and 1 of the encoder) is required and done. J3 is right angle under the display ribbon (2026-12-16): measure the room between the mated plug, the ribbon and the front wall, and check the wire order (X10).
 
-### J9 (pump dimmer, JST XH 4-pin right angle, interconnect board)
-**Since 2026-12-16:** a **right-angle JST XH 4-pin (S4B-XH-A)** on the left edge, above TB1, opening towards the edge, with its **100 nF (C12)** next to it; the dimmer cable is short since the dimmer sits in the same zone. SDA / SCL reach it through the ribbon (pins 10 / 12), after R20 / R21 on the carrier; the pull-ups R15 / R16 stay on the carrier. The XH housing is polarised: it cannot be plugged the wrong way round (which the plain Dupont 1 x 4 allowed).
+### J9 (pump dimmer, PSS 254 4-pin right angle, interconnect board)
+**Since 2026-12-16:** a **right-angle PSS 254/4W** on the left edge, above TB1, opening towards the edge, with its **100 nF (C12)** next to it; the dimmer cable is short since the dimmer sits in the same zone. SDA / SCL reach it through the ribbon (pins 10 / 12), after R20 / R21 on the carrier; the pull-ups R15 / R16 stay on the carrier. The PSK 254 housing is keyed and locks: it cannot be plugged the wrong way round (which the plain Dupont 1 x 4 allowed).
 | 1 | 2 | 3 | 4 |
 |---|---|---|---|
 | VCC (**3V3P**, always on) | GND | SDA (GPIO 40) | SCL (GPIO 41) |
@@ -349,8 +349,9 @@ The order list with Reichelt article names and quantities is `docs/order_list.md
 | 5 | **IDC sockets 2 x 10 for 1.27 mm ribbon** (PFL 20): two ribbon ends + 3 spares | ribbon |
 | 5 + 7 | **JST XH 2-pin**: right angle (S2B-XH-A) for TB1, TB5 to TB8 and the PT100, straight (B2B-XH-A) for TB2 to TB4, TB9, TB10 (+ spares), housings and crimps | interconnect, MAX31865 |
 | 6 | **JST XH 3-pin, straight** (B3B-XH-A) | J6, J7, J8, J13, J14, J15 |
-| 2 | **JST XH 4-pin, right angle** (S4B-XH-A) + housings | J3 (carrier), J9 (interconnect) |
-| | straight 2.54 mm male header strip | J10, J11 (1 x 4), J12 (3 x 8), FPC adapter (2 x 4) |
+| 2 | **PSS 254/4W** (right angle) + PSK 254/4W housings and PSK contacts | J3 (carrier), J9 (interconnect) |
+| 1 | **PSS 254/4G** (straight) + PSK 254/4W housing and contacts | J10 (interconnect) |
+| | straight 2.54 mm male header strip | J11 (1 x 4), J12 (3 x 8), FPC adapter (2 x 4) |
 | 1 | **1N5819** | D1, carrier |
 | 2 | **1N4148** | D2, D3, interconnect |
 | 5 (+1 spare) | **2N2222A** (PN2222A) | Q1 to Q3 (SSRs), Q4 / Q5 (spare outputs), interconnect |
@@ -373,7 +374,7 @@ Estimate (order_list.md): Reichelt about 30 € + 7.90 delivery, Funduino about 
 The current lists of 2026-12-16 are in `docs/decisions.md`: **"To do in KiCad (2026-12-16, review)"** (KiCad still has the old names and wiring) and **"To measure / check on the parts (2026-12-16, review)"**. The points below keep their numbers; their names are updated, except where marked as history.
 
 ### XIAO version (since 2026-12-10)
-X1. Dimmer connector: **settled 2026-12-16**, J9 right-angle JST XH 4-pin on the interconnect board (polarised). *History:* a Dupont strip of its own (2026-12-10), plain 1 x 4 (2026-12-14).
+X1. Dimmer connector: **settled 2026-12-16**, J9 right-angle PSS 254/4W on the interconnect board (keyed). *History:* a Dupont strip of its own (2026-12-10), plain 1 x 4 (2026-12-14).
 X2. Diode on the XIAO 5V pin: **settled 2026-12-10, D1 (1N5819) fitted** (see Circuits), close to the XIAO 5V castellation.
 X3. Placement: **redrawn on 2026-12-14 and revised on 2026-12-16** (see "Dimensions and mounting"). Still to do: choose the carrier pad size for the 1.27 mm half-holes (0.8 x 2.0 mm drawn).
 X4. GPIO 10: **settled 2026-12-10**, a plain GPIO: used for the backlight PWM.
@@ -382,7 +383,7 @@ X6. INT of the Adafruit board: **settled 2026-12-10**, no pull-up on the breakou
 X7. **Settled 2026-12-10:** AW9523 board 38.1 x 17.78 mm, header positions from Adafruit's Eagle board.
 X8. Buttons through the AW9523 INT: check on the bench that the start button feels immediate while the display redraws.
 X9. Dimmer RESET command (0x01 = 1) as a replacement for the power cut: test it with the mains arriving after the dimmer (0 Hz case).
-X10. **Check the order of every JST XH (asked by Vivien, 2026-12-10)** before soldering the headers and crimping the plugs: **J3** (encoder, GA, GB, 3V3P, GND), **J9** (dimmer, 3V3P, GND, SDA, SCL), **J6, J7, J8** (1 = +5 V, 2 = signal, 3 = GND; the wire order of the USN-HS06PD varies by batch, and the Digmesa and the pressure sensor are crimped by you), **TB1** (+5 V on pin 1). Check with a multimeter, plug in hand, against the silkscreen.
+X10. **Check the order of every JST XH and PSS 254 (asked by Vivien, 2026-12-10)** before soldering the headers and crimping the plugs: **J3** (encoder, GA, GB, 3V3P, GND), **J9** (dimmer, 3V3P, GND, SDA, SCL), **J6, J7, J8** (1 = +5 V, 2 = signal, 3 = GND; the wire order of the USN-HS06PD varies by batch, and the Digmesa and the pressure sensor are crimped by you), **TB1** (+5 V on pin 1). Check with a multimeter, plug in hand, against the silkscreen.
 X11. **Interconnect board:** real dimensions of the 2 x 10 box headers and IDC plugs (shroud 9 mm and plug top about 12 mm over the carrier assumed); the ribbon pitch (1.27 mm) before buying the IDC sockets; continuity of the crimped ribbon pin 1 to pin 1, and no short between 3 and 4 from end to end (a plug crimped the wrong way round would join +5 V to GND).
 X12. Where the interconnect board goes in the machine (**100 x 70 mm** since 2026-12-16), away from the boiler and the 230 V wires, on a clean, grease-free surface; whether the four small adhesive bases (7.1 mm) hold against the vibrations and the heat (otherwise a fifth point or double-sided foam); the ribbon length (30 cm assumed).
 X13. Ribbon on the bench: the carrier rail at full load (Wi-Fi on, display on) through the ribbon, expected about 4.99 V at TP1; I2C to the AW9523, the ADS1115 and the dimmer through the ribbon at 100 kHz (no errors over a long run, pump running); crosstalk between INT, TRIG and ECHO (wires 14 to 16).

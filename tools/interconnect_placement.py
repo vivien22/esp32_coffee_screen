@@ -149,6 +149,31 @@ def xh_ra(pxx, py0, labs, name, side, title):
     for k, t in enumerate(title.split('\n')):
         text(d, X(tx + side * 1.2), Y((y0 + y1) / 2 + (k - (title.count('\n')) / 2) * 1.3), t, 6.5, SILK, True)
 
+def pss4_ra_left(pxx, py0, labs, name, title):
+    """PSS 254/4W right angle, pins along y from py0 (pin 1 at the top), pitch 2.54 mm, mating face towards -x. Body 3.05 to
+    11.25 mm from the pins, pin tips 12.65 mm, 10.16 wide."""
+    x0, x1 = pxx - 11.25, pxx + 0.9
+    y0, y1 = py0 - 1.27, py0 + 3 * 2.54 + 1.27
+    body(x0, y0, x1, y1, name)
+    rect(d, X(pxx - 11.25), Y(y0), X(pxx - 3.05), Y(y1), outline=SILK + (255,), width=2)
+    line(d, [(X(pxx - 6.25), Y(y0)), (X(pxx - 6.25), Y(y1))], (250, 200, 60, 255), 4)     # mating face
+    for i in range(4):
+        yy = py0 + i * 2.54
+        tpad(pxx, yy, square=(i == 0), ring=1.8, drill=1.0, name=name)
+        d.text((px(X(pxx - 1.6)), px(Y(yy))), labs[i], font=F(5.5, True), fill=SILK, anchor='rm')
+    for k, t in enumerate(title.split('\n')):
+        text(d, X(pxx - 8.8), Y((y0 + y1) / 2 + (k - (title.count('\n')) / 2) * 1.3), t, 6.5, SILK, True)
+
+def pss4_v(x0, y0, labels, title):
+    """PSS 254/4G straight, along x, pin 1 on the left: body 10.16 x 5.8 (Reichelt)."""
+    name = title.split()[0]
+    body(x0 - 1.27, y0 - 2.9, x0 + 3 * 2.54 + 1.27, y0 + 2.9, name)
+    for i in range(4):
+        tpad(x0 + i * 2.54, y0, square=(i == 0), ring=1.7, drill=1.0, name=name)
+        d.text((px(X(x0 + i * 2.54)), px(Y(y0 + 2.1))), labels[i], font=F(5.5, True), fill=SILK, anchor='mm')
+    rect(d, X(x0 - 1.27), Y(y0 - 2.9), X(x0 + 3 * 2.54 + 1.27), Y(y0 + 2.9), outline=SILK + (255,), width=2)
+    text(d, X(x0 + 3 * 1.27), Y(y0 - 1.9), title, 7, SILK, True)
+
 def strip_h(x0, y0, labels, title):
     """Straight 1 x n header turned to lie along x: pin 1 on the left, names under the pins, title above."""
     n = len(labels)
@@ -188,8 +213,8 @@ o.line([(px(X(-12.0)), px(Y(J20Y - 12.7 + 0.635))), (px(X(SH[0] + 0.8)), px(Y(J2
 text(o, X(-7.0), Y(J20Y - 14.2), "to J4", 9, INK, True)
 
 # ================================================================= left edge, under the ribbon: dimmer plug J9, then 5 V in TB1
-# (both JST XH right angle, opening to the left edge)
-xh_ra(9.8, 39.15, ["3V3P", "GND", "SDA", "SCL"], 'J9', -1, "J9\nDIMMER")
+# (J9 PSS 254/4W, TB1 JST XH right angle, both opening to the left edge)
+pss4_ra_left(11.86, 39.09, ["3V3P", "GND", "SDA", "SCL"], 'J9', "J9\nDIMMER")
 xh_ra(9.8, 52.25, ["+5V", "GND"], 'TB1', -1, "TB1\n5V IN")
 cap_v(15.0, 38.0, "C12", 'C12', la='right')             # 100 nF next to the dimmer plug
 
@@ -260,7 +285,7 @@ cap_h(32.3, 32.0, "C10", 'C10')
 
 # ================================================================= field row: J6 (pressure), J7 / J8 (flows), TB2 to TB4 (SSRs)
 FY = 46.0
-xh(17.75, FY, ["+5V", "SIG", "GND"], 'J6');  silk(17.75, FY + 4.0, "J6 PRESSURE")
+xh(18.3, FY, ["+5V", "SIG", "GND"], 'J6');  silk(18.3, FY + 4.0, "J6 PRESSURE")
 xh(29.0, FY, ["+5V", "SIG", "GND"], 'J7');   silk(29.0, FY + 4.0, "J7 FLOW IN")
 xh(40.3, FY, ["+5V", "SIG", "GND"], 'J8');   silk(40.3, FY + 4.0, "J8 FLOW OUT")
 for k, (ref, name) in enumerate([("TB2", "PUMP"), ("TB3", "BOILER"), ("TB4", "VALVE")]):
@@ -278,7 +303,7 @@ for k, (ref, name) in enumerate([("TB2", "PUMP"), ("TB3", "BOILER"), ("TB4", "VA
 # - HC-SR04P (3 to 5.5 V): JP1 pads 2-3 bridged (3V3P), R64 left out: Echo 3.3 V through R63 + R14 = 11 kOhm into a high
 #   impedance input (time constant about 0.55 us for 50 pF).
 # Trig is 3.3 V from GPIO 1 in both cases. C14 100 nF on the sensor supply, next to J11.
-strip_h(49.0, 25.0, ["3V3P", "SCL", "SDA", "GND"], "J10 I2C")
+pss4_v(49.0, 25.0, ["3V3P", "SCL", "SDA", "GND"], "J10 I2C")
 strip_h(61.5, 25.0, ["VCC", "TRIG", "ECHO", "GND"], "J11 LEVEL")
 # JP1: 3-pad solder jumper (KiCad SolderJumper_3_Open, pads 1.0 x 1.5 mm, pitch 1.3 mm): 1 = +5V, 2 = J11 VCC, 3 = 3V3P
 JPX, JPY = 59.6, 29.4
@@ -389,7 +414,7 @@ for i, t in enumerate(rib):
     text(d, 100, ty + 34 + i * 24, t, 15, INK, False, 'lm')
 ty2 = ty + 34 + len(rib) * 24 + 26
 text(d, 80, ty2, "On this board", 20, INK, True, 'lm')
-onb = ["TB1  supply in, +5 V and GND of the IRM-30-5ST; J9  pump dimmer (3V3P, GND, SDA, SCL): both JST XH right angle (S2B / S4B-XH-A), to the left edge",
+onb = ["TB1  supply in, +5 V and GND of the IRM-30-5ST; J9  pump dimmer (3V3P, GND, SDA, SCL): right angle (JST XH S2B, PSS 254/4W), to the left edge",
        "TB2 to TB4  SSR inputs (JST XH 2-pin): '+' on +5 V, '−' on the collector of Q1 / Q2 / Q3 (2N2222A); R22 to R24, 10 kΩ base to GND",
        "TB5 to TB8  dry contacts ON/OFF, start, select, steam (JST XH right angle to the right edge), to P0_3, P0_0, P0_1, P0_2: 1 kΩ in",
        "      series R25, R27, R29, R31 and 10 kΩ pull-up to 3V3P R26, R28, R30, R32; C11 100 nF on the ON/OFF line",

@@ -32,8 +32,10 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | JST XH2P BU (XHP-2, ID 185085) | 2-pin crimp housing | 12 | 0.05 | OK |
 | JST XH3P ST (B3B-XH-A, ID 185074) | 3-pin straight header, body 9.9 x 7.0 x 5.75 mm | 6 | 0.21 | OK |
 | JST XH3P BU (XHP-3, ID 185086) | 3-pin crimp housing | 3 | 0.09 | OK |
-| JST XH4P ST90 (S4B-XH-A, ID 185081) | 4-pin right angle, body 12.4 x 6.1 x 7.0 mm | 2 | 0.25 | **BLOCKED**: restock date printed 1/2/2027 (2 January 2027). ALT: none checked yet |
-| JST XH4P BU (XHP-4, ID 185087) | 4-pin crimp housing | 2 | 0.07 | OK |
+| PSS 254/4W (right angle) | J3, J9 | 2 | 0.20 | OK in stock (decided 2026-12-16, replaces JST XH4P ST90) |
+| PSS 254/4G (straight) | J10 | 1 | 0.15 | OK in stock |
+| PSK-KONTAKTE (crimp contacts, 20 pcs) | AWG30 to AWG22 on the page, AWG30 to AWG24 on the drawing: **use 0.25 mm² (AWG24) wire** | 1 | 0.35 | OK in stock |
+| PSK 254/4W (4-pin crimp housing) | plugs of J3, J9, J10 | 3 | 0.03 | OK in stock (price very low: check in the cart) |
 | JST XH1 CKS (SXH-001T-P0.6, ID 405981) | Crimp contact, female, tin, 0.08 to 0.34 mm² (28 to 22 AWG) | 50 | 0.04 | OK (41 needed) |
 | Red flat female terminal, FREI, article 7913 (FSH-R-6,35) | 6.35 mm, red, 0.5 to 1.5 mm² | 10 | 0.06 | **BLOCKED**: restock 12/19/2026. **ALT** not yet checked: FREI FS-R-6,35 (ID 7896, same width and wire range) |
 | Blue flat female terminal, VOGT (FSH-B-6,35, ID 231337) | 6.35 mm, blue, **1.5 to 2.5 mm²** (too large for 0.34 mm²: fold the stripped end and pull-test) | 10 | 0.11 | OK in stock, wire range to decide |
