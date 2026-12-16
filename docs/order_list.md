@@ -13,7 +13,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | TANTAL 10/16 | 3 | C6, C7, C13 (3.3 V). **Polarised: + towards the supply, - towards GND** (instead of the ceramic, not found leaded) |
 | Multi-layer ceramic 1.0 µF 50 V Z5U, 5 mm pitch (article 22985) | 1 | C5 (5 V): bend the legs to 2.5 mm |
 | FR-A 220U 10 (6.3 mm, pitch 2.5) | 1 | C1 |
-| MCP 1702-3302 (TO-92) | 1 | U3, instead of the MCP1700 (only in SOT-23 there): same pin order GND, VIN, VOUT |
+| MCP 1702-3302 (TO-92) | 1 | U3, instead of the MCP1700 (only in SOT-23 there). **Pin order GND, VOUT, VIN, not the MCP1700's** (`MCP1702-DS22008D.pdf`, table 3-1) |
 | WSL 20G | 2 | J4, J5 |
 | PFL 20 | 5 | ribbon ends + 3 spares |
 | SL 1X40G 2,54 | 2 | FPC adapter 2 x 4, J10, J11, J12 |

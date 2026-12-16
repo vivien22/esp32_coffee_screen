@@ -348,4 +348,15 @@ KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = 
   Firmware: ignore Echo during Trig; a spurious INT is harmless (the AW9523 is just read again).
 - **Mark the identical JST plugs:** the ten XH 2-pin; J15 on 3.3 V against J6 to J8, J13 and J14 on 5 V; an encoder plug on J9
   puts SCL to GND.
-- **MCP1702 received:** check its pin order (GND, VIN, VOUT) against the footprint.
+- **MCP1702 received:** check its pin order (GND, **VOUT, VIN**) against the footprint (see "MCP1702 pin order" below).
+
+## MCP1702 pin order (2026-12-16): NOT the MCP1700's
+
+- Microchip DS22008D (`docs/MCP1702-DS22008D.pdf`, given by Vivien), table 3-1, TO-92: **1 GND, 2 VOUT, 3 VIN**. The MCP1700 is
+  1 GND, 2 VIN, 3 VOUT. "Same pin order", written when the MCP1702 replaced the MCP1700, was not checked and was wrong.
+- Corrected in the spec and `order_list.md`: U3 pin 2 = 3V3P, pin 3 = +5 V. C5 stays the input capacitor, C6 the output one.
+- **To do in KiCad, before any order:** the carrier library has the MCP1700 symbol (1 GND, 2 VIN, 3 VOUT): swap the nets of
+  pads 2 and 3 of U3 and re-route. The boards and Gerbers made so far are wrong on this point, and so is the pinout line of
+  `review_kicad_2026-12-15.md` (it was checked against the spec).
+- To look at with the re-routing: C6 (output) now sits next to the VIN pad and C5 (input) on the far side of U3; swapping their
+  places would put the input capacitor about 3 mm from VIN. Not changed in the placement.
