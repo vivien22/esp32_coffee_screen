@@ -4,28 +4,27 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 
 | Reichelt article | Qty | Use |
 |---|---|---|
-| PN 2222A CD | 6 | Q1 to Q3, Q6, Q7, 1 spare |
-| 1N 4148 | 2 | D3, D4 |
-| 1N 5819 | 1 | D2 |
+| PN 2222A CD | 6 | Q1 to Q5, 1 spare |
+| 1N 4148 | 2 | D2, D3 |
+| 1N 5819 | 1 | D1 |
 | METALL 33,0 / 100 / 1,00K / 4,70K / 10,0K / 12,0K / 18,0K | 2 / 2 / 23 / 6 / 26 / 2 / 4 | resistors, new numbering R1 to R64 (recounted 2026-12-16): the boards take 2 / 2 / 22 / 6 / 25 / 2 / 4, plus one spare 1 kΩ and 10 kΩ. Includes the 14 resistors of J12 (7 x 1 kΩ, 7 x 10 kΩ, fitted pin by pin), R13 / R14 (1 kΩ, carrier) and R63 (10 kΩ, in series with Echo); R64 (18 kΩ) is not fitted with the HC-SR04P, not ordered |
-| Z5U-2,5 100N | 7 | C2, C5, C6, C9, C11, C12 (names before the renumbering), and C14 next to J11 LEVEL (2026-12-16) |
+| Z5U-2,5 100N | 7 | C2, C8, C9, C10, C11, C12, C14 |
 | KERKO 1,0N | 2 | C3, C4 |
-| TANTAL 10/16 | 3 | C8, C10, C13 (3.3 V). **Polarised: + towards the supply, - towards GND** (instead of the ceramic, not found leaded) |
-| Multi-layer ceramic 1.0 µF 50 V Z5U, 5 mm pitch (article 22985) | 1 | C7 (5 V): bend the legs to 2.5 mm |
+| TANTAL 10/16 | 3 | C6, C7, C13 (3.3 V). **Polarised: + towards the supply, - towards GND** (instead of the ceramic, not found leaded) |
+| Multi-layer ceramic 1.0 µF 50 V Z5U, 5 mm pitch (article 22985) | 1 | C5 (5 V): bend the legs to 2.5 mm |
 | FR-A 220U 10 (6.3 mm, pitch 2.5) | 1 | C1 |
 | MCP 1702-3302 (TO-92) | 1 | U3, instead of the MCP1700 (only in SOT-23 there): same pin order GND, VIN, VOUT |
-| WSL 20G | 2 | J12, J20 |
+| WSL 20G | 2 | J4, J5 |
 | PFL 20 | 5 | ribbon ends + 3 spares |
-| SL 1X40G 2,54 | 2 | FPC adapter 2 x 4, J8, J10, J13 |
-| MPE 094-2-008 (female 2 x 4) | 1 | J5 |
-| FIS BL1 20 Z | 2 | AW9523 sockets (1 x 11 each); MAX31865 socket (1 x 8) from an offcut (standard height: fits once the module terminal blocks are desoldered) |
+| SL 1X40G 2,54 | 2 | FPC adapter 2 x 4, J10, J11, J12 |
+| MPE 094-2-008 (female 2 x 4) | 1 | J1 |
+| FIS BL1 20 Z | 3 | AW9523 sockets (1 x 11 each), ADS1115 socket (1 x 10), MAX31865 socket (1 x 8, standard height: fits once the module terminal blocks are desoldered). Cut 11 + 8 from the first strip, 11 from the second, 10 from the third: two strips leave only 9 pins after 11 + 8 + 11 |
 | JST XH2P ST | 7 | TB2 to TB4, TB9, TB10, 2 spares |
 | JST XH2P ST90 (right angle) | 6 | TB1, TB5 to TB8, and the PT100 on the MAX31865 module |
 | JST XH2P BU | 12 | plugs of TB1 to TB10 and of the PT100, 1 spare |
-| JST XH3P ST * | 6 | J9, J3, J4, J14 to J16 |
-| JST XH3P BU * | 3 | plugs of J14 to J16 |
-| JST XH4P ST * | 1 | J11 (encoder) |
-| JST XH4P ST90 (right angle) | 1 | dimmer (interconnect board) |
+| JST XH3P ST * | 6 | J6, J7, J8, J13 to J15 |
+| JST XH3P BU * | 3 | plugs of J13 to J15 |
+| JST XH4P ST90 (right angle) | 2 | J3 (encoder, carrier, S4B-XH-A) and J9 (dimmer, interconnect board) |
 | JST XH4P BU | 2 | their plugs |
 | JST XH1 CKS (crimp contacts) | 50 | 41 needed at most |
 | LITZE SWGNRTBL (10 m, 4 x 0.25 mm2, black / green / red / blue) | 1 | 5 V, SSRs, controls (red and black are not sold alone in this size) |
@@ -42,7 +41,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | [Mount for HC-SR04, plastic, swivel](https://funduino.com/fr/products/support-pour-capteur-a-ultrasons-hc-sr04-1?variant=65997936755037) | | 1 | level sensor holder |
 | [Mount for HC-SR04, plastic, swivel](https://funduino.com/fr/products/support-pour-capteur-a-ultrasons-hc-sr04?variant=65997925384541) | | 1 | level sensor holder, the other model |
 
-**Hardware store (not found at Reichelt nor Funduino):** self-tapping M2.5 screws 16 / 18 mm and 6 to 8 mm, plain M2.5 spacer 10 / 11 mm, one M2.5 hex spacer as tall as the ADS1115 socket (about 8.5 mm) with 2 screws, M2.5 nylon standoff of about 11 mm with 2 screws (MAX31865, measure on the assembled stack).
+**Hardware store (not found at Reichelt nor Funduino):** self-tapping M2.5 screws 16 / 18 mm and 6 to 8 mm, plain M2.5 spacer 10 / 11 mm, one M2.5 hex spacer for the ADS1115, about 11 mm (socket 8.5 + plastic of the module's male header 2.5: measure on the assembled stack) with 2 screws, M2.5 nylon standoff of about 11 mm with 2 screws (MAX31865, measure on the assembled stack).
 
 ---
 

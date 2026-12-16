@@ -175,10 +175,10 @@ The rest of the placement should hardly change. Applies once the water level is 
 
 ## TODO before soldering: measure the pressure divider resistors (2026-12-16, Vivien)
 
-No 0.1 % resistors: keep the ordinary ones, **read R19, R20, R23 and R24 with the multimeter before soldering them** and enter the four values in the firmware.
+No 0.1 % resistors: keep the ordinary ones, **read R33, R34, R35 and R36 (R19, R20, R23, R24 before the renumbering) with the multimeter before soldering them** and enter the four values in the firmware.
 
 - Same meter, same 20 k range, same session (only the ratios matter); do not touch both leads with the fingers. Keep track of which resistor goes where.
-- Firmware: kS = R20 / (R19 + R20), kR = R24 / (R23 + R24), ratio = (ADC(GPIO 1) / kS) / (ADC(GPIO 2) / kR), pressure in bar = (ratio - 0.1) / 0.8 x 12.
+- Firmware: kS = R34 / (R33 + R34), kR = R36 / (R35 + R36), ratio = (ADS1115 A0 / kS) / (ADS1115 A1 / kR) (GPIO 1 / 2 before the ADS1115), pressure in bar = (ratio - 0.1) / 0.8 x 12.
 
 ## Remarks on the two boards before ordering (2026-12-16)
 
@@ -188,7 +188,7 @@ DRC and ERC passed at the review of 2026-12-15 (`review_kicad_2026-12-15.md`), b
 - **J10:** keep it as a spare I2C connector (3V3P, GND, SDA, SCL), used by an I2C level sensor or left free. The level sensor is not chosen. See also "dimmer on a JST XH 4-pin, two generic I2C ports" above (TB1, J8, J10).
 - **J5 against the FPC adapter (X23):** the riskiest point, one screw goes through adapter and carrier, so J5 must fall exactly.
 - **Print both boards at scale 1** and lay them out with the modules and the enclosure: the 3D fit and the keying of the ribbon are not checked.
-- **Small defects of the review:** D2 0.65 mm from the screw head (0.75 wanted), J11 0.35 mm from the edge (0.4 wanted), net classes missing from the KiCad projects.
+- **Small defects of the review:** D1 (D2 before the renumbering) 0.65 mm from the screw head (0.75 wanted; 0.8 in the placement since 2026-12-16), J3 (J11 before) 0.35 mm from the edge (0.4 wanted), net classes missing from the KiCad projects.
 - **Labels:** the ten JST XH 2-pin plugs are identical; label each plug and header (a mistake can short the 5 V).
 - **Backlight:** Q4 stays out (decision of 2026-12-15, BLK on GPIO 10 directly). No schematic of the module found online (2026-12-16): before ordering, measure the current into BLK (multimeter in series between 3.3 V and BLK, module powered); a few mA at most confirms the on-board transistor.
 - **Display data sheet** (`ER-TFTM1.28-1_Datasheet.pdf`, EastRising, same pin order and 32.4 mm active area as the module; added 2026-12-16): BLK is a control input (high = backlight on) and the back drawing shows a transistor beside it, so BLK direct on GPIO 10 is confirmed; the measure above is only a confirmation. Also: VCC 3.0 to 3.3 V (3.6 V max), 50 mA max, -20 to +70 °C, no fixed image for more than 2 hours.
@@ -196,7 +196,7 @@ DRC and ERC passed at the review of 2026-12-15 (`review_kicad_2026-12-15.md`), b
 
 ## TODO next PCB iteration: capacitor polarity on the silkscreen (2026-12-16, Vivien)
 
-Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic), C8, C10, C13 (tantalum in `order_list.md`), and C7 (ceramic today, a tantalum would also fit). + towards the supply, - towards GND. Not applied yet. Until then, check each polarised part against the GND pad before soldering.
+Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic), C6, C7, C13 (tantalum in `order_list.md`), and C5 (ceramic today, a tantalum would also fit). Names after the renumbering (before: C8, C10, C13 and C7). + towards the supply, - towards GND. Not applied yet. Until then, check each polarised part against the GND pad before soldering.
 
 ## MAX31865 terminal blocks and right-angle JST XH (2026-12-16, Vivien) - decided, NOT applied yet
 
@@ -280,3 +280,56 @@ carrier) is in series before GPIO 2. ESP32-S3 input: VIH 2.48 V minimum, 3.6 V m
   (DEBO SEN ULTRA) is **not ordered**. This replaces the Reichelt choice of the sections above.
 - Fitting: **JP1 pads 2-3 (3V3P), R63 10 kΩ, R64 left out**.
 - The boards do not change: JP1 and the R64 footprint stay, so a 5 V sensor remains possible.
+
+## Review of the two placements (2026-12-16): fixes applied
+
+Review of `tools/board_placement.py` and `tools/interconnect_placement.py` (Vivien: fix everything). Applied in the two placement
+scripts and images (e9e0a4a), then in `order_list.md` and `tools/enclosure_overview.py`. KiCad is not changed (list below).
+
+- **XIAO pads:** the labels of the front castellations read D0, D1, D1, D2...: now D0 to D6 from the USB end.
+- **D1 (1N5819) at its real size:** KiCad D_DO-41_SOD81_P7.62mm_Horizontal, pads 2.2 mm, body 2.7 mm across, centre x 2.1: pads
+  1.0 mm from the edge, body 0.75 mm from it and 0.8 mm from the screw head at (6.5, 9).
+- **J5 key notch** (ribbon header, interconnect board): drawn on the pin 1 side of the shroud (it was on the other side).
+- **Polarised capacitors:** C6, C7 (carrier) and C13 (interconnect) drawn as tantalums, square pad = +, on the supply side (exact
+  side to be confirmed at routing); "+" next to C1.
+- **R63 always fitted** (10 kΩ in series with Echo), only R64 changes with JP1 (see "Level sensor resistors" above); silkscreen
+  "5V: 1-2 + R64 / 3V3: 2-3, no R64" below JP1.
+- **Front opening x 8.3 to 47** (was 9.5 to 43.5): J3 starts at x 8.8, the PT100 plug ends at x 46.4.
+- **Post (51.5, 9)** (no screw, still under the board) in `--check`: C1 pad 0.23 mm from it with a post radius of 2.5 mm assumed.
+  Reported, not failed: measure the post diameter (list below).
+- `order_list.md`: new names; J3 right angle, so the encoder header is an XH4P ST90 (2 with J9) and the straight XH4P is gone;
+  FIS BL1 20 Z 3 instead of 2 (the ADS1115 socket 1 x 10 was missing); ADS1115 spacer about 11 mm.
+- `tools/enclosure_overview.py`: redrawn after the present placement (J4 centred, C1 right of J4, J3 right angle, MAX31865 on a
+  standard socket, no right opening, new names, cover studs).
+
+## To do in KiCad (2026-12-16, review) - noted only, KiCad not changed
+
+KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = J11, J4 = J12, C6 = C8, C7 = C10).
+- **J1 x 17.06 -> 17.56** (`fabrication/kicad/carrier/place_carrier.py`, `put("J5", ...)`), see "J5 0.5 mm to the right" above.
+- **D1 x 2.1** (`place_carrier.py`, `put("D2", ...)`, today 2.2) with the real DO-41 footprint (pads 2.2 mm).
+- **Net classes:** +5V 0.6 mm and 3V3P 0.4 mm tracks; `netclass_assignments` is empty in both `.kicad_pro`.
+- **Polarised footprints** for C6, C7 (carrier) and C13 (interconnect), + towards the supply.
+- **J3 right angle:** check it against the edge of the front tab with the real S4B-XH-A footprint (0.6 mm in the placement).
+- **Silkscreen at 0.8 mm:** the pin names of J5 (about 12 mm long) do not fit between the board edge and the shroud (8.5 mm);
+  those of J4 would be hidden under the shroud; those of the XIAO (1.27 mm pitch) do not fit. Decide where to put them, for
+  example in a table next to the connector.
+- Then the work already listed: renumbering, the 2026-12-16 decisions, re-route, DRC, `images/carrier_1to1.pdf`, `fabrication/pcbway/`.
+
+## To measure / check on the parts (2026-12-16, review)
+
+- **Enclosure:** inside height floor to cover (the "28 mm overall" includes the bottom and the cover; the PT100 plug is estimated
+  at 24.3 mm); diameter and position of the cover studs.
+- **Post (51.5, 9):** its diameter (C1 is 0.23 mm from it with 5 mm assumed).
+- **Front opening** with the mated plugs (J3, PT100) and the display ribbon.
+- **C9 / C10 discs under U5:** their height under the ADS1115 module (lay them flat if needed).
+- **ADS1115 received:** 26.2 x 13.5 mm on Joy-it's drawing against the 28 x 18 reserved; pin row assumed 2.0 mm from the edge;
+  module hole 2.7 mm against 3.2 mm on the board; U4 / U5 0.62 mm apart; the hex spacer is 5.8 mm across the corners, so J10 is
+  0.88 mm from it, not 1.02.
+- **Level sensor on arrival:** silkscreen HC-SR04P, GPIO mode (Trig / Echo, no mode resistor), bench test on 3.3 V.
+- **Ribbon:** continuity pin 1 to pin 1, and no short between 3 and 4 from end to end (a plug crimped the wrong way round would join
+  +5V to GND).
+- **Crosstalk INT / TRIG / ECHO** (wires 14, 15, 16 side by side, no GND between them) with the ribbon at its final length.
+  Firmware: ignore Echo during Trig; a spurious INT is harmless (the AW9523 is just read again).
+- **Mark the identical JST plugs:** the ten XH 2-pin; J15 on 3.3 V against J6 to J8, J13 and J14 on 5 V; an encoder plug on J9
+  puts SCL to GND.
+- **MCP1702 received:** check its pin order (GND, VIN, VOUT) against the footprint.
