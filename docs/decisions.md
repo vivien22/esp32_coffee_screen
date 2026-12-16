@@ -169,7 +169,7 @@ The rest of the placement should hardly change. Applies once the water level is 
 
 ## I2C port pinout and names (2026-12-16, Vivien) - decided, NOT applied yet
 
-- **J10 and J8: 3V3P, SCL, SDA, GND**, both the same. It is the order of the HC-SR04P pins (VCC, Trig, Echo, GND), so a straight cable fits. To check on the module received: in I2C mode, Trig = SCL and Echo = SDA.
+- **J10 and J8: 3V3P, SCL, SDA, GND**, both the same. It is the order of the HC-SR04P pins (VCC, Trig, Echo, GND), so a straight cable fits. Confirmed by Vivien (2026-12-16): in I2C mode, Trig = SCL and Echo = SDA.
 - **Silkscreen:** J10 = **I2C LVL**, J8 = **I2C**. Write the pin names next to both.
 - **Dimmer JST XH 4-pin:** unchanged (3V3P, GND, SDA, SCL, the order of the dimmer module).
 
