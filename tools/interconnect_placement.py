@@ -2,15 +2,16 @@
 """Top view, to scale, of the interconnect board (option B, 2026-12-10): placement of the parts, not a routed layout.
 
 It sits in the machine next to the SSRs, the front panel switches, the dimmer and the 5 V supply, and is joined to the carrier
-board by a 20-wire ribbon (28 AWG, 1.27 mm) on two keyed 2 x 10 box headers (J20 here, J12 on the carrier). It carries the
+board by a 20-wire ribbon (28 AWG, 1.27 mm) on two keyed 2 x 10 box headers (J5 here, J4 on the carrier). It carries the
 AW9523 expander, the ADS1115 module (pressure and 5 V rail), the three SSR transistor stages, the button pull-ups and series
-resistors, the JST XH connectors of the machine wiring (pressure, flows, SSRs, controls, dimmer, 5 V), two I2C ports, three spare
+resistors, the JST XH connectors of the machine wiring (pressure, flows, SSRs, controls, dimmer, 5 V), an I2C port, the level sensor port, three spare
 inputs, two spare 5 V outputs and a header with the 7 expander pins left. No mains voltage on this board.
 Board origin at the top-left corner, x to the right, y down (mm). Run with --check to test the clearances.
-Fourth placement (2026-12-16, sections of that date in docs/decisions.md): board 100 x 70 mm; field row J9, J3, J4, TB2, TB3,
-TB4 from left to right; ADS1115 (U5) on a 1 x 10 socket above J9 / J3 / J4 with its dividers under it; J13 3 x 8 turned 90 degrees
-between R7 and R37, its 14 resistors under the AW9523; TB1, TB5 to TB8 and the dimmer plug J21 right angle, opening to the edge;
-J8 "I2C" and J10 "I2C LVL" straight 1 x 4 ports (3V3P, SCL, SDA, GND). --check tests the distances between pads, bodies, spacer
+Fourth placement (2026-12-16, sections of that date in docs/decisions.md): board 100 x 70 mm; field row J6, J7, J8, TB2, TB3,
+TB4 from left to right; ADS1115 (U5) on a 1 x 10 socket above J6 / J7 / J8 with its dividers under it; J12 3 x 8 turned 90 degrees
+between R24 and R29, its 14 resistors under the AW9523; TB1, TB5 to TB8 and the dimmer plug J9 right angle, opening to the edge;
+J10 "I2C" (3V3P, SCL, SDA, GND) and J11 "LEVEL" (HC-SR04P: 3V3P, TRIG, ECHO, GND on ribbon wires 15 / 16 to GPIO 1 / 2),
+straight 1 x 4. Renumbered without gaps (2026-12-16): carrier first, then this board. --check tests the distances between pads, bodies, spacer
 bases and board edges (exit code 1 if one is under its minimum); low parts may stand under the two raised modules.
 """
 import math
@@ -53,7 +54,7 @@ def reg_c(cx, cy, r, name): PADS.append(('c', cx, cy, r, name))
 def reg_r(x0, y0, x1, y1, name): PADS.append(('r', min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1), name))
 
 text(d, W / 2, 36, "Interconnect board: to-scale placement (top view), 100 x 70 mm", 30, INK, True)
-text(d, W / 2, 74, "Placed in the machine next to the SSRs, the switches, the dimmer and the 5 V supply. Ribbon (20 wires) to J12 of the carrier board.", 18, GRY)
+text(d, W / 2, 74, "Placed in the machine next to the SSRs, the switches, the dimmer and the 5 V supply. Ribbon (20 wires) to J4 of the carrier board.", 18, GRY)
 text(d, W / 2, 100, "No mains voltage on this board. Proposed placement of 2026-12-16 (not yet in KiCad): routing comes later.", 18, GRY)
 
 # ---------------------------------------------------------------- board 100 x 70
@@ -162,30 +163,30 @@ for (cx, cy) in [(4.0, 4.0), (96.0, 4.0), (4.0, 66.0), (96.0, 66.0)]:
     HEADS.append((cx, cy, 3.55, 'spacer (%g, %g)' % (cx, cy)))
     circ(d, X(cx), Y(cy), 3.55 * K, outline=SILK + (255,), width=2)
 
-# ================================================================= J20: straight 2 x 10 box header, ribbon leaving to the left edge
+# ================================================================= J5: straight 2 x 10 box header, ribbon leaving to the left edge
 J20X, J20Y = 13.0, 19.6
 J20_SIG = ["+5V", "+5V", "+5V", "GND", "GND", "PUMP", "BOIL", "VALV", "GND", "SDA",
-           "GND", "SCL", "GND", "INT", "GND", "GND", "3V3P", "FIN", "GND", "FOUT"]
+           "GND", "SCL", "GND", "INT", "TRIG", "ECHO", "3V3P", "FIN", "GND", "FOUT"]
 for k in range(10):
     yy = J20Y - 11.43 + k * 2.54
-    tpad(J20X - 1.27, yy, square=(k == 0), ring=1.7, drill=1.0, name='J20')
-    tpad(J20X + 1.27, yy, ring=1.7, drill=1.0, name='J20')
+    tpad(J20X - 1.27, yy, square=(k == 0), ring=1.7, drill=1.0, name='J5')
+    tpad(J20X + 1.27, yy, ring=1.7, drill=1.0, name='J5')
     d.text((px(X(J20X - 4.9)), px(Y(yy))), "%d %s | %d %s" % (2 * k + 1, J20_SIG[2 * k], 2 * k + 2, J20_SIG[2 * k + 1]), font=F(5.5, True),
            fill=ORNG if k == 7 else SILK, anchor='rm')
 SH = (J20X - 4.45, J20Y - 16.5, J20X + 4.45, J20Y + 16.5)
-body(*SH, 'J20')
+body(*SH, 'J5')
 rect(d, X(SH[0]), Y(SH[1]), X(SH[2]), Y(SH[3]), outline=SILK + (255,), width=2)
 rect(d, X(SH[2]) - 0.6 * K, Y(J20Y - 2.25), X(SH[2]) + 0.6 * K, Y(J20Y + 2.25), fill=MASK + (255,), outline=SILK + (255,), width=2)   # key notch
-silk(J20X, SH[1] - 1.1, "J20 ribbon", 7.5)
+silk(J20X, SH[1] - 1.1, "J5 ribbon", 7.5)
 # the ribbon arriving from the left (translucent over the board, so the pin names stay readable), red wire = pin 1
 rect(o, px(X(-12.0)) / SS, px(Y(J20Y - 12.7)) / SS, px(X(0)) / SS, px(Y(J20Y + 12.7)) / SS, fill=(170, 170, 178, 170), outline=(120, 120, 128, 220), width=2)
 rect(o, px(X(0)) / SS, px(Y(J20Y - 12.7)) / SS, px(X(SH[0] + 0.8)) / SS, px(Y(J20Y + 12.7)) / SS, fill=(170, 170, 178, 55), outline=(120, 120, 128, 160), width=2)
 o.line([(px(X(-12.0)), px(Y(J20Y - 12.7 + 0.635))), (px(X(SH[0] + 0.8)), px(Y(J20Y - 12.7 + 0.635)))], fill=(200, 40, 40, 230), width=2 * SS)
-text(o, X(-7.0), Y(J20Y - 14.2), "to J12", 9, INK, True)
+text(o, X(-7.0), Y(J20Y - 14.2), "to J4", 9, INK, True)
 
-# ================================================================= left edge, under the ribbon: dimmer plug J21, then 5 V in TB1
+# ================================================================= left edge, under the ribbon: dimmer plug J9, then 5 V in TB1
 # (both JST XH right angle, opening to the left edge)
-xh_ra(9.8, 39.15, ["3V3P", "GND", "SDA", "SCL"], 'J21', -1, "J21\nDIMMER")
+xh_ra(9.8, 39.15, ["3V3P", "GND", "SDA", "SCL"], 'J9', -1, "J9\nDIMMER")
 xh_ra(9.8, 52.25, ["+5V", "GND"], 'TB1', -1, "TB1\n5V IN")
 cap_v(15.0, 38.0, "C12", 'C12', la='right')             # 100 nF next to the dimmer plug
 
@@ -206,11 +207,11 @@ for ey in (2.54, 15.24):
     xa, ya = aw(6.35, ey); xb, yb = aw(31.75, ey)
     rect(d, X(xa) - 1.3 * K, Y(ya) - 1.3 * K, X(xb) + 1.3 * K, Y(yb) + 1.3 * K, outline=SILK + (255,), width=2)
     body(xa - 1.27, ya - 1.27, xb + 1.27, yb + 1.27, 'U4 socket')
-# under the AW9523 (flat, 8.5 mm free): the 14 resistors of J13, 1 kOhm in series (R51, 53, ...) and 10 kOhm pull-up to 3V3P
-# (R52, 54, ...) for each signal pin, from P0_7 on the left to P1_7 on the right
+# under the AW9523 (flat, 8.5 mm free): the 14 resistors of J12, 1 kOhm in series (R49, 53, ...) and 10 kOhm pull-up to 3V3P
+# (R50, 54, ...) for each signal pin, from P0_7 on the left to P1_7 on the right
 J13_PINS = ["P0_7", "P1_0", "P1_3", "P1_4", "P1_5", "P1_6", "P1_7"]
 for i in range(14):
-    axial_v(AX0 + AWW / 2 + (i - 6.5) * 2.9, AY0 + AWH / 2, label="R%d" % (51 + i), name="R%d" % (51 + i))
+    axial_v(AX0 + AWW / 2 + (i - 6.5) * 2.9, AY0 + AWH / 2, label="R%d" % (49 + i), name="R%d" % (49 + i))
 
 # ================================================================= ADS1115 module (Joy-it COM-KY053ADC, 28 x 18 x 12 mm) on a 1 x 10 socket
 # along its front long edge, held at the back by two M2.5 spacers. Joy-it's drawing (sensorkit.joy-it.net, KY-053.svg, scaled by the
@@ -232,51 +233,52 @@ for k in (0, 9):                                       # the two spacer holes (M
     circ(d, X(hx), Y(hy), 2.75 * K, outline=SILK + (255,), width=2)
     reg_c(hx, hy, 1.35, 'U5_hole')
     HEADS.append((hx, hy, 2.75, 'U5 spacer (%g, %g)' % (round(hx, 2), round(hy, 2))))
-# dividers 10 kOhm / 12 kOhm (R19 / R20: pressure sensor to A0, R23 / R24: +5 V rail to A1) and 100 nF C5 / C6, flat under the
+# dividers 10 kOhm / 12 kOhm (R33 / R34: pressure sensor to A0, R35 / R36: +5 V rail to A1) and 100 nF C9 / C10, flat under the
 # module, between its two spacers
-for i, name in enumerate(["R19", "R20", "R23", "R24"]):
+for i, name in enumerate(["R33", "R34", "R35", "R36"]):
     axial_v(26.0 + i * 2.9, 25.8, label=name, name=name)
-cap_h(24.3, 32.0, "C5", 'C5')
-cap_h(32.3, 32.0, "C6", 'C6')
+cap_h(24.3, 32.0, "C9", 'C9')
+cap_h(32.3, 32.0, "C10", 'C10')
 
-# ================================================================= field row: J9 (pressure), J3 / J4 (flows), TB2 to TB4 (SSRs)
+# ================================================================= field row: J6 (pressure), J7 / J8 (flows), TB2 to TB4 (SSRs)
 FY = 46.0
-xh(17.75, FY, ["+5V", "SIG", "GND"], 'J9');  silk(17.75, FY + 4.0, "J9 PRESSURE")
-xh(29.0, FY, ["+5V", "SIG", "GND"], 'J3');   silk(29.0, FY + 4.0, "J3 FLOW IN")
-xh(40.3, FY, ["+5V", "SIG", "GND"], 'J4');   silk(40.3, FY + 4.0, "J4 FLOW OUT")
+xh(17.75, FY, ["+5V", "SIG", "GND"], 'J6');  silk(17.75, FY + 4.0, "J6 PRESSURE")
+xh(29.0, FY, ["+5V", "SIG", "GND"], 'J7');   silk(29.0, FY + 4.0, "J7 FLOW IN")
+xh(40.3, FY, ["+5V", "SIG", "GND"], 'J8');   silk(40.3, FY + 4.0, "J8 FLOW OUT")
 for k, (ref, name) in enumerate([("TB2", "PUMP"), ("TB3", "BOILER"), ("TB4", "VALVE")]):
     cx = 50.5 + k * 9.0
     to92(cx - 1.5, 36.6, "Q%d" % (k + 1), name="Q%d" % (k + 1))
-    axial_v(cx + 2.9, 36.0, label="R%d" % (5 + k), name="R%d" % (5 + k))
+    axial_v(cx + 2.9, 36.0, label="R%d" % (22 + k), name="R%d" % (22 + k))
     xh(cx, FY, ["+5V", "−"], ref)
     silk(cx, FY + 4.0, ref + " " + name)
 
-# ================================================================= J8 "I2C" and J10 "I2C LVL": straight 1 x 4, 3V3P / SCL / SDA / GND
-strip_h(49.0, 25.0, ["3V3P", "SCL", "SDA", "GND"], "J8 I2C")
-strip_h(61.5, 25.0, ["3V3P", "SCL", "SDA", "GND"], "J10 I2C LVL")
+# ================================================================= J10 "I2C" (3V3P / SCL / SDA / GND) and J11 "LEVEL" (HC-SR04P, same order as
+# its pins VCC / Trig / Echo / GND: a straight cable fits), straight 1 x 4
+strip_h(49.0, 25.0, ["3V3P", "SCL", "SDA", "GND"], "J10 I2C")
+strip_h(61.5, 25.0, ["3V3P", "TRIG", "ECHO", "GND"], "J11 LEVEL")
 cap_h(49.0, 29.8, "C13 10µ", 'C13')                     # 3V3P reservoir, near the I2C ports and the modules
 
-# ================================================================= J13: 3 x 8 male header turned 90 degrees, between R7 and R37:
+# ================================================================= J12: 3 x 8 male header turned 90 degrees, between R24 and R29:
 # one row per free expander pin (3V3P / SIG / GND from left to right), the supply row last (3V3P / +5 V / GND)
 J13X, J13Y = 75.0, 23.6
-J13 = J13_PINS + ["PWR"]
+J12 = J13_PINS + ["PWR"]
 for i in range(8):
     for c_ in range(3):
-        tpad(J13X + c_ * 2.54, J13Y + i * 2.54, square=(c_ == 0 and i == 0), ring=1.7, drill=1.0, name='J13')
-    d.text((px(X(J13X + 6.6)), px(Y(J13Y + i * 2.54))), J13[i], font=F(5.5, True), fill=ORNG if i == 7 else SILK, anchor='lm')
+        tpad(J13X + c_ * 2.54, J13Y + i * 2.54, square=(c_ == 0 and i == 0), ring=1.7, drill=1.0, name='J12')
+    d.text((px(X(J13X + 6.6)), px(Y(J13Y + i * 2.54))), J12[i], font=F(5.5, True), fill=ORNG if i == 7 else SILK, anchor='lm')
 for c_, lab in enumerate(("3V3P", "SIG", "GND")):
     d.text((px(X(J13X + c_ * 2.54)), px(Y(J13Y - 2.0))), lab, font=F(5, True), fill=SILK, anchor='mm')
 d.text((px(X(J13X + 2.54)), px(Y(J13Y + 7 * 2.54 + 2.0))), "3V3P  +5V  GND", font=F(5, True), fill=ORNG, anchor='mm')
 JB = (J13X - 1.4, J13Y - 1.4, J13X + 5.08 + 1.4, J13Y + 7 * 2.54 + 1.4)
 rect(d, X(JB[0]), Y(JB[1]), X(JB[2]), Y(JB[3]), outline=SILK + (255,), width=2)
 line(d, [(X(JB[0]), Y(J13Y + 6.5 * 2.54)), (X(JB[2]), Y(J13Y + 6.5 * 2.54))], ORNG + (255,), 2)
-body(*JB, 'J13')
-silk(J13X + 2.54, J13Y - 3.4, "J13 free pins", 7)
+body(*JB, 'J12')
+silk(J13X + 2.54, J13Y - 3.4, "J12 free pins", 7)
 
 # ================================================================= the controls: JST XH right angle on the right edge (dry contacts,
 # SIG / GND), opening to the edge. Each has its 1 kOhm series resistor and 10 kOhm pull-up to 3V3P; the pairs of ON/OFF, STEAM and
 # SELECT lie in the gaps above their plug, the pair of START above the column (the spacer leaves no room in the corner)
-BTN = [("TB6", "START", "R36", "R27"), ("TB5", "ON/OFF", "R32", "R31"), ("TB8", "STEAM", "R38", "R28"), ("TB7", "SELECT", "R37", "R17")]
+BTN = [("TB6", "START", "R27", "R28"), ("TB5", "ON/OFF", "R25", "R26"), ("TB8", "STEAM", "R31", "R32"), ("TB7", "SELECT", "R29", "R30")]
 CY = [12.0, 25.8, 39.6, 53.4]
 for k, (ref, name, rs, rp) in enumerate(BTN):
     xh_ra(90.2, CY[k] - 1.25, ["SIG", "GND"], ref, 1, ref + "\n" + name)
@@ -285,22 +287,22 @@ for k, (ref, name, rs, rp) in enumerate(BTN):
     else:
         top = CY[k - 1] + 3.7
         axial_h(93.0, top + 1.7, label=rs, name=rs); axial_h(93.0, top + 4.6, label=rp, name=rp)
-cap_v(84.6, 24.6, "C9", 'C9', la='below')               # 100 nF on the ON/OFF line
+cap_v(84.6, 24.6, "C11", 'C11', la='below')               # 100 nF on the ON/OFF line
 
 # ================================================================= spare inputs (JST XH 3-pin, bottom edge) and outputs (JST XH 2-pin)
-# J14 / J15, 5 V sensors: +5V / SIG / GND; SIG with 4.7 kOhm to +5 V, then 10 kOhm in series and 18 kOhm to GND, to P0_4 / P0_5.
-# J16, a 3.3 V sensor: 3V3P / SIG / GND; 1 kOhm to P0_6, 10 kOhm pull-up. TB9 / TB10: +5 V and '-' (collector of a 2N2222A from
+# J13 / J14, 5 V sensors: +5V / SIG / GND; SIG with 4.7 kOhm to +5 V, then 10 kOhm in series and 18 kOhm to GND, to P0_4 / P0_5.
+# J15, a 3.3 V sensor: 3V3P / SIG / GND; 1 kOhm to P0_6, 10 kOhm pull-up. TB9 / TB10: +5 V and '-' (collector of a 2N2222A from
 # P1_1 / P1_2 through 1 kOhm, 10 kOhm base to GND, 1N4148 across the load).
 SPY, SRY = 66.0, 55.6
-for ref, name, cx, rr in [("J14", "IN1 5V P0_4", 16.8, ("R39", "R40", "R41")), ("J15", "IN2 5V P0_5", 30.0, ("R42", "R43", "R44"))]:
+for ref, name, cx, rr in [("J13", "IN1 5V P0_4", 16.8, ("R37", "R38", "R39")), ("J14", "IN2 5V P0_5", 30.0, ("R40", "R41", "R42"))]:
     xh(cx, SPY, ["+5V", "SIG", "GND"], ref)
     silk(cx, 60.9, ref + " " + name, 6.5)
     for k, rn in enumerate(rr):
         axial_v(cx - 3.0 + k * 3.0, SRY, label=rn, name=rn)
-xh(42.0, SPY, ["3V3", "SIG", "GND"], 'J16')
-silk(42.0, 60.9, "J16 IN3 3V3 P0_6", 6.5)
-axial_v(40.5, SRY, label="R45", name="R45"); axial_v(43.5, SRY, label="R46", name="R46")
-for ref, name, x0, q, rb, rd, dd in [("TB9", "OUT1 P1_1", 50.0, "Q6", "R47", "R48", "D3"), ("TB10", "OUT2 P1_2", 67.0, "Q7", "R49", "R50", "D4")]:
+xh(42.0, SPY, ["3V3", "SIG", "GND"], 'J15')
+silk(42.0, 60.9, "J15 IN3 3V3 P0_6", 6.5)
+axial_v(40.5, SRY, label="R43", name="R43"); axial_v(43.5, SRY, label="R44", name="R44")
+for ref, name, x0, q, rb, rd, dd in [("TB9", "OUT1 P1_1", 50.0, "Q4", "R45", "R46", "D2"), ("TB10", "OUT2 P1_2", 67.0, "Q5", "R47", "R48", "D3")]:
     xh(x0 + 6.0, SPY, ["+5V", "−"], ref)
     silk(x0 + 6.0, 60.9, ref + " " + name, 6.5)
     to92(x0 + 0.5, 56.3, q, name=q)
@@ -312,7 +314,7 @@ for ref, name, x0, q, rb, rd, dd in [("TB9", "OUT1 P1_1", 50.0, "Q6", "R47", "R4
 # ================================================================= raised modules, translucent
 rrect(o, px(X(AX0)) / SS, px(Y(AY0)) / SS, px(X(AX0 + AWW)) / SS, px(Y(AY0 + AWH)) / SS, 6, fill=(240, 240, 248, 95), outline=(240, 240, 248, 255), width=3)
 rrect(o, px(X(AX0 + AWW / 2 - 15.5)) / SS, px(Y(AY0 + AWH / 2 - 1.0)) / SS, px(X(AX0 + AWW / 2 + 15.5)) / SS, px(Y(AY0 + AWH / 2 + 1.0)) / SS, 4, fill=(40, 70, 52, 230))
-text(o, X(AX0 + AWW / 2), Y(AY0 + AWH / 2), "U4  AW9523 breakout 38.1 x 17.8, 0x58, on sockets (J13 resistors under it)", 8, (235, 235, 240), True)
+text(o, X(AX0 + AWW / 2), Y(AY0 + AWH / 2), "U4  AW9523 breakout 38.1 x 17.8, 0x58, on sockets (J12 resistors under it)", 8, (235, 235, 240), True)
 rrect(o, px(X(UX0)) / SS, px(Y(UY0)) / SS, px(X(UX0 + UW)) / SS, px(Y(UY0 + UH)) / SS, 6, fill=(60, 90, 200, 105), outline=(170, 190, 255, 255), width=3)
 text(o, X(UX0 + 23.0), Y(UY0 + 11.2), "U5 ADS1115", 9, (235, 240, 255), True)
 text(o, X(UX0 + 23.0), Y(UY0 + 12.7), "0x48", 8, (235, 240, 255), True)
@@ -336,29 +338,30 @@ dim_v(BW + 2.5, 0, BH, "70 mm")
 
 # ---------------------------------------------------------------- notes below the board
 ty = Y(BH) + 70
-text(d, 80, ty, "Ribbon (J20 here = J12 on the carrier, same numbering; IDC plugs keyed, red wire on pin 1)", 20, INK, True, 'lm')
-rib = ["1-3  +5 V (the supply, from TB1, to the carrier)", "4, 5, 9, 11, 13, 15, 16, 19  GND (15 and 16 were display RES and water level, freed on 2026-12-16)",
+text(d, 80, ty, "Ribbon (J5 here = J4 on the carrier, same numbering; IDC plugs keyed, red wire on pin 1)", 20, INK, True, 'lm')
+rib = ["1-3  +5 V (the supply, from TB1, to the carrier)", "4, 5, 9, 11, 13, 19  GND",
        "6, 7, 8  SSR commands pump, boiler, valve (GPIO 6 / 7 / 8, 1 kΩ on the carrier)",
-       "10, 12  SDA, SCL (GPIO 40 / 41, 100 Ω on the carrier): AW9523 0x58, ADS1115 0x48, dimmer 0x50, J8, J10",
-       "14  AW9523 INT (10 kΩ pull-up on the carrier)", "17  3V3P (from U3 on the carrier: AW9523, ADS1115, pull-ups, dimmer, J8, J10, J16, J13)",
-       "18, 20  flow In / flow Out pulses (J3 / J4 here; R11 to R16, C3, C4 on the carrier, GPIO 44 / 39)"]
+       "10, 12  SDA, SCL (GPIO 40 / 41, 100 Ω on the carrier): AW9523 0x58, ADS1115 0x48, dimmer 0x50, J10",
+       "14  AW9523 INT (10 kΩ pull-up on the carrier)", "15, 16  level sensor Trig / Echo (J11 here; R13 / R14 1 kΩ on the carrier, GPIO 1 / 2)",
+       "17  3V3P (from U3 on the carrier: AW9523, ADS1115, pull-ups, dimmer, J10, J11, J15, J12)",
+       "18, 20  flow In / flow Out pulses (J7 / J8 here; R6 to R11, C3, C4 on the carrier, GPIO 44 / 39)"]
 for i, t in enumerate(rib):
     text(d, 100, ty + 34 + i * 24, t, 15, INK, False, 'lm')
 ty2 = ty + 34 + len(rib) * 24 + 26
 text(d, 80, ty2, "On this board", 20, INK, True, 'lm')
-onb = ["TB1  supply in, +5 V and GND of the IRM-30-5ST; J21  pump dimmer (3V3P, GND, SDA, SCL): both JST XH right angle (S2B / S4B-XH-A), to the left edge",
-       "TB2 to TB4  SSR inputs (JST XH 2-pin): '+' on +5 V, '−' on the collector of Q1 / Q2 / Q3 (2N2222A); R5 to R7, 10 kΩ base to GND",
-       "TB5 to TB8  dry contacts (ON/OFF, start, select, steam), JST XH right angle to the right edge: SIG through 1 kΩ (R32, R36 to R38)",
-       "      to P0_3, P0_0, P0_1, P0_2; 10 kΩ pull-ups to 3V3P (R31, R27, R17, R28); C9 100 nF on the ON/OFF line",
-       "J9  pressure sensor, J3 / J4  flow sensors In / Out (JST XH 3-pin, +5 V / SIG / GND); +5 V from TB1, flows to ribbon wires 18 / 20",
-       "U5  ADS1115 (Joy-it COM-KY053ADC, 28 x 18 x 12) on a 1 x 10 socket and two M2.5 spacers: VDD 3V3P, ADDR GND; A0 = J9 through R19 10 kΩ / R20 12 kΩ + C5 100 nF,",
-       "      A1 = +5 V rail through R23 10 kΩ / R24 12 kΩ + C6 100 nF (measure the four resistors before soldering); A2, A3, ALRT free",
-       "U4  Adafruit AW9523 on two 1 x 11 sockets; J8 'I2C' and J10 'I2C LVL' (level sensor): straight 1 x 4, 3V3P / SCL / SDA / GND",
-       "J13  3 x 8 header, 3V3P / SIG / GND per row: P0_7, P1_0, P1_3 to P1_7, supply row last (3V3P / +5 V / GND); on each SIG",
-       "      1 kΩ in series and 10 kΩ pull-up to 3V3P (R51 to R64, under U4; fit them pin by pin); C12 100 nF (dimmer), C13 10 µF (3V3P)",
-       "J14, J15  spare inputs for 5 V sensors: 4.7 kΩ to +5 V (R39, R42), 10 kΩ series (R40, R43), 18 kΩ to GND (R41, R44), to P0_4 / P0_5;",
-       "      J16  spare input for a 3.3 V sensor: 1 kΩ (R45) to P0_6, 10 kΩ (R46);  TB9, TB10  spare outputs, +5 V and '−' (Q6 / Q7 from",
-       "      P1_1 / P1_2 through R47 / R49 1 kΩ, R48 / R50 10 kΩ base to GND, D3 / D4 1N4148); 4 holes of 4.0 mm (AHS 4,8 spacers)"]
+onb = ["TB1  supply in, +5 V and GND of the IRM-30-5ST; J9  pump dimmer (3V3P, GND, SDA, SCL): both JST XH right angle (S2B / S4B-XH-A), to the left edge",
+       "TB2 to TB4  SSR inputs (JST XH 2-pin): '+' on +5 V, '−' on the collector of Q1 / Q2 / Q3 (2N2222A); R22 to R24, 10 kΩ base to GND",
+       "TB5 to TB8  dry contacts ON/OFF, start, select, steam (JST XH right angle to the right edge), to P0_3, P0_0, P0_1, P0_2: 1 kΩ in",
+       "      series R25, R27, R29, R31 and 10 kΩ pull-up to 3V3P R26, R28, R30, R32; C11 100 nF on the ON/OFF line",
+       "J6  pressure sensor, J7 / J8  flow sensors In / Out (JST XH 3-pin, +5 V / SIG / GND); +5 V from TB1, flows to ribbon wires 18 / 20",
+       "U5  ADS1115 (Joy-it COM-KY053ADC, 28 x 18 x 12) on a 1 x 10 socket and two M2.5 spacers: VDD 3V3P, ADDR GND; A0 = J6 through",
+       "      R33 10 kΩ / R34 12 kΩ + C9 100 nF, A1 = +5 V rail through R35 10 kΩ / R36 12 kΩ + C10 100 nF (measure them before soldering)",
+       "U4  Adafruit AW9523 on two 1 x 11 sockets;  J10 'I2C' (3V3P / SCL / SDA / GND);  J11 'LEVEL' HC-SR04P (3V3P / TRIG / ECHO / GND)",
+       "J12  3 x 8 header, 3V3P / SIG / GND per row: P0_7, P1_0, P1_3 to P1_7, supply row last (3V3P / +5 V / GND); on each SIG",
+       "      1 kΩ in series and 10 kΩ pull-up to 3V3P (R49 to R62, under U4; fit them pin by pin); C12 100 nF (dimmer), C13 10 µF (3V3P)",
+       "J13, J14  spare inputs for 5 V sensors: 4.7 kΩ to +5 V (R37, R40), 10 kΩ series (R38, R41), 18 kΩ to GND (R39, R42), to P0_4 / P0_5;",
+       "      J15  spare input for a 3.3 V sensor: 1 kΩ (R43) to P0_6, 10 kΩ (R44);  TB9, TB10  spare outputs, +5 V and '−' (Q4 / Q5 from",
+       "      P1_1 / P1_2 through R45 / R47 1 kΩ, R46 / R48 10 kΩ base to GND, D2 / D3 1N4148); 4 holes of 4.0 mm (AHS 4,8 spacers)"]
 for i, t in enumerate(onb):
     text(d, 100, ty2 + 34 + i * 24, t, 15, INK, False, 'lm')
 

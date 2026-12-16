@@ -225,3 +225,12 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 - **J13** moves between R7 and R37 (Vivien). It keeps its three rows 3V3P / SIG / GND (2026-12-16); dry contact or powered sensor is chosen later, pin by pin (leave a pull-up unfitted if a pin does not want it).
 - **J8** (dimmer) and **J10** (level, I2C) may be turned 90 degrees if it helps.
 - References may be renumbered freely so that the numbering stays consistent.
+
+## Water level back to Trig / Echo on GPIO 1 / 2, references without gaps (2026-12-16, Vivien) - drawn in the two placement images only
+
+- **Water level:** HC-SR04P in normal mode, **Trig on GPIO 1 (D0), Echo on GPIO 2 (D1)**, freed by the ADS1115. Replaces "water level on the I2C bus" above. Echo must stay on a direct GPIO (pulse 150 µs to 25 ms timed to the µs; the AW9523 over I2C cannot time it); Trig could go on the expander but GPIO 1 / 2 are free anyway.
+- **Ribbon wires 15 / 16 = TRIG / ECHO** (no longer GND); 1 kΩ in series on the carrier for each (new R13 / R14, next to D0 / D1). GND stays on 4, 5, 9, 11, 13, 19.
+- **Interconnect ports:** "J10 I2C" (3V3P, SCL, SDA, GND) and "J11 LEVEL" (3V3P, TRIG, ECHO, GND: the sensor's own pin order), new names below.
+- **References renumbered without gaps**, carrier first, then the interconnect board (C, D, J, Q, R; TB, U and TP unchanged). Spec, schematic image, enclosure view, KiCad and order list still use the old names:
+  - Carrier: R9 > R4, R10 > R5, R11..R16 > R6..R11, R18 > R12, (new) R13 Trig, R14 Echo, R21 > R15, R22 > R16, R25 > R17, R26 > R18, R33 > R19, R34 > R20, R35 > R21; C7 > C5, C8 > C6, C10 > C7, C11 > C8; D2 > D1; J5 > J1, J6 > J2, J11 > J3, J12 > J4. R1 to R3, C1 to C4, U1 to U3 unchanged.
+  - Interconnect: R5..R7 > R22..R24; controls (series, pull-up): ON/OFF R32, R31 > R25, R26; START R36, R27 > R27, R28; SELECT R37, R17 > R29, R30; STEAM R38, R28 > R31, R32; ADS dividers R19, R20, R23, R24 > R33..R36; spares R39..R50 > R37..R48; J13 resistors R51..R64 > R49..R62; C5 > C9, C6 > C10, C9 > C11 (C12, C13 unchanged); Q6 > Q4, Q7 > Q5; D3 > D2, D4 > D3; J20 > J5, J9 > J6, J3 > J7, J4 > J8, J21 (dimmer) > J9, J8 > J10, J10 > J11, J13 > J12, J14 > J13, J15 > J14, J16 > J15.
