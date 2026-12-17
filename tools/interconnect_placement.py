@@ -327,7 +327,7 @@ for k, (ref, name) in enumerate([("TB2", "PUMP"), ("TB3", "BOILER"), ("TB4", "VA
 #   impedance input (time constant about 0.55 us for 50 pF).
 # Trig is 3.3 V from GPIO 1 in both cases. C14 100 nF on the sensor supply, next to J11.
 pss4_v(49.0, 25.0, ["3V3P", "SCL", "SDA", "GND"], "J10 I2C")
-pss4_v(61.5, 25.0, ["VCC", "TRIG", "ECHO", "GND"], "J11 LEVEL")
+pss4_v(61.5, 25.0, ["VCC", "TRIG D0", "ECHO D1", "GND"], "J11 LEVEL")   # D0 / D1 = XIAO pin names of GPIO 1 / GPIO 2
 # JP1: 3-pad solder jumper (KiCad SolderJumper_3_Open, pads 1.0 x 1.5 mm, pitch 1.3 mm): 1 = +5V, 2 = J11 VCC, 3 = 3V3P
 JPX, JPY = 59.6, 29.5
 body(JPX - 1.8, JPY - 0.95, JPX + 4.4, JPY + 0.95, 'JP1')
