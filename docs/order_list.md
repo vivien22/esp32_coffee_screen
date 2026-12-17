@@ -9,14 +9,14 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | PN 2222A CD (CDIL, TO-92) | Product page: TO-92, 40 V, 0.6 A. Datasheet title says "CBE", pin list 1 Collector, 2 Base, 3 Emitter, but its package drawing labels read E B C | 6 | 0.07 | OK (decided 2026-12-16): keep it, the schematic pinout changes to C-B-E (step 2). The datasheet contradicts itself: measure one part before soldering (the two orders differ by a half turn of the part) |
 | 1N 4148 (DO-35, FREI) | Datasheet (Olitech): DO-35, body about 4.5 x 2.0 mm, lead 0.5 mm | 2 | 0.02 | OK |
 | 1N 5819 (DO-41, LUNSURE) | Datasheet (LSCE): 40 V, 1 A Schottky; drawing body 5.2 x 2.7 mm, lead 0.5 to 0.75 mm | 1 | 0.05 | OK. Footprint: DO-41, pitch 7.62 mm |
-| METALL 33,0 (MF0207FTE52-33R) | 0207, 1 %, 0.6 W | 2 | 0.07 | OK |
-| METALL 100 (MF0207FTE52-100R) | 0207, 1 %, 0.6 W, in stock 1 to 2 days | 2 | 0.09 | OK |
-| METALL 470 (YAGEO MF0207FTE52-470R) | Checked 2026-12-17 on reichelt.de (the search of the French shop found nothing): "Widerstand, Metallschicht, 470 Ohm, 0207, 0,6 W, 1%", 0207, 1 %, 0.6 W, taped, in stock (1 to 2 working days). 0.07 EUR on the German shop (19 % VAT); French price not read | 3 | 0.07 | OK: R45, R47 (470 Ω instead of 1 kΩ, Vivien 2026-12-17) + 1 spare. Search "METALL 470" in the cart of the French shop |
-| METALL 1,00K (MF0207FTE52-1K) | 0207, 1 %, 0.6 W | 22 | 0.08 | OK (21 on the boards + 1 spare; R45 / R47 became 470 Ω on 2026-12-17) |
-| METALL 4,70K (MF0207FTE52-4K7) | 0207, 1 %, 0.6 W | 7 | 0.10 | OK (6 + 1 spare, 2026-12-17) |
-| METALL 10,0K (MF0207FTE52-10K) | 0207, 1 %, 0.6 W | 27 | 0.07 | OK (26 + 1 spare) |
-| METALL 12,0K (MF0207FTE52-12K) | 0207, 1 %, 0.6 W | 4 | 0.07 | OK (3 + 1 spare, 2026-12-17) |
-| METALL 18,0K (MF0207FTE52-18K) | 0207, 1 %, 0.6 W | 5 | 0.10 | OK (R8, R11, R39, R42 + 1 spare, which is also R64 for a later 5 V level sensor; 2026-12-17) |
+| METALL 33,0 (MF0207FTE52-33R) | 0207, 1 %, 0.6 W | 5 | 0.07 | OK: 2 + 3 spares |
+| METALL 100 (MF0207FTE52-100R) | 0207, 1 %, 0.6 W, in stock 1 to 2 days | 5 | 0.09 | OK: 2 + 3 spares |
+| METALL 470 (YAGEO MF0207FTE52-470R) | Checked 2026-12-17 on reichelt.de (the search of the French shop found nothing): "Widerstand, Metallschicht, 470 Ohm, 0207, 0,6 W, 1%", 0207, 1 %, 0.6 W, taped, in stock (1 to 2 working days). 0.07 EUR on the German shop (19 % VAT); French price not read | 5 | 0.07 | OK: R45, R47 (470 Ω instead of 1 kΩ, Vivien 2026-12-17) + 3 spares. Search "METALL 470" in the cart of the French shop |
+| METALL 1,00K (MF0207FTE52-1K) | 0207, 1 %, 0.6 W | 24 | 0.08 | OK (21 on the boards + 3 spares; R45 / R47 became 470 Ω on 2026-12-17) |
+| METALL 4,70K (MF0207FTE52-4K7) | 0207, 1 %, 0.6 W | 9 | 0.10 | OK (6 + 3 spares) |
+| METALL 10,0K (MF0207FTE52-10K) | 0207, 1 %, 0.6 W | 29 | 0.07 | OK (26 + 3 spares) |
+| METALL 12,0K (MF0207FTE52-12K) | 0207, 1 %, 0.6 W | 6 | 0.07 | OK (3 + 3 spares) |
+| METALL 18,0K (MF0207FTE52-18K) | 0207, 1 %, 0.6 W | 7 | 0.10 | OK (R8, R11, R39, R42 + 3 spares, one of which is R64 for a later 5 V level sensor) |
 | Z5U-2,5 100N (article 22977, KERKO) | 100 nF, 50 to 100 V, pitch 2.5 mm (text also says 2.54) | 11 | 0.05 | OK (C2, C8, C9 to C12, C14 to C16, C18; C18 added 2026-12-16, 5 V input filter; + 1 spare, 2026-12-17) |
 | KERKO 1,0N (article 9257) | 1 nF, pitch 2.5 mm, voltage 50 V in the specs, 63 V in the text | 2 | 0.06 | OK (both voltages suit). Datasheet not read |
 | TANTAL 10/16 (FREI, drip) | 10 µF, 16 V, pitch 2.5 mm. Diameter, height and polarity not stated on the page | 4 | 0.23 | OK for the pitch (C6, C7, C13 + 1 spare, 2026-12-17). **Polarity and body size unverified**: check on arrival, + on the supply side |
@@ -29,19 +29,19 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | MPE 094-2-008 (Garry 094, ID 119928) | Female 2 x 4, 2.54, height 8.50 mm, 0.64 mm square mating pin. Datasheet read | 1 | 0.34 | OK |
 | FIS BL1 20 Z (ID 283794) | Female 1 x 20, separable, for 0.635 mm square pins, height 11.3 mm on the page (datasheet drawing shows an 8 mm body, read roughly). Quantity limited | 3 | 1.56 | OK. Check the total height of the MAX31865 stack |
 | JST XH2P ST (B2B-XH-A, ID 185073) | 2-pin straight header, pitch 2.5, body 7.4 x 7.0 x 5.75 mm | 7 | 0.17 | OK |
-| JST XH2P ST90 (S2B-XH-A, ID 185079) | 2-pin right angle, body 7.4 x 6.1 x 7.0 mm | 7 | 0.23 | OK (6 + 1 spare, 2026-12-17) |
-| JST XH2P BU (XHP-2, ID 185085) | 2-pin crimp housing | 12 | 0.05 | OK |
+| JST XH2P ST90 (S2B-XH-A, ID 185079) | 2-pin right angle, body 7.4 x 6.1 x 7.0 mm | 10 | 0.23 | OK (6 + 4 spares) |
+| JST XH2P BU (XHP-2, ID 185085) | 2-pin crimp housing | 17 | 0.05 | OK: 12 + 5 spares |
 | JST XH3P ST (B3B-XH-A, ID 185074) | 3-pin straight header, body 9.9 x 7.0 x 5.75 mm | 6 | 0.21 | OK |
-| JST XH3P BU (XHP-3, ID 185086) | 3-pin crimp housing | 3 | 0.09 | OK (J13 to J15). The pressure sensor and the Digmesa: Vivien has pre-crimped JST XH 3-pin leads, male and female (2026-12-17), so no more housings |
+| JST XH3P BU (XHP-3, ID 185086) | 3-pin crimp housing | 8 | 0.09 | OK: J13 to J15 + 5 spares. The pressure sensor and the Digmesa: Vivien has pre-crimped JST XH 3-pin leads, male and female (2026-12-17) |
 | PSS 254/4W (right angle) | J3, J9 | 2 | 0.20 | OK in stock (decided 2026-12-16, replaces JST XH4P ST90) |
 | PSS 254/4G (straight) | J10, J11 | 2 | 0.15 | OK in stock |
-| PSK-KONTAKTE (crimp contacts, 20 pcs) | AWG30 to AWG22 on the page, AWG30 to AWG24 on the drawing: **use 0.25 mm² (AWG24) wire** | 1 | 0.35 | OK in stock |
-| PSK 254/4W (4-pin crimp housing) | plugs of J3, J9, J10, J11 + 1 spare (2026-12-17) | 5 | 0.03 | OK in stock (price very low: check in the cart) |
+| PSK-KONTAKTE (crimp contacts, 20 pcs) | AWG30 to AWG22 on the page, AWG30 to AWG24 on the drawing: **use 0.25 mm² (AWG24) wire** | 2 | 0.35 | 2 packs = 40 contacts (30 wanted, 16 needed). OK in stock |
+| PSK 254/4W (4-pin crimp housing) | plugs of J3, J9, J10, J11 + 1 spare (2026-12-17) | 10 | 0.03 | plugs of J3, J9, J10, J11 + 6 spares. OK in stock (price very low: check in the cart) |
 | JST XH1 CKS (SXH-001T-P0.6, ID 405981) | Crimp contact, female, tin, 0.08 to 0.34 mm² (28 to 22 AWG) | 50 | 0.04 | OK (33 needed: 2- and 3-pin XH plugs; the 4-pin links are PSS 254) |
 | AHS 4,8 (FREI, ID 53729) | Self-adhesive spacer, height 4.8 mm, base Ø 7.1 mm, hole Ø 4.0 mm | 4 | 0.35 | OK |
 | RPI ADC (Joy-it COM-KY053ADC, EAN 4250236815985, ID 226847) | 18 x 28 mm, 2.0 to 5.5 V, I2C, 16 bit, 4 inputs, pin header; pin order VDD, GND, SCL, SDA, ADDR, ALRT, A0 to A3 (as in the script) | 1 | 9.07 (incl. 0.10 WEEE) | OK. The drawing gives 26.2 x 13.5 mm and hole positions were not read: measure the module |
 
-**Total, Reichelt, at the unit prices above (no bulk tier), before delivery: about 35.50 EUR** (35.51 EUR, with C17 / C18 and the spares of 2026-12-17; the 470 Ω price is the German shop's) (the ADS1115 module and the FIS sockets make most of it; the 10 m wire for the 5 V, SSR and switch wiring was dropped on 2026-12-16, too expensive), plus 7.90 EUR delivery. The earlier "about 30 EUR" estimate was too low. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
+**Total, Reichelt, at the unit prices above (no bulk tier), before delivery: about 38.86 EUR** (with C17 / C18 and the spares of 2026-12-17, the last ones adding 3.35 EUR: resistors 3 spares per value, XH 2- and 3-pin housings 5 spares, 10 PSK 4-pin housings, 10 XH 2-pin right angle headers, 2 packs of PSK contacts; the 470 Ω price is the German shop's) (the ADS1115 module and the FIS sockets make most of it; the 10 m wire for the 5 V, SSR and switch wiring was dropped on 2026-12-16, too expensive), plus 7.90 EUR delivery. The earlier "about 30 EUR" estimate was too low. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
 
 **Funduino** (not checked again on 2026-12-16)
 
