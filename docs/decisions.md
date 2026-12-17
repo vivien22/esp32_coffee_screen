@@ -415,8 +415,9 @@ Points of `docs/review_2026-12-16.md`:
 - **17, XHP-3 housings:** Vivien has pre-crimped JST XH 3-pin leads, male and female: the order stays at 3 housings.
 - **20, C5:** 5.08 mm footprint at x 47.2, pads facing U3 pin 1 (GND) and pin 3 (VIN); the legs are no longer bent. `--check`
   passes. The size of the disc is not checked.
-- **27, TB9 / TB10:** R45 / R47 at 470 Ω (about 5.4 mA of base current, forced gain about 18 at 100 mA). The AW9523 output
-  current at that level is not checked in its data sheet.
+- **27, TB9 / TB10:** R45 / R47 at 470 Ω (about 5.1 mA of base current, forced gain about 20 at 100 mA). AW9523B data sheet
+  V1.1.1 read: P1 ports push-pull, typically 250 mV below VCC at 20 mA (3.6 V); 5 mA is a quarter of that test current. No
+  maximum source current is given.
 - **28, spares:** one more 100 nF, 4.7 kΩ, 12 kΩ, 18 kΩ (also R64 for a later 5 V level sensor), tantalum, S2B-XH-A and PSK
   housing, and 470 Ω x3 (2 + 1); 1 kΩ down to 22. About 0.90 EUR.
 - **29, LD1117:** ST data sheet DocID2572 Rev 38 read (given by Vivien): pin order and tab confirmed, C_IN 100 nF and C_OUT
