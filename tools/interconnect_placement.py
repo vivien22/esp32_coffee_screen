@@ -96,15 +96,16 @@ def axial_h(cx, cy, pitch=7.62, label=None, name='R'):
     text(d, X(cx), Y(cy), label, 6.5, INK, True)
 
 def to92(cx, cy, label, name='Q'):
-    """Staggered TO-92 footprint, flat face towards +y. The part is a CDIL PN2222A, C-B-E in the schematic (its data sheet
-    contradicts itself: measure one part before soldering); the footprint is the same for either pin order."""
-    body(cx - 2.4, cy - 1.5, cx + 2.4, cy + 0.9, name)
-    for (dx, dy) in ((-1.27, 0.0), (0.0, -1.27), (1.27, 0.0)):
-        tpad(cx + dx, cy + dy, ring=1.3, drill=0.75, name=name)
-    line(d, [(X(cx - 2.4), Y(cy + 0.9)), (X(cx + 2.4), Y(cy + 0.9))], SILK + (255,), 2)
-    ang = [(cx + 2.4 * math.cos(math.radians(t)), cy + 0.9 - 2.4 * math.sin(math.radians(t))) for t in range(0, 181, 15)]
-    line(d, [(X(a_), Y(b_)) for a_, b_ in ang], SILK + (255,), 2)
-    text(d, X(cx), Y(cy + 2.0), label, 8, SILK, True)
+    """In-line TO-92 footprint, 2.54 mm pitch, pins along y: C (square, top), B, E (KiCad TO-92_Inline_Wide). The part is a CDIL
+    PN2222A, whose data sheet contradicts itself (C-B-E or E-B-C): measure one; if E-B-C, solder it turned by 180 degrees (the base
+    stays in the middle). The outline therefore leaves room for the flat on either side."""
+    body(cx - 2.3, cy - 3.35, cx + 2.3, cy + 3.35, name)
+    rrect(d, X(cx - 2.3), Y(cy - 3.35), X(cx + 2.3), Y(cy + 3.35), 14, outline=SILK + (255,), width=2)
+    for k, pin in enumerate(["C", "B", "E"]):
+        yy = cy + (k - 1) * 2.54
+        tpad(cx, yy, square=(k == 0), ring=1.5, drill=0.8, name=name)
+        d.text((px(X(cx - 1.55)), px(Y(yy))), pin, font=F(5.5, True), fill=SILK, anchor='mm')
+    text(d, X(cx), Y(cy + 4.3), label, 8, SILK, True)
 
 def cap_v(cx, y0, label, name, la='below'):
     body(cx - 1.25, y0 - 1.23, cx + 1.25, y0 + 3.77, name)
@@ -168,13 +169,14 @@ def pss4_ra_left(pxx, py0, labs, name, title):
         text(d, X(pxx - 8.8), Y((y0 + y1) / 2 + (k - (title.count('\n')) / 2) * 1.3), t, 6.5, SILK, True)
 
 def pss4_v(x0, y0, labels, title):
-    """PSS 254/4G straight, along x, pin 1 on the left: body 10.16 x 5.8 (Reichelt)."""
+    """PSS 254/4G straight, along x, pin 1 on the left: body 10.16 x 5.8 (Reichelt), drawn 10.2 x 6.0 and drilled 1.1 mm as a
+    margin (no drawing read, part not received)."""
     name = title.split()[0]
-    body(x0 - 1.27, y0 - 2.9, x0 + 3 * 2.54 + 1.27, y0 + 2.9, name)
+    body(x0 - 1.29, y0 - 3.0, x0 + 3 * 2.54 + 1.29, y0 + 3.0, name)
     for i in range(4):
-        tpad(x0 + i * 2.54, y0, square=(i == 0), ring=1.7, drill=1.0, name=name)
+        tpad(x0 + i * 2.54, y0, square=(i == 0), ring=1.7, drill=1.1, name=name)
         d.text((px(X(x0 + i * 2.54)), px(Y(y0 + 2.1))), labels[i], font=F(5.5, True), fill=SILK, anchor='mm')
-    rect(d, X(x0 - 1.27), Y(y0 - 2.9), X(x0 + 3 * 2.54 + 1.27), Y(y0 + 2.9), outline=SILK + (255,), width=2)
+    rect(d, X(x0 - 1.29), Y(y0 - 3.0), X(x0 + 3 * 2.54 + 1.29), Y(y0 + 3.0), outline=SILK + (255,), width=2)
     text(d, X(x0 + 3 * 1.27), Y(y0 - 1.9), title, 7, SILK, True)
 
 def strip_h(x0, y0, labels, title):
@@ -280,13 +282,15 @@ for i in range(10):
     d.text((px(X(xx)), px(Y(UPY - 1.85))), ADS[i], font=F(5, True), fill=SILK, anchor='mm')
 rect(d, X(UX0 + UW / 2 - 12.7), Y(UPY - 1.27), X(UX0 + UW / 2 + 12.7), Y(UPY + 1.27), outline=SILK + (255,), width=2)
 body(UX0 + UW / 2 - 12.7, UPY - 1.27, UX0 + UW / 2 + 12.7, UPY + 1.27, 'U5 socket')
+# The hole is a SLOT, 3.2 mm wide and 5.2 mm long front to back (+/- 1 mm), because the module's size and holes are not measured.
 for k in (9,):                                         # one spacer hole, under the module's right hole (M2.5 hex spacer, 5 mm across flats,
                                                        # about 11 mm: socket 8.5 + plastic of the male header 2.5); left hole stays free
     hx, hy = UX0 + UW / 2 + (k - 4.5) * 2.54, UPY - 10.46
-    circ(d, X(hx), Y(hy), 1.6 * K, fill=HOLE + (255,), outline=(120, 120, 126, 255), width=1)
-    circ(d, X(hx), Y(hy), 2.75 * K, outline=SILK + (255,), width=2)
-    reg_c(hx, hy, 1.6, 'U5_hole')
-    HEADS.append((hx, hy, 2.75, 'U5 spacer (%g, %g)' % (round(hx, 2), round(hy, 2))))
+    rrect(d, X(hx - 1.6), Y(hy - 2.6), X(hx + 1.6), Y(hy + 2.6), 1.6 * K, fill=HOLE + (255,), outline=(120, 120, 126, 255), width=1)
+    rrect(d, X(hx - 2.75), Y(hy - 3.75), X(hx + 2.75), Y(hy + 3.75), 2.75 * K, outline=SILK + (255,), width=2)
+    reg_r(hx - 1.6, hy - 2.6, hx + 1.6, hy + 2.6, 'U5_hole')
+    for dy in (-1.0, 1.0):                             # the spacer at either end of the slot
+        HEADS.append((hx, hy + dy, 2.75, 'U5 spacer (%g, %g)' % (round(hx, 2), round(hy + dy, 2))))
 # dividers 10 kOhm / 12 kOhm (R33 / R34: pressure sensor to A0, R35 / R36: +5 V rail to A1) and 100 nF C9 / C10, flat under the
 # module, left of its spacer
 for i, name in enumerate(["R33", "R34", "R35", "R36"]):
@@ -307,7 +311,7 @@ xh(29.0, FY, ["+5V", "SIG", "GND"], 'J7');   silk(29.0, FY + 4.0, "J7 FLOW IN")
 xh(40.3, FY, ["+5V", "SIG", "GND"], 'J8');   silk(40.3, FY + 4.0, "J8 FLOW OUT")
 for k, (ref, name) in enumerate([("TB2", "PUMP"), ("TB3", "BOILER"), ("TB4", "VALVE")]):
     cx = 50.5 + k * 9.0
-    to92(cx - 1.5, 36.6, "Q%d" % (k + 1), name="Q%d" % (k + 1))
+    to92(cx - 1.5, 36.0, "Q%d" % (k + 1), name="Q%d" % (k + 1))
     axial_v(cx + 2.9, 36.0, label="R%d" % (22 + k), name="R%d" % (22 + k))
     xh(cx, FY, ["+5V", "−"], ref)
     silk(cx, FY + 4.0, ref + " " + name)
@@ -323,7 +327,7 @@ for k, (ref, name) in enumerate([("TB2", "PUMP"), ("TB3", "BOILER"), ("TB4", "VA
 pss4_v(49.0, 25.0, ["3V3P", "SCL", "SDA", "GND"], "J10 I2C")
 pss4_v(61.5, 25.0, ["VCC", "TRIG", "ECHO", "GND"], "J11 LEVEL")
 # JP1: 3-pad solder jumper (KiCad SolderJumper_3_Open, pads 1.0 x 1.5 mm, pitch 1.3 mm): 1 = +5V, 2 = J11 VCC, 3 = 3V3P
-JPX, JPY = 59.6, 29.4
+JPX, JPY = 59.6, 29.5
 body(JPX - 1.8, JPY - 0.95, JPX + 4.4, JPY + 0.95, 'JP1')
 for k in range(3):
     xx = JPX + k * 1.3
@@ -333,9 +337,9 @@ rect(d, X(JPX - 0.8), Y(JPY - 1.05), X(JPX + 3.4), Y(JPY + 1.05), outline=SILK +
 d.text((px(X(JPX - 1.0)), px(Y(JPY))), "JP1  5V", font=F(5.5, True), fill=SILK, anchor='rm')
 d.text((px(X(JPX + 3.6)), px(Y(JPY))), "3V3", font=F(5.5, True), fill=SILK, anchor='lm')
 silk(57.9, 31.7, "5V: 1-2 + R64 / 3V3: 2-3, no R64", 5.5)
-cap_h(66.4, 29.7, "C14", 'C14')                         # 100 nF on the J11 supply
-axial_h(56.5, 20.4, label="R63", name="R63")
-axial_h(66.5, 20.4, label="R64", name="R64")
+cap_h(66.4, 29.8, "C14", 'C14')                         # 100 nF on the J11 supply
+axial_h(56.5, 20.25, label="R63", name="R63")
+axial_h(66.5, 20.25, label="R64", name="R64")
 # 3V3P reservoir, near the I2C ports and the modules. Tantalum: square pad = + on the 3V3P side (exact side to be confirmed
 # at routing)
 cap_h(49.0, 29.8, "C13 10µ", 'C13', plus=True)

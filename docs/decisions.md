@@ -422,7 +422,18 @@ Points of `docs/review_2026-12-16.md`:
 - **29, LD1117:** ST data sheet DocID2572 Rev 38 read (given by Vivien): pin order and tab confirmed, C_IN 100 nF and C_OUT
   10 µF minimum, no ESR range given: C6 stays a tantalum.
 
-## C5 / U3 swap: not needed (2026-12-17, Vivien)
+## C5 / U3 swapped, and margins for parts not yet received (2026-12-17, Vivien)
 
-The swap noted earlier the same day was only for a U3 too tall to stand. The 28 mm of the enclosure are its **inside** height,
-floor to cover: U3 (about 25 mm, estimate) stands with about 3 mm to spare. C5 and U3 stay where they are.
+The boards are to be ordered before the components arrive. Applied in the two placement scripts (both `--check` pass):
+- **U3 / C5 swapped, "to be sure"** (the 28 mm inside height leaves about 3 mm over a standing U3): U3 at x 47.2, not turned,
+  C5 at x 52.3. If U3 ever has to lie down, bend it towards the left over R17 to R21 (insulate with Kapton; the tab is 3V3P).
+- **U3 drill 1.2 mm** (legs up to 0.88 x 0.70 mm, ST data sheet).
+- **Q1 to Q5: in-line TO-92**, 2.54 mm pitch, C B E from the back, outline symmetrical: an E-B-C part is soldered turned by
+  180 degrees. Q1 to Q3 now at y 36.0.
+- **ADS1115 spacer: slot** 3.2 x 5.2 mm (+/- 1 mm front to back) instead of a round hole.
+- **PSS 254/4G (J10, J11):** drill 1.1 mm, outline 10.2 x 6.0 mm; R63 / R64, JP1 and C14 moved by 0.1 to 0.15 mm.
+- **PSS 254/4W (J3, J9):** pads and outline unchanged (the outline already reaches 12.65 mm); it may be 8.5 mm tall instead of
+  6.5 mm, still under the FPC adapter (about 11 mm).
+- **C1** 1 mm towards the back (y 4.5): 1.2 mm from the post (51.5, 9) assumed 5 mm across.
+- Tantalums and C5: footprints unchanged.
+- **KiCad (step 2):** use these footprints (TO-92_Inline_Wide, TO-220 with 1.2 mm drill, slot for the ADS spacer).

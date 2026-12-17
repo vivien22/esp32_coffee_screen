@@ -157,7 +157,7 @@ def to220(cx, cy, name='U'):
     rect(d, X(x0), Y(y0), X(x1), Y(y1), outline=SILK + (255,), width=2)
     line(d, [(X(x1 - 1.3), Y(y0)), (X(x1 - 1.3), Y(y1))], SILK + (255,), 2)
     for i in (-1, 0, 1):
-        tpad(cx, cy + i * 2.54, square=(i == -1), ring=1.8, drill=1.1, name=name)
+        tpad(cx, cy + i * 2.54, square=(i == -1), ring=1.8, drill=1.2, name=name)      # legs up to 0.88 x 0.70 (ST data sheet)
 
 def cap(x0, y0, x1, y1, label, lx, ly, a='mm', name='C', plus=None):
     """Capacitor: body about 5.0 x 2.5 mm, centred between its pads. plus = (x, y) of the "+" mark for a polarised one
@@ -269,7 +269,7 @@ text(o, X(J12X), Y(-5.0), "20-wire ribbon", 9, (20, 20, 24), True)
 # C1 220 uF (6.3 mm, 11 mm tall) right of J4 (2026-12-16, was on the back tab); C2 100 nF left of J4, near its +5 V pins, moved
 # away from the screw at (6.5, 9) into the room freed by centring J4; D1 at x 2.1 for the same screw: pads 1.0 mm from the edge,
 # body 0.75 mm from it and 0.8 mm from the screw head
-C1X, C1Y = 49.3, 5.5
+C1X, C1Y = 49.3, 4.5          # 1 mm towards the back (2026-12-17): the post (51.5, 9) has an unknown diameter
 circ(d, X(C1X), Y(C1Y), 3.15 * K, fill=(40, 52, 104, 255), outline=SILK + (255,), width=2)
 body(C1X - 3.15, C1Y - 3.15, C1X + 3.15, C1Y + 3.15, 'C1')
 tpad(C1X - 1.25, C1Y, square=True, ring=1.8, drill=0.8, name='C1'); tpad(C1X + 1.25, C1Y, ring=1.8, drill=0.8, name='C1')
@@ -289,9 +289,10 @@ for i, name in enumerate(["R6", "R7", "R8", "R9", "R10", "R11", "R13", "R14"]):
     axial_v(28.9 + i * 3.0, 30.0, pitch=7.62, label=name, name=name)
 # U3 LD1117V33 (3V3P, TO-220 standing) with C5 / C6. C5 (1 uF disc, 5 mm leads) on a 5.08 mm footprint (2026-12-17, Vivien):
 # its pads face U3 pin 1 (GND) and pin 3 (VIN), legs straight. Disc size not checked (body drawn 5.0 x 2.5 mm).
-cap(47.2, 17.06, 47.2, 22.14, "C5", 47.2, 19.6, name='C5')
-to220(50.8, 19.6, name='U3')
-silk(51.5, 13.4, "U3 3V3P", 7)
+# U3 and C5 swapped (2026-12-17, Vivien, to be safe): U3 can then be bent towards the left, over R17 to R21, if it must lie down.
+to220(47.2, 19.6, name='U3')
+cap(52.3, 17.06, 52.3, 22.14, "C5", 52.3, 19.6, name='C5')
+silk(47.9, 13.4, "U3 3V3P", 7)
 cap(55.8, 20.14, 55.8, 17.6, "C6", 55.8, 18.87, name='C6', plus=(55.8, 22.2))
 # test points on the right edge
 for i, (ty, lab) in enumerate([(50.0, "5V"), (54.0, "3V3P"), (58.0, "GND")]):
@@ -420,7 +421,7 @@ hs = [
     "MAX31865 on a standard socket: PT100 plug top about 24.3 mm (estimate)",
     "J4 shroud 9 mm, IDC plug top and ribbon about 17.6 to 19 mm",
     "JST XH plugs 16.4 mm, cables up to about 20 mm",
-    "usable height: to measure (28 mm overall, see enclosure_measurements.md)",
+    "usable height: 28 mm inside, floor to cover (enclosure_measurements.md)",
 ]
 for i, t in enumerate(hs):
     text(d, lx, 806 + i * 27, t, 15, INK, False, 'lm')

@@ -167,8 +167,8 @@ for k in range(7):
     res_v(25.8 + k * 3.0, 18.8)                                                         # R17, R18, R1 to R3, R20, R21
 for k in range(8):
     res_v(28.9 + k * 3.0, 30.0)                                                         # R6 to R11, then R13 / R14 (level sensor)
-cuboid(*C(50.8 - 1.25, 19.6 - 5.2), top, 4.4, 10.4, 19.4, (30, 30, 34))                  # U3 LD1117V33, TO-220 standing
-C1X, C1Y = 49.3, 5.5
+cuboid(*C(47.2 - 1.25, 19.6 - 5.2), top, 4.4, 10.4, 19.4, (30, 30, 34))                  # U3 LD1117V33, TO-220 standing
+C1X, C1Y = 49.3, 4.5
 cyl(CX0 + C1X, CY0 + C1Y, 3.15, top, 11.0, (30, 40, 90))                                 # C1 220 uF, right of J4
 for (tx_, ty_) in ((25.0, 50.0), (25.0, 54.0), (25.0, 58.0)):                           # TP1 to TP3
     cyl(CX0 + tx_, CY0 + ty_, 0.8, top, 1.5, (200, 200, 206), n=12)
