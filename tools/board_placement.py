@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Top view, to scale, of the carrier board in the box: placement of the parts (not a routed layout).
 
-Branch xiao, third placement (2026-12-14, after a sketch by Vivien and the notes X17 to X21 of the spec): J4 lies along the back,
+Third placement (2026-12-14, after a sketch by Vivien and the notes X17 to X21 of the spec): J4 lies along the back,
 its ribbon leaves through the BACK wall; the FPC adapter and the MAX31865 stand side by side, both connectors towards the FRONT
 wall, with J3; J6 leaves through the RIGHT wall, the USB-C through the LEFT one. The FPC adapter's screw goes through the carrier
 into the enclosure post at (6.5, 59).
@@ -9,7 +9,7 @@ Changes of 2026-12-16 (docs/decisions.md), drawn here only: J6, R33, R34, R35, R
 so the right wall opening is gone; GPIO 1 / 2 take the water level sensor (HC-SR04P Trig / Echo, R13 / R14 1 kOhm right of R11, J4 15 / 16); J1 0.5 mm to the right; J3 right angle (PSS 254/4W) under the display
 ribbon, partly under the FPC adapter (wanted); MAX31865 on a standard-height socket with a right-angle JST XH 2-pin instead of its
 terminal blocks; display RES on GPIO 43 through R12, flow Out on GPIO 39; optional backlight stage (former R4 / R8 / Q4) left out (2026-12-15). Renumbered without gaps
-(2026-12-16): carrier first, then the interconnect board.
+(2026-12-16): carrier first, then the interconnect board. More margin on 2026-12-17 (C8, R4 / R5, C4, the resistor rows).
 Run with --check to test every clearance (pads, bodies, screw heads, board edges); exit code 1 if one is under its minimum.
 """
 import math
@@ -51,7 +51,7 @@ def body(x0, y0, x1, y1, name): BODIES.append((x0, y0, x1, y1, name))
 def reg_c(cx, cy, r, name): PADS.append(('c', cx, cy, r, name))
 def reg_r(x0, y0, x1, y1, name): PADS.append(('r', min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1), name))
 
-text(d, W / 2, 36, "Carrier board in the enclosure: to-scale placement (top view), branch xiao", 30, INK, True)
+text(d, W / 2, 36, "Carrier board in the enclosure: to-scale placement (top view), 2026-12-17", 30, INK, True)
 text(d, W / 2, 74, "XIAO ESP32-S3 Plus; AW9523 and SSR stages on the interconnect board (ribbon on J4). Proposed placement: routing comes later in a CAD tool.", 18, GRY)
 
 # ---------------------------------------------------------------- the box (interior 60 x 85, posts 8 x 8 in the corners)
@@ -138,17 +138,6 @@ def axial_v(cx, cy, pitch=7.62, label=None, name='R', hw=1.2, ring=1.8):
     if label:
         d.text((px(X(cx)), px(Y(cy))), label, font=F(6.5, True), fill=INK, anchor='mm')
 
-def to92(cx, cy, label, name='Q'):
-    """Triangular TO-92 footprint, flat face towards +y: outer legs 2.54 mm apart, middle leg bent 1.27 mm back (KiCad TO-92)."""
-    body(cx - 2.4, cy - 1.5, cx + 2.4, cy + 0.9, name)
-    for (dx, dy) in ((-1.27, 0.0), (0.0, -1.27), (1.27, 0.0)):
-        tpad(cx + dx, cy + dy, ring=1.3, drill=0.75, name=name)
-    line(d, [(X(cx - 2.4), Y(cy + 0.9)), (X(cx + 2.4), Y(cy + 0.9))], SILK + (255,), 2)
-    ang = [(cx + 2.4 * math.cos(math.radians(t)), cy + 0.9 - 2.4 * math.sin(math.radians(t))) for t in range(0, 181, 15)]
-    line(d, [(X(a_), Y(b_)) for a_, b_ in ang], SILK + (255,), 2)
-    if label:
-        text(d, X(cx), Y(cy + 2.1), label, 9, SILK, True)
-
 def to220(cx, cy, name='U'):
     """Standing TO-220, pins in line along y at 2.54 mm (pin 1 = square pad, towards the back), tab towards +x.
     The body is not centred on the pins: 1.25 mm on the plastic side, 3.15 mm on the tab side (KiCad TO-220-3_Vertical)."""
@@ -170,21 +159,6 @@ def cap(x0, y0, x1, y1, label, lx, ly, a='mm', name='C', plus=None):
     text(d, X(lx), Y(ly), label, 7, SILK, True, a)
     if plus:
         silk(plus[0], plus[1], "+", 11)
-
-def xh3(cx, cy, label, ly, name):
-    """JST XH 3-pin vertical (B3B-XH-A), pins along x, real pitch 2.5 mm, footprint 9.9 (x) x 5.8 (y); pin 1 on the left."""
-    for i in range(3):
-        tpad(cx + (i - 1) * 2.5, cy, square=(i == 0), ring=1.8, drill=1.0, name=name)
-    rect(d, X(cx) - 4.95 * K, Y(cy) - 2.9 * K, X(cx) + 4.95 * K, Y(cy) + 2.9 * K, outline=SILK + (255,), width=2)
-    text(d, X(cx), Y(ly), label, 7, SILK, True)
-
-def xh3_v(cx, cy, label, name):
-    """JST XH 3-pin vertical turned 90 degrees: pins along y (pin 1 at the back, smallest y), footprint 5.8 (x) x 9.9 (y)."""
-    for i in range(3):
-        tpad(cx, cy + (i - 1) * 2.5, square=(i == 0), ring=1.8, drill=1.0, name=name)
-    rect(d, X(cx) - 2.9 * K, Y(cy) - 4.95 * K, X(cx) + 2.9 * K, Y(cy) + 4.95 * K, outline=SILK + (255,), width=2)
-    body(cx - 2.9, cy - 4.95, cx + 2.9, cy + 4.95, name)
-    d.text((px(X(cx)), px(Y(cy + 6.0))), label, font=F(8, True), fill=SILK, anchor='mm')
 
 def pss4_ra(cx, py, name):
     """PSS 254/4W (KK 254 type, right angle), pins along x (pin 1 on the left), pitch 2.54 mm, mating face towards +y. From the
@@ -232,10 +206,11 @@ line(d, [(X(0.75), Y(12.2)), (X(3.45), Y(12.2))], (235, 235, 235, 255), 3)      
 # C6 (at U3) and C7 are tantalums (order_list.md): square pad = +, on the supply side (C7: the XIAO's 3V3; C6: U3's output).
 # The exact side is to be confirmed at routing.
 cap(10.6, 12.5, 13.14, 12.5, "C7", 11.87, 12.5, name='C7', plus=(10.6, 14.5))
-cap(16.2, 12.5, 18.74, 12.5, "C8", 17.47, 12.5, name='C8')
+cap(16.6, 12.5, 19.14, 12.5, "C8", 17.87, 12.5, name='C8')                   # 0.4 mm right (2026-12-17): 1.0 mm from C7
 # between the XIAO and the FPC adapter: R4 / R5 (encoder series, GPIO 4 / 5)
-axial(15.6, 37.3, pitch=7.62, label="R4", name='R4')
-axial(15.6, 40.3, pitch=7.62, label="R5", name='R5')
+# 3.6 mm apart (2026-12-17, was 3.0): bodies 1.2 mm apart, R4 pads 1.27 mm from the XIAO pads
+axial(15.6, 37.0, pitch=7.62, label="R4", name='R4')
+axial(15.6, 40.6, pitch=7.62, label="R5", name='R5')
 
 # ================================================================= J4: straight 2 x 10 box header (keyed shroud) along the back.
 # Pin 1 at the front left (odd row towards the XIAO, key notch too); the ribbon leaves the plug flat towards the back wall (no fold).
@@ -277,16 +252,18 @@ silk(C1X, C1Y + 4.2, "C1", 8)
 silk(C1X - 1.25, C1Y - 3.9, "+", 11)
 cap(10.4, 2.2, 10.4, 4.74, "C2", 10.4, 3.47, name='C2')
 
-# ================================================================= right of the XIAO: two rows of resistors, 3.0 mm apart
+# ================================================================= right of the XIAO: two rows of resistors
+# upper row 3.1 mm apart from x 25.4 (2026-12-17, was 3.0 from 25.8): bodies 0.7 mm apart, 0.75 mm from U3, 1.9 mm from the XIAO
 for i, name in enumerate(["R17", "R18", "R1", "R2", "R3", "R20", "R21"]):
-    axial_v(25.8 + i * 3.0, 18.8, pitch=7.62, label=name, name=name)
+    axial_v(25.4 + i * 3.1, 18.8, pitch=7.62, label=name, name=name)
 # C3 / C4 (1 nF) on the GPIO 44 / 43 side, then the flow input conditioning R6 to R11
 cap(25.8, 25.8, 25.8, 28.34, "C3", 25.8, 27.07, name='C3')
-cap(25.8, 31.4, 25.8, 33.94, "C4", 25.8, 32.67, name='C4')
+cap(25.8, 31.9, 25.8, 34.44, "C4", 25.8, 33.17, name='C4')        # 0.5 mm lower (2026-12-17): 1.1 mm from C3
 # R13 / R14 right of R11 (2026-12-16): 1 kOhm in series with the level sensor's Trig (GPIO 1, D0) and Echo (GPIO 2, D1), near
-# J4 15 / 16 (the cable end)
+# J4 15 / 16 (the cable end). Pitch 3.3 mm from x 29.1 (2026-12-17, was 3.0 from 28.9): bodies 0.9 mm apart, the row ends at
+# x 53.4, 4.6 mm from the edge.
 for i, name in enumerate(["R6", "R7", "R8", "R9", "R10", "R11", "R13", "R14"]):
-    axial_v(28.9 + i * 3.0, 30.0, pitch=7.62, label=name, name=name)
+    axial_v(29.1 + i * 3.3, 30.0, pitch=7.62, label=name, name=name)
 # U3 LD1117V33 (3V3P, TO-220 standing) with C5 / C6. C5 (1 uF disc, 5 mm leads) on a 5.08 mm footprint (2026-12-17, Vivien):
 # its pads face U3 pin 1 (GND) and pin 3 (VIN), legs straight. Disc size not checked (body drawn 5.0 x 2.5 mm).
 # U3 and C5 swapped (2026-12-17, Vivien, to be safe): U3 can then be bent towards the left, over R17 to R21, if it must lie down.
@@ -336,9 +313,9 @@ MSX, MSY = MX0 + 2.54, MY0 + 25.4                      # its nylon standoff (abo
 hole(MSX, MSY, 2.7, 2.7, 'MAX_standoff')
 circ(d, X(MSX), Y(MSY), 2.75 * K, outline=SILK + (255,), width=2)
 HEADS.append((MSX, MSY, 2.75, 'MAX standoff'))
-# flat resistors under the module, clear of the header and of the JST XH leads (y 62.9)
+# flat resistors under the module, clear of the header and of the JST XH leads (y 62.9); 3.3 mm apart (2026-12-17, was 3.0)
 for i, name in enumerate(["R19", "R15", "R16", "R12"]):
-    axial(MX0 + 12.7, 47.2 + i * 3.0, pitch=10.16, label=name, name=name)
+    axial(MX0 + 12.7, 47.0 + i * 3.3, pitch=10.16, label=name, name=name)
 
 # ================================================================= the raised boards, translucent
 def board(x0, y0, x1, y1, fill, outl):

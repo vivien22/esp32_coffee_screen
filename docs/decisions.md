@@ -318,30 +318,48 @@ scripts and images (e9e0a4a), then in `order_list.md` and `tools/enclosure_overv
 - `tools/enclosure_overview.py`: redrawn after the present placement (J4 centred, C1 right of J4, J3 right angle, MAX31865 on a
   standard socket, no right opening, new names, cover studs).
 
-## To do in KiCad (2026-12-16, review) - noted only, KiCad not changed
+## To do in KiCad (2026-12-16, review; complete list on 2026-12-17) - noted only, KiCad not changed
 
-KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = J11, J4 = J12, C6 = C8, C7 = C10).
-- **J1 x 17.06 -> 17.56** (`fabrication/kicad/carrier/place_carrier.py`, `put("J5", ...)`), see "J5 0.5 mm to the right" above.
+KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = J11, J4 = J12, C6 = C8, C7 = C10) and the wiring
+before 2026-12-16. Positions are taken from `tools/board_placement.py` and `tools/interconnect_placement.py`.
+- **Renumbering** (table in "Water level back to Trig / Echo") and every decision of 2026-12-16 / 17: display RES on GPIO 43
+  through R12, flow Out on GPIO 39, Trig / Echo on GPIO 1 / 2 (R13 / R14, ribbon 15 / 16); interconnect 100 x 70 mm with U5
+  (ADS1115) and its dividers, J6 to J8, J9 dimmer, J10 / J11, JP1, R63 / R64, C14, J12 3 x 10 with R49 to R62, R65 to R67,
+  C15 / C16, C17 / C18, TB1 / TB5 to TB8 right angle.
+- **U3 = LD1117V33**, TO-220 standing (TO-220-3_Vertical), **1 GND, 2 VOUT (3V3P), 3 VIN (+5V)**, drill 1.2 mm, at (47.2, 19.6),
+  pin 1 towards the back, tab towards the right edge. The library symbol is the MCP1700's (1 GND, 2 VIN, 3 VOUT): replace it.
+- **C5** 5.08 mm footprint at x 52.6, pads at y 17.06 and 22.14 (facing U3 pins 1 and 3); **C6** at x 56.1; **C1** (RAD FC 220/10)
+  at (49.3, 4.5).
+- **J1 x 17.06 -> 17.56** (`place_carrier.py`, `put("J5", ...)`), see "J5 0.5 mm to the right" above.
 - **D1 x 2.1** (`place_carrier.py`, `put("D2", ...)`, today 2.2) with the real DO-41 footprint (pads 2.2 mm).
-- **Net classes:** +5V 0.6 mm and 3V3P 0.4 mm tracks; `netclass_assignments` is empty in both `.kicad_pro`.
-- **Polarised footprints** for C6, C7 (carrier) and C13 (interconnect), + towards the supply.
-- **J3 right angle:** check it against the edge of the front tab with the real S4B-XH-A footprint (0.6 mm in the placement).
-- **Silkscreen at 0.8 mm:** the pin names of J5 (about 12 mm long) do not fit between the board edge and the shroud (8.5 mm);
-  those of J4 would be hidden under the shroud; those of the XIAO (1.27 mm pitch) do not fit. Decide where to put them, for
-  example in a table next to the connector.
-- **C5 (2026-12-17):** 5.08 mm footprint at x 52.6, pads at y 17.06 and 22.14 (facing U3 pins 1 and 3; U3 at x 47.2, C6 at x 56.1).
-- **R45 / R47 (2026-12-17):** value 470 Ω instead of 1 kΩ (footprint unchanged).
-- Then the work already listed: renumbering, the 2026-12-16 decisions, re-route, DRC, `images/carrier_1to1.pdf`, `fabrication/pcbway/`.
+- **J3 and J9: PSS 254/4W right angle**: no KiCad footprint fits (no KK 254 right angle in the library, `PinHeader_1x04_Horizontal`
+  has the wrong outline): own footprint, pads 1.8 mm, drill 1.0 mm, outline as in the scripts (body 3.05 to 11.25 mm in front of
+  the pin row, pin tips 12.65 mm, 10.16 mm wide). **J10 / J11: PSS 254/4G** straight
+  (`Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical`, drill 1.1 mm, outline 10.2 x 6.0 mm: check them).
+- **Q1 to Q5: TO-92_Inline_Wide**, C B E from the back (symmetrical outline: an E-B-C part is soldered turned by 180 degrees).
+- **U5 spacer: slot** 3.2 x 5.2 mm (front to back).
+- **R45 / R47:** value 470 Ω instead of 1 kΩ (footprint unchanged).
+- **Margins and spacing of 2026-12-17** (section "More margin and an even spacing" below): new positions in both scripts.
+- **Net classes:** +5V 0.6 mm and 3V3P 0.4 mm tracks (in the DSN too); `netclass_assignments` is empty in both `.kicad_pro`.
+- **Polarised footprints** for C1, C6, C7 (carrier), C13, C17 (interconnect), + towards the supply, marked on the silkscreen.
+- **Silkscreen at 0.8 mm, on the top face, under the parts:** the pin names of J5 (about 12 mm long) do not fit between the board
+  edge and the shroud (8.5 mm); those of J4 would be hidden under the shroud; those of the XIAO (1.27 mm pitch) do not fit.
+  Decide where to put them, for example in a table next to the connector.
+- Then re-route, ERC, DRC, check net by net the parts whose pin order matters (U3, Q1 to Q5, J3, J4 / J5, J9 to J12, diodes,
+  tantalums, C1, C17), `images/carrier_1to1.pdf` (and the interconnect equivalent), `fabrication/pcbway/`.
 
-## To measure / check on the parts (2026-12-16, review)
+## To measure / check on the parts (2026-12-16, review; updated 2026-12-17)
 
-- **Enclosure:** inside height 28 mm (confirmed 2026-12-17); diameter and position of the cover studs (they can be removed).
-- **Post (51.5, 9):** its diameter (C1 is 0.23 mm from it with 5 mm assumed).
+None of these blocks the board order: the footprints keep margins for the parts not yet received (2026-12-17).
+- **On arrival:** mated heights of the FIS BL1 20 Z socket and of the PFL 20 plug; ADS1115 size, pin row and holes (26.2 x 13.5 mm
+  on Joy-it's drawing against the 28 x 18 reserved; row assumed 2.0 mm from the edge; module hole 2.7 mm against the 3.2 x 5.2 mm
+  slot), its own I2C pull-ups; PSS 254 /4W and /4G geometry; PN2222A pin order (diode mode); tantalum polarity and size; C5 disc
+  size; C9 / C10 / C15 / C16 discs under U5 (lay them flat if needed).
+- **Enclosure:** inside height 28 mm (confirmed 2026-12-17); diameter of the post at (51.5, 9) (C1 is 1.2 mm from it with 5 mm
+  assumed); diameter and position of the cover studs (they can be removed); height of the base / cover joint (wall openings).
 - **Front opening** with the mated plugs (J3, PT100) and the display ribbon.
-- **C9 / C10 discs under U5:** their height under the ADS1115 module (lay them flat if needed).
-- **ADS1115 received:** 26.2 x 13.5 mm on Joy-it's drawing against the 28 x 18 reserved; pin row assumed 2.0 mm from the edge;
-  module hole 2.7 mm against 3.2 mm on the board; U4 / U5 0.62 mm apart; the hex spacer is 5.8 mm across the corners, so J10 is
-  0.88 mm from it, not 1.02.
+- **U4 / U5:** 1.0 mm apart in plan view (2026-12-17); the hex spacer is 5.8 mm across the corners, so J10 is about 1.0 mm from it.
+- **Wire and terminals:** 0.25 mm² (AWG24) wire on hand; wire range of the Funduino terminals; wire size of the machine's switches.
 - **Level sensor on arrival:** silkscreen HC-SR04P, GPIO mode (Trig / Echo, no mode resistor), bench test on 3.3 V.
 - **Ribbon:** continuity pin 1 to pin 1, and no short between 3 and 4 from end to end (a plug crimped the wrong way round would join
   +5V to GND).
@@ -438,8 +456,27 @@ The boards are to be ordered before the components arrive. Applied in the two pl
 - Tantalums and C5: footprints unchanged.
 - **KiCad (step 2):** use these footprints (TO-92_Inline_Wide, TO-220 with 1.2 mm drill, slot for the ADS spacer).
 
-## To do: more margin and an even spacing (noted 2026-12-17, Vivien; not applied)
+## More margin and an even spacing (noted 2026-12-17, Vivien; applied the same day)
 
 - Before KiCad, give a little more room wherever it can be done without reorganising the boards.
 - Example: on the interconnect board, spread the connectors and resistors evenly over the right-hand part (TB5 to TB8 and
   their resistor pairs, J12, C11).
+
+**Applied** in the two placement scripts (both `--check` pass), the enclosure view and the spec. No part changes side or
+neighbours, no name changes.
+- **Interconnect, right-hand column:** TB6, TB5, TB8, TB7 at y 12.25, 27.4, 42.6, 57.75 (was 12.0, 25.8, 39.6, 53.4), each pair
+  5.9 and 9.3 mm below the plug above it: the column fills the room between the two right spacer bases with the same gap,
+  about 1.0 mm, between every two bodies and at both ends (was 0.5 to 0.75 mm, and 5.35 mm under TB7). R27 / R28 (start) at
+  y 4.0 / 7.4 (was 4.6 / 7.6).
+- **C11** (100 nF on P0_3, after R25: it can sit anywhere along that track) moved from the right of J12 to the left of TB6, at
+  x 85.4, y 10.0 to 12.54; the room right of J12 is left to its row names (0.8 mm text in KiCad).
+- **J12** 0.6 mm to the right (x 75.6 to 80.68): 1.6 mm from R24 instead of 1.0.
+- **Under U5:** R66, R67, R33 to R36, R65 at a 3.0 mm pitch from x 19.9 (was 2.9 to 3.0); C16, C9, C10, C15 evenly spread
+  (x 19.3, 25.65, 32.05, 38.4) and 0.4 mm lower (y 32.4). **U5 0.4 mm lower** (y 20.0 to 38.0): 1.0 mm from U4 instead of 0.62.
+- **R63 / R64** at x 56.2 / 66.8 (was 56.5 / 66.5): pads 1.18 mm apart instead of 0.58.
+- **Carrier:** C8 0.4 mm to the right (x 16.6 / 19.14: 1.0 mm from C7); R4 / R5 at y 37.0 / 40.6 (bodies 1.2 mm apart, was 0.6);
+  upper resistor row at a 3.1 mm pitch from x 25.4 (bodies 0.7 mm apart, 0.75 mm from U3, 1.9 mm from the XIAO); C4 0.5 mm
+  lower (y 31.9 to 34.44); lower row R6 to R14 at a 3.3 mm pitch from x 29.1 (bodies 0.9 mm apart, ends 4.6 mm from the edge);
+  R19, R15, R16, R12 under the MAX31865 at a 3.3 mm pitch from y 47.0.
+- **Left as they were:** the 14 resistors of J12 under U4 (2.9 mm pitch, bound by the module's width), the bottom spare row
+  (bound by C17 and TB7), C1 (moving it towards J4 would bring it closer to the post at (51.5, 9)), D1 and J3 (screw heads).

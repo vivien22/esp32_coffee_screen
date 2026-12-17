@@ -11,7 +11,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | 1N 5819 (DO-41, LUNSURE) | Datasheet (LSCE): 40 V, 1 A Schottky; drawing body 5.2 x 2.7 mm, lead 0.5 to 0.75 mm | 1 | 0.05 | OK. Footprint: DO-41, pitch 7.62 mm |
 | METALL 33,0 (MF0207FTE52-33R) | 0207, 1 %, 0.6 W | 2 | 0.07 | OK |
 | METALL 100 (MF0207FTE52-100R) | 0207, 1 %, 0.6 W, in stock 1 to 2 days | 2 | 0.09 | OK |
-| METALL 470 (MF0207FTE52-470R) | **Not checked on the site** (article name, price and stock assumed like the other MF0207) | 3 | 0.08 | R45, R47 (470 Ω instead of 1 kΩ, Vivien 2026-12-17) + 1 spare. Look it up at order time |
+| METALL 470 (YAGEO MF0207FTE52-470R) | Checked 2026-12-17 on reichelt.de (the search of the French shop found nothing): "Widerstand, Metallschicht, 470 Ohm, 0207, 0,6 W, 1%", 0207, 1 %, 0.6 W, taped, in stock (1 to 2 working days). 0.07 EUR on the German shop (19 % VAT); French price not read | 3 | 0.07 | OK: R45, R47 (470 Ω instead of 1 kΩ, Vivien 2026-12-17) + 1 spare. Search "METALL 470" in the cart of the French shop |
 | METALL 1,00K (MF0207FTE52-1K) | 0207, 1 %, 0.6 W | 22 | 0.08 | OK (21 on the boards + 1 spare; R45 / R47 became 470 Ω on 2026-12-17) |
 | METALL 4,70K (MF0207FTE52-4K7) | 0207, 1 %, 0.6 W | 7 | 0.10 | OK (6 + 1 spare, 2026-12-17) |
 | METALL 10,0K (MF0207FTE52-10K) | 0207, 1 %, 0.6 W | 27 | 0.07 | OK (26 + 1 spare) |
@@ -41,7 +41,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | AHS 4,8 (FREI, ID 53729) | Self-adhesive spacer, height 4.8 mm, base Ø 7.1 mm, hole Ø 4.0 mm | 4 | 0.35 | OK |
 | RPI ADC (Joy-it COM-KY053ADC, EAN 4250236815985, ID 226847) | 18 x 28 mm, 2.0 to 5.5 V, I2C, 16 bit, 4 inputs, pin header; pin order VDD, GND, SCL, SDA, ADDR, ALRT, A0 to A3 (as in the script) | 1 | 9.07 (incl. 0.10 WEEE) | OK. The drawing gives 26.2 x 13.5 mm and hole positions were not read: measure the module |
 
-**Total, Reichelt, at the unit prices above (no bulk tier), before delivery: about 35.50 EUR** (35.54 EUR, with C17 / C18 and the spares of 2026-12-17; the 470 Ω price is an estimate) (the ADS1115 module and the FIS sockets make most of it; the 10 m wire for the 5 V, SSR and switch wiring was dropped on 2026-12-16, too expensive), plus 7.90 EUR delivery. The earlier "about 30 EUR" estimate was too low. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
+**Total, Reichelt, at the unit prices above (no bulk tier), before delivery: about 35.50 EUR** (35.51 EUR, with C17 / C18 and the spares of 2026-12-17; the 470 Ω price is the German shop's) (the ADS1115 module and the FIS sockets make most of it; the 10 m wire for the 5 V, SSR and switch wiring was dropped on 2026-12-16, too expensive), plus 7.90 EUR delivery. The earlier "about 30 EUR" estimate was too low. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
 
 **Funduino** (not checked again on 2026-12-16)
 

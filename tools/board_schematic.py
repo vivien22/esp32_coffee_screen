@@ -61,8 +61,8 @@ for name, x, labs in groups:
         pin(x + i * 62, 466, lab, col, 11, 58, 30)
     T(x, 454, name, F(12, True), INK, 'lm')
 T(60, 516, "J11 VCC by JP1: 2-3 = 3V3P (HC-SR04P, chosen: R63 fitted, R64 out); 1-2 = +5 V (HC-SR04: + R64 18 k). C14 100 nF.", F(14), GRY, 'lm')
-T(60, 538, "Spares: J13 / J14 +5V | SIG | GND (R37-R42: 4.7 k to +5 V, 10 k + 18 k, P0_4 / P0_5); J15 3V3P | SIG | GND (R43 1 k,", F(14), GRY, 'lm')
-T(60, 560, "R44 10 k, P0_6); TB9 / TB10 +5V | − (Q4 / Q5 on P1_1 / P1_2, D2 / D3 1N4148); J12 3 x 10 (R49-R62; ADC rows R65-R67).", F(14), GRY, 'lm')
+T(60, 538, "Spares: J13 / J14 +5V | SIG | GND (R37-R42, P0_4 / P0_5); J15 3V3P | SIG | GND (R43 1 k, R44 10 k, P0_6);", F(14), GRY, 'lm')
+T(60, 560, "TB9 / TB10 +5V | − (Q4 / Q5 on P1_1 / P1_2, R45 / R47 470 Ω, D2 / D3 1N4148); J12 3 x 10 (R49-R62, R65-R67).", F(14), GRY, 'lm')
 
 # ---- JST XH: J3 on the carrier, J6 to J8 on the interconnect board
 head(60, 594, "J3 encoder (PSS 254, carrier); JST XH: J6, J7 / J8")

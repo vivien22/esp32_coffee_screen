@@ -12,7 +12,8 @@ TB4 from left to right; ADS1115 (U5) on a 1 x 10 socket above J6 / J7 / J8 with 
 between R24 and R29, its 14 resistors under the AW9523; TB1, TB5 to TB8 and the dimmer plug J9 right angle, opening to the edge;
 J10 "I2C" (3V3P, SCL, SDA, GND) and J11 "LEVEL" (VCC, TRIG, ECHO, GND on ribbon wires 15 / 16 to GPIO 1 / 2; VCC +5 V or 3V3P chosen
 by the solder jumper JP1; R63 10 k is always fitted, R64 18 k only at 5 V (Echo divider)),
-straight 1 x 4. Renumbered without gaps (2026-12-16): carrier first, then this board. 5 V input filter C17 220 uF + C18 100 nF right of
+straight 1 x 4. Renumbered without gaps (2026-12-16): carrier first, then this board. More margin and an even spacing on 2026-12-17
+(right-hand column, J12, C11, the parts under U5, R63 / R64). 5 V input filter C17 220 uF + C18 100 nF right of
 TB1 (2026-12-16, the 5 V wires pass a few cm from the dimmer); the bottom row of spares moved 7 mm to the right to make room. --check tests the distances between pads, bodies, spacer
 bases and board edges (exit code 1 if one is under its minimum); low parts may stand under the two raised modules.
 """
@@ -57,7 +58,7 @@ def reg_r(x0, y0, x1, y1, name): PADS.append(('r', min(x0, x1), min(y0, y1), max
 
 text(d, W / 2, 36, "Interconnect board: to-scale placement (top view), 100 x 70 mm", 30, INK, True)
 text(d, W / 2, 74, "Placed in the machine next to the SSRs, the switches, the dimmer and the 5 V supply. Ribbon (20 wires) to J4 of the carrier board.", 18, GRY)
-text(d, W / 2, 100, "No mains voltage on this board. Proposed placement of 2026-12-16 (not yet in KiCad): routing comes later.", 18, GRY)
+text(d, W / 2, 100, "No mains voltage on this board. Proposed placement of 2026-12-17 (not yet in KiCad): routing comes later.", 18, GRY)
 
 # ---------------------------------------------------------------- board 100 x 70
 BW, BH = 100.0, 70.0
@@ -272,7 +273,7 @@ base.paste(Image.new('RGBA', (lw, lh), SILK + (255,)), (int(px(X(LGX))), int(px(
 # along its front long edge, held at the back by ONE M2.5 spacer (right hole only, board hole 3.2 mm: one dimension to match, +/- 0.35 mm of play). Joy-it's drawing (sensorkit.joy-it.net, KY-053.svg, scaled by the
 # 2.54 mm pitch): pin row centred on the long edge, two 2.7 mm holes in line with pins 1 and 10, 10.46 mm behind the row. The same
 # drawing gives a 26.2 x 13.5 mm board, not 28 x 18: the 28 x 18 envelope is kept, the row assumed 2.0 mm from the edge (measure).
-UX0, UY0 = 18.4, 19.6
+UX0, UY0 = 18.4, 20.0                                  # 0.4 mm lower (2026-12-17): 1.0 mm from U4 instead of 0.62
 UW, UH = 28.0, 18.0
 ADS = ["VDD", "GND", "SCL", "SDA", "ADDR", "ALRT", "A0", "A1", "A2", "A3"]
 UPY = UY0 + UH - 2.0
@@ -293,16 +294,17 @@ for k in (9,):                                         # one spacer hole, under 
         HEADS.append((hx, hy + dy, 2.75, 'U5 spacer (%g, %g)' % (round(hx, 2), round(hy + dy, 2))))
 # dividers 10 kOhm / 12 kOhm (R33 / R34: pressure sensor to A0, R35 / R36: +5 V rail to A1) and 100 nF C9 / C10, flat under the
 # module, left of its spacer
+# (2026-12-17: the seven resistors at a 3.0 mm pitch, the four capacitors evenly spread and 0.4 mm lower, with the module)
 for i, name in enumerate(["R33", "R34", "R35", "R36"]):
-    axial_v(26.0 + i * 2.9, 25.8, label=name, name=name)
-cap_h(24.85, 32.0, "", 'C9'); silk(26.12, 32.0, "C9", 5)
-cap_h(32.85, 32.0, "", 'C10'); silk(34.12, 32.0, "C10", 5)
+    axial_v(25.9 + i * 3.0, 25.8, label=name, name=name)
+cap_h(25.65, 32.4, "", 'C9'); silk(26.92, 32.4, "C9", 5)
+cap_h(32.05, 32.4, "", 'C10'); silk(33.32, 32.4, "C10", 5)
 # the two analogue inputs on the top rows of J12: A2 (3.3 V sensor, R65 1 kOhm in series, C15) and A3 (5 V sensor, R66 10 kOhm /
 # R67 12 kOhm divider as for the pressure, C16)
-for name, xx in (("R66", 20.05), ("R67", 23.05), ("R65", 37.6)):
+for name, xx in (("R66", 19.9), ("R67", 22.9), ("R65", 37.9)):
     axial_v(xx, 25.8, label=name, name=name)
-cap_h(19.3, 32.0, "", 'C16'); silk(20.57, 32.0, "C16", 5)
-cap_h(38.4, 32.0, "", 'C15'); silk(39.67, 32.0, "C15", 5)
+cap_h(19.3, 32.4, "", 'C16'); silk(20.57, 32.4, "C16", 5)
+cap_h(38.4, 32.4, "", 'C15'); silk(39.67, 32.4, "C15", 5)
 
 # ================================================================= field row: J6 (pressure), J7 / J8 (flows), TB2 to TB4 (SSRs)
 FY = 46.0
@@ -338,15 +340,15 @@ d.text((px(X(JPX - 1.0)), px(Y(JPY))), "JP1  5V", font=F(5.5, True), fill=SILK, 
 d.text((px(X(JPX + 3.6)), px(Y(JPY))), "3V3", font=F(5.5, True), fill=SILK, anchor='lm')
 silk(57.9, 31.7, "5V: 1-2 + R64 / 3V3: 2-3, no R64", 5.5)
 cap_h(66.4, 29.8, "C14", 'C14')                         # 100 nF on the J11 supply
-axial_h(56.5, 20.25, label="R63", name="R63")
-axial_h(66.5, 20.25, label="R64", name="R64")
+axial_h(56.2, 20.25, label="R63", name="R63")         # 0.3 mm apart each (2026-12-17): pads 1.18 mm apart
+axial_h(66.8, 20.25, label="R64", name="R64")
 # 3V3P reservoir, near the I2C ports and the modules. Tantalum: square pad = + on the 3V3P side (exact side to be confirmed
 # at routing)
 cap_h(49.0, 29.8, "C13 10µ", 'C13', plus=True)
 
 # ================================================================= J12: 3 x 8 male header turned 90 degrees, between R24 and R29:
 # one row per free expander pin (3V3P / SIG / GND from left to right), the supply row last (3V3P / +5 V / GND)
-J13X, J13Y = 75.0, 23.6
+J13X, J13Y = 75.6, 23.6                                # 0.6 mm to the right (2026-12-17): 1.6 mm from R24, room for its row names
 J12 = J13_PINS + ["PWR"]
 for i in range(8):
     for c_ in range(3):
@@ -371,17 +373,20 @@ silk(J13X + 2.54, J13Y - 2 * 2.54 - 3.4, "J12 free pins + ADC", 7)
 
 # ================================================================= the controls: JST XH right angle on the right edge (dry contacts,
 # SIG / GND), opening to the edge. Each has its 1 kOhm series resistor and 10 kOhm pull-up to 3V3P; the pairs of ON/OFF, STEAM and
-# SELECT lie in the gaps above their plug, the pair of START above the column (the spacer leaves no room in the corner)
+# SELECT lie in the gaps above their plug, the pair of START above the column (the spacer leaves no room in the corner).
+# Spread evenly (2026-12-17, Vivien): the column fills the room between the two right spacer bases (y 7.55 to 62.45) with the
+# same gap, about 1.0 mm, between every two bodies and at both ends (was 0.5 to 0.75 mm, and 5.35 mm under TB7); pairs at a
+# 3.4 mm pitch. C11 (on P0_3, after R25: anywhere along that track) moved from the right of J12 to the left of TB6, which leaves
+# the room right of J12 to its row names.
 BTN = [("TB6", "START", "R27", "R28"), ("TB5", "ON/OFF", "R25", "R26"), ("TB8", "STEAM", "R31", "R32"), ("TB7", "SELECT", "R29", "R30")]
-CY = [12.0, 25.8, 39.6, 53.4]
+CY = [12.25, 27.4, 42.6, 57.75]
 for k, (ref, name, rs, rp) in enumerate(BTN):
     xh_ra(90.2, CY[k] - 1.25, ["SIG", "GND"], ref, 1, ref + "\n" + name)
     if k == 0:
-        axial_h(80.5, 4.6, label=rs, name=rs); axial_h(80.5, 7.6, label=rp, name=rp)
+        axial_h(80.5, 4.0, label=rs, name=rs); axial_h(80.5, 7.4, label=rp, name=rp)
     else:
-        top = CY[k - 1] + 3.7
-        axial_h(93.0, top + 1.7, label=rs, name=rs); axial_h(93.0, top + 4.6, label=rp, name=rp)
-cap_v(84.6, 24.6, "C11", 'C11', la='below')               # 100 nF on the ON/OFF line
+        axial_h(93.0, CY[k - 1] + 5.9, label=rs, name=rs); axial_h(93.0, CY[k - 1] + 9.3, label=rp, name=rp)
+cap_v(85.4, 10.0, "C11", 'C11', la='below')               # 100 nF on the ON/OFF line (P0_3)
 
 # ================================================================= spare inputs (JST XH 3-pin, bottom edge) and outputs (JST XH 2-pin)
 # J13 / J14, 5 V sensors: +5V / SIG / GND; SIG with 4.7 kOhm to +5 V, then 10 kOhm in series and 18 kOhm to GND, to P0_4 / P0_5.
@@ -411,8 +416,8 @@ rrect(o, px(X(AX0)) / SS, px(Y(AY0)) / SS, px(X(AX0 + AWW)) / SS, px(Y(AY0 + AWH
 rrect(o, px(X(AX0 + AWW / 2 - 15.5)) / SS, px(Y(AY0 + AWH / 2 - 1.0)) / SS, px(X(AX0 + AWW / 2 + 15.5)) / SS, px(Y(AY0 + AWH / 2 + 1.0)) / SS, 4, fill=(40, 70, 52, 230))
 text(o, X(AX0 + AWW / 2), Y(AY0 + AWH / 2), "U4  AW9523 breakout 38.1 x 17.8, 0x58, on sockets (J12 resistors under it)", 8, (235, 235, 240), True)
 rrect(o, px(X(UX0)) / SS, px(Y(UY0)) / SS, px(X(UX0 + UW)) / SS, px(Y(UY0 + UH)) / SS, 6, fill=(60, 90, 200, 105), outline=(170, 190, 255, 255), width=3)
-text(o, X(UX0 + 23.0), Y(UY0 + 11.2), "U5 ADS1115", 9, (235, 240, 255), True)
-text(o, X(UX0 + 23.0), Y(UY0 + 12.7), "0x48", 8, (235, 240, 255), True)
+text(o, X(UX0 + 23.5), Y(UY0 + 9.75), "U5 ADS1115", 9, (235, 240, 255), True)
+text(o, X(UX0 + 23.5), Y(UY0 + 10.95), "0x48", 8, (235, 240, 255), True)
 body(AX0, AY0, AX0 + AWW, AY0 + AWH, 'U4'); body(UX0, UY0, UX0 + UW, UY0 + UH, 'U5')
 base = Image.alpha_composite(base, ov)
 d = ImageDraw.Draw(base)

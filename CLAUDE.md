@@ -1,18 +1,35 @@
 # CLAUDE.md
 
-Carrier board for an ESP32-S3 N16R8 that controls an Ascaso Steel Uno Pro espresso machine (firmware in the separate repository `vivien22/coffee_screen`). Nothing is manufactured yet: this repository holds the design documents only.
+Electronics for an espresso machine (Ascaso Steel Uno Pro; firmware in the separate repository `vivien22/coffee_screen`): a
+**carrier board** with a Seeed **XIAO ESP32-S3 Plus**, in the machine's enclosure, and an **interconnect board** (100 x 70 mm,
+AW9523 + ADS1115) in the machine, joined by a keyed 20-wire ribbon. Nothing is manufactured yet: this repository holds the
+design documents. Branch `main` (the older ESP32-S3 Nano design is branch `old`).
 
 ## Read first
-- `docs/carrier_spec.md`: the specification (dimensions, connectors, pins, circuits, bill of materials, firmware notes, points to confirm).
 - `docs/decisions.md`: why each choice was made, and what was rejected. Do not reopen a declined option without a new reason.
-- `docs/order_list.md`: parts list with Farnell order codes.
+  Its sections "To do in KiCad" and "To measure / check on the parts" are the current lists.
+- `docs/carrier_spec.md`: the specification of both boards.
+- `docs/order_list.md`: parts list (Reichelt, Funduino for a few parts); the lists under "Older lists" are history.
+- Prevailing, in this order: `docs/decisions.md`, `tools/board_placement.py`, `tools/interconnect_placement.py`, then the spec,
+  `docs/order_list.md`, `docs/enclosure_measurements.md`, `tools/board_schematic.py`, `tools/enclosure_overview.py`.
 
 ## Files
-- `tools/board_placement.py`, `tools/board_schematic.py`, `tools/enclosure_overview.py`: Python + Pillow (+ numpy) scripts that draw `images/board_placement.png`, `images/board_schematic.png` and `images/enclosure_overview.png`. Coordinates are in mm, board origin at the back-left corner of the main body, y towards the front. On branch xiao, `tools/interconnect_placement.py` also draws `images/interconnect_placement.png` (the second board, joined by the 20-wire ribbon; origin at its top-left corner): keep it consistent with the others.
-- The scripts load `C:/Windows/Fonts/arial.ttf` / `arialbd.ttf`. On Linux, run a copy with the font path replaced (for example `/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf` / `-Bold.ttf`) and copy the PNG back to `images/`.
+- `tools/board_placement.py`, `tools/interconnect_placement.py`, `tools/board_schematic.py`, `tools/enclosure_overview.py`:
+  Python + Pillow (+ numpy) scripts that draw `images/board_placement.png`, `images/interconnect_placement.png`,
+  `images/board_schematic.png` and `images/enclosure_overview.png`. Carrier coordinates in mm, origin at the back-left corner
+  of the main body, y towards the front; interconnect origin at its top-left corner, y down. `--check` on the two placement
+  scripts tests pads, bodies, screw heads / spacers and board edges (exit code 1 on a failure).
+- `fabrication/kicad/`: KiCad 10 projects (out of date: older names and wiring); `fabrication/pcbway/`: their Gerbers, not to
+  be ordered.
+- The scripts load `C:/Windows/Fonts/arial.ttf` / `arialbd.ttf`. On Linux, run a copy with the font path replaced (for example
+  `/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf` / `-Bold.ttf`) and copy the PNG back to `images/`.
 
 ## Rules
 - The user (Vivien) writes in French; the documents and scripts are in English.
-- Any change must stay consistent across the spec, the three scripts and the three images: regenerate the images and look at them before committing.
+- Start with `git fetch` and compare with `origin/main`: notes are sometimes added from cloud sessions.
+- Any change must stay consistent across the spec, the scripts and the images: run both `--check`, regenerate the images and
+  look at them before committing.
 - After moving pads, check pad clearances (a gap under about 0.3 mm between two pads is a defect).
+- Keep the line endings of each file (`git ls-files --eol`; some files are CRLF in the working copy, others LF).
+- Do not invent a dimension or a pinout: mark as "not checked" what was not read in a data sheet (data sheets are in `docs/`).
 - Commit locally. **Push only when Vivien writes "pousse"**; an automatic message about unpushed commits is not an approval.

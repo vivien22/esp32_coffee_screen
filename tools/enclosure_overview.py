@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """3D view of the carrier board in the enclosure.
 
-Placement of 2026-12-16 (tools/board_placement.py), names after the renumbering of that day; the cover studs and the
+Placement of 2026-12-17 (tools/board_placement.py), names after the renumbering of 2026-12-16; the cover studs and the
 inside height are estimates (docs/enclosure_measurements.md).
 Software renderer with a per-pixel depth buffer (numpy + Pillow): no painter's-algorithm artefacts.
 Axes (mm): x to the right-down, y to the left-down (towards the front), z up. The camera looks along (-1, -1, -1),
@@ -131,7 +131,7 @@ cuboid(CX0, CY0, PCB_Z, 58, 68, PCBT, (22, 110, 66))
 cuboid(CX0 + 8, CY0 + 68, PCB_Z, 42, 7, PCBT, (22, 110, 66))          # front tab (cable side)
 cuboid(CX0 + 8, CY0 - 7, PCB_Z, 42, 7, PCBT, (22, 110, 66))           # back tab (C1, C2)
 
-# Fourth placement (2026-12-16, tools/board_placement.py): J4 centred along the back (its ribbon leaves through the back wall), C1 right
+# Fourth placement (2026-12-16, margins of 2026-12-17, tools/board_placement.py): J4 centred along the back (its ribbon leaves through the back wall), C1 right
 # of it; the FPC adapter (on J1) and the MAX31865 (on J2, standard socket) side by side, the display ribbon, J3 (right angle, under the
 # display ribbon) and the PT100 plug towards the front wall; the USB-C to the left wall. No right wall opening any more (the pressure
 # sensor and its dividers are on the interconnect board). Names after the renumbering of 2026-12-16.
@@ -157,16 +157,16 @@ cuboid(xx - 1.4, xy + 8.9 - 4.47, top + 1.0, 7.35, 8.94, 3.2, (190, 194, 200))  
 cuboid(xx + 19.0, xy + 1.2, top + 1.0, 1.6, 1.6, 1.2, (214, 178, 70))                   # U.FL
 cuboid(*C(2.1 - 1.35, 9.6 - 2.6), top, 2.7, 5.2, 2.7, (40, 40, 46))                      # D1 (1N5819, DO-41)
 cap_(11.87, 12.5, 5.0, 2.5, TANT)                                                       # C7 (tantalum, XIAO 3V3)
-cap_(17.47, 12.5, 5.0, 2.5)                                                             # C8
-for (a, b) in ((25.8, 27.07), (25.8, 32.67), (52.6, 19.6), (10.4, 3.47)):              # C3, C4, C5, C2
+cap_(17.87, 12.5, 5.0, 2.5)                                                             # C8
+for (a, b) in ((25.8, 27.07), (25.8, 33.17), (52.6, 19.6), (10.4, 3.47)):              # C3, C4, C5, C2
     cap_(a, b, 2.5, 5.0)
 cap_(56.1, 18.87, 2.5, 5.0, TANT)                                                       # C6 (tantalum, 3V3P)
 for k in range(2):
-    res_h(15.6, 37.3 + k * 3.0)                                                         # R4, R5 (encoder)
+    res_h(15.6, 37.0 + k * 3.6)                                                         # R4, R5 (encoder)
 for k in range(7):
-    res_v(25.8 + k * 3.0, 18.8)                                                         # R17, R18, R1 to R3, R20, R21
+    res_v(25.4 + k * 3.1, 18.8)                                                         # R17, R18, R1 to R3, R20, R21
 for k in range(8):
-    res_v(28.9 + k * 3.0, 30.0)                                                         # R6 to R11, then R13 / R14 (level sensor)
+    res_v(29.1 + k * 3.3, 30.0)                                                         # R6 to R11, then R13 / R14 (level sensor)
 cuboid(*C(47.2 - 1.25, 19.6 - 5.2), top, 4.4, 10.4, 19.4, (30, 30, 34))                  # U3 LD1117V33, TO-220 standing
 C1X, C1Y = 49.3, 4.5
 cyl(CX0 + C1X, CY0 + C1Y, 3.15, top, 11.0, (30, 40, 90))                                 # C1 220 uF, right of J4
@@ -208,7 +208,7 @@ mx, my = C(30.0, 39.3)
 cuboid(mx + 2.51, my + 1.37, top, 20.38, 2.6, 8.5, BLACK)                                 # J2 socket
 cuboid(mx + 2.51, my + 1.37, top + 8.5, 20.38, 2.6, MAXZ - 8.5, (60, 60, 66))            # plastic of the male header
 for k in range(4):
-    res_h(42.7, 47.2 + k * 3.0)                                                         # R19, R15, R16, R12 (flat, under the module)
+    res_h(42.7, 47.0 + k * 3.3)                                                         # R19, R15, R16, R12 (flat, under the module)
 cyl(mx + 2.54, my + 25.4, 2.5, top, MAXZ, (226, 226, 216))                               # nylon standoff (about 11 mm)
 mz = top + MAXZ
 cuboid(mx, my, mz, 25.4, 27.94, 1.6, (130, 30, 40))
@@ -303,8 +303,8 @@ def stud_outline(cx, cy):
 for (cx, cy) in STUDS:
     stud_outline(cx, cy)
 
-text(W / 2, 40, "Enclosure view, branch xiao: the carrier board with its connectors (the display is remote)", 30, bold=True, anchor='mm')
-text(W / 2, 80, "Enclosure base, cover removed. Scaled concept drawing following the placement of 2026-12-16 (tools/board_placement.py): not a board layout.", 20, (110, 110, 116), anchor='mm')
+text(W / 2, 40, "Enclosure view: the carrier board with its connectors (the display is remote)", 30, bold=True, anchor='mm')
+text(W / 2, 80, "Enclosure base, cover removed. Scaled concept drawing following the placement of 2026-12-17 (tools/board_placement.py): not a board layout.", 20, (110, 110, 116), anchor='mm')
 
 
 def pl(x, y, z, tx, ty, t, color=(20, 20, 26)):
