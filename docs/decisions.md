@@ -320,6 +320,10 @@ scripts and images (e9e0a4a), then in `order_list.md` and `tools/enclosure_overv
 
 ## To do in KiCad (2026-12-16, review; complete list on 2026-12-17) - noted only, KiCad not changed
 
+**State (2026-12-17):** everything to do before KiCad is done and pushed (margins and spacing 6c7e0e4, J11 silkscreen a82d78e);
+the list below is the whole of the KiCad step. The KiCad projects and `fabrication/pcbway/` are still the version of
+2026-12-15: do not order its Gerbers.
+
 KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = J11, J4 = J12, C6 = C8, C7 = C10) and the wiring
 before 2026-12-16. Positions are taken from `tools/board_placement.py` and `tools/interconnect_placement.py`.
 - **Renumbering** (table in "Water level back to Trig / Echo") and every decision of 2026-12-16 / 17: display RES on GPIO 43
@@ -345,6 +349,10 @@ before 2026-12-16. Positions are taken from `tools/board_placement.py` and `tool
 - **Silkscreen at 0.8 mm, on the top face, under the parts:** the pin names of J5 (about 12 mm long) do not fit between the board
   edge and the shroud (8.5 mm); those of J4 would be hidden under the shroud; those of the XIAO (1.27 mm pitch) do not fit.
   Decide where to put them, for example in a table next to the connector.
+- **J11 silkscreen** (2026-12-17, Vivien): pin names **VCC, TRIG D0, ECHO D1, GND**, D0 / D1 being the XIAO pin names of
+  GPIO 1 / GPIO 2 (as in `tools/interconnect_placement.py`).
+- **J12 A3 row:** its supply pin is +5 V, the others 3V3P (review point 26): make it stand out on the silkscreen (for example
+  "+5V" next to the row and a line between the A3 and A2 rows, as drawn in orange in the script).
 - Then re-route, ERC, DRC, check net by net the parts whose pin order matters (U3, Q1 to Q5, J3, J4 / J5, J9 to J12, diodes,
   tantalums, C1, C17), `images/carrier_1to1.pdf` (and the interconnect equivalent), `fabrication/pcbway/`.
 
