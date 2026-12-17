@@ -198,11 +198,11 @@ DRC and ERC passed at the review of 2026-12-15 (`review_kicad_2026-12-15.md`), b
 - **Labels:** the ten JST XH 2-pin plugs are identical; label each plug and header (a mistake can short the 5 V).
 - **Backlight:** Q4 stays out (decision of 2026-12-15, BLK on GPIO 10 directly). No schematic of the module found online (2026-12-16): before ordering, measure the current into BLK (multimeter in series between 3.3 V and BLK, module powered); a few mA at most confirms the on-board transistor.
 - **Display data sheet** (`ER-TFTM1.28-1_Datasheet.pdf`, EastRising, same pin order and 32.4 mm active area as the module; added 2026-12-16): BLK is a control input (high = backlight on) and the back drawing shows a transistor beside it, so BLK direct on GPIO 10 is confirmed; the measure above is only a confirmation. Also: VCC 3.0 to 3.3 V (3.6 V max), 50 mA max, -20 to +70 °C, no fixed image for more than 2 hours.
-- **TODO, J5 0.5 mm to the right (2026-12-16, Vivien: agreed, note only for now):** the printed template of the FPC adapter fits once its 2 x 4 header is 0.5 mm right of centre (top view, header at the back). J5 on the carrier still assumes a centred header: move it x 17.06 -> 17.56 (`fabrication/kicad/carrier/place_carrier.py`, `tools/board_placement.py`), re-route, DRC, then redo `images/carrier_1to1.pdf` and `fabrication/pcbway/`. **Do before ordering the carrier.**
+- **DONE (2026-12-17, J5 is now J1, pin 1 at x 17.56 in `build_carrier.py`): J5 0.5 mm to the right (2026-12-16, Vivien: agreed, note only for now):** the printed template of the FPC adapter fits once its 2 x 4 header is 0.5 mm right of centre (top view, header at the back). J5 on the carrier still assumes a centred header: move it x 17.06 -> 17.56 (`fabrication/kicad/carrier/place_carrier.py`, `tools/board_placement.py`), re-route, DRC, then redo `images/carrier_1to1.pdf` and `fabrication/pcbway/`. (Asked before ordering the carrier.)
 
-## TODO next PCB iteration: capacitor polarity on the silkscreen (2026-12-16, Vivien)
+## DONE (2026-12-17): capacitor polarity on the silkscreen (2026-12-16, Vivien)
 
-Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic), C6, C7, C13 (tantalum in `order_list.md`), and C5 (ceramic today, a tantalum would also fit). Names after the renumbering (before: C8, C10, C13 and C7). + towards the supply, - towards GND. Not applied yet. Until then, check each polarised part against the GND pad before soldering.
+Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic), C6, C7, C13 (tantalum in `order_list.md`), and C5 (ceramic today, a tantalum would also fit). Names after the renumbering (before: C8, C10, C13 and C7). + towards the supply, - towards GND. Applied in the KiCad step 2: "+" on C1, C6, C7 (carrier), C13 and C17 (interconnect); C5 stays a ceramic, no mark.
 
 ## MAX31865 terminal blocks and right-angle JST XH (2026-12-16, Vivien) - decided, NOT applied yet
 
