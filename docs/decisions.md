@@ -422,3 +422,20 @@ Points of `docs/review_2026-12-16.md`:
   housing, and 470 Ω x3 (2 + 1); 1 kΩ down to 22. About 0.90 EUR.
 - **29, LD1117:** ST data sheet DocID2572 Rev 38 read (given by Vivien): pin order and tab confirmed, C_IN 100 nF and C_OUT
   10 µF minimum, no ESR range given: C6 stays a tantalum.
+
+## To do before step 2: swap C5 and U3 if U3 does not fit upright (noted 2026-12-17, Vivien)
+
+- **Decision:** Vivien accepted the swap, to be done with the other pending changes just before KiCad (step 2). Not applied yet.
+- **Why:** U3 standing needs about 25 mm of height; if the inside height is under about 26 mm, U3 has to lie down, and it can
+  only lie down towards the left, over R17 to R21. C5 at x 47.2 would then be under it.
+- **Plan (numbers not yet checked with `--check`):**
+  - U3 stays un-turned (pin 1 towards the back, tab towards +x) at x 47.2, y 19.6;
+  - C5 moves to x 52.3, same 5.08 mm footprint, still facing pins 1 and 3 of U3 (about 0.7 mm from the tab, 1.0 mm from C6);
+  - C6 unchanged at x 55.8.
+- **If U3 lies down:** bend the legs about 5 to 6 mm above the board; a piece of Kapton or a dab of glue between the body and
+  R18 to R21; the tab (3V3P) must not touch any metal on the lid. Footprint area about x 27 to 47, y 14.4 to 24.8. Check
+  against the closed-lid height first.
+- **Not to do:** turn U3 by 180 degrees (its tab would then sit on the resistors' solder pads, and the body would stick out
+  beyond the board edge).
+- **Before the step 2:** measure the inside height (point 1 of `review_2026-12-16.md`), then choose upright or lying, run both
+  `--check` scripts, and look at the images.
