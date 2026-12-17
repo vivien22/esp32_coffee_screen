@@ -18,6 +18,7 @@ measurements and photo of the bottom shell seen from above. Values marked **meas
 
 - Four studs, 3 mm long, hanging from the upper cover, placed in the middle of each side (not in the corners).
 - Vivien confirmed (2026-12-16) that they are on the **upper cover**, not on the floor.
+- **They can be removed if one is in the way** (Vivien, 2026-12-16): no part has to be moved for a stud.
 - Tip height above the floor: inside height − 3 mm. **Not 25 mm** ("28 − 3" forgot the bottom and the cover): about **21 mm** if each is about 2 mm (not measured).
 
 Approximate positions, in the carrier board coordinates used by `tools/board_placement.py` (origin at the back-left corner of
@@ -38,7 +39,6 @@ plug (about 24.3 mm) are under no stud but above an inside height of about 24 mm
 ## Still to measure
 
 - **Inside height, floor to cover** (and so the thickness of the bottom and of the cover): decides whether U3 can stand.
-- Stud diameter and exact positions (caliper, from the back-left corner of the inside wall).
 - Interior width and length (caliper, inside the walls, at the floor).
 - Corner post diameter and hole diameter.
 - Height of the inside ledge where the cover meets the bottom shell, if the cover sits on a ledge.
