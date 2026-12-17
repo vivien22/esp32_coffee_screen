@@ -1,6 +1,6 @@
 
 # KiCad: backups of the MCP server, local view state
-hardware/kicad/**/.mcp-backups/
-hardware/kicad/**/*.kicad_prl
-hardware/kicad/**/fp-info-cache
+hardware/board/kicad/**/.mcp-backups/
+hardware/board/kicad/**/*.kicad_prl
+hardware/board/kicad/**/fp-info-cache
 __pycache__/

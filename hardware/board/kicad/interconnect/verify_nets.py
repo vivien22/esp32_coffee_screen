@@ -3,7 +3,7 @@
 (independently of the table in build_interconnect.py). Each expectation names the pads that must share the net, so a swapped pin
 or a wrong resistor side shows up. The copper itself is checked by the DRC (0 unconnected, schematic parity 0).
     "C:/Program Files/KiCad/10.0/bin/python.exe" verify_nets.py
-Sources: AW9523 = Adafruit Eagle board docs/Adafruit_AW9523_PCB/Adafruit_AW9523.brd (JP1 1..11, JP7 1..11); ADS1115 = Joy-it
+Sources: AW9523 = Adafruit Eagle board datasheets/aw9523/Adafruit_AW9523_PCB/Adafruit_AW9523.brd (JP1 1..11, JP7 1..11); ADS1115 = Joy-it
 COM-KY053ADC manual 2024-04-09 page 2 (pin row VDD GND SCL SDA ADDR ALRT A0..A3); J11 = SEN-US01 silkscreen (VCC Trig Echo Gnd);
 J9 = DimmerLink README photo (VCC GND SDA SCL, controller only); ribbon J5 = carrier J4 pin for pin; Q1..Q5 pads 1/2/3 = C/B/E
 (docs/decisions.md); 1N4148 pad 1 = cathode, polarised capacitors pad 1 = +.

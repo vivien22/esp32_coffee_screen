@@ -10,43 +10,43 @@ to a **Seeed XIAO ESP32-S3 Plus**. Two boards joined by a keyed 20-wire ribbon:
 
 Status (2026-12-17): **working design, nothing has been manufactured.** The two placements below are to scale and checked by
 script; both boards were rebuilt in KiCad on 2026-12-17 (ERC 0, DRC 0, nets checked pad by pad) and their Gerbers are in
-`hardware/pcbway/` with the order sheet `commande.md`. **Not ordered yet:** see the points to confirm in `commande.md` and the
+`hardware/board/pcbway/` with the order sheet `commande.md`. **Not ordered yet:** see the points to confirm in `commande.md` and the
 list "To measure / check on the parts" in `docs/decisions.md`.
 
 ## Overview
 
 ### Carrier board in the enclosure (to scale, top view)
-![Carrier board placement](hardware/images/board_placement.png)
+![Carrier board placement](hardware/board/images/board_placement.png)
 
 ### 3D view of the enclosure with the board and its cables
-![Enclosure 3D view](hardware/images/enclosure_overview.png)
+![Enclosure 3D view](hardware/board/images/enclosure_overview.png)
 
 ### Connection schematic
-![Connection schematic](hardware/images/board_schematic.png)
+![Connection schematic](hardware/board/images/board_schematic.png)
 
 ### Interconnect board (to scale, top view)
-![Interconnect board placement](hardware/images/interconnect_placement.png)
+![Interconnect board placement](hardware/board/images/interconnect_placement.png)
 
 ### KiCad boards (both 2026-12-17)
-Renders of the KiCad boards (`hardware/kicad/carrier/`, `hardware/kicad/interconnect/`): schematic and board built by script
+Renders of the KiCad boards (`hardware/board/kicad/carrier/`, `hardware/board/kicad/interconnect/`): schematic and board built by script
 from one table each, placement from the two placement scripts, routing by Freerouting, two layers, GND pours. 1:1 paper templates:
-`hardware/images/carrier_1to1.pdf`, `hardware/images/interconnect_1to1.pdf` (print at 100 %).
+`hardware/board/images/carrier_1to1.pdf`, `hardware/board/images/interconnect_1to1.pdf` (print at 100 %).
 
-![Carrier board, top, with parts](hardware/kicad/carrier/pcb.png)
-![Interconnect board, top](hardware/kicad/interconnect/pcb.png)
+![Carrier board, top, with parts](hardware/board/kicad/carrier/pcb.png)
+![Interconnect board, top](hardware/board/kicad/interconnect/pcb.png)
 
 ## Contents
-Everything about the boards is in `hardware/`; paths inside its documents and scripts are relative to it.
+Everything about the boards is in `hardware/board/`; paths inside its documents and scripts are relative to it.
 
 | Folder | What is in it |
 |---|---|
-| `hardware/docs/` | `carrier_spec.md`: full specification of both boards (dimensions, connectors, pin assignment, circuits, bill of materials, points to confirm). `decisions.md`: why each design choice was made, what was rejected, and the current "To do in KiCad" and "To measure" lists. `order_list.md`: parts to order (Reichelt, Funduino for a few parts); older lists below it are history. `enclosure_measurements.md`: the enclosure. `prompts/`: past session prompts (in French, history: their paths are the old ones). |
-| `hardware/docs/reviews/` | Reviews of the KiCad boards (2026-12-15) and of the order list against the two boards (2026-12-16), with the status of each finding. |
-| `hardware/datasheets/` | Data sheets by subject: `xiao/` (schematic and KiCad files), `aw9523/` (with the Adafruit Eagle files, CC BY-SA 3.0, see `SOURCE.md`), `display_gc9a01/`, `sensors/`, `power/` (IRM-30; MCP1700 / MCP1702 as history), `modules/` (DimmerLink, ADS1115 module). |
-| `hardware/kicad/` | The KiCad 10 projects `carrier/` and `interconnect/` with their scripts, and the shared `lib/`. |
-| `hardware/pcbway/` | Gerbers, drill files, zips and the order sheet `commande.md` of both boards, all written by `export_pcbway.py` (nothing ordered). |
-| `hardware/tools/` | Python + Pillow (+ numpy) scripts that draw the images: `board_placement.py`, `interconnect_placement.py` (both with `--check` for the clearances), `enclosure_overview.py`, `board_schematic.py`; `fpc_adapter_diagram.py` for the FPC adapter drawing. |
-| `hardware/images/` | The drawings made by these scripts and the 1:1 paper templates. |
+| `hardware/board/docs/` | `carrier_spec.md`: full specification of both boards (dimensions, connectors, pin assignment, circuits, bill of materials, points to confirm). `decisions.md`: why each design choice was made, what was rejected, and the current "To do in KiCad" and "To measure" lists. `order_list.md`: parts to order (Reichelt, Funduino for a few parts); older lists below it are history. `enclosure_measurements.md`: the enclosure. `prompts/`: past session prompts (in French, history: their paths are the old ones). |
+| `hardware/board/docs/reviews/` | Reviews of the KiCad boards (2026-12-15) and of the order list against the two boards (2026-12-16), with the status of each finding. |
+| `hardware/board/datasheets/` | Data sheets by subject: `xiao/` (schematic and KiCad files), `aw9523/` (with the Adafruit Eagle files, CC BY-SA 3.0, see `SOURCE.md`), `display_gc9a01/`, `sensors/`, `power/` (IRM-30; MCP1700 / MCP1702 as history), `modules/` (DimmerLink, ADS1115 module). |
+| `hardware/board/kicad/` | The KiCad 10 projects `carrier/` and `interconnect/` with their scripts, and the shared `lib/`. |
+| `hardware/board/pcbway/` | Gerbers, drill files, zips and the order sheet `commande.md` of both boards, all written by `export_pcbway.py` (nothing ordered). |
+| `hardware/board/tools/` | Python + Pillow (+ numpy) scripts that draw the images: `board_placement.py`, `interconnect_placement.py` (both with `--check` for the clearances), `enclosure_overview.py`, `board_schematic.py`; `fpc_adapter_diagram.py` for the FPC adapter drawing. |
+| `hardware/board/images/` | The drawings made by these scripts and the 1:1 paper templates. |
 
 `CLAUDE.md`: working notes for Claude Code sessions on this repository.
 
@@ -58,4 +58,4 @@ Everything about the boards is in `hardware/`; paths inside its documents and sc
   disturbed by the radio).
 
 ## To confirm before manufacturing
-See `hardware/docs/decisions.md` ("To do in KiCad", "To measure / check on the parts") and the end of `hardware/docs/carrier_spec.md`.
+See `hardware/board/docs/decisions.md` ("To do in KiCad", "To measure / check on the parts") and the end of `hardware/board/docs/carrier_spec.md`.

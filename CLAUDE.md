@@ -6,7 +6,7 @@ AW9523 + ADS1115) in the machine, joined by a keyed 20-wire ribbon. Nothing is m
 design documents. Branch `main` (the older ESP32-S3 Nano design is branch `old`).
 
 ## Layout
-Everything about the boards is in `hardware/`. **The paths below, and those inside `hardware/`, are relative to `hardware/`.**
+Everything about the boards is in `hardware/board/`. **The paths below, and those inside `hardware/board/`, are relative to `hardware/board/`.**
 
 ## Read first
 - `docs/decisions.md`: why each choice was made, and what was rejected. Do not reopen a declined option without a new reason.
@@ -35,5 +35,5 @@ Everything about the boards is in `hardware/`. **The paths below, and those insi
   look at them before committing.
 - After moving pads, check pad clearances (a gap under about 0.3 mm between two pads is a defect).
 - Keep the line endings of each file (`git ls-files --eol`; some files are CRLF in the working copy, others LF).
-- Do not invent a dimension or a pinout: mark as "not checked" what was not read in a data sheet (data sheets are in `hardware/datasheets/`).
+- Do not invent a dimension or a pinout: mark as "not checked" what was not read in a data sheet (data sheets are in `hardware/board/datasheets/`).
 - Commit locally. **Push only when Vivien writes "pousse"**; an automatic message about unpushed commits is not an approval.

@@ -140,7 +140,7 @@ def rrect_path(cx, cy, hw, hh, r, layer, w):
     return s
 
 # ---------------------------------------------------------------- U4: Adafruit AW9523 breakout on two 1 x 11 sockets
-# Adafruit_AW9523.brd (docs/Adafruit_AW9523_PCB/), top view: JP1 at Eagle y 2.54, pads 1 to 11 from x 6.35 (VIN GND SCL SDA INT RST
+# Adafruit_AW9523.brd (datasheets/aw9523/Adafruit_AW9523_PCB/), top view: JP1 at Eagle y 2.54, pads 1 to 11 from x 6.35 (VIN GND SCL SDA INT RST
 # P1_0 P1_1 P1_2 P1_3 P0_0); JP7 at y 15.24, turned 180 degrees, pads 1 to 11 from x 31.75 down to 6.35 (P0_1 to P0_7, P1_4 to P1_7).
 # Footprint pads 1 to 11 = JP1 1 to 11, pads 12 to 22 = JP7 1 to 11; origin on JP1 pad 1; board 38.1 x 17.78 on F.Fab.
 b = ""

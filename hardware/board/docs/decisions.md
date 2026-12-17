@@ -255,7 +255,7 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 ## Level sensor Echo divider and Trig level, checked (2026-12-16)
 
 - **Echo (R63 10 kΩ in series, R64 18 kΩ to GND):** 5 V x 18 / 28 = **3.21 V** at GPIO 2; with a 5 V rail at ±5 % and 1 % resistors, 3.03 to 3.40 V. ESP32-S3 at VDD 3.3 V (Espressif data sheet, DC characteristics): VIH min 0.75 x VDD = 2.48 V, VIL max 0.25 x VDD = 0.83 V, input max VDD + 0.3 = 3.6 V: **0.55 V of margin above VIH at the lowest, 0.2 V below the maximum at the highest**. Low level: 0 V through the divider. Current in R63 with Echo high: 5 / 28 k = **0.18 mA**. Source seen by the pin: 10 k // 18 k = 6.4 kΩ, plus R14 1 kΩ; with about 50 pF of ribbon and pin, time constant about 0.4 µs, small against the 1 µs timing wanted. Unplugged sensor: R64 holds GPIO 2 low (no floating input). GPIO 2 wrongly driven low: 3.2 V / 7.4 kΩ = 0.43 mA, harmless. **No figure changes.**
-- **Trig at 3.3 V (GPIO 1 through R13 1 kΩ), after the Joy-it manual of 2024-04-15 (`docs/SEN-US01_Manual_2024-04-15.pdf`, given by Vivien):** the SEN-US01 sold now is an **HC-SR04P** (silkscreen "HC-SR04P", boards dated 2020 and 2021, RCWL-920x chip + LM324), with GPIO / UART / I2C / 1-Wire modes chosen by 10 kΩ resistors (2020: R4 / R5; 2021: R2 = M1, R3 = M2; none fitted = GPIO, the mode wanted). The manual wires it to a Raspberry Pi with **VCC on 3.3 V and Trig / Echo straight to the GPIOs**, no divider. At 5 V (micro:bit, Pico) it puts a **level translator (KY-051) on both Trig and Echo**, so Trig at 3.3 V with the module on 5 V is not shown to work. The 2017 data sheet (5 V only) is an older classic HC-SR04 version. No VIH figure in the manual.
+- **Trig at 3.3 V (GPIO 1 through R13 1 kΩ), after the Joy-it manual of 2024-04-15 (`datasheets/sensors/SEN-US01_Manual_2024-04-15.pdf`, given by Vivien):** the SEN-US01 sold now is an **HC-SR04P** (silkscreen "HC-SR04P", boards dated 2020 and 2021, RCWL-920x chip + LM324), with GPIO / UART / I2C / 1-Wire modes chosen by 10 kΩ resistors (2020: R4 / R5; 2021: R2 = M1, R3 = M2; none fitted = GPIO, the mode wanted). The manual wires it to a Raspberry Pi with **VCC on 3.3 V and Trig / Echo straight to the GPIOs**, no divider. At 5 V (micro:bit, Pico) it puts a **level translator (KY-051) on both Trig and Echo**, so Trig at 3.3 V with the module on 5 V is not shown to work. The 2017 data sheet (5 V only) is an older classic HC-SR04 version. No VIH figure in the manual.
 - **Consequence, open (Vivien to decide):** J11 on +5 V with R63 / R64 still works for Echo (both versions), but Trig at 3.3 V on a 5 V module is unproven. With J11 on 3V3P instead (the manual's own wiring, HC-SR04P version only), Echo is 3.3 V and the divider must go (3.3 x 18 / 28 = 2.12 V, under VIH 2.48 V): R63 replaced by a wire link, R64 not fitted. Check the silkscreen of the module received (HC-SR04P or HC-SR04) and test it on the bench before soldering.
 - **Placement:** R63 / R64 fit (`interconnect_placement.py --check`: CLEARANCES OK, nearest pads R63 / R64 0.58 mm).
 - **Order list:** the resistor line was older than the J12 resistors, R13 / R14 and R63 / R64. Recounted on R1 to R64, the boards take 2 / 2 / 22 / 6 / 25 / 2 / 5 (33 Ω / 100 Ω / 1 k / 4.7 k / 10 k / 12 k / 18 k); ordered 2 / 2 / 23 / 6 / 26 / 2 / 5 (one spare 1 k and 10 k).
@@ -420,7 +420,7 @@ None of these blocks the board order: the footprints keep margins for the parts 
 
 ## MCP1702 pin order (2026-12-16): NOT the MCP1700's
 
-- Microchip DS22008D (`docs/MCP1702-DS22008D.pdf`, given by Vivien), table 3-1, TO-92: **1 GND, 2 VOUT, 3 VIN**. The MCP1700 is
+- Microchip DS22008D (`datasheets/power/MCP1702-DS22008D.pdf`, given by Vivien), table 3-1, TO-92: **1 GND, 2 VOUT, 3 VIN**. The MCP1700 is
   1 GND, 2 VIN, 3 VOUT. "Same pin order", written when the MCP1702 replaced the MCP1700, was not checked and was wrong.
 - Corrected in the spec and `order_list.md`: U3 pin 2 = 3V3P, pin 3 = +5 V. C5 stays the input capacitor, C6 the output one.
 - **To do in KiCad, before any order:** the carrier library has the MCP1700 symbol (1 GND, 2 VIN, 3 VOUT): swap the nets of
@@ -544,9 +544,9 @@ neighbours, no name changes.
 
 - **Built from one table, as the carrier:** `kicad/interconnect/build_interconnect.py` writes the schematic and the
   board (placement from `tools/interconnect_placement.py`, outline, holes H1 to H4 4.0 mm NPTH, U5 spacer cutout H5, silkscreen,
-  logo, net classes); `place_interconnect.py` is gone. New footprints in `lib/coffee.pretty` (by `make_footprints.py`): AW9523
+  logo, net classes); `place_interconnect.py` is gone. New footprints in `kicad/lib/coffee.pretty` (by `make_footprints.py`): AW9523
   sockets 2 x 1 x 11, ADS1115 socket 1 x 10, ADS1115 spacer hole (5.2 x 5.2 mm rounded square, R 1.6, Edge.Cuts), pin header 3 x 10.
-- **Pin orders read at the source before building:** AW9523 from Adafruit's Eagle board file (`docs/Adafruit_AW9523_PCB/`),
+- **Pin orders read at the source before building:** AW9523 from Adafruit's Eagle board file (`datasheets/aw9523/Adafruit_AW9523_PCB/`),
   **ADS1115 from the Joy-it manual** (`datasheets/modules/Joy-it_COM-KY053ADC_manual_2024-04-09.pdf`: VDD, GND, SCL, SDA, ADDR,
   ALRT, A0 to A3), level sensor from the SEN-US01 manual, dimmer from the DimmerLink README. `verify_nets.py` describes the source
   function of each pin and checks **135 pads** one by one.
@@ -555,13 +555,13 @@ neighbours, no name changes.
   between two 2.54 mm pitch pins. +5V 0.6 mm, 3V3P 0.4 mm. Freerouting does not give the same result every run: it was re-run until
   the DRC was clean (several runs ended with 1 to 9 unrouted connections). A via keep-out under the JP1 legends stops vias from
   cutting the silkscreen.
-- **Results:** ERC 0, DRC 0 (0 unconnected, schematic parity 0), `verify_nets.py` 135 pads OK, `lib/check_board.py` PAD
+- **Results:** ERC 0, DRC 0 (0 unconnected, schematic parity 0), `verify_nets.py` 135 pads OK, `kicad/lib/check_board.py` PAD
   CLEARANCES OK (the gaps inside JP1 are exempted: bridged on purpose).
 - **Placement changes in KiCad (reported in the placement script, the spec and the image):** JP1 under the logo (60.3, 15.2), its
   rule on two lines under it ("5V: 1-2 + R64" / "3V3: 2-3, no R64", lowered by 0.3 mm to clear the footprint's arrow); logo
   14 mm at (58.6, 1.2) with "Rev 1.0" under it; TB5 to TB8 pin 1 (SIG) = bottom pad; J5 pin names in two columns left of the
   connector, one line per pin pair, "red wire = pin 1" above; J12 A3 row marked "+5V" / "A3 5V" with a line between A3 and A2.
-- **Outputs:** `images/interconnect_1to1.pdf` (`lib/template_pdf.py`, print at 100 %); `pcbway/` for both boards
+- **Outputs:** `images/interconnect_1to1.pdf` (`kicad/lib/template_pdf.py`, print at 100 %); `pcbway/` for both boards
   (Gerbers, drills, zips) and `commande.md`, all written by `pcbway/export_pcbway.py`, which reads every value of the
   sheet in the KiCad files and the drill files (the smallest spacing by re-running the DRC with a rising minimum clearance). The
   0.25 mm tracks and spacing and the 0.6 / 0.3 mm vias are within PCBWay's rules (capability page read 2026-12-17, table in
