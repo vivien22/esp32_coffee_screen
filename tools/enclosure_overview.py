@@ -224,10 +224,8 @@ cuboid(ax0 + 7.25, ay0 + 26.5, RZ0, 5.0, Y_END - (ay0 + 26.5), 0.4, (232, 160, 4
 
 # cover studs (on the cover, removed here): drawn as outlines further down, at their estimated places (enclosure_measurements.md)
 STUDS = [(29.0, 4.5), (29.7, 64.5), (10.0, 34.0), (48.4, 34.0)]
-# tip = inside height - 3 mm. 28 mm overall minus the bottom (FLOOR, 2 mm assumed) and the cover (2 mm assumed): about 24 mm inside,
-# tips about 21 mm above the floor (2026-12-16 review: "28 - 3 = 25" forgot both thicknesses). Not measured.
-COVER = 2.0
-STUD_R, STUD_TIP, STUD_LEN = 2.0, FLOOR + (28.0 - FLOOR - COVER) - 3.0, 3.0              # diameter to measure
+# tip = inside height - 3 mm. The 28 mm are the inside height, floor to cover (Vivien, 2026-12-17): tips 25 mm above the floor.
+STUD_R, STUD_TIP, STUD_LEN = 2.0, FLOOR + 28.0 - 3.0, 3.0              # diameter to measure
 
 # ---------------------------------------------------------------- cables: small flat ribbons, 1.5 mm per wire, 1.3 mm thick
 WIRE = 1.5
@@ -362,10 +360,8 @@ hs = [
     ("FPC board on J1: about 18 to 20.5 mm", (60, 60, 66), False),
     ("PT100 plug on the MAX31865: about 24.3 mm", (60, 60, 66), False),
     ("U3 (TO-220 standing): about 25 mm", (60, 60, 66), False),
-    ("cover stud tips: inside height - 3, about 21 mm", (200, 40, 40), False),
-    ("Inside height: TO MEASURE", (200, 40, 40), True),
-    ("(about 24 mm if bottom and cover are", (200, 40, 40), False),
-    ("2 mm each: U3 and PT100 plug above it)", (200, 40, 40), False),
+    ("cover stud tips: 25 mm", (200, 40, 40), False),
+    ("Inside height: 28 mm", (200, 40, 40), True),
 ]
 for i, (t, c, b) in enumerate(hs):
     text(1560, 766 + i * 26, t, 18, c, b)
