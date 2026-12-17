@@ -9,8 +9,8 @@ to a **Seeed XIAO ESP32-S3 Plus**. Two boards joined by a keyed 20-wire ribbon:
   JST XH connectors of the machine wiring, the dimmer, I2C and water level ports, spare inputs and outputs.
 
 Status (2026-12-17): **working design, nothing has been manufactured.** The two placements below are to scale and checked by
-script; the KiCad projects are **out of date** (older names, parts and wiring) and their Gerbers must not be ordered: KiCad is
-redone next (list in `docs/decisions.md`, "To do in KiCad").
+script; the carrier was rebuilt in KiCad on 2026-12-17 (ERC 0, DRC 0); the interconnect board in KiCad and the Gerbers of
+`fabrication/pcbway/` are **out of date** and must not be ordered (list in `docs/decisions.md`, "To do in KiCad").
 
 ## Overview
 
@@ -26,7 +26,7 @@ redone next (list in `docs/decisions.md`, "To do in KiCad").
 ### Interconnect board (to scale, top view)
 ![Interconnect board placement](images/interconnect_placement.png)
 
-### KiCad boards (2026-12-15, out of date)
+### KiCad boards (carrier 2026-12-17; interconnect 2026-12-15, out of date)
 Renders of the first KiCad version (`fabrication/kicad/carrier/`, `fabrication/kicad/interconnect/`: schematic by net labels,
 placement and routing by script, Freerouting, two layers, GND pours). They show the names and the wiring before 2026-12-16 and
 the interconnect board at its former size (86 x 78 mm).
@@ -47,7 +47,7 @@ the interconnect board at its former size (86 x 78 mm).
 - `tools/`: Python + Pillow (+ numpy) scripts that draw the four images in `images/`: `board_placement.py`,
   `interconnect_placement.py` (both with `--check` for the clearances), `enclosure_overview.py`, `board_schematic.py`;
   `fpc_adapter_diagram.py` for the FPC adapter drawing.
-- `fabrication/kicad/`: the KiCad 10 projects and their scripts (out of date, see above); `fabrication/pcbway/`: Gerbers of that
+- `fabrication/kicad/`: the KiCad 10 projects and their scripts (carrier up to date, interconnect out of date); `fabrication/pcbway/`: Gerbers of that
   version (**do not order**).
 - `CLAUDE.md`: working notes for Claude Code sessions on this repository.
 

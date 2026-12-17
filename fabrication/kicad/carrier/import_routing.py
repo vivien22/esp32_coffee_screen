@@ -3,9 +3,9 @@
 import_ses both returned False on 2026-12-15), adds the GND pours (B.Cu, and F.Cu with the XIAO keep-out) and refreshes the PNG renders (render_carrier.py).
 
 Steps (KiCad's Python, Java 21, Freerouting 2.1.0 in ~/.kicad-mcp/freerouting.jar):
-  1. place_carrier.py                       (placement, outline, legends, keep-out)
-  2. pcbnew.ExportSpecctraDSN(board, "in.dsn"), then edit the DSN by hand: default class track 0.3 / clearance 0.25, and two more
-     classes  (class Power /+5V ... (width 600))  and  (class Power33 /3V3P ... (width 400))
+  1. build_carrier.py                       (schematic, placement, outline, legends, keep-out)
+  2. route_carrier.py does 2 to 4: pcbnew.ExportSpecctraDSN (net classes from carrier.kicad_pro), clearance 0.3, then
+     edge keep-out strips
   3. java -jar freerouting.jar -de in.dsn -do out.ses -mp 40
   4. "C:/Program Files/KiCad/10.0/bin/python.exe" import_routing.py out.ses       (without argument: only pours and pcb.png)
 """
@@ -106,20 +106,7 @@ if len(sys.argv) > 1:
                 board.RemoveNative(t); removed += 1
     print("tracks left", len([t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK"]))
 
-    # Post-fix (2026-12-15): Freerouting 2.1 passes the diagonal of net GB 0.007 mm from the corner of the rectangular pad 1 of J11
-    # (DRC error). Move it up: pad 2 -> up 0.7 mm -> 45 degrees to the vertical run at x 23.84, y 65.69. Guarded by exact coordinates.
-    def at(p, x, y): return abs(pcbnew.ToMM(p.x) - OX - x) < 0.02 and abs(pcbnew.ToMM(p.y) - OY - y) < 0.02
-    gb = board.FindNet("/GB")
-    gbt = [t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK" and t.GetNetCode() == gb.GetNetCode() and t.GetLayer() == pcbnew.F_Cu]
-    diag = [t for t in gbt if (at(t.GetStart(), 28.25, 71.4) and at(t.GetEnd(), 23.84, 66.99)) or (at(t.GetEnd(), 28.25, 71.4) and at(t.GetStart(), 23.84, 66.99))]
-    vert = [t for t in gbt if (at(t.GetStart(), 23.84, 66.99) and at(t.GetEnd(), 23.84, 52.85)) or (at(t.GetEnd(), 23.84, 66.99) and at(t.GetStart(), 23.84, 52.85))]
-    if len(diag) == 1 and len(vert) == 1:
-        for t in diag + vert: board.RemoveNative(t)
-        for (a, b) in [((28.25, 71.4), (28.55, 71.1)), ((28.55, 71.1), (28.55, 70.4)), ((28.55, 70.4), (23.84, 65.69)), ((23.84, 65.69), (23.84, 52.85))]:
-            tr = pcbnew.PCB_TRACK(board); tr.SetLayer(pcbnew.F_Cu); tr.SetWidth(mm(0.3)); tr.SetNet(gb)
-            tr.SetStart(pcbnew.VECTOR2I(mm(OX + a[0]), mm(OY + a[1]))); tr.SetEnd(pcbnew.VECTOR2I(mm(OX + b[0]), mm(OY + b[1])))
-            board.Add(tr)
-        print("J11 / GB post-fix applied")
+    # (the J11 / GB post-fix of 2026-12-15, guarded by the coordinates of the old placement, was removed on 2026-12-17)
 
 # GND pours: one per copper layer (idempotent); the XIAO rule area keeps F.Cu clear under the module
 for z in list(board.Zones()):
@@ -149,6 +136,8 @@ def free(x, y, m=0.5):
     p = pcbnew.VECTOR2I(mm(OX + x), mm(OY + y))
     if edge_dist(x, y) < 1.2: return False
     if 1.0 < x < 23.0 and 16.0 < y < 34.0: return False                 # XIAO keep-out
+    lg = board.FindFootprintByReference("LOGO1")                     # no stitching via in the logo
+    if lg is not None and lg.GetBoundingBox(False).Contains(p): return False
     for f in board.GetFootprints():
         for pad in f.Pads():
             if pad.GetNetCode() == gnd.GetNetCode(): continue
@@ -234,6 +223,18 @@ for rnd in range(6):
     print("cluster vias round", rnd, added, "clusters left", len({f(pc) for pc in pieces}) - 1)
     if not added and rnd >= 3: break
     if added: pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+# stitching vias left with no pour on one side (in a pocket between pads) and no track: remove them, then fill again
+pr = {z.GetFirstLayer(): z.GetFilledPolysList(z.GetFirstLayer()) for z in board.Zones() if not z.GetIsRuleArea()}
+tracked = set()
+for t in board.GetTracks():
+    if t.GetClass() == "PCB_TRACK" and t.GetNetCode() == gnd.GetNetCode():
+        tracked.add((t.GetStart().x, t.GetStart().y)); tracked.add((t.GetEnd().x, t.GetEnd().y))
+dead = [v for v in board.GetTracks() if v.GetClass() == "PCB_VIA" and v.GetNetCode() == gnd.GetNetCode()
+        and (v.GetPosition().x, v.GetPosition().y) not in tracked
+        and not all(pr[l].Contains(v.GetPosition()) for l in (pcbnew.F_Cu, pcbnew.B_Cu))]
+for v in dead: board.RemoveNative(v)
+print("isolated GND vias removed", len(dead))
+if dead: pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 pcbnew.SaveBoard(PCB, board)
 print("saved")
 

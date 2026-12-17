@@ -107,19 +107,18 @@
 			)
 		)
 	)
-	(symbol "MCP1700_TO92" (exclude_from_sim no) (in_bom yes) (on_board yes)
+	(symbol "LD1117V33_TO220" (exclude_from_sim no) (in_bom yes) (on_board yes)
 		(property "Reference" "U" (at 0 6.5 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "MCP1700-3302E/TO" (at 0 -6.5 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "MCP1700 3.3 V LDO, TO-92: 1 GND, 2 VIN, 3 VOUT" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-
-		(symbol "MCP1700_TO92_0_1"
+		(property "Value" "LD1117V33" (at 0 -6.5 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "coffee:TO-220-3_Vertical_Drill1.2" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "ST DocID2572 Rev 38" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "LD1117V33 3.3 V 800 mA LDO, TO-220: 1 GND, 2 VOUT (tab), 3 VIN (ST DocID2572, figure 2)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "LD1117V33_TO220_0_1"
 			(rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
-		(symbol "MCP1700_TO92_1_1"
-			(pin power_in line (at -7.62 2.54 0) (length 2.54) (name "VIN" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
-			(pin power_out line (at 7.62 2.54 180) (length 2.54) (name "VOUT" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+		(symbol "LD1117V33_TO220_1_1"
+			(pin power_in line (at -7.62 2.54 0) (length 2.54) (name "VIN" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+			(pin power_out line (at 7.62 2.54 180) (length 2.54) (name "VOUT" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
 			(pin power_in line (at 0 -7.62 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
 		)
 	)

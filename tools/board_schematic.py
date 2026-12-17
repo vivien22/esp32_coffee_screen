@@ -86,7 +86,7 @@ T(60, 972, "SDA (GPIO 11), SCL (GPIO 12) via 33 Ω (R18, R17). CS 42, DC 9, RES 
 
 # ---- J2
 head(60, 1000, "J2: 1 x 8 socket (standard height) for the MAX31865 module (U2)", "Adafruit order; VIN = 3V3P (U3); CS on GPIO 38; 3Vo, RDY unused; PT100 on a JST XH 2-pin right angle")
-mx = [("VIN", RED), ("3Vo", LG), ("GND", DK), ("CLK", VIO), ("SDO", VIO), ("SDI", VIO), ("CS", VIO), ("RDY", LG)]
+mx = [("VIN", RED), ("GND", DK), ("3Vo", LG), ("CLK", VIO), ("SDO", VIO), ("SDI", VIO), ("CS", VIO), ("RDY", LG)]
 for i, (lab, col) in enumerate(mx):
     pin(60 + i * 88, 1060, lab, col, 14)
 

@@ -324,6 +324,11 @@ scripts and images (e9e0a4a), then in `order_list.md` and `tools/enclosure_overv
 the list below is the whole of the KiCad step. The KiCad projects and `fabrication/pcbway/` are still the version of
 2026-12-15: do not order its Gerbers.
 
+**Carrier: DONE on 2026-12-17** (section "KiCad step 2: carrier board" below): every carrier item of this list (renumbering and
+wiring, U3, C5 / C6 / C1, J1 x 17.56, D1 x 2.1 in DO-41, J3 PSS 254/4W, net classes, polarised footprints, 0.8 mm silkscreen,
+re-route, ERC, DRC, nets checked pad by pad, `images/carrier_1to1.pdf`). **Left: the interconnect board, then
+`fabrication/pcbway/`.**
+
 KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = J11, J4 = J12, C6 = C8, C7 = C10) and the wiring
 before 2026-12-16. Positions are taken from `tools/board_placement.py` and `tools/interconnect_placement.py`.
 - **Renumbering** (table in "Water level back to Trig / Echo") and every decision of 2026-12-16 / 17: display RES on GPIO 43
@@ -333,7 +338,7 @@ before 2026-12-16. Positions are taken from `tools/board_placement.py` and `tool
 - **U3 = LD1117V33**, TO-220 standing (TO-220-3_Vertical), **1 GND, 2 VOUT (3V3P), 3 VIN (+5V)**, drill 1.2 mm, at (47.2, 19.6),
   pin 1 towards the back, tab towards the right edge. The library symbol is the MCP1700's (1 GND, 2 VIN, 3 VOUT): replace it.
 - **C5** 5.08 mm footprint at x 52.6, pads at y 17.06 and 22.14 (facing U3 pins 1 and 3); **C6** at x 56.1; **C1** (RAD FC 220/10)
-  at (49.3, 4.5).
+  at (49.3, 4.5), then (49.8, 5.0) in KiCad (Vivien, 2026-12-17: clear of the J4 courtyard).
 - **J1 x 17.06 -> 17.56** (`place_carrier.py`, `put("J5", ...)`), see "J5 0.5 mm to the right" above.
 - **D1 x 2.1** (`place_carrier.py`, `put("D2", ...)`, today 2.2) with the real DO-41 footprint (pads 2.2 mm).
 - **J3 and J9: PSS 254/4W right angle**: no KiCad footprint fits (no KK 254 right angle in the library, `PinHeader_1x04_Horizontal`
@@ -364,8 +369,8 @@ None of these blocks the board order: the footprints keep margins for the parts 
   on Joy-it's drawing against the 28 x 18 reserved; row assumed 2.0 mm from the edge; module hole 2.7 mm against the 5.2 x 5.2 mm
   board hole), its own I2C pull-ups; PSS 254 /4W and /4G geometry; PN2222A pin order (diode mode); tantalum polarity and size; C5 disc
   size; C9 / C10 / C15 / C16 discs under U5 (lay them flat if needed).
-- **Enclosure:** inside height 28 mm (confirmed 2026-12-17); diameter of the post at (51.5, 9) (C1 is 1.2 mm from it with 5 mm
-  assumed); diameter and position of the cover studs (they can be removed); height of the base / cover joint (wall openings).
+- **Enclosure:** inside height 28 mm (confirmed 2026-12-17); diameter of the post at (51.5, 9) (C1's pad is 0.63 mm from it with 5 mm
+  assumed, C1 at (49.8, 5.0)); diameter and position of the cover studs (they can be removed); height of the base / cover joint (wall openings).
 - **Front opening** with the mated plugs (J3, PT100) and the display ribbon.
 - **U4 / U5:** 1.0 mm apart in plan view (2026-12-17); the hex spacer is 5.8 mm across the corners, so J10 is about 1.0 mm from it.
 - **Wire and terminals:** 0.25 mm² (AWG24) wire on hand; wire range of the Funduino terminals; wire size of the machine's switches.
@@ -500,3 +505,30 @@ neighbours, no name changes.
 - **Socket height:** Fischer's drawing of the BL 120 G (sent by Vivien) gives a body of **8 mm** and pins of 3.3 mm (the
   11.3 mm of the Reichelt page includes the pins); the FIS BL1 20 Z is assumed to have the same body. Spacer under U5: 10 mm
   plus the 0.5 mm washer. MAX31865 about 10.5 mm over the carrier rather than 11.
+
+## MAX31865 header: pins 2 and 3 were swapped (2026-12-17, found by Vivien)
+
+- The spec (since 2026-11-22), the schematic image and KiCad had J2 = VIN, 3Vo, GND. Adafruit's board file (silkscreen texts) gives **VIN, GND, 3V3**, CLK, SDO, SDI, CS, RDY. As drawn, the module's 3.3 V output was on GND and the module had no ground.
+- Fixed: J2 pin 2 = GND, pin 3 not connected. Never ordered. The owned module's silkscreen is still to be checked.
+
+## KiCad step 2: carrier board (2026-12-17)
+
+- **Built from one table:** `fabrication/kicad/carrier/build_carrier.py` writes the schematic and the board (footprints, nets,
+  placement from `tools/board_placement.py`, outline, holes, silkscreen, XIAO keep-out, net classes) from the nets of the spec;
+  `place_carrier.py` (placement of 2026-12-15) is removed. Shared code and footprints in `fabrication/kicad/lib/`: `kigen.py`,
+  `coffee.pretty` (written by `make_footprints.py`: PSS 254/4W and /4G, TO-220 drill 1.2, C5 at 5.08 mm, tantalum 5.0 x 2.5 with
+  "+", test pad), `check_board.py` (pad distances of the spec, drills), `template_pdf.py` (1:1 PDF with a 50 mm ruler).
+- **Routing:** `route_carrier.py` (Freerouting 2.1.0; the net classes now come from the `.kicad_pro` into the DSN by themselves)
+  then `import_routing.py` (own SES reader, GND pours, stitching vias; the fixed-coordinate J11 / GB fix is gone, isolated
+  stitching vias are removed). Freerouting does not give the same result every run: re-run until the DRC is clean.
+- **Results:** ERC 0, DRC 0 (schematic parity 0), `verify_nets.py` 72 pads OK (written from the spec independently of the build
+  table), pads at least 0.63 mm apart (XIAO 0.47), 1.00 mm from the edge (D1), 1.21 mm from a screw head.
+- **Choices (Vivien):** 8 mm from the corner post = to the walls (nothing moved); C1 moved to (49.8, 5.0) (clear of J4's
+  courtyard; pad 0.63 mm from the post (51.5, 9) assumed 5 mm across); no board name, the coffee logo (14 mm) with "Rev 1.0" under
+  it on the front tab (the same on the interconnect board); no "(module above)".
+- **Silkscreen proposals applied:** J4 pin names on the back tab (one column per pin pair, odd row nearer the board); XIAO pin names
+  written under the module across each half-hole; J1 / J2 / J3 names next to their pins. Ceramic and tantalum pads 1.5 mm (drill
+  0.8) so that the 0.8 mm names fit between the pads.
+- **XIAO checked** against Seeed's board file (`docs/XIAO_ESP32S3_Plus_kicad/`): 23 half-holes, position and signal. Seeed's SMD
+  land pattern (OPL_Kicad_Library, `XIAO-ESP32-S3-Plus-SMD`) has 0.95 mm wide pads, 2.03 mm long (1.23 for the 9 Plus pins), 0.38 mm
+  outside the module; ours are 0.8 x 2.0, 1.0 mm outside (room for the iron): kept, to check with the module on the 1:1 print.

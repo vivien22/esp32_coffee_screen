@@ -1,0 +1,11 @@
+(footprint "TestPoint_THTPad_D1.6mm_Drill1.0mm"
+	(version 20260206)
+	(generator "coffee_make_footprints")
+	(layer "F.Cu")
+	(descr "Bare through-hole test pad, ring 1.6 mm, drill 1.0 mm")
+	(property "Reference" "REF**" (at 0 -1.8 0) (layer "F.SilkS") (uuid "46c5cfe7-9d23-4641-bea5-6abca20df165") (effects (font (size 1 1) (thickness 0.15))))
+	(property "Value" "TestPoint_THTPad_D1.6mm_Drill1.0mm" (at 0 1.8 0) (layer "F.Fab") (uuid "ac4ae7d7-0766-4a89-9a7e-31f57d74b868") (effects (font (size 1 1) (thickness 0.15))))
+	(attr through_hole)
+	(pad "1" thru_hole circle (at 0 0) (size 1.6 1.6) (drill 1) (layers "*.Cu" "*.Mask") (remove_unused_layers no) (uuid "75b62888-d149-4b83-aca7-82ce07e3107a"))
+	(fp_rect (start -1.05 -1.05) (end 1.05 1.05) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "6b0f3053-9268-4021-9e0d-63024089b048"))
+)

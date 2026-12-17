@@ -244,7 +244,7 @@ text(o, X(J12X), Y(-5.0), "20-wire ribbon", 9, (20, 20, 24), True)
 # C1 220 uF (6.3 mm, 11 mm tall) right of J4 (2026-12-16, was on the back tab); C2 100 nF left of J4, near its +5 V pins, moved
 # away from the screw at (6.5, 9) into the room freed by centring J4; D1 at x 2.1 for the same screw: pads 1.0 mm from the edge,
 # body 0.75 mm from it and 0.8 mm from the screw head
-C1X, C1Y = 49.3, 4.5          # 1 mm towards the back (2026-12-17): the post (51.5, 9) has an unknown diameter
+C1X, C1Y = 49.8, 5.0          # 0.5 mm right and 0.5 mm towards the front (2026-12-17, Vivien, KiCad: clear of J4's courtyard); post (51.5, 9) diameter unknown
 circ(d, X(C1X), Y(C1Y), 3.15 * K, fill=(40, 52, 104, 255), outline=SILK + (255,), width=2)
 body(C1X - 3.15, C1Y - 3.15, C1X + 3.15, C1Y + 3.15, 'C1')
 tpad(C1X - 1.25, C1Y, square=True, ring=1.8, drill=0.8, name='C1'); tpad(C1X + 1.25, C1Y, ring=1.8, drill=0.8, name='C1')
