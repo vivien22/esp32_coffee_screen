@@ -60,4 +60,4 @@ y=ly+len(rows)*30+15
 for t in ['Still to measure (side view and post):','L  board thickness (1.6 ?)','M  height of the FPC connector above the board','N  height of the male header above the board, and pin length below','P  enclosure post at (6.5, 59): diameter, usable thread depth, height','Pin 1 of the header: side still to note']:
     a(f'<text x="{lx}" y="{y}" {fw if t.startswith("Still") else ""}>{t}</text>'); y+=24
 a('</svg>')
-open('images/fpc_adapter_dimensions.svg','w',encoding='utf-8',newline='\r\n').write('\n'.join(o))
+open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','images','fpc_adapter_dimensions.svg'),'w',encoding='utf-8',newline='\r\n').write('\n'.join(o))

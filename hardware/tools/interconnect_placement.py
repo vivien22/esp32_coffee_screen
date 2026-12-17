@@ -58,7 +58,7 @@ def reg_r(x0, y0, x1, y1, name): PADS.append(('r', min(x0, x1), min(y0, y1), max
 
 text(d, W / 2, 36, "Interconnect board: to-scale placement (top view), 100 x 70 mm", 30, INK, True)
 text(d, W / 2, 74, "Placed in the machine next to the SSRs, the switches, the dimmer and the 5 V supply. Ribbon (20 wires) to J4 of the carrier board.", 18, GRY)
-text(d, W / 2, 100, "No mains voltage on this board. Placement of the KiCad board (fabrication/kicad/interconnect, 2026-12-17).", 18, GRY)
+text(d, W / 2, 100, "No mains voltage on this board. Placement of the KiCad board (kicad/interconnect, 2026-12-17).", 18, GRY)
 
 # ---------------------------------------------------------------- board 100 x 70
 BW, BH = 100.0, 70.0
@@ -256,11 +256,11 @@ J13_PINS = ["P0_7", "P1_0", "P1_3", "P1_4", "P1_5", "P1_6", "P1_7"]
 for i in range(14):
     axial_v(AX0 + AWW / 2 + (i - 6.5) * 2.9, AY0 + AWH / 2, label="R%d" % (49 + i), name="R%d" % (49 + i))
 
-# coffee cup logo (silkscreen), right of the AW9523, between its sockets and R27 / R28, above R63 / R64: fabrication/kicad/interconnect/
+# coffee cup logo (silkscreen), right of the AW9523, between its sockets and R27 / R28, above R63 / R64: kicad/interconnect/
 # coffee_logo.png, drawn as in place_interconnect.py (bright = solid, medium = stripes 0.3 mm wide, every 0.6 mm)
 LGX, LGY, LGW = 58.6, 1.2, 14.0                       # top-left corner and width of the png (mm), as in the KiCad board (2026-12-17):
                                                       # 14 mm wide, "Rev 1.0" under it, JP1 under that
-lg_img = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fabrication', 'kicad', 'interconnect',
+lg_img = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kicad', 'interconnect',
                                  'coffee_logo.png')).convert('L')
 LGH = LGW * lg_img.size[1] / lg_img.size[0]
 lw, lh = int(round(px(LGW * K))), int(round(px(LGH * K)))

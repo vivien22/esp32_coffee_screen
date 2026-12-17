@@ -5,6 +5,9 @@ Electronics for an espresso machine (Ascaso Steel Uno Pro; firmware in the separ
 AW9523 + ADS1115) in the machine, joined by a keyed 20-wire ribbon. Nothing is manufactured yet: this repository holds the
 design documents. Branch `main` (the older ESP32-S3 Nano design is branch `old`).
 
+## Layout
+Everything about the boards is in `hardware/`. **The paths below, and those inside `hardware/`, are relative to `hardware/`.**
+
 ## Read first
 - `docs/decisions.md`: why each choice was made, and what was rejected. Do not reopen a declined option without a new reason.
   Its sections "To do in KiCad" and "To measure / check on the parts" are the current lists.
@@ -19,8 +22,9 @@ design documents. Branch `main` (the older ESP32-S3 Nano design is branch `old`)
   `images/board_schematic.png` and `images/enclosure_overview.png`. Carrier coordinates in mm, origin at the back-left corner
   of the main body, y towards the front; interconnect origin at its top-left corner, y down. `--check` on the two placement
   scripts tests pads, bodies, screw heads / spacers and board edges (exit code 1 on a failure).
-- `fabrication/kicad/`: KiCad 10 projects (out of date: older names and wiring); `fabrication/pcbway/`: their Gerbers, not to
-  be ordered.
+- `kicad/`: the KiCad 10 projects (both boards up to date) and their scripts; `pcbway/`: Gerbers and order sheet, written by
+  `pcbway/export_pcbway.py`.
+- `datasheets/`: data sheets by subject; `docs/reviews/`: past reviews.
 - The scripts load `C:/Windows/Fonts/arial.ttf` / `arialbd.ttf`. On Linux, run a copy with the font path replaced (for example
   `/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf` / `-Bold.ttf`) and copy the PNG back to `images/`.
 
@@ -31,5 +35,5 @@ design documents. Branch `main` (the older ESP32-S3 Nano design is branch `old`)
   look at them before committing.
 - After moving pads, check pad clearances (a gap under about 0.3 mm between two pads is a defect).
 - Keep the line endings of each file (`git ls-files --eol`; some files are CRLF in the working copy, others LF).
-- Do not invent a dimension or a pinout: mark as "not checked" what was not read in a data sheet (data sheets are in `docs/`).
+- Do not invent a dimension or a pinout: mark as "not checked" what was not read in a data sheet (data sheets are in `hardware/datasheets/`).
 - Commit locally. **Push only when Vivien writes "pousse"**; an automatic message about unpushed commits is not an approval.

@@ -3,7 +3,7 @@
 
     "C:/Program Files/KiCad/10.0/bin/python.exe" export_pcbway.py
 
-For each board (fabrication/kicad/<board>/<board>.kicad_pcb):
+For each board (kicad/<board>/<board>.kicad_pcb):
   - <board>/ : Gerbers (kicad-cli, Protel extensions, zones checked and refilled) + Excellon drills (PTH and NPTH apart, mm), job file
   - <board>.zip : the same files, for the upload
   - values for commande.md: outline size, thickness, copper layers, track widths, vias, holes counted in the drill files, inner
@@ -146,7 +146,7 @@ def table(v, files, pth, npth):
 HEAD = """# PCBWay order sheet ({date})
 
 Written by `export_pcbway.py` ({run}): every value of the board tables is read from the KiCad files
-(`fabrication/kicad/carrier/`, `fabrication/kicad/interconnect/`) or counted in the drill files exported here. Do not edit the
+(`kicad/carrier/`, `kicad/interconnect/`) or counted in the drill files exported here. Do not edit the
 tables by hand: re-run the script after any change to a board. **Nothing has been ordered.**
 
 Two boards, **5 of each**, standard lead time, ordered separately (a second design in the same order costs about 5 $ more, see
@@ -206,7 +206,7 @@ if __name__ == "__main__":
         files, pth, npth = export(name)
         v = board_values(name)
         title = {"carrier": "Board 1: carrier", "interconnect": "Board 2: interconnect"}[name]
-        parts.append("\n## %s (`fabrication/kicad/%s/%s.kicad_pcb`)\n%s\n" % (title, name, name, table(v, files, pth, npth)))
+        parts.append("\n## %s (`kicad/%s/%s.kicad_pcb`)\n%s\n" % (title, name, name, table(v, files, pth, npth)))
         print(name, "ok:", len(files), "files, spacing", v["spacing"])
     today = datetime.date.today().isoformat()
     txt = HEAD.format(date=today, run=today) + "".join(parts) + TAIL

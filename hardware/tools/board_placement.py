@@ -174,7 +174,7 @@ def pss4_ra(cx, py, name):
 XX0, XX1, XY0, XY1 = 1.2, 22.34, 16.05, 33.83        # module outline 21.14 x 17.78 (Seeed KiCad files of the Plus)
 body(XX0, XY0, XX1, XY1, 'U1')
 rrect(d, X(XX0), Y(XY0), X(XX1), Y(XY1), 4, outline=SILK + (255,), width=2)
-# Castellations from Seeed's footprint MOUDLE23P-XIAO-HALF-HOLE (docs/XIAO_ESP32S3_Plus_kicad): half-holes on the two LONG edges
+# Castellations from Seeed's footprint MOUDLE23P-XIAO-HALF-HOLE (datasheets/xiao/XIAO_ESP32S3_Plus_kicad): half-holes on the two LONG edges
 # only, 1.27 mm apart: the 14 standard pins (2.54 mm) with the 9 extra pins of the Plus in between. Pin centre 0.09 mm off the
 # outline centre, away from the USB-C. Carrier pads assumed 0.8 x 2.0 mm centred on the edge (0.47 mm gaps).
 PCX, PCY = XX0 + 10.57 + 0.09, (XY0 + XY1) / 2

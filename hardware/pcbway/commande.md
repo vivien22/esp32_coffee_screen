@@ -1,7 +1,7 @@
 # PCBWay order sheet (2026-12-17)
 
 Written by `export_pcbway.py` (2026-12-17): every value of the board tables is read from the KiCad files
-(`fabrication/kicad/carrier/`, `fabrication/kicad/interconnect/`) or counted in the drill files exported here. Do not edit the
+(`kicad/carrier/`, `kicad/interconnect/`) or counted in the drill files exported here. Do not edit the
 tables by hand: re-run the script after any change to a board. **Nothing has been ordered.**
 
 Two boards, **5 of each**, standard lead time, ordered separately (a second design in the same order costs about 5 $ more, see
@@ -21,7 +21,7 @@ Two boards, **5 of each**, standard lead time, ordered separately (a second desi
 | Quantity | 5 |
 | Lead time | Standard |
 
-## Board 1: carrier (`fabrication/kicad/carrier/carrier.kicad_pcb`)
+## Board 1: carrier (`kicad/carrier/carrier.kicad_pcb`)
 | Field | Value |
 |---|---|
 | Size (bounding rectangle of Edge.Cuts) | **58 x 82 mm** |
@@ -44,7 +44,7 @@ Non-plated holes:
   - H3: 2.7 mm at (51.5, 66) (from the top-left corner of the outline)
   - H4: 2.7 mm at (32.54, 71.7) (from the top-left corner of the outline)
 
-## Board 2: interconnect (`fabrication/kicad/interconnect/interconnect.kicad_pcb`)
+## Board 2: interconnect (`kicad/interconnect/interconnect.kicad_pcb`)
 | Field | Value |
 |---|---|
 | Size (bounding rectangle of Edge.Cuts) | **100 x 70 mm** |

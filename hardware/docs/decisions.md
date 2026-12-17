@@ -129,10 +129,10 @@ All ten connectors TB1 to TB10 change, the spare outputs included; they keep the
 - **To check at analysis time:** the earlier refusal of the I2C mode (no free I2C bus on VDIM, see the section "Select button and water level sensor") no longer holds on branch xiao, where the dimmer, the AW9523 and the level sensor could share the bus on GPIO 40 / 41; the sensor's address and the bus load must be checked first.
 
 ## KiCad project of the interconnect board (2026-12-15, Vivien)
-- `fabrication/kicad/interconnect/`: schematic (net labels, ERC 0), PCB 86 x 78 mm placed as in `tools/interconnect_placement.py` (`place_interconnect.py`, KiCad Python), routed with Freerouting 2.1.0 (Java 21) in two layers, +5V tracks 0.6 mm (Power class), others 0.3 mm, GND pours on both faces (`import_routing.py`). DRC: no unconnected item, no clearance error; left: silkscreen and courtyard warnings (J13 is 7 adjacent 1 x 3 headers, KiCad has no 3 x 7 footprint). Function legends on the silkscreen next to every connector. Not checked yet against the minimum distances of the spec, not sent to manufacture. Done with the KiCad MCP server (mixelpixx/KiCAD-MCP-Server) and the files in `kicad/`; the main board is not started.
+- `kicad/interconnect/`: schematic (net labels, ERC 0), PCB 86 x 78 mm placed as in `tools/interconnect_placement.py` (`place_interconnect.py`, KiCad Python), routed with Freerouting 2.1.0 (Java 21) in two layers, +5V tracks 0.6 mm (Power class), others 0.3 mm, GND pours on both faces (`import_routing.py`). DRC: no unconnected item, no clearance error; left: silkscreen and courtyard warnings (J13 is 7 adjacent 1 x 3 headers, KiCad has no 3 x 7 footprint). Function legends on the silkscreen next to every connector. Not checked yet against the minimum distances of the spec, not sent to manufacture. Done with the KiCad MCP server (mixelpixx/KiCAD-MCP-Server) and the files in `kicad/`; the main board is not started.
 
 ## KiCad project of the carrier board (2026-12-15, Vivien)
-- `fabrication/kicad/carrier/`: schematic by net labels (ERC 0; nets and values from the spec and `tools/board_schematic.py`), PCB 58 x 68 mm + two 42 x 7 mm tabs placed from `tools/board_placement.py` (`place_carrier.py`), routed with Freerouting 2.1.0 (`route_carrier.py`: DSN with the net classes +5V 0.6 mm / 3V3P 0.4 mm / others 0.3 mm, clearance 0.35 mm in Freerouting, then `import_routing.py`, which has its own SES reader because pcbnew and the MCP `import_ses` both return False; it also removes duplicate segments and dead-end stubs, adds the GND pours and calls `render_carrier.py`, which writes `pcb.png` / `pcb_bottom.png` (with the 3D models of the parts) and `pcb_bare.png` / `pcb_bare_bottom.png` (without them: the names under the parts can be read)). DRC: no unconnected item, no clearance error, no silkscreen warning (texts 0.8 mm, XIAO outline inside its pads, ceramic capacitor pads 1.5 mm so the name fits between them); left: one courtyard overlap J12 / J9 (J9 kept at the spec position).
+- `kicad/carrier/`: schematic by net labels (ERC 0; nets and values from the spec and `tools/board_schematic.py`), PCB 58 x 68 mm + two 42 x 7 mm tabs placed from `tools/board_placement.py` (`place_carrier.py`), routed with Freerouting 2.1.0 (`route_carrier.py`: DSN with the net classes +5V 0.6 mm / 3V3P 0.4 mm / others 0.3 mm, clearance 0.35 mm in Freerouting, then `import_routing.py`, which has its own SES reader because pcbnew and the MCP `import_ses` both return False; it also removes duplicate segments and dead-end stubs, adds the GND pours and calls `render_carrier.py`, which writes `pcb.png` / `pcb_bottom.png` (with the 3D models of the parts) and `pcb_bare.png` / `pcb_bare_bottom.png` (without them: the names under the parts can be read)). DRC: no unconnected item, no clearance error, no silkscreen warning (texts 0.8 mm, XIAO outline inside its pads, ceramic capacitor pads 1.5 mm so the name fits between them); left: one courtyard overlap J12 / J9 (J9 kept at the spec position).
 - **Own library** `carrier.kicad_sym` / `carrier.pretty`: XIAO ESP32-S3 Plus (23 SMD pads 0.8 x 2.0 on the long edges, numbering of Seeed's footprint, placed turned 180 degrees so the USB-C faces the left wall), MCP1700 symbol (1 GND, 2 VIN, 3 VOUT), J5 2 x 4 socket numbered as in the spec (pin 1 front right, odd row in front). U3 uses KiCad's staggered TO-92 (middle pin 1.27 mm back, the drawing had 2.54).
 - **Rule area** under the XIAO: no track, via or pour on F.Cu (battery / debug pads on the module's back); the B.Cu GND pour runs under it.
 - **Checked against the spec's minimum distances** (script on the real pads): no pad closer than 0.55 mm to another part, none closer than 1.0 mm to the edge. Courtyards of the 3 mm pitch resistor rows overlap (bodies 0.5 mm apart, as in the spec). **J11 moved 0.6 mm back (y 71.1 instead of 71.7)**: the real JST XH body went 0.1 mm beyond the front tab.
@@ -146,7 +146,7 @@ All ten connectors TB1 to TB10 change, the spare outputs included; they keep the
 
 - **Review fixes (2026-12-15):** **U3** (carrier): pad 1 reduced to 1.15 mm, so pads 1 / 2 are 0.33 mm apart (were 0.23). **Q1 to Q3, Q6, Q7** (interconnect): staggered TO-92 (middle pad 1.27 mm back) with round 1.3 mm pads, 0.5 mm between pads (inline 1.27 mm pitch gave 0.22 mm); `tools/*.py` draw the same and `--check` accepts 0.45 mm between the legs of one TO-92; tracks of FIN and P0_6 near Q3 re-drawn by hand. **D2** back at x 2.2 as in the spec (the board had 2.6: body 0.25 mm from the screw head at (6.5, 9), now about 0.65 mm). DRC 0 error, 0 unconnected on both boards; no pad-to-pad gap under 0.3 mm. Not re-routed with Freerouting: tracks were edited in place. The "J12 / J9 courtyard" remark above is out of date: the DRC no longer reports it.
 - **Interconnect silkscreen enlarged (2026-12-15, Vivien):** all texts are now 0.8 mm high, 0.15 mm stroke (PCBWay advises at least 0.8 / 0.15; they were 0.55 to 0.7). The J13 column names (P0_7 ... +5V) are turned 90 degrees, and the TB5 to TB8 legends lose "SIG/GND" (the pin order stays in the spec). These last two changes were made on the board file only, not in `place_interconnect.py`: **re-running that script loses them.** Finish chosen for PCBWay: lead-free HASL. DRC: 0 error, 0 silkscreen warning.
-- **Fixes before the PCBWay order (2026-12-15, Vivien):** silkscreen strokes of both boards raised to 0.15 mm (carrier references were 0.12 mm); the JST XH drill stays 0.95 mm (JST's recommended value, not too tight); BLK stays driven directly by GPIO 10, so R4 / R8 / Q4 stay out and no solder jumper is added. Order sheet: `fabrication/pcbway/commande.md`.
+- **Fixes before the PCBWay order (2026-12-15, Vivien):** silkscreen strokes of both boards raised to 0.15 mm (carrier references were 0.12 mm); the JST XH drill stays 0.95 mm (JST's recommended value, not too tight); BLK stays driven directly by GPIO 10, so R4 / R8 / Q4 stay out and no solder jumper is added. Order sheet: `pcbway/commande.md`.
 
 ## Display RES on the XIAO, water level on I2C (2026-12-16, Vivien) - RES and flow Out applied in KiCad (checked 2026-12-17), water level on I2C superseded
 
@@ -188,7 +188,7 @@ No 0.1 % resistors: keep the ordinary ones, **read R33, R34, R35 and R36 (R19, R
 
 ## Remarks on the two boards before ordering (2026-12-16)
 
-DRC and ERC passed at the review of 2026-12-15 (`review_kicad_2026-12-15.md`), but **do not order yet**.
+DRC and ERC passed at the review of 2026-12-15 (`reviews/review_kicad_2026-12-15.md`), but **do not order yet**.
 
 - **Redo for the changes of 2026-12-16:** carrier: display RES on GPIO 43 through R18, flow Out on GPIO 39, J12 15 / 16 to GND. Interconnect: J20 15 / 16 to GND, J13 3 x 8 with P1_0, J10.
 - **J10:** keep it as a spare I2C connector (3V3P, GND, SDA, SCL), used by an I2C level sensor or left free. The level sensor is not chosen. See also "dimmer on a JST XH 4-pin, two generic I2C ports" above (TB1, J8, J10).
@@ -198,7 +198,7 @@ DRC and ERC passed at the review of 2026-12-15 (`review_kicad_2026-12-15.md`), b
 - **Labels:** the ten JST XH 2-pin plugs are identical; label each plug and header (a mistake can short the 5 V).
 - **Backlight:** Q4 stays out (decision of 2026-12-15, BLK on GPIO 10 directly). No schematic of the module found online (2026-12-16): before ordering, measure the current into BLK (multimeter in series between 3.3 V and BLK, module powered); a few mA at most confirms the on-board transistor.
 - **Display data sheet** (`ER-TFTM1.28-1_Datasheet.pdf`, EastRising, same pin order and 32.4 mm active area as the module; added 2026-12-16): BLK is a control input (high = backlight on) and the back drawing shows a transistor beside it, so BLK direct on GPIO 10 is confirmed; the measure above is only a confirmation. Also: VCC 3.0 to 3.3 V (3.6 V max), 50 mA max, -20 to +70 °C, no fixed image for more than 2 hours.
-- **DONE (2026-12-17, J5 is now J1, pin 1 at x 17.56 in `build_carrier.py`): J5 0.5 mm to the right (2026-12-16, Vivien: agreed, note only for now):** the printed template of the FPC adapter fits once its 2 x 4 header is 0.5 mm right of centre (top view, header at the back). J5 on the carrier still assumes a centred header: move it x 17.06 -> 17.56 (`fabrication/kicad/carrier/place_carrier.py`, `tools/board_placement.py`), re-route, DRC, then redo `images/carrier_1to1.pdf` and `fabrication/pcbway/`. (Asked before ordering the carrier.)
+- **DONE (2026-12-17, J5 is now J1, pin 1 at x 17.56 in `build_carrier.py`): J5 0.5 mm to the right (2026-12-16, Vivien: agreed, note only for now):** the printed template of the FPC adapter fits once its 2 x 4 header is 0.5 mm right of centre (top view, header at the back). J5 on the carrier still assumes a centred header: move it x 17.06 -> 17.56 (`kicad/carrier/place_carrier.py`, `tools/board_placement.py`), re-route, DRC, then redo `images/carrier_1to1.pdf` and `pcbway/`. (Asked before ordering the carrier.)
 
 ## DONE (2026-12-17): capacitor polarity on the silkscreen (2026-12-16, Vivien)
 
@@ -216,10 +216,10 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 
 *Applied in the spec (2026-12-16, phase 3), as J3 (new name). In KiCad since step 2: PSS 254/4W right angle, opening to the front (checked 2026-12-17).*
 
-- **J11** becomes a **right-angle JST XH 4-pin (S4B-XH-A)**, mating face towards the front wall, moved left under the display ribbon and partly under the FPC adapter: centre x 15.0 (was 29.8), pins y 65.2 (was 71.1), so pin 1 at x 11.25 in `fabrication/kicad/carrier/place_carrier.py` (was 26.05). Body about 12.4 x 11.5 x 6.1 mm, x 8.8 to 21.2, y 62.9 to 74.4.
+- **J11** becomes a **right-angle JST XH 4-pin (S4B-XH-A)**, mating face towards the front wall, moved left under the display ribbon and partly under the FPC adapter: centre x 15.0 (was 29.8), pins y 65.2 (was 71.1), so pin 1 at x 11.25 in `kicad/carrier/place_carrier.py` (was 26.05). Body about 12.4 x 11.5 x 6.1 mm, x 8.8 to 21.2, y 62.9 to 74.4.
 - This replaces "J11 stays straight" in the section above. The MAX31865 does not move.
 - Checked on a temporary copy of `tools/board_placement.py`: the only clearance flag is the overlap with the FPC adapter, wanted (adapter at 8.5 mm, connector 6.1 mm). The KiCad board has not been checked.
-- **To do when applied:** footprint and position (`place_carrier.py`, `board_placement.py`, the "J11 ENCODER" legend), spec, images, re-route and DRC, `images/carrier_1to1.pdf`, `fabrication/pcbway/`. Measure the room between the mated plug, the display ribbon and the front wall (the plug may have to reach into the front opening), and check the wire order (X10).
+- **To do when applied:** footprint and position (`place_carrier.py`, `board_placement.py`, the "J11 ENCODER" legend), spec, images, re-route and DRC, `images/carrier_1to1.pdf`, `pcbway/`. Measure the room between the mated plug, the display ribbon and the front wall (the plug may have to reach into the front opening), and check the wire order (X10).
 
 ## ADS1115 on the interconnect board, board 100 x 70 mm (2026-12-16, Vivien) - applied in KiCad (checked 2026-12-17)
 
@@ -228,7 +228,7 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 - **ADS1115 module** (Joy-it COM-KY053ADC, Reichelt, 18 x 28 mm) on the **interconnect board**, address 0x48 (ADDR to GND; no clash with AW9523 0x58 or dimmer 0x50), on the I2C already in the ribbon. Why: the ESP32 ADC is disturbed by the radio; no free 18 x 28 mm area on the carrier.
 - **J9 (pressure sensor) moves to the interconnect board** with it. Power the ADS from **3V3P** (SDA / SCL are 3.3 V), so the **10 k / 12 k dividers stay** (inputs max VDD + 0.3 V), for the sensor and for the 5 V rail (two channels, ratio as today). R19, R20, R23, R24, C5, C6 leave the carrier with J9; GPIO 1 / 2 become free. Measure the four resistors before soldering (TODO above, now for the ADS inputs).
 - **Board size: 100 x 70 mm** (was 86 x 78). Still within PCBWay's 100 x 100 mm first price (check the quote).
-- **To do when applied:** `tools/interconnect_placement.py` and `place_interconnect.py` (8 mm less height: the rows must be rearranged; corner holes move), schematics of both boards, carrier placement (J9 and dividers removed, right wall opening for J9 no longer needed), re-route, DRC, images, spec, order list, `fabrication/pcbway/`. Check that 100 x 70 fits in the machine (X12).
+- **To do when applied:** `tools/interconnect_placement.py` and `place_interconnect.py` (8 mm less height: the rows must be rearranged; corner holes move), schematics of both boards, carrier placement (J9 and dividers removed, right wall opening for J9 no longer needed), re-route, DRC, images, spec, order list, `pcbway/`. Check that 100 x 70 fits in the machine (X12).
 
 ## Interconnect board layout, 100 x 70 mm (2026-12-16, Vivien) - applied in KiCad (checked 2026-12-17)
 
@@ -322,14 +322,14 @@ scripts and images (e9e0a4a), then in `order_list.md` and `tools/enclosure_overv
 
 **State (2026-12-17):** everything to do before KiCad is done and pushed (margins and spacing 6c7e0e4, J11 silkscreen a82d78e);
 the list below is the whole of the KiCad step. **Every item is done (2026-12-17):** carrier and interconnect boards rebuilt,
-`fabrication/pcbway/` exported again for both boards (sections "KiCad step 2: carrier board" and "KiCad step 2: interconnect
+`pcbway/` exported again for both boards (sections "KiCad step 2: carrier board" and "KiCad step 2: interconnect
 board" below).
 
 **Carrier: DONE on 2026-12-17** (section "KiCad step 2: carrier board" below): every carrier item of this list (renumbering and
 wiring, U3, C5 / C6 / C1, J1 x 17.56, D1 x 2.1 in DO-41, J3 PSS 254/4W, net classes, polarised footprints, 0.8 mm silkscreen,
 re-route, ERC, DRC, nets checked pad by pad, `images/carrier_1to1.pdf`).
 
-**Interconnect and `fabrication/pcbway/`: DONE on 2026-12-17** (section "KiCad step 2: interconnect board" below): every
+**Interconnect and `pcbway/`: DONE on 2026-12-17** (section "KiCad step 2: interconnect board" below): every
 interconnect item of this list, `images/interconnect_1to1.pdf`, Gerbers and order sheet of both boards.
 
 KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = J11, J4 = J12, C6 = C8, C7 = C10) and the wiring
@@ -363,7 +363,7 @@ before 2026-12-16. Positions are taken from `tools/board_placement.py` and `tool
 - **J12 A3 row:** its supply pin is +5 V, the others 3V3P (review point 26): make it stand out on the silkscreen (for example
   "+5V" next to the row and a line between the A3 and A2 rows, as drawn in orange in the script).
 - Then re-route, ERC, DRC, check net by net the parts whose pin order matters (U3, Q1 to Q5, J3, J4 / J5, J9 to J12, diodes,
-  tantalums, C1, C17), `images/carrier_1to1.pdf` (and the interconnect equivalent), `fabrication/pcbway/`.
+  tantalums, C1, C17), `images/carrier_1to1.pdf` (and the interconnect equivalent), `pcbway/`.
 
 ## To measure / check on the parts (2026-12-16, review; updated 2026-12-17)
 
@@ -373,7 +373,7 @@ None of these blocks the board order: the footprints keep margins for the parts 
   board hole), its own I2C pull-ups; PSS 254 /4W and /4G geometry; PN2222A pin order (diode mode); tantalum polarity and size; C5 disc
   size; C9 / C10 / C15 / C16 discs under U5 (lay them flat if needed).
 - **ADS1115 I2C pull-ups (2026-12-17): not checked.** The photo of the Joy-it COM-KY053ADC shows 4 SMD resistors; their values
-  and whether two of them pull SDA / SCL up are not given in the manual (`docs/datasheet/Joy-it_COM-KY053ADC_manual_2024-04-09.pdf`).
+  and whether two of them pull SDA / SCL up are not given in the manual (`datasheets/modules/Joy-it_COM-KY053ADC_manual_2024-04-09.pdf`).
   Read the 4 resistors of the received module and measure SDA / SCL to 3V3P with the ribbon plugged (the carrier pull-ups in
   parallel: about 2.4 kOhm in total if the module has 10 kOhm, assumption).
 - **Enclosure:** inside height 28 mm (confirmed 2026-12-17); diameter of the post at (51.5, 9) (C1's pad is 0.63 mm from it with 5 mm
@@ -425,7 +425,7 @@ None of these blocks the board order: the footprints keep margins for the parts 
 - Corrected in the spec and `order_list.md`: U3 pin 2 = 3V3P, pin 3 = +5 V. C5 stays the input capacitor, C6 the output one.
 - **To do in KiCad, before any order:** the carrier library has the MCP1700 symbol (1 GND, 2 VIN, 3 VOUT): swap the nets of
   pads 2 and 3 of U3 and re-route. The boards and Gerbers made so far are wrong on this point, and so is the pinout line of
-  `review_kicad_2026-12-15.md` (it was checked against the spec).
+  `reviews/review_kicad_2026-12-15.md` (it was checked against the spec).
 - To look at with the re-routing: C6 (output) now sits next to the VIN pad and C5 (input) on the far side of U3; swapping their
   places would put the input capacitor about 3 mm from VIN. Not changed in the placement. *2026-12-17:* C5 now sits on a
   5.08 mm footprint facing pins 1 (GND) and 3 (VIN), about 3.6 mm from them.
@@ -443,12 +443,12 @@ None of these blocks the board order: the footprints keep margins for the parts 
 
 ## Review of the order list and the two boards (2026-12-16)
 
-Full table and status: `docs/review_2026-12-16.md`. The fixes that needed no choice were applied (spec, order list, scripts,
+Full table and status: `docs/reviews/review_2026-12-16.md`. The fixes that needed no choice were applied (spec, order list, scripts,
 images); the measurements and the choices are listed there.
 
 ## Choices on the review of 2026-12-16 (2026-12-17, Vivien)
 
-Points of `docs/review_2026-12-16.md`:
+Points of `docs/reviews/review_2026-12-16.md`:
 - **9, C1:** Panasonic FC (Reichelt RAD FC 220/10, 6.0 mm on the 6.3 mm footprint), the same part as C17; the FR-A is dropped.
 - **17, XHP-3 housings:** Vivien has pre-crimped JST XH 3-pin leads, male and female: the order stays at 3 housings.
 - **20, C5:** 5.08 mm footprint at x 47.2, pads facing U3 pin 1 (GND) and pin 3 (VIN); the legs are no longer bent. `--check`
@@ -520,9 +520,9 @@ neighbours, no name changes.
 
 ## KiCad step 2: carrier board (2026-12-17)
 
-- **Built from one table:** `fabrication/kicad/carrier/build_carrier.py` writes the schematic and the board (footprints, nets,
+- **Built from one table:** `kicad/carrier/build_carrier.py` writes the schematic and the board (footprints, nets,
   placement from `tools/board_placement.py`, outline, holes, silkscreen, XIAO keep-out, net classes) from the nets of the spec;
-  `place_carrier.py` (placement of 2026-12-15) is removed. Shared code and footprints in `fabrication/kicad/lib/`: `kigen.py`,
+  `place_carrier.py` (placement of 2026-12-15) is removed. Shared code and footprints in `kicad/lib/`: `kigen.py`,
   `coffee.pretty` (written by `make_footprints.py`: PSS 254/4W and /4G, TO-220 drill 1.2, C5 at 5.08 mm, tantalum 5.0 x 2.5 with
   "+", test pad), `check_board.py` (pad distances of the spec, drills), `template_pdf.py` (1:1 PDF with a 50 mm ruler).
 - **Routing:** `route_carrier.py` (Freerouting 2.1.0; the net classes now come from the `.kicad_pro` into the DSN by themselves)
@@ -536,18 +536,18 @@ neighbours, no name changes.
 - **Silkscreen proposals applied:** J4 pin names on the back tab (one column per pin pair, odd row nearer the board); XIAO pin names
   written under the module across each half-hole; J1 / J2 / J3 names next to their pins. Ceramic and tantalum pads 1.5 mm (drill
   0.8) so that the 0.8 mm names fit between the pads.
-- **XIAO checked** against Seeed's board file (`docs/XIAO_ESP32S3_Plus_kicad/`): 23 half-holes, position and signal. Seeed's SMD
+- **XIAO checked** against Seeed's board file (`datasheets/xiao/XIAO_ESP32S3_Plus_kicad/`): 23 half-holes, position and signal. Seeed's SMD
   land pattern (OPL_Kicad_Library, `XIAO-ESP32-S3-Plus-SMD`) has 0.95 mm wide pads, 2.03 mm long (1.23 for the 9 Plus pins), 0.38 mm
   outside the module; ours are 0.8 x 2.0, 1.0 mm outside (room for the iron): kept, to check with the module on the 1:1 print.
 
 ## KiCad step 2: interconnect board (2026-12-17)
 
-- **Built from one table, as the carrier:** `fabrication/kicad/interconnect/build_interconnect.py` writes the schematic and the
+- **Built from one table, as the carrier:** `kicad/interconnect/build_interconnect.py` writes the schematic and the
   board (placement from `tools/interconnect_placement.py`, outline, holes H1 to H4 4.0 mm NPTH, U5 spacer cutout H5, silkscreen,
   logo, net classes); `place_interconnect.py` is gone. New footprints in `lib/coffee.pretty` (by `make_footprints.py`): AW9523
   sockets 2 x 1 x 11, ADS1115 socket 1 x 10, ADS1115 spacer hole (5.2 x 5.2 mm rounded square, R 1.6, Edge.Cuts), pin header 3 x 10.
 - **Pin orders read at the source before building:** AW9523 from Adafruit's Eagle board file (`docs/Adafruit_AW9523_PCB/`),
-  **ADS1115 from the Joy-it manual** (`docs/datasheet/Joy-it_COM-KY053ADC_manual_2024-04-09.pdf`: VDD, GND, SCL, SDA, ADDR,
+  **ADS1115 from the Joy-it manual** (`datasheets/modules/Joy-it_COM-KY053ADC_manual_2024-04-09.pdf`: VDD, GND, SCL, SDA, ADDR,
   ALRT, A0 to A3), level sensor from the SEN-US01 manual, dimmer from the DimmerLink README. `verify_nets.py` describes the source
   function of each pin and checks **135 pads** one by one.
 - **Routing:** `route_interconnect.py` (Freerouting 2.1.0, `-mp 30`, single-threaded `-mt 1`; `-mp 100` ran for over 10 min)
@@ -561,8 +561,8 @@ neighbours, no name changes.
   rule on two lines under it ("5V: 1-2 + R64" / "3V3: 2-3, no R64", lowered by 0.3 mm to clear the footprint's arrow); logo
   14 mm at (58.6, 1.2) with "Rev 1.0" under it; TB5 to TB8 pin 1 (SIG) = bottom pad; J5 pin names in two columns left of the
   connector, one line per pin pair, "red wire = pin 1" above; J12 A3 row marked "+5V" / "A3 5V" with a line between A3 and A2.
-- **Outputs:** `images/interconnect_1to1.pdf` (`lib/template_pdf.py`, print at 100 %); `fabrication/pcbway/` for both boards
-  (Gerbers, drills, zips) and `commande.md`, all written by `fabrication/pcbway/export_pcbway.py`, which reads every value of the
+- **Outputs:** `images/interconnect_1to1.pdf` (`lib/template_pdf.py`, print at 100 %); `pcbway/` for both boards
+  (Gerbers, drills, zips) and `commande.md`, all written by `pcbway/export_pcbway.py`, which reads every value of the
   sheet in the KiCad files and the drill files (the smallest spacing by re-running the DRC with a rising minimum clearance). The
   0.25 mm tracks and spacing and the 0.6 / 0.3 mm vias are within PCBWay's rules (capability page read 2026-12-17, table in
   `commande.md`, which also holds the remarks to paste in the order form). Nothing ordered.
