@@ -437,3 +437,9 @@ The boards are to be ordered before the components arrive. Applied in the two pl
 - **C1** 1 mm towards the back (y 4.5): 1.2 mm from the post (51.5, 9) assumed 5 mm across.
 - Tantalums and C5: footprints unchanged.
 - **KiCad (step 2):** use these footprints (TO-92_Inline_Wide, TO-220 with 1.2 mm drill, slot for the ADS spacer).
+
+## To do: more margin and an even spacing (noted 2026-12-17, Vivien; not applied)
+
+- Before KiCad, give a little more room wherever it can be done without reorganising the boards.
+- Example: on the interconnect board, spread the connectors and resistors evenly over the right-hand part (TB5 to TB8 and
+  their resistor pairs, J12, C11).
