@@ -329,7 +329,7 @@ KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = 
 - **Silkscreen at 0.8 mm:** the pin names of J5 (about 12 mm long) do not fit between the board edge and the shroud (8.5 mm);
   those of J4 would be hidden under the shroud; those of the XIAO (1.27 mm pitch) do not fit. Decide where to put them, for
   example in a table next to the connector.
-- **C5 (2026-12-17):** 5.08 mm footprint at x 47.2, pads at y 17.06 and 22.14 (facing U3 pins 1 and 3).
+- **C5 (2026-12-17):** 5.08 mm footprint at x 52.6, pads at y 17.06 and 22.14 (facing U3 pins 1 and 3; U3 at x 47.2, C6 at x 56.1).
 - **R45 / R47 (2026-12-17):** value 470 Ω instead of 1 kΩ (footprint unchanged).
 - Then the work already listed: renumbering, the 2026-12-16 decisions, re-route, DRC, `images/carrier_1to1.pdf`, `fabrication/pcbway/`.
 
