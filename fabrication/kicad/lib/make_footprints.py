@@ -15,7 +15,7 @@ Dimensions come from tools/board_placement.py and tools/interconnect_placement.p
                                      (square, "+" on the silkscreen).
   TestPoint_THTPad_D1.6mm_Drill1.0mm TP1 to TP3: ring 1.6, drill 1.0 (board_placement.py).
 """
-import os, uuid
+import os, re, uuid
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "coffee.pretty")
 os.makedirs(OUT, exist_ok=True)
@@ -48,7 +48,12 @@ def write(name, descr, body, ref_xy, val_xy, model=None):
     if model:
         s += '\t(model "%s" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))\n' % model
     s += ")\n"
-    open(os.path.join(OUT, name + ".kicad_mod"), "w", encoding="utf-8", newline="\n").write(s)
+    path = os.path.join(OUT, name + ".kicad_mod")
+    strip = lambda t: re.sub(r'\(uuid "[^"]*"\)', "", t)
+    if os.path.exists(path) and strip(open(path, encoding="utf-8").read()) == strip(s):
+        print("unchanged", name)                  # only the uuids would differ: keep the file as it is
+        return
+    open(path, "w", encoding="utf-8", newline="\n").write(s)
     print("written", name)
 
 M3D = "${KICAD10_3DMODEL_DIR}/"
@@ -118,3 +123,70 @@ write("CP_Tantal_W5.0mm_T2.5mm_P2.50mm", "Dipped tantalum 10 uF 16 V, body 5.0 x
 b = pad("1", 0, 0, "circle", 1.6, 1.6, 1.0)
 b += rect(-1.05, -1.05, 1.05, 1.05, "F.CrtYd", 0.05)
 write("TestPoint_THTPad_D1.6mm_Drill1.0mm", "Bare through-hole test pad, ring 1.6 mm, drill 1.0 mm", b, (0, -1.8), (0, 1.8))
+
+# ================================================================= interconnect board (2026-12-17)
+def arc(sx, sy, mx, my, ex, ey, layer, w):
+    return ('\t(fp_arc (start %s %s) (mid %s %s) (end %s %s) (stroke (width %s) (type solid)) (layer "%s") %s)\n'
+            % (f(sx), f(sy), f(mx), f(my), f(ex), f(ey), f(w), layer, u()))
+
+def rrect_path(cx, cy, hw, hh, r, layer, w):
+    """Rounded rectangle centred on (cx, cy), half sizes hw / hh, corner radius r, as 4 lines and 4 arcs."""
+    k = r * (1 - 0.5 ** 0.5)
+    x0, x1, y0, y1 = cx - hw, cx + hw, cy - hh, cy + hh
+    s = line(x0 + r, y0, x1 - r, y0, layer, w) + line(x1, y0 + r, x1, y1 - r, layer, w)
+    s += line(x1 - r, y1, x0 + r, y1, layer, w) + line(x0, y1 - r, x0, y0 + r, layer, w)
+    s += arc(x1 - r, y0, x1 - k, y0 + k, x1, y0 + r, layer, w) + arc(x1, y1 - r, x1 - k, y1 - k, x1 - r, y1, layer, w)
+    s += arc(x0 + r, y1, x0 + k, y1 - k, x0, y1 - r, layer, w) + arc(x0, y0 + r, x0 + k, y0 + k, x0 + r, y0, layer, w)
+    return s
+
+# ---------------------------------------------------------------- U4: Adafruit AW9523 breakout on two 1 x 11 sockets
+# Adafruit_AW9523.brd (docs/Adafruit_AW9523_PCB/), top view: JP1 at Eagle y 2.54, pads 1 to 11 from x 6.35 (VIN GND SCL SDA INT RST
+# P1_0 P1_1 P1_2 P1_3 P0_0); JP7 at y 15.24, turned 180 degrees, pads 1 to 11 from x 31.75 down to 6.35 (P0_1 to P0_7, P1_4 to P1_7).
+# Footprint pads 1 to 11 = JP1 1 to 11, pads 12 to 22 = JP7 1 to 11; origin on JP1 pad 1; board 38.1 x 17.78 on F.Fab.
+b = ""
+for i in range(11):
+    b += pad(str(i + 1), i * 2.54, 0, "rect" if i == 0 else "circle", 1.7, 1.7, 1.0)
+    b += pad(str(12 + i), 25.4 - i * 2.54, -12.7, "circle", 1.7, 1.7, 1.0)
+for yy in (0.0, -12.7):
+    b += rect(-1.3, yy - 1.3, 25.4 + 1.3, yy + 1.3, "F.SilkS", 0.12)               # the two sockets
+    b += rect(-1.52, yy - 1.52, 25.4 + 1.52, yy + 1.52, "F.CrtYd", 0.05)
+b += rect(-6.35, -15.24, 31.75, 2.54, "F.Fab", 0.1)                                 # the breakout, raised (low parts may stand under it)
+write("Adafruit_AW9523_Sockets_2x1x11_P2.54mm",
+      "Adafruit AW9523 breakout (product 4886, 38.1 x 17.78 mm) on two 1 x 11 female sockets, pad positions from Adafruit_AW9523.brd; "
+      "pads 1-11 = JP1 (VIN GND SCL SDA INT RST P1_0 P1_1 P1_2 P1_3 P0_0), 12-22 = JP7 (P0_1..P0_7 P1_4..P1_7)",
+      b, (-3.5, 0), (12.7, -6.35))
+
+# ---------------------------------------------------------------- U5: Joy-it COM-KY053ADC (ADS1115) on a 1 x 10 socket
+# Joy-it manual COM-KY053ADC 2024-04-09, page 2: VDD GND SCL SDA ADDR ALRT A0 A1 A2 A3; the module's two holes are in line with pins 1
+# and 10, 10.42 mm behind the row (drawing scaled by the pitch, not dimensioned). Envelope 28 x 18 mm kept (interconnect_placement.py:
+# row 2.0 mm from the front edge). The spacer hole is a separate footprint (below).
+b = ""
+for i in range(10):
+    b += pad(str(i + 1), i * 2.54, 0, "rect" if i == 0 else "circle", 1.7, 1.7, 1.0)
+b += rect(-1.3, -1.3, 22.86 + 1.3, 1.3, "F.SilkS", 0.12)
+b += rect(-1.52, -1.52, 22.86 + 1.52, 1.52, "F.CrtYd", 0.05)
+b += rect(11.43 - 14.0, -16.0, 11.43 + 14.0, 2.0, "F.Fab", 0.1)                    # 28 x 18 envelope, raised
+write("JoyIt_ADS1115_Socket_1x10_P2.54mm",
+      "Joy-it COM-KY053ADC (ADS1115) on a 1 x 10 female socket: VDD GND SCL SDA ADDR ALRT A0 A1 A2 A3 (Joy-it manual 2024-04-09); "
+      "28 x 18 mm envelope on F.Fab (Joy-it's drawing gives 26.2 x 13.5: measure)", b, (-3.0, 0), (11.43, -8.0))
+
+# ---------------------------------------------------------------- U5 spacer hole: 5.2 x 5.2 mm rounded square (r 1.6), Edge.Cuts cutout
+b = rrect_path(0, 0, 2.6, 2.6, 1.6, "Edge.Cuts", 0.1)
+b += rrect_path(0, 0, 4.0, 4.0, 3.0, "F.SilkS", 0.15)                                 # the 6 mm washer at the ends of the +/- 1 mm play
+b += rrect_path(0, 0, 4.1, 4.1, 3.1, "F.CrtYd", 0.05)                                 # the washer envelope, rounded
+write("ADS1115_SpacerHole_5.2x5.2mm_R1.6",
+      "M2.5 spacer hole under the ADS1115 right hole: 5.2 x 5.2 mm rounded square, corner radius 1.6, not plated (Edge.Cuts cutout): "
+      "+/- 1 mm of play both ways; 6 mm washer on each side (decisions.md 2026-12-17)", b, (0, -5.0), (0, 5.0))
+
+# ---------------------------------------------------------------- J12: 3 x 10 male header (no KiCad footprint has 3 rows)
+# pin = 3 * row + column + 1, rows along +y (10), columns along +x (3); pad 1 square, top left
+b = ""
+for r in range(10):
+    for c in range(3):
+        n = 3 * r + c + 1
+        b += pad(str(n), c * 2.54, r * 2.54, "rect" if n == 1 else "circle", 1.7, 1.7, 1.0)
+b += rect(-1.4, -1.4, 5.08 + 1.4, 22.86 + 1.4, "F.SilkS", 0.12)
+b += rect(-1.52, -1.52, 5.08 + 1.52, 22.86 + 1.52, "F.CrtYd", 0.05)
+b += rect(-1.27, -1.27, 5.08 + 1.27, 22.86 + 1.27, "F.Fab", 0.1)
+write("PinHeader_3x10_P2.54mm_Vertical", "3 x 10 male header, pitch 2.54 mm, drill 1.0 mm; pin = 3 x row + column + 1",
+      b, (2.54, -2.6), (2.54, 25.5), M3D + "Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x10_P2.54mm_Vertical.step")

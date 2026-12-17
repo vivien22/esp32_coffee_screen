@@ -9,8 +9,9 @@ to a **Seeed XIAO ESP32-S3 Plus**. Two boards joined by a keyed 20-wire ribbon:
   JST XH connectors of the machine wiring, the dimmer, I2C and water level ports, spare inputs and outputs.
 
 Status (2026-12-17): **working design, nothing has been manufactured.** The two placements below are to scale and checked by
-script; the carrier was rebuilt in KiCad on 2026-12-17 (ERC 0, DRC 0); the interconnect board in KiCad and the Gerbers of
-`fabrication/pcbway/` are **out of date** and must not be ordered (list in `docs/decisions.md`, "To do in KiCad").
+script; both boards were rebuilt in KiCad on 2026-12-17 (ERC 0, DRC 0, nets checked pad by pad) and their Gerbers are in
+`fabrication/pcbway/` with the order sheet `commande.md`. **Not ordered yet:** see the points to confirm in `commande.md` and the
+list "To measure / check on the parts" in `docs/decisions.md`.
 
 ## Overview
 
@@ -26,10 +27,10 @@ script; the carrier was rebuilt in KiCad on 2026-12-17 (ERC 0, DRC 0); the inter
 ### Interconnect board (to scale, top view)
 ![Interconnect board placement](images/interconnect_placement.png)
 
-### KiCad boards (carrier 2026-12-17; interconnect 2026-12-15, out of date)
-Renders of the first KiCad version (`fabrication/kicad/carrier/`, `fabrication/kicad/interconnect/`: schematic by net labels,
-placement and routing by script, Freerouting, two layers, GND pours). They show the names and the wiring before 2026-12-16 and
-the interconnect board at its former size (86 x 78 mm).
+### KiCad boards (both 2026-12-17)
+Renders of the KiCad boards (`fabrication/kicad/carrier/`, `fabrication/kicad/interconnect/`): schematic and board built by script
+from one table each, placement from the two placement scripts, routing by Freerouting, two layers, GND pours. 1:1 paper templates:
+`images/carrier_1to1.pdf`, `images/interconnect_1to1.pdf` (print at 100 %).
 
 ![Carrier board, top, with parts](fabrication/kicad/carrier/pcb.png)
 ![Interconnect board, top](fabrication/kicad/interconnect/pcb.png)
@@ -47,8 +48,8 @@ the interconnect board at its former size (86 x 78 mm).
 - `tools/`: Python + Pillow (+ numpy) scripts that draw the four images in `images/`: `board_placement.py`,
   `interconnect_placement.py` (both with `--check` for the clearances), `enclosure_overview.py`, `board_schematic.py`;
   `fpc_adapter_diagram.py` for the FPC adapter drawing.
-- `fabrication/kicad/`: the KiCad 10 projects and their scripts (carrier up to date, interconnect out of date); `fabrication/pcbway/`: Gerbers of that
-  version (**do not order**).
+- `fabrication/kicad/`: the KiCad 10 projects and their scripts (both boards up to date); `fabrication/pcbway/`: Gerbers, drill
+  files, zips and the order sheet `commande.md` of both boards, all written by `export_pcbway.py` (nothing ordered).
 - `CLAUDE.md`: working notes for Claude Code sessions on this repository.
 
 ## Principles

@@ -58,7 +58,7 @@ def reg_r(x0, y0, x1, y1, name): PADS.append(('r', min(x0, x1), min(y0, y1), max
 
 text(d, W / 2, 36, "Interconnect board: to-scale placement (top view), 100 x 70 mm", 30, INK, True)
 text(d, W / 2, 74, "Placed in the machine next to the SSRs, the switches, the dimmer and the 5 V supply. Ribbon (20 wires) to J4 of the carrier board.", 18, GRY)
-text(d, W / 2, 100, "No mains voltage on this board. Proposed placement of 2026-12-17 (not yet in KiCad): routing comes later.", 18, GRY)
+text(d, W / 2, 100, "No mains voltage on this board. Placement of the KiCad board (fabrication/kicad/interconnect, 2026-12-17).", 18, GRY)
 
 # ---------------------------------------------------------------- board 100 x 70
 BW, BH = 100.0, 70.0
@@ -135,9 +135,10 @@ def xh(cx, cy, labs, name):
     rect(d, X(cx - hw), Y(cy - 2.9), X(cx + hw), Y(cy + 2.9), outline=SILK + (255,), width=2)
     body(cx - hw, cy - 2.9, cx + hw, cy + 2.9, name)
 
-def xh_ra(pxx, py0, labs, name, side, title):
-    """JST XH right angle (S2B / S4B-XH-A): pins along y from py0 (pin 1 at the top), pitch 2.5 mm; the mating face points to
-    -x (side -1) or +x (side +1). Body 11.5 mm deep, the pins 2.3 mm from its back: (2.5 (n - 1) + 4.9) x 11.5."""
+def xh_ra(pxx, py0, labs, name, side, title, pin1_last=False):
+    """JST XH right angle (S2B / S4B-XH-A): pins along y from py0 (labs from the top), pitch 2.5 mm; the mating face points to
+    -x (side -1) or +x (side +1). Pin 1 (square pad) is the top one, or the bottom one with pin1_last (S2B-XH-A with its face to
+    +x: the KiCad footprint turned that way has pin 1 at the bottom, 2026-12-17). Body 11.5 mm deep, the pins 2.3 mm from its back: (2.5 (n - 1) + 4.9) x 11.5."""
     n = len(labs)
     x0, x1 = (pxx - 9.2, pxx + 2.3) if side < 0 else (pxx - 2.3, pxx + 9.2)
     y0, y1 = py0 - 2.45, py0 + (n - 1) * 2.5 + 2.45
@@ -147,7 +148,7 @@ def xh_ra(pxx, py0, labs, name, side, title):
     line(d, [(X(fx), Y(y0)), (X(fx), Y(y1))], (250, 200, 60, 255), 4)
     for i in range(n):
         yy = py0 + i * 2.5
-        tpad(pxx, yy, square=(i == 0), ring=1.8, drill=1.0, name=name)
+        tpad(pxx, yy, square=(i == (n - 1 if pin1_last else 0)), ring=1.8, drill=1.0, name=name)
         d.text((px(X(pxx - side * 1.6)), px(Y(yy))), labs[i], font=F(5.5, True), fill=SILK, anchor='rm' if side > 0 else 'lm')
     tx = (x0 + pxx - 1.6) / 2 if side < 0 else (pxx + 1.6 + x1) / 2
     for k, t in enumerate(title.split('\n')):
@@ -257,7 +258,8 @@ for i in range(14):
 
 # coffee cup logo (silkscreen), right of the AW9523, between its sockets and R27 / R28, above R63 / R64: fabrication/kicad/interconnect/
 # coffee_logo.png, drawn as in place_interconnect.py (bright = solid, medium = stripes 0.3 mm wide, every 0.6 mm)
-LGX, LGY, LGW = 58.8, 3.4, 16.0                       # top-left corner and width of the png (mm; the cup itself is about 11 x 10)
+LGX, LGY, LGW = 58.6, 1.2, 14.0                       # top-left corner and width of the png (mm), as in the KiCad board (2026-12-17):
+                                                      # 14 mm wide, "Rev 1.0" under it, JP1 under that
 lg_img = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fabrication', 'kicad', 'interconnect',
                                  'coffee_logo.png')).convert('L')
 LGH = LGW * lg_img.size[1] / lg_img.size[0]
@@ -268,6 +270,7 @@ lg_mask = Image.new('L', (lw, lh), 0)
 lg_mask.putdata([255 if (v > 150 or (110 < v <= 150 and int((n // lw) / stripe) % 2 == 0)) else 0
                  for n, v in enumerate(lg_img.tobytes())])
 base.paste(Image.new('RGBA', (lw, lh), SILK + (255,)), (int(px(X(LGX))), int(px(Y(LGY)))), lg_mask)
+silk(LGX + LGW / 2, 13.3, "Rev 1.0", 5.5)
 
 # ================================================================= ADS1115 module (Joy-it COM-KY053ADC, 28 x 18 x 12 mm) on a 1 x 10 socket
 # along its front long edge, held at the back by ONE M2.5 spacer (right hole only, board hole 3.2 mm: one dimension to match, +/- 0.35 mm of play). Joy-it's drawing (sensorkit.joy-it.net, KY-053.svg, scaled by the
@@ -332,8 +335,8 @@ for k, (ref, name) in enumerate([("TB2", "PUMP"), ("TB3", "BOILER"), ("TB4", "VA
 pss4_v(49.9, 25.0, ["3V3P", "SCL", "SDA", "GND"], "J10 I2C")     # 0.9 mm right (2026-12-17): room for the U5 washer
 pss4_v(61.5, 25.0, ["VCC", "TRIG D0", "ECHO D1", "GND"], "J11 LEVEL")   # D0 / D1 = XIAO pin names of GPIO 1 / GPIO 2
 # JP1: 3-pad solder jumper (KiCad SolderJumper_3_Open, pads 1.0 x 1.5 mm, pitch 1.3 mm): 1 = +5V, 2 = J11 VCC, 3 = 3V3P
-JPX, JPY = 59.6, 29.5
-body(JPX - 1.8, JPY - 0.95, JPX + 4.4, JPY + 0.95, 'JP1')
+JPX, JPY = 60.3, 15.2                                  # under the logo (2026-12-17, KiCad): was 59.6, 29.5
+body(JPX - 0.8, JPY - 1.05, JPX + 3.4, JPY + 1.05, 'JP1')    # its silkscreen outline: flat SMD pads, no height
 for k in range(3):
     xx = JPX + k * 1.3
     rect(d, X(xx - 0.5), Y(JPY - 0.75), X(xx + 0.5), Y(JPY + 0.75), fill=PAD + (255,), outline=(120, 120, 126, 255), width=1)
@@ -341,7 +344,7 @@ for k in range(3):
 rect(d, X(JPX - 0.8), Y(JPY - 1.05), X(JPX + 3.4), Y(JPY + 1.05), outline=SILK + (255,), width=2)
 d.text((px(X(JPX - 1.0)), px(Y(JPY))), "JP1  5V", font=F(5.5, True), fill=SILK, anchor='rm')
 d.text((px(X(JPX + 3.6)), px(Y(JPY))), "3V3", font=F(5.5, True), fill=SILK, anchor='lm')
-silk(57.9, 31.7, "5V: 1-2 + R64 / 3V3: 2-3, no R64", 5.5)
+silk(JPX + 1.3, JPY + 1.95, "5V: 1-2 + R64", 5.5); silk(JPX + 1.3, JPY + 2.95, "3V3: 2-3, no R64", 5.5)   # as in KiCad (2026-12-17)
 cap_h(66.4, 29.8, "C14", 'C14')                         # 100 nF on the J11 supply
 axial_h(56.2, 20.25, label="R63", name="R63")         # 0.3 mm apart each (2026-12-17): pads 1.18 mm apart
 axial_h(66.8, 20.25, label="R64", name="R64")
@@ -384,7 +387,7 @@ silk(J13X + 2.54, J13Y - 2 * 2.54 - 3.4, "J12 free pins + ADC", 7)
 BTN = [("TB6", "START", "R27", "R28"), ("TB5", "ON/OFF", "R25", "R26"), ("TB8", "STEAM", "R31", "R32"), ("TB7", "SELECT", "R29", "R30")]
 CY = [12.25, 27.4, 42.6, 57.75]
 for k, (ref, name, rs, rp) in enumerate(BTN):
-    xh_ra(90.2, CY[k] - 1.25, ["SIG", "GND"], ref, 1, ref + "\n" + name)
+    xh_ra(90.2, CY[k] - 1.25, ["GND", "SIG"], ref, 1, ref + "\n" + name, pin1_last=True)   # pin 1 SIG at the bottom (KiCad)
     if k == 0:
         axial_h(80.5, 4.0, label=rs, name=rs); axial_h(80.5, 7.4, label=rp, name=rp)
     else:

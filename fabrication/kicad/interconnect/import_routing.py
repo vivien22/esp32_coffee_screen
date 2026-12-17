@@ -1,26 +1,120 @@
 # -*- coding: utf-8 -*-
-"""Imports a Freerouting session (.ses) into interconnect.kicad_pcb and adds a GND copper pour on B.Cu (and F.Cu), then fills the zones.
+"""Imports a Freerouting session (.ses) into interconnect.kicad_pcb with its own small parser (copy of carrier/import_routing.py,
+2026-12-17; pcbnew's ImportSpecctraSES and the MCP import_ses are not used), adds the GND pours (both layers), the stitching vias,
+and refreshes the PNG renders (render_interconnect.py).
 
-Steps used on 2026-12-15 (KiCad's Python, Java 21, Freerouting 2.1.0 in ~/.kicad-mcp/freerouting.jar):
-  1. export the DSN:  pcbnew.ExportSpecctraDSN(board, "in.dsn")   (default net class: track 0.3 mm, clearance 0.25 mm, via 1.0 / 0.5)
-  2. java -jar freerouting.jar -de in.dsn -do out.ses -mp 40
-  3. "C:/Program Files/KiCad/10.0/bin/python.exe" import_routing.py out.ses   (also refreshes pcb.png at the end)
+Steps (KiCad's Python, Java 21, Freerouting 2.1.0 in ~/.kicad-mcp/freerouting.jar):
+  1. build_interconnect.py                  (schematic, placement, outline, legends)
+  2. route_interconnect.py does 2 to 4: pcbnew.ExportSpecctraDSN (net classes from interconnect.kicad_pro), clearance 0.3, then
+     edge and U5-hole keep-outs
+  3. java -jar freerouting.jar -de in.dsn -do out.ses -mp 40
+  4. "C:/Program Files/KiCad/10.0/bin/python.exe" import_routing.py out.ses       (without argument: only pours and pcb.png)
 """
-import os, sys
+import os, re, subprocess, sys
 import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PCB = os.path.join(HERE, "interconnect.kicad_pcb")
-OX, OY, BW, BH = 50.0, 50.0, 86.0, 78.0
+OX, OY = 50.0, 50.0
+BW, BH = 100.0, 70.0
+HX, HY = 32.4 + 4.5 * 2.54, 36.0 - 10.46          # U5 spacer cutout, 5.2 x 5.2
 mm = pcbnew.FromMM
-
 board = pcbnew.LoadBoard(PCB)
-if len(sys.argv) > 1:
-    print("import ses:", pcbnew.ImportSpecctraSES(board, sys.argv[1]))   # (pcbnew returned False here: use the server tool import_ses, then re-run place_interconnect.py and this script without argument)
 
-# remove old zones (idempotent), then one GND pour per copper layer
+def parse(text):
+    toks = re.findall(r'\(|\)|"[^"]*"|[^\s()]+', text)
+    pos = 0
+    def node():
+        nonlocal pos
+        out = []
+        while pos < len(toks):
+            t = toks[pos]; pos += 1
+            if t == "(":
+                out.append(node())
+            elif t == ")":
+                return out
+            else:
+                out.append(t.strip('"'))
+        return out
+    return node()
+
+if len(sys.argv) > 1:
+    tree = parse(open(sys.argv[1], encoding="utf-8").read())
+    ses = tree[0]
+    routes = [n for n in ses if isinstance(n, list) and n and n[0] == "routes"][0]
+    res = [n for n in routes if isinstance(n, list) and n[0] == "resolution"][0]
+    unit = {"um": 1e-3, "mm": 1.0}[res[1]] / float(res[2])            # mm per session unit
+    for t in list(board.GetTracks()):
+        board.RemoveNative(t)
+    LAYERS = {"F.Cu": pcbnew.F_Cu, "B.Cu": pcbnew.B_Cu}
+    ntr = nvia = 0
+    vias = {}
+    for n in routes:
+        if isinstance(n, list) and n[0] == "network_out":
+            for net in n[1:]:
+                if net[0] != "net": continue
+                name = net[1]
+                ni = board.FindNet(name) or board.FindNet("/" + name.lstrip("/"))
+                for item in net[2:]:
+                    if item[0] == "wire":
+                        path = item[1]
+                        layer, width = LAYERS[path[1]], float(path[2]) * unit
+                        pts = [(float(path[i]) * unit, -float(path[i + 1]) * unit) for i in range(3, len(path) - 1, 2)]
+                        for (x0, y0), (x1, y1) in zip(pts[:-1], pts[1:]):
+                            tr = pcbnew.PCB_TRACK(board)
+                            tr.SetLayer(layer); tr.SetWidth(mm(width)); tr.SetNet(ni)
+                            tr.SetStart(pcbnew.VECTOR2I(mm(x0), mm(y0))); tr.SetEnd(pcbnew.VECTOR2I(mm(x1), mm(y1)))
+                            board.Add(tr); ntr += 1
+                    elif item[0] == "via":
+                        m = re.search(r"_(\d+):(\d+)_um", item[1])
+                        dia, drill = float(m.group(1)) / 1000, float(m.group(2)) / 1000
+                        v = pcbnew.PCB_VIA(board)
+                        v.SetViaType(pcbnew.VIATYPE_THROUGH)
+                        v.SetPosition(pcbnew.VECTOR2I(mm(float(item[2]) * unit), mm(-float(item[3]) * unit)))
+                        v.SetWidth(mm(dia)); v.SetDrill(mm(drill)); v.SetNet(ni)
+                        v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+                        board.Add(v); nvia += 1
+    print("tracks", ntr, "vias", nvia)
+
+    # Freerouting leaves duplicate segments and short dead-end stubs: remove the duplicates, then the tracks that have one free end
+    seen = set()
+    for t in list(board.GetTracks()):
+        if t.GetClass() != "PCB_TRACK": continue
+        s, e = t.GetStart(), t.GetEnd()
+        key = (t.GetLayer(), t.GetNetCode()) + tuple(sorted([(s.x, s.y), (e.x, e.y)]))
+        if key in seen:
+            board.RemoveNative(t)
+        else:
+            seen.add(key)
+    removed = 1
+    while removed:
+        removed = 0
+        trs = [t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK"]
+        vias_ = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]
+        ends = {}
+        for t in trs:
+            for p in (t.GetStart(), t.GetEnd()):
+                ends.setdefault((t.GetLayer(), p.x, p.y), []).append(t)
+        def touched(t, p):
+            if len(ends[(t.GetLayer(), p.x, p.y)]) > 1: return True
+            for v in vias_:
+                if v.GetPosition() == p: return True
+            for f in board.GetFootprints():
+                for pad in f.Pads():
+                    if pad.IsOnLayer(t.GetLayer()) and pad.HitTest(p): return True
+            return False
+        for t in trs:
+            if t.GetNetCode() == board.FindNet("/GND").GetNetCode(): continue          # GND tracks may end in the pours
+            if not (touched(t, t.GetStart()) and touched(t, t.GetEnd())):
+                board.RemoveNative(t); removed += 1
+    print("tracks left", len([t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK"]))
+
+    # (the J11 / GB post-fix of 2026-12-15, guarded by the coordinates of the old placement, was removed on 2026-12-17)
+
+# GND pours: one per copper layer (idempotent)
 for z in list(board.Zones()):
-    board.RemoveNative(z)
+    if not z.GetIsRuleArea():
+        board.RemoveNative(z)
 gnd = board.FindNet("/GND")
 for layer in (pcbnew.B_Cu, pcbnew.F_Cu):
     z = pcbnew.ZONE(board)
@@ -32,12 +126,116 @@ for layer in (pcbnew.B_Cu, pcbnew.F_Cu):
     for (x, y) in [(0.3, 0.3), (BW - 0.3, 0.3), (BW - 0.3, BH - 0.3), (0.3, BH - 0.3)]:
         ol.Append(mm(OX + x), mm(OY + y))
     board.Add(z)
+
+# GND stitching vias (0.6 / 0.3) on a 3.81 mm grid wherever they clear every other object by 0.5 mm (and the board edge by 1 mm):
+# they tie the two pours together and join the islands of each pour
+def edge_dist(x, y):
+    e = min(x, BW - x, y, BH - y)
+    dx, dy = max(abs(x - HX) - 2.6, 0.0), max(abs(y - HY) - 2.6, 0.0)       # the U5 cutout (its square, corners not rounded)
+    return min(e, (dx * dx + dy * dy) ** 0.5)
+def free(x, y, m=0.5):
+    p = pcbnew.VECTOR2I(mm(OX + x), mm(OY + y))
+    if edge_dist(x, y) < 1.2: return False
+    lg = board.FindFootprintByReference("LOGO1")                     # no stitching via in the logo
+    if lg is not None and lg.GetBoundingBox(False).Contains(p): return False
+    for f in board.GetFootprints():
+        for pad in f.Pads():
+            if pad.GetNetCode() == gnd.GetNetCode(): continue
+            if pad.HitTest(p, mm(0.3 + m)): return False
+        for g in f.GraphicalItems():
+            if g.GetLayer() == pcbnew.F_SilkS and g.GetBoundingBox().Contains(p): return False
+    for t in board.GetTracks():
+        if t.GetNetCode() == gnd.GetNetCode(): continue
+        if t.HitTest(p, mm(0.3 + m)): return False
+    for f in board.GetFootprints():
+        for pad in f.Pads():
+            if pad.GetNetCode() == gnd.GetNetCode() and pad.HitTest(p, mm(0.3 + 0.25)): return False
+    return True
+nst = 0
+for ix in range(1, 28):
+    for iy in range(0, 19):
+        x, y = ix * 3.81 - 1.5, iy * 3.81 + 1.0
+        if free(x, y) and not any(t.GetClass() == "PCB_VIA" and abs(pcbnew.ToMM(t.GetPosition().x) - OX - x) < 0.1 and abs(pcbnew.ToMM(t.GetPosition().y) - OY - y) < 0.1 for t in board.GetTracks()):
+            v = pcbnew.PCB_VIA(board); v.SetViaType(pcbnew.VIATYPE_THROUGH)
+            v.SetPosition(pcbnew.VECTOR2I(mm(OX + x), mm(OY + y))); v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3)); v.SetNet(gnd)
+            v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); board.Add(v); nst += 1
+print("GND stitching vias", nst)
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+
+# clusters: pour pieces joined by GND vias / pads. Every cluster other than the one holding the biggest piece gets a via at the first free
+# point (0.635 mm grid) lying in one of its pieces and in a piece of the main cluster on the other layer
+def clusters():
+    pr = {}
+    for z in board.Zones():
+        if not z.GetIsRuleArea():
+            pr[z.GetFirstLayer()] = z.GetFilledPolysList(z.GetFirstLayer())
+    par = {}
+    def f(x):
+        par.setdefault(x, x)
+        while par[x] != x:
+            par[x] = par[par[x]]; x = par[x]
+        return x
+    pts = []
+    for t in board.GetTracks():
+        if t.GetNetCode() == gnd.GetNetCode() and t.GetClass() == "PCB_VIA":
+            pts.append((t.GetPosition(), (pcbnew.F_Cu, pcbnew.B_Cu)))
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNetCode() == gnd.GetNetCode():
+                pts.append((pad.GetPosition(), (pcbnew.F_Cu, pcbnew.B_Cu) if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH else (pcbnew.F_Cu,)))
+    for k, (pos, lays) in enumerate(pts):
+        first = None
+        for lay in lays:
+            for i in range(pr[lay].OutlineCount()):
+                if pr[lay].Contains(pos, i):
+                    par.setdefault((lay, i), (lay, i))
+                    if first is None: first = (lay, i)
+                    else: par[f((lay, i))] = f(first)
+    pieces = [(lay, i) for lay in pr for i in range(pr[lay].OutlineCount())]
+    for pc in pieces: f(pc)
+    area = lambda pc: pr[pc[0]].COutline(pc[1]).BBox().GetWidth() * pr[pc[0]].COutline(pc[1]).BBox().GetHeight()
+    main = f(max(pieces, key=area))
+    return pr, pieces, f, main
+for rnd in range(6):
+    pr, pieces, f, main = clusters(); added = 0
+    for root in sorted({f(pc) for pc in pieces if f(pc) != main}):
+        mine = [pc for pc in pieces if f(pc) == root]
+        done = False
+        for (lay, i) in mine:
+            if done: break
+            oth = pcbnew.B_Cu if lay == pcbnew.F_Cu else pcbnew.F_Cu
+            mains = [j for (l2, j) in pieces if l2 == oth and f((l2, j)) == main]
+            bb = pr[lay].COutline(i).BBox()
+            x0, x1 = pcbnew.ToMM(bb.GetX()) - OX, pcbnew.ToMM(bb.GetRight()) - OX
+            y0, y1 = pcbnew.ToMM(bb.GetY()) - OY, pcbnew.ToMM(bb.GetBottom()) - OY
+            ix = int(x0 / 0.635)
+            while not done and ix * 0.635 <= x1:
+                iy = int(y0 / 0.635)
+                while not done and iy * 0.635 <= y1:
+                    x, y = ix * 0.635, iy * 0.635
+                    pt_ = pcbnew.VECTOR2I(mm(OX + x), mm(OY + y))
+                    if pr[lay].Contains(pt_, i) and any(pr[oth].Contains(pt_, j) for j in mains) and free(x, y, [0.3, 0.22, 0.2, 0.2, 0.2, 0.2][rnd]):
+                        v = pcbnew.PCB_VIA(board); v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetPosition(pt_)
+                        v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3)); v.SetNet(gnd); v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+                        board.Add(v); added += 1; done = True
+                    iy += 1
+                ix += 1
+    print("cluster vias round", rnd, added, "clusters left", len({f(pc) for pc in pieces}) - 1)
+    if not added and rnd >= 3: break
+    if added: pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+# stitching vias left with no pour on one side (in a pocket between pads) and no track: remove them, then fill again
+pr = {z.GetFirstLayer(): z.GetFilledPolysList(z.GetFirstLayer()) for z in board.Zones() if not z.GetIsRuleArea()}
+tracked = set()
+for t in board.GetTracks():
+    if t.GetClass() == "PCB_TRACK" and t.GetNetCode() == gnd.GetNetCode():
+        tracked.add((t.GetStart().x, t.GetStart().y)); tracked.add((t.GetEnd().x, t.GetEnd().y))
+dead = [v for v in board.GetTracks() if v.GetClass() == "PCB_VIA" and v.GetNetCode() == gnd.GetNetCode()
+        and (v.GetPosition().x, v.GetPosition().y) not in tracked
+        and not all(pr[l].Contains(v.GetPosition()) for l in (pcbnew.F_Cu, pcbnew.B_Cu))]
+for v in dead: board.RemoveNative(v)
+print("isolated GND vias removed", len(dead))
+if dead: pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 pcbnew.SaveBoard(PCB, board)
 print("saved")
 
-# last step: refresh pcb.png (3D render, top view) with kicad-cli, next to the board
-import subprocess
-KCLI = os.path.join(os.path.dirname(sys.executable), "kicad-cli.exe")
-subprocess.run([KCLI, "pcb", "render", "--side", "top", "--width", "2000", "--height", "1700", "-o", os.path.join(HERE, "pcb.png"), PCB], check=True)
-print("pcb.png updated")
+subprocess.run([sys.executable, os.path.join(HERE, "render_interconnect.py")], check=True)

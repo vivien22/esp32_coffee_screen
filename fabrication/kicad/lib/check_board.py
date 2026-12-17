@@ -3,7 +3,7 @@
 
     "C:/Program Files/KiCad/10.0/bin/python.exe" check_board.py <board.kicad_pcb> <OX> <OY> [x,y,r ...]
 The optional x,y,r are screw heads / spacer bases (board mm). Measured on the pad copper of the KiCad footprints:
-  pad to pad 0.55 mm (0.47 between neighbouring XIAO half-holes, Seeed's pitch), pad to board edge 1.0 mm, pad to screw head 0.75 mm
+  pad to pad 0.55 mm (0.47 between neighbouring XIAO half-holes, Seeed's pitch; not inside a solder jumper, bridged on purpose), pad to board edge 1.0 mm, pad to screw head 0.75 mm
   (spec: part to screw head). Bodies and modules are checked by the placement scripts (--check), whose positions the board uses.
 Exit code 1 if a pad distance fails.
 """
@@ -46,6 +46,7 @@ for i in range(len(pads)):
     for j in range(i + 1, len(pads)):
         a, c = pads[i], pads[j]
         if math.dist(a[4], c[4]) > 6: continue
+        if a[0] == c[0] and "SolderJumper" in a[5].GetParentFootprint().GetFPIDAsString(): continue   # gaps meant to be bridged
         g = gap(a, c)
         lim = 0.47 if a[0] == c[0] == "U1" else 0.55
         res.append((g, "%s.%s / %s.%s" % (a[0], a[1], c[0], c[1]), lim))

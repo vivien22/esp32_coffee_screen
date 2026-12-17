@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "coffee")(type "KiCad")(uri "${KIPRJMOD}/../lib/coffee.pretty")(options "")(descr "footprints shared by the two boards (lib/make_footprints.py)"))
+)

@@ -318,16 +318,19 @@ scripts and images (e9e0a4a), then in `order_list.md` and `tools/enclosure_overv
 - `tools/enclosure_overview.py`: redrawn after the present placement (J4 centred, C1 right of J4, J3 right angle, MAX31865 on a
   standard socket, no right opening, new names, cover studs).
 
-## To do in KiCad (2026-12-16, review; complete list on 2026-12-17) - noted only, KiCad not changed
+## To do in KiCad (2026-12-16, review; complete list on 2026-12-17) - DONE on 2026-12-17
 
 **State (2026-12-17):** everything to do before KiCad is done and pushed (margins and spacing 6c7e0e4, J11 silkscreen a82d78e);
-the list below is the whole of the KiCad step. The KiCad projects and `fabrication/pcbway/` are still the version of
-2026-12-15: do not order its Gerbers.
+the list below is the whole of the KiCad step. **Every item is done (2026-12-17):** carrier and interconnect boards rebuilt,
+`fabrication/pcbway/` exported again for both boards (sections "KiCad step 2: carrier board" and "KiCad step 2: interconnect
+board" below).
 
 **Carrier: DONE on 2026-12-17** (section "KiCad step 2: carrier board" below): every carrier item of this list (renumbering and
 wiring, U3, C5 / C6 / C1, J1 x 17.56, D1 x 2.1 in DO-41, J3 PSS 254/4W, net classes, polarised footprints, 0.8 mm silkscreen,
-re-route, ERC, DRC, nets checked pad by pad, `images/carrier_1to1.pdf`). **Left: the interconnect board, then
-`fabrication/pcbway/`.**
+re-route, ERC, DRC, nets checked pad by pad, `images/carrier_1to1.pdf`).
+
+**Interconnect and `fabrication/pcbway/`: DONE on 2026-12-17** (section "KiCad step 2: interconnect board" below): every
+interconnect item of this list, `images/interconnect_1to1.pdf`, Gerbers and order sheet of both boards.
 
 KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = J11, J4 = J12, C6 = C8, C7 = C10) and the wiring
 before 2026-12-16. Positions are taken from `tools/board_placement.py` and `tools/interconnect_placement.py`.
@@ -369,6 +372,10 @@ None of these blocks the board order: the footprints keep margins for the parts 
   on Joy-it's drawing against the 28 x 18 reserved; row assumed 2.0 mm from the edge; module hole 2.7 mm against the 5.2 x 5.2 mm
   board hole), its own I2C pull-ups; PSS 254 /4W and /4G geometry; PN2222A pin order (diode mode); tantalum polarity and size; C5 disc
   size; C9 / C10 / C15 / C16 discs under U5 (lay them flat if needed).
+- **ADS1115 I2C pull-ups (2026-12-17): not checked.** The photo of the Joy-it COM-KY053ADC shows 4 SMD resistors; their values
+  and whether two of them pull SDA / SCL up are not given in the manual (`docs/datasheet/Joy-it_COM-KY053ADC_manual_2024-04-09.pdf`).
+  Read the 4 resistors of the received module and measure SDA / SCL to 3V3P with the ribbon plugged (the carrier pull-ups in
+  parallel: about 2.4 kOhm in total if the module has 10 kOhm, assumption).
 - **Enclosure:** inside height 28 mm (confirmed 2026-12-17); diameter of the post at (51.5, 9) (C1's pad is 0.63 mm from it with 5 mm
   assumed, C1 at (49.8, 5.0)); diameter and position of the cover studs (they can be removed); height of the base / cover joint (wall openings).
 - **Front opening** with the mated plugs (J3, PT100) and the display ribbon.
@@ -388,7 +395,7 @@ None of these blocks the board order: the footprints keep margins for the parts 
 - J12 becomes 3 x 10: at the top A3 (+5V / SIG / GND, divider R66 10 k / R67 12 k + C16 100 nF, 5 V -> 2.73 V), then A2
   (3V3P / SIG / GND, R65 1 k + C15 100 nF). ADS1115 A2 / A3 were free. The parts lie under the ADS1115 module.
 - A 5 V sensor on the A2 row would damage the ADS1115: check the silkscreen ("A2 3V3") before plugging.
-- **To do in KiCad (step 2).**
+- **Done in KiCad (step 2, 2026-12-17).**
 
 ## J3, J9, J10 = PSS 254 (2026-12-16, Vivien)
 
@@ -398,7 +405,7 @@ None of these blocks the board order: the footprints keep margins for the parts 
   unchanged. Grove was priced too (about 3.40 EUR), kept in mind.
 - Geometry from the drawing of the equivalent XKB X9254WR-04 (no PSS 254 drawing was readable): **measure the parts before
   ordering the boards**. J3 moved back to pin row y 59.5 (the header is longer than the XH one).
-- **To do in KiCad (step 2):** KK 254 footprints (2.54 mm) for J3, J9, J10.
+- **Done in KiCad (step 2, 2026-12-17):** KK 254 footprints (2.54 mm) for J3, J9, J10.
 
 ## U3 = LD1117V33 in TO-220, PN2222A = CDIL (2026-12-16, Vivien)
 
@@ -408,7 +415,7 @@ None of these blocks the board order: the footprints keep margins for the parts 
   the legs can be bent to lean it towards -x.
 - **Q1 to Q5:** CDIL PN 2222A CD kept; the schematic pinout changes to **C-B-E**. Its datasheet contradicts itself: measure one
   part before soldering.
-- **To do in KiCad (step 2):** TO-220 vertical footprint and symbol with 1 GND, 2 VOUT, 3 VIN for U3; C-B-E for Q1 to Q5. The
+- **Done in KiCad (step 2, 2026-12-17):** TO-220 vertical footprint and symbol with 1 GND, 2 VOUT, 3 VIN for U3; C-B-E for Q1 to Q5. The
   "MCP1702 pin order" section below is history for U3.
 
 ## MCP1702 pin order (2026-12-16): NOT the MCP1700's
@@ -432,7 +439,7 @@ None of these blocks the board order: the footprints keep margins for the parts 
   (J13 to J15, TB9, TB10 and their parts) moved 7 mm to the right to make room (Vivien allowed it). `--check`: CLEARANCES OK.
 - **Wiring** (spec, Circuits): +5 V / GND pair twisted, kept away from the 230 V wires, crossing them at right angles, sleeved near
   the dimmer's terminals; the ribbon kept away from the dimmer too. Firmware: average the A0 / A1 readings.
-- **To do in KiCad (step 2):** C17 / C18 and the moved row.
+- **Done in KiCad (step 2, 2026-12-17):** C17 / C18 and the moved row.
 
 ## Review of the order list and the two boards (2026-12-16)
 
@@ -532,3 +539,29 @@ neighbours, no name changes.
 - **XIAO checked** against Seeed's board file (`docs/XIAO_ESP32S3_Plus_kicad/`): 23 half-holes, position and signal. Seeed's SMD
   land pattern (OPL_Kicad_Library, `XIAO-ESP32-S3-Plus-SMD`) has 0.95 mm wide pads, 2.03 mm long (1.23 for the 9 Plus pins), 0.38 mm
   outside the module; ours are 0.8 x 2.0, 1.0 mm outside (room for the iron): kept, to check with the module on the 1:1 print.
+
+## KiCad step 2: interconnect board (2026-12-17)
+
+- **Built from one table, as the carrier:** `fabrication/kicad/interconnect/build_interconnect.py` writes the schematic and the
+  board (placement from `tools/interconnect_placement.py`, outline, holes H1 to H4 4.0 mm NPTH, U5 spacer cutout H5, silkscreen,
+  logo, net classes); `place_interconnect.py` is gone. New footprints in `lib/coffee.pretty` (by `make_footprints.py`): AW9523
+  sockets 2 x 1 x 11, ADS1115 socket 1 x 10, ADS1115 spacer hole (5.2 x 5.2 mm rounded square, R 1.6, Edge.Cuts), pin header 3 x 10.
+- **Pin orders read at the source before building:** AW9523 from Adafruit's Eagle board file (`docs/Adafruit_AW9523_PCB/`),
+  **ADS1115 from the Joy-it manual** (`docs/datasheet/Joy-it_COM-KY053ADC_manual_2024-04-09.pdf`: VDD, GND, SCL, SDA, ADDR,
+  ALRT, A0 to A3), level sensor from the SEN-US01 manual, dimmer from the DimmerLink README. `verify_nets.py` describes the source
+  function of each pin and checks **135 pads** one by one.
+- **Routing:** `route_interconnect.py` (Freerouting 2.1.0, `-mp 30`, single-threaded `-mt 1`; `-mp 100` ran for over 10 min)
+  then `import_routing.py`. **Signal tracks 0.25 mm with 0.25 mm spacing** (0.3 / 0.3 left 24 connections unrouted): one track
+  between two 2.54 mm pitch pins. +5V 0.6 mm, 3V3P 0.4 mm. Freerouting does not give the same result every run: it was re-run until
+  the DRC was clean (several runs ended with 1 to 9 unrouted connections). A via keep-out under the JP1 legends stops vias from
+  cutting the silkscreen.
+- **Results:** ERC 0, DRC 0 (0 unconnected, schematic parity 0), `verify_nets.py` 135 pads OK, `lib/check_board.py` PAD
+  CLEARANCES OK (the gaps inside JP1 are exempted: bridged on purpose).
+- **Placement changes in KiCad (reported in the placement script, the spec and the image):** JP1 under the logo (60.3, 15.2), its
+  rule on two lines under it ("5V: 1-2 + R64" / "3V3: 2-3, no R64", lowered by 0.3 mm to clear the footprint's arrow); logo
+  14 mm at (58.6, 1.2) with "Rev 1.0" under it; TB5 to TB8 pin 1 (SIG) = bottom pad; J5 pin names in two columns left of the
+  connector, one line per pin pair, "red wire = pin 1" above; J12 A3 row marked "+5V" / "A3 5V" with a line between A3 and A2.
+- **Outputs:** `images/interconnect_1to1.pdf` (`lib/template_pdf.py`, print at 100 %); `fabrication/pcbway/` for both boards
+  (Gerbers, drills, zips) and `commande.md`, all written by `fabrication/pcbway/export_pcbway.py`, which reads every value of the
+  sheet in the KiCad files and the drill files (the smallest spacing by re-running the DRC with a rising minimum clearance). The
+  0.25 mm tracks and spacing are to be confirmed against PCBWay's rules before ordering. Nothing ordered.

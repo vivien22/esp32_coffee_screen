@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "interconnect")(type "KiCad")(uri "${KIPRJMOD}/interconnect.kicad_sym")(options "")(descr "interconnect board parts (written by build_interconnect.py)"))
+)

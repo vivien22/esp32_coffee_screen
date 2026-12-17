@@ -1,19 +1,22 @@
-# PCBWay order sheet (2026-12-15)
+# PCBWay order sheet (2026-12-17)
 
-Two boards, **5 of each**, standard lead time, ordered separately (a second design in the same order costs about 5 $ more, see `docs/carrier_spec.md`). Values were read from the KiCad files (`fabrication/kicad/carrier/`, `fabrication/kicad/interconnect/`): drill files exported with `kicad-cli pcb export drill`, widths and sizes read with pcbnew, minimum clearance found by running the DRC at rising limits. Gerbers are not part of this sheet.
+Written by `export_pcbway.py` (2026-12-17): every value of the board tables is read from the KiCad files
+(`fabrication/kicad/carrier/`, `fabrication/kicad/interconnect/`) or counted in the drill files exported here. Do not edit the
+tables by hand: re-run the script after any change to a board. **Nothing has been ordered.**
 
-## Common to both boards
+Two boards, **5 of each**, standard lead time, ordered separately (a second design in the same order costs about 5 $ more, see
+`docs/carrier_spec.md`).
+
+## Order choices (not in the KiCad files; `docs/decisions.md`)
 | PCBWay field | Value |
 |---|---|
 | Board type | Single pieces |
-| Layers | 2 |
 | Material | FR-4 |
-| Thickness | 1.6 mm |
 | Copper weight | 1 oz (outer layers) |
-| Surface finish | HASL, **lead-free** (chosen 2026-12-15, `docs/decisions.md`) |
+| Surface finish | HASL, **lead-free** (chosen 2026-12-15) |
 | Solder mask | Green |
-| Silkscreen | White (texts 0.8 mm high / 0.15 mm stroke) |
-| Via process | Tenting: vias **covered with solder mask** (vias are 0.6 / 0.3 mm) |
+| Silkscreen | White |
+| Via process | Tenting: vias **covered with solder mask** |
 | Outline | One single piece, closed contour on Edge.Cuts, no V-cut, no panel |
 | Quantity | 5 |
 | Lead time | Standard |
@@ -21,34 +24,56 @@ Two boards, **5 of each**, standard lead time, ordered separately (a second desi
 ## Board 1: carrier (`fabrication/kicad/carrier/carrier.kicad_pcb`)
 | Field | Value |
 |---|---|
-| Size (bounding rectangle) | **58 x 82 mm** (outline with the back tab and the slot, so the real area is smaller) |
-| Minimum hole size | **0.3 mm** (vias) |
-| Minimum track width | **0.3 mm** (0.3 / 0.4 / 0.6 mm used; the project rule is 0.2 mm) |
-| Minimum spacing (copper to copper) | **0.24 mm** (DRC clean at 0.24, one violation at 0.245) |
-| Holes | **293**: 289 plated + 4 non-plated |
-| Plated holes by size | 0.30 mm x 172 (vias), 0.70 x 3, 0.75 x 3, 0.80 x 66, 0.95 x 7, 1.00 x 36, 1.10 x 2 |
-| Non-plated holes | 2.70 mm x 4 (MH1 to MH4) |
-| Vias | 172, pad 0.6 mm / drill 0.3 mm (annular ring 0.15 mm), covered |
-| Copper | GND pours on both faces |
+| Size (bounding rectangle of Edge.Cuts) | **58 x 82 mm** |
+| Thickness (board setup) | 1.6 mm |
+| Copper layers | 2 |
+| Minimum hole size | **0.3 mm** |
+| Minimum track width | **0.3 mm** (widths used: 0.3 mm x 398, 0.4 mm x 35, 0.6 mm x 33) |
+| Minimum spacing (copper to copper) | **0.3 mm** (DRC clean at 0.3, 499 clearance violation(s) at 0.31) |
+| Holes (drill files) | **262**: 258 plated + 4 non-plated |
+| Plated holes by size | 0.3 mm x 152, 0.8 mm x 58, 1 mm x 43, 1.1 mm x 2, 1.2 mm x 3 |
+| Non-plated holes | 2.7 mm x 4 |
+| Vias | 152: 0.6 mm pad / 0.3 mm drill x 152 (annular ring 0.15 mm) |
+| Inner cutouts (Edge.Cuts, routed, not plated) | none |
+| Silkscreen texts (height / stroke) | 0.8 / 0.15 mm x 109; none on the back |
+| Files | `carrier/` (carrier-B_Cu.gbl, carrier-B_Mask.gbs, carrier-B_Paste.gbp, carrier-B_Silkscreen.gbo, carrier-Edge_Cuts.gm1, carrier-F_Cu.gtl, carrier-F_Mask.gts, carrier-F_Paste.gtp, carrier-F_Silkscreen.gto, carrier-NPTH.drl, carrier-PTH.drl, carrier-job.gbrjob), `carrier.zip` |
+
+Non-plated holes:
+  - H1: 2.7 mm at (6.5, 16) (from the top-left corner of the outline)
+  - H2: 2.7 mm at (6.5, 66) (from the top-left corner of the outline)
+  - H3: 2.7 mm at (51.5, 66) (from the top-left corner of the outline)
+  - H4: 2.7 mm at (32.54, 71.7) (from the top-left corner of the outline)
 
 ## Board 2: interconnect (`fabrication/kicad/interconnect/interconnect.kicad_pcb`)
 | Field | Value |
 |---|---|
-| Size (bounding rectangle) | **86 x 78 mm** (under 100 x 100 mm) |
-| Minimum hole size | **0.3 mm** (vias) |
-| Minimum track width | **0.3 mm** (0.3 / 0.6 mm used; the project rule is 0.2 mm) |
-| Minimum spacing (copper to copper) | **0.20 mm** (DRC clean at 0.20, 57 violations at 0.21) |
-| Holes | **185**: 181 plated + 4 non-plated |
-| Plated holes by size | 0.30 mm x 5 (vias), 0.75 x 15, 0.80 x 56, 0.95 x 15, 1.00 x 90 |
-| Non-plated holes | 4.00 mm x 4 (MH1 to MH4, in the corners) |
-| Vias | 5, pad 0.6 mm / drill 0.3 mm (annular ring 0.15 mm), covered |
-| Copper | GND pours on both faces |
+| Size (bounding rectangle of Edge.Cuts) | **100 x 70 mm** |
+| Thickness (board setup) | 1.6 mm |
+| Copper layers | 2 |
+| Minimum hole size | **0.3 mm** |
+| Minimum track width | **0.25 mm** (widths used: 0.25 mm x 725, 0.4 mm x 85, 0.6 mm x 67) |
+| Minimum spacing (copper to copper) | **0.25 mm** (DRC clean at 0.25, 150 clearance violation(s) at 0.26) |
+| Holes (drill files) | **427**: 423 plated + 4 non-plated |
+| Plated holes by size | 0.3 mm x 160, 0.8 mm x 131, 0.95 mm x 18, 1 mm x 106, 1.1 mm x 8 |
+| Non-plated holes | 4 mm x 4 |
+| Vias | 160: 0.6 mm pad / 0.3 mm drill x 160 (annular ring 0.15 mm) |
+| Inner cutouts (Edge.Cuts, routed, not plated) | H5 5.2 x 5.2 mm |
+| Silkscreen texts (height / stroke) | 0.8 / 0.15 mm x 233, 1 / 0.15 mm x 1; none on the back |
+| Files | `interconnect/` (interconnect-B_Cu.gbl, interconnect-B_Mask.gbs, interconnect-B_Paste.gbp, interconnect-B_Silkscreen.gbo, interconnect-Edge_Cuts.gm1, interconnect-F_Cu.gtl, interconnect-F_Mask.gts, interconnect-F_Paste.gtp, interconnect-F_Silkscreen.gto, interconnect-NPTH.drl, interconnect-PTH.drl, interconnect-job.gbrjob), `interconnect.zip` |
+
+Non-plated holes:
+  - H1: 4 mm at (4, 4) (from the top-left corner of the outline)
+  - H2: 4 mm at (96, 4) (from the top-left corner of the outline)
+  - H3: 4 mm at (4, 66) (from the top-left corner of the outline)
+  - H4: 4 mm at (96, 66) (from the top-left corner of the outline)
 
 ## Points to confirm before ordering
-1. **Mounting holes, non-plated.** Carrier: four 2.7 mm holes: MH1 (6.5, 9), MH2 (6.5, 59), MH3 (51.5, 59) are the three screws of the spec, MH4 (32.54, 64.7) is the MAX31865 standoff. Say in the remarks that they stay non-plated. The interconnect holes are 4.0 mm, not 2.7 mm. Coordinates in the spec frame (origin at the back-left corner of the main body).
-2. **JST XH drills at 0.95 mm** (7 on the carrier, 15 on the interconnect): the value recommended by JST and used by KiCad's standard footprint (pads 1.7 x 1.95 or 1.8 x 1.8 mm), kept. The XH posts are 0.64 mm square, so the fit is snug by design; say so if PCBWay asks.
-3. **Vias 0.6 / 0.3 mm** (annular ring 0.15 mm): the limit of PCBWay's standard process. Kept; if the quote or the engineering check complains, 0.7 / 0.35 mm is the fallback (it needs a re-route check on the carrier, where the spacing is already 0.24 mm).
-
-Settled on 2026-12-15: silkscreen strokes raised to **0.15 mm** on both boards (48 and 65 texts, DRC unchanged), backlight stage R4 / R8 / Q4 left out (BLK is driven directly by GPIO 10, the display module has its own transistor), net classes in `.kicad_pro` not added (the drawn widths above are what counts).
-
-Gerbers exported on 2026-12-15 (kicad-cli, Protel extensions, zones refilled): `carrier/` and `interconnect/` (9 layers: copper, mask, paste, silkscreen, Edge.Cuts, plus the PTH and NPTH drill files), zipped as `carrier.zip` and `interconnect.zip` for the upload. Still to do: check them in PCBWay's viewer. Re-export after any change to a board.
+1. **Minimum track and spacing against PCBWay's rules (not checked here).** The interconnect signals are routed at **0.25 mm
+   with 0.25 mm spacing** (routing choice of 2026-12-17: 0.3 / 0.3 left 24 connections unrouted); the carrier keeps 0.3 mm.
+   Compare the two tables above with PCBWay's current capability page before the upload.
+2. **Vias 0.6 / 0.3 mm** (annular ring 0.15 mm): compare with PCBWay's standard process (not checked here). Fallback 0.7 / 0.35 mm,
+   which needs a re-route and a DRC.
+3. **Non-plated holes and the interconnect cutout:** say in the remarks that the mounting holes stay non-plated, and that the
+   interconnect has one inner routed cutout (U5 spacer, rounded square, Edge.Cuts) besides the outer contour.
+4. **JST XH drills 0.95 mm** (posts 0.64 mm square): JST's recommended value, snug by design; say so if PCBWay asks.
+5. Check both zips in PCBWay's Gerber viewer before ordering (outline closed, cutout present, silkscreen readable).
