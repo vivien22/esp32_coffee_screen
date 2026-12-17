@@ -426,7 +426,7 @@ Points of `docs/review_2026-12-16.md`:
 
 The boards are to be ordered before the components arrive. Applied in the two placement scripts (both `--check` pass):
 - **U3 / C5 swapped, "to be sure"** (the 28 mm inside height leaves about 3 mm over a standing U3): U3 at x 47.2, not turned,
-  C5 at x 52.3. If U3 ever has to lie down, bend it towards the left over R17 to R21 (insulate with Kapton; the tab is 3V3P).
+  C5 at x 52.6 (C6 at 56.1: 0.3 mm to the right for more room around the C5 disc). If U3 ever has to lie down, bend it towards the left over R17 to R21 (insulate with Kapton; the tab is 3V3P).
 - **U3 drill 1.2 mm** (legs up to 0.88 x 0.70 mm, ST data sheet).
 - **Q1 to Q5: in-line TO-92**, 2.54 mm pitch, C B E from the back, outline symmetrical: an E-B-C part is soldered turned by
   180 degrees. Q1 to Q3 now at y 36.0.

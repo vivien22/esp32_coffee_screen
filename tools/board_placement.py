@@ -291,9 +291,9 @@ for i, name in enumerate(["R6", "R7", "R8", "R9", "R10", "R11", "R13", "R14"]):
 # its pads face U3 pin 1 (GND) and pin 3 (VIN), legs straight. Disc size not checked (body drawn 5.0 x 2.5 mm).
 # U3 and C5 swapped (2026-12-17, Vivien, to be safe): U3 can then be bent towards the left, over R17 to R21, if it must lie down.
 to220(47.2, 19.6, name='U3')
-cap(52.3, 17.06, 52.3, 22.14, "C5", 52.3, 19.6, name='C5')
+cap(52.6, 17.06, 52.6, 22.14, "C5", 52.6, 19.6, name='C5')
 silk(47.9, 13.4, "U3 3V3P", 7)
-cap(55.8, 20.14, 55.8, 17.6, "C6", 55.8, 18.87, name='C6', plus=(55.8, 22.2))
+cap(56.1, 20.14, 56.1, 17.6, "C6", 56.1, 18.87, name='C6', plus=(56.1, 22.2))
 # test points on the right edge
 for i, (ty, lab) in enumerate([(50.0, "5V"), (54.0, "3V3P"), (58.0, "GND")]):
     tpad(25.0, ty, ring=1.6, drill=1.0, name='TP%d' % (i + 1))
