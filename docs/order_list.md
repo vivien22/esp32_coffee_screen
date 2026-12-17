@@ -13,10 +13,10 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | METALL 100 (MF0207FTE52-100R) | 0207, 1 %, 0.6 W, in stock 1 to 2 days | 5 | 0.09 | OK: 2 + 3 spares |
 | METALL 470 (YAGEO MF0207FTE52-470R) | Checked 2026-12-17 on reichelt.de (the search of the French shop found nothing): "Widerstand, Metallschicht, 470 Ohm, 0207, 0,6 W, 1%", 0207, 1 %, 0.6 W, taped, in stock (1 to 2 working days). 0.07 EUR on the German shop (19 % VAT); French price not read | 5 | 0.07 | OK: R45, R47 (470 Ω instead of 1 kΩ, Vivien 2026-12-17) + 3 spares. In the cart, in stock |
 | METALL 1,00K (MF0207FTE52-1K) | 0207, 1 %, 0.6 W | 24 | 0.08 | OK (21 on the boards + 3 spares; R45 / R47 became 470 Ω on 2026-12-17) |
-| METALL 4,70K (MF0207FTE52-4K7) | 0207, 1 %, 0.6 W | 9 | 0.10 | OK (6 + 3 spares) |
+| METALL 4,70K (MF0207FTE52-4K7) | 0207, 1 %, 0.6 W | 10 | 0.10 | OK (6 + 3 spares). 10 in the cart (cheaper than 9, price break at 10) |
 | METALL 10,0K (MF0207FTE52-10K) | 0207, 1 %, 0.6 W | 29 | 0.07 | OK (26 + 3 spares) |
 | METALL 12,0K (MF0207FTE52-12K) | 0207, 1 %, 0.6 W | 6 | 0.07 | OK (3 + 3 spares) |
-| METALL 18,0K (MF0207FTE52-18K) | 0207, 1 %, 0.6 W | 7 | 0.10 | OK (R8, R11, R39, R42 + 3 spares, one of which is R64 for a later 5 V level sensor) |
+| METALL 18,0K (MF0207FTE52-18K) | 0207, 1 %, 0.6 W | 10 | 0.10 | OK (R8, R11, R39, R42 + 3 spares, one of which is R64 for a later 5 V level sensor). 10 in the cart (cheaper than 7, price break at 10) |
 | Z5U-2,5 100N (article 22977, KERKO) | 100 nF, 50 to 100 V, pitch 2.5 mm (text also says 2.54) | 11 | 0.05 | OK (C2, C8, C9 to C12, C14 to C16, C18; C18 added 2026-12-16, 5 V input filter; + 1 spare, 2026-12-17) |
 | KERKO 1,0N (article 9257) | 1 nF, pitch 2.5 mm, voltage 50 V in the specs, 63 V in the text | 2 | 0.06 | OK (both voltages suit). Datasheet not read |
 | TANTAL 10/16 (FREI, drip) | 10 µF, 16 V, pitch 2.5 mm. Diameter, height and polarity not stated on the page | 4 | 0.23 | OK for the pitch (C6, C7, C13 + 1 spare, 2026-12-17). **Polarity and body size unverified**: check on arrival, + on the supply side |
@@ -45,7 +45,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | Toron de cuivre isolé, 10 m, 1 x 0,14 mm, rouge (article 10297, [link](https://www.reichelt.com/de/fr/shop/produit/toron_en_cuivre_isole_10_m_1_x_0_14_mm_rouge-10297)) | LITZE RT: same data (page read 2026-12-17) | 1 | 1.99 | Same as the black one |
 | Prise de graisse à souder, 50 g (article 335219, [link](https://www.reichelt.com/de/fr/shop/produit/prise_de_graisse_a_souder_50_g-335219)) | Product page read 2026-12-17: GOOBAY 45238, in stock 1 to 2 working days; labelled corrosive (H314) | 1 | 1.99 | Kept by Vivien (2026-12-17). Probably a corrosive flux: keep it off the boards. In the cart, in stock |
 
-**Total, Reichelt: 43.41 EUR for the 38 lines** (cart read on 2026-12-17, filled by Vivien: all in stock, FIS BL1 20 Z and JST XH2P ST in limited quantity). The cart was set to delivery country Germany (19 % VAT): delivery DHL 5.95, DPD 7.95 EUR. **For France, set the country in the shop before ordering**: VAT 20 % and other delivery costs, not read. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
+**Total, Reichelt: 42.81 EUR for the 38 lines** (cart read on 2026-12-17, filled by Vivien: all in stock, FIS BL1 20 Z and JST XH2P ST in limited quantity). The cart was set to delivery country Germany (19 % VAT): delivery DHL 5.95, DPD 7.95 EUR. **For France, set the country in the shop before ordering**: VAT 20 % and other delivery costs, not read. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
 
 **Funduino** (not checked again on 2026-12-16)
 
