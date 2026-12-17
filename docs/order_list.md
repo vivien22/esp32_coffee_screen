@@ -1,5 +1,7 @@
 # What to order (2026-12-16): everything from Reichelt
 
+**ORDERED on 2026-12-17 (Vivien): the Reichelt cart and the Funduino cart. Do not order these parts again.** The final amounts paid and the Funduino cart contents were not checked.
+
 Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for what Reichelt does not have. Funduino: only the water level sensor HC-SR04P, its two mounts and the crimp terminal set (not checked again on 2026-12-16: the Funduino pages answered 429 earlier). The Reichelt HC-SR04 is dropped (Vivien, 2026-12-16).
 
 **Check of 2026-12-16 (order task, step 1).** Article numbers, prices and availability were read on the French shop of reichelt.com (page text, prices incl. 20 % VAT, shipping extra). Datasheets were read only where stated. Status: **OK** = in stock, matches the spec as far as read; **ALT** = a replacement is proposed, not yet chosen; **BLOCKED** = not orderable now. Dates on Reichelt are US-style (12/19/2026 = 19 December 2026). Nothing is in the cart: no order placed, no payment.
