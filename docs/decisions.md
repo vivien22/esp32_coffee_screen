@@ -148,7 +148,7 @@ All ten connectors TB1 to TB10 change, the spare outputs included; they keep the
 - **Interconnect silkscreen enlarged (2026-12-15, Vivien):** all texts are now 0.8 mm high, 0.15 mm stroke (PCBWay advises at least 0.8 / 0.15; they were 0.55 to 0.7). The J13 column names (P0_7 ... +5V) are turned 90 degrees, and the TB5 to TB8 legends lose "SIG/GND" (the pin order stays in the spec). These last two changes were made on the board file only, not in `place_interconnect.py`: **re-running that script loses them.** Finish chosen for PCBWay: lead-free HASL. DRC: 0 error, 0 silkscreen warning.
 - **Fixes before the PCBWay order (2026-12-15, Vivien):** silkscreen strokes of both boards raised to 0.15 mm (carrier references were 0.12 mm); the JST XH drill stays 0.95 mm (JST's recommended value, not too tight); BLK stays driven directly by GPIO 10, so R4 / R8 / Q4 stay out and no solder jumper is added. Order sheet: `fabrication/pcbway/commande.md`.
 
-## Display RES on the XIAO, water level on I2C (2026-12-16, Vivien) - decided, NOT applied yet
+## Display RES on the XIAO, water level on I2C (2026-12-16, Vivien) - applied in the spec, KiCad not verified
 
 *Applied in the spec (2026-12-16, phase 3) for the display RES (GPIO 43, now through R12) and the flow Out (GPIO 39); the water level on I2C and the GND on wires 15 / 16 were superseded by "Water level back to Trig / Echo" below.*
 
@@ -160,7 +160,7 @@ Nothing is regenerated for now: spec tables, placement and schematic images, scr
 - **Ribbon:** wires 15 (display RES) and 16 (water level) are freed and **tied to GND on both boards** (J12 and J20): GND is then pins 4, 5, 9, 11, 13, 15, 16, 19.
 - **J13:** P1_0 joins the free pins: the header goes from 3 x 7 to 3 x 8 (3V3P / SIG / GND), the supply column staying last. To fit, start it one column (2.54 mm) further left, C9 being close on the right: to check with --check and on the KiCad board.
 
-## Interconnect: dimmer on a JST XH 4-pin, two generic I2C ports (2026-12-16, Vivien) - decided, NOT applied yet
+## Interconnect: dimmer on a JST XH 4-pin, two generic I2C ports (2026-12-16, Vivien) - applied in the spec, KiCad not verified
 
 *Applied in the spec (2026-12-16, phase 3): dimmer J9 (XH 4-pin, right angle) above TB1, J10 "I2C"; the second I2C port became J11 "LEVEL" (Trig / Echo).*
 
@@ -171,7 +171,7 @@ The rest of the placement should hardly change. Applies once the water level is 
 - **Two I2C ports**, straight 1 x 4 headers (**3V3P, SCL, SDA, GND**, see below): one at the present place of the dimmer strip (J8, left), the other at J10 (right). The silkscreen names them **I2C LVL** (J10, level sensor) and **I2C** (J8), no longer "dimmer" and "water level", nor I2C 1 / I2C 2. J10 loses its pulled-out pin (all 4 pins used).
 - To check when placing: room between J20 and the lower left mounting hole (the XH 4-pin body is 12.4 x 5.75 mm, probably upright like TB1, since TB2 is close on the right); where C12 (100 nF, now next to J8) goes; label the dimmer plug, J11 (encoder, on the carrier) being the same XH 4-pin.
 
-## I2C port pinout and names (2026-12-16, Vivien) - decided, NOT applied yet
+## I2C port pinout and names (2026-12-16, Vivien) - applied in the spec, KiCad not verified
 
 *Applied in the spec (2026-12-16, phase 3) for J10 "I2C" (3V3P, SCL, SDA, GND); the "I2C LVL" port became J11 "LEVEL".*
 
@@ -204,7 +204,7 @@ DRC and ERC passed at the review of 2026-12-15 (`review_kicad_2026-12-15.md`), b
 
 Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic), C6, C7, C13 (tantalum in `order_list.md`), and C5 (ceramic today, a tantalum would also fit). Names after the renumbering (before: C8, C10, C13 and C7). + towards the supply, - towards GND. Applied in the KiCad step 2: "+" on C1, C6, C7 (carrier), C13 and C17 (interconnect); C5 stays a ceramic, no mark.
 
-## MAX31865 terminal blocks and right-angle JST XH (2026-12-16, Vivien) - decided, NOT applied yet
+## MAX31865 terminal blocks and right-angle JST XH (2026-12-16, Vivien) - applied in the spec, KiCad not verified
 
 *Applied in the spec (2026-12-16, phase 3).*
 
@@ -212,7 +212,7 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 - **Socket J6:** standard height (offcut of a FIS BL1 20 Z) instead of the low 3 mm one. Estimated top of the plug: 8.5 + 2.5 + 1.6 + 6.1 = 18.7 mm above the carrier for 19.4 available (estimates, measure). The standoff becomes about 11 mm instead of 3 mm. Check the room towards the front wall for the right-angle plug.
 - **Interconnect board:** TB1 (5 V), TB5 to TB8 (ON/OFF, start, select, steam) and the dimmer JST XH 4-pin become **right angle** (S2B-XH-A / S4B-XH-A), opening towards the board edge. Change the footprints and check the room (the dimmer is the tightest, next to a mounting hole). TB2 to TB4, TB9, TB10 and J11 stay straight.
 
-## J11 (encoder) right angle, under the display ribbon (2026-12-16, Vivien) - decided, NOT applied yet
+## J11 (encoder) right angle, under the display ribbon (2026-12-16, Vivien) - applied in the spec, KiCad not verified
 
 *Applied in the spec (2026-12-16, phase 3), as J3 (new name). KiCad not changed.*
 
@@ -221,7 +221,7 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 - Checked on a temporary copy of `tools/board_placement.py`: the only clearance flag is the overlap with the FPC adapter, wanted (adapter at 8.5 mm, connector 6.1 mm). The KiCad board has not been checked.
 - **To do when applied:** footprint and position (`place_carrier.py`, `board_placement.py`, the "J11 ENCODER" legend), spec, images, re-route and DRC, `images/carrier_1to1.pdf`, `fabrication/pcbway/`. Measure the room between the mated plug, the display ribbon and the front wall (the plug may have to reach into the front opening), and check the wire order (X10).
 
-## ADS1115 on the interconnect board, board 100 x 70 mm (2026-12-16, Vivien) - decided, NOT applied yet
+## ADS1115 on the interconnect board, board 100 x 70 mm (2026-12-16, Vivien) - applied in the spec, KiCad not verified
 
 *Applied in the spec (2026-12-16, phase 3): U5, J6, R33 to R36, C9 / C10. KiCad not changed.*
 
@@ -230,7 +230,7 @@ Mark + and - on the silkscreen of the capacitors, both boards: C1 (electrolytic)
 - **Board size: 100 x 70 mm** (was 86 x 78). Still within PCBWay's 100 x 100 mm first price (check the quote).
 - **To do when applied:** `tools/interconnect_placement.py` and `place_interconnect.py` (8 mm less height: the rows must be rearranged; corner holes move), schematics of both boards, carrier placement (J9 and dividers removed, right wall opening for J9 no longer needed), re-route, DRC, images, spec, order list, `fabrication/pcbway/`. Check that 100 x 70 fits in the machine (X12).
 
-## Interconnect board layout, 100 x 70 mm (2026-12-16, Vivien) - noted, NOT applied yet
+## Interconnect board layout, 100 x 70 mm (2026-12-16, Vivien) - applied in the spec, KiCad not verified
 
 *Applied in the spec (2026-12-16, phase 3), as drawn in `tools/interconnect_placement.py`.*
 
