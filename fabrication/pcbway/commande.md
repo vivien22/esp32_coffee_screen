@@ -67,13 +67,32 @@ Non-plated holes:
   - H3: 4 mm at (4, 66) (from the top-left corner of the outline)
   - H4: 4 mm at (96, 66) (from the top-left corner of the outline)
 
-## Points to confirm before ordering
-1. **Minimum track and spacing against PCBWay's rules (not checked here).** The interconnect signals are routed at **0.25 mm
-   with 0.25 mm spacing** (routing choice of 2026-12-17: 0.3 / 0.3 left 24 connections unrouted); the carrier keeps 0.3 mm.
-   Compare the two tables above with PCBWay's current capability page before the upload.
-2. **Vias 0.6 / 0.3 mm** (annular ring 0.15 mm): compare with PCBWay's standard process (not checked here). Fallback 0.7 / 0.35 mm,
-   which needs a re-route and a DRC.
-3. **Non-plated holes and the interconnect cutout:** say in the remarks that the mounting holes stay non-plated, and that the
-   interconnect has one inner routed cutout (U5 spacer, rounded square, Edge.Cuts) besides the outer contour.
-4. **JST XH drills 0.95 mm** (posts 0.64 mm square): JST's recommended value, snug by design; say so if PCBWay asks.
-5. Check both zips in PCBWay's Gerber viewer before ordering (outline closed, cutout present, silkscreen readable).
+## Remarks to paste in the order form
+Carrier:
+
+> The 4 mounting holes (2.7 mm) are non-plated: please keep them non-plated.
+
+Interconnect:
+
+> The 4 mounting holes (4 mm) are non-plated: please keep them non-plated. Besides the outer contour, Edge.Cuts holds one
+> inner cutout, a 5.2 x 5.2 mm rounded square: please route it out (not plated).
+
+## Checked against PCBWay's rules (2026-12-17)
+Read on https://www.pcbway.com/capabilities.html (2-layer FR-4, 1 oz); read it again if the order comes much later.
+
+| Item | Ours | PCBWay |
+|---|---|---|
+| Track / spacing | 0.25 / 0.25 mm (carrier 0.3 / 0.3) | standard 0.1 / 0.1 mm; advanced, normal process: 5 / 6 mil (0.13 / 0.15 mm) |
+| Via drill | 0.3 mm | 0.15 mm (standard), 0.2 mm (advanced, normal) |
+| Via annular ring | 0.15 mm | 0.15 mm (standard table), 5 mil = 0.13 mm (advanced, normal) |
+| Silkscreen height / stroke | 0.8 / 0.15 mm | 0.8 / 0.15 mm (at the minimum) |
+| Copper to board edge | at least 0.5 mm (DRC rule) | 0.25 mm (advanced, normal, CNC routed) |
+| Inner cutout | 5.2 x 5.2 mm, corner radius 1.6 mm | non-plated slot at least 0.8 mm wide |
+
+No fallback to 0.7 / 0.35 mm vias is needed. Some footprint outlines on the silkscreen are drawn 0.12 mm wide: the page gives
+no minimum for lines, they may print faintly (cosmetic).
+
+## Before ordering
+1. Look at both zips in PCBWay's Gerber viewer (outline closed, cutout present, silkscreen readable). A local check of the
+   zips on 2026-12-17 found closed outlines, the cutout present and a readable silkscreen.
+2. **JST XH drills 0.95 mm** (posts 0.64 mm square): JST's recommended value, snug by design; say so if PCBWay asks.

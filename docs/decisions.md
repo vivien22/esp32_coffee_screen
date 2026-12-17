@@ -564,4 +564,5 @@ neighbours, no name changes.
 - **Outputs:** `images/interconnect_1to1.pdf` (`lib/template_pdf.py`, print at 100 %); `fabrication/pcbway/` for both boards
   (Gerbers, drills, zips) and `commande.md`, all written by `fabrication/pcbway/export_pcbway.py`, which reads every value of the
   sheet in the KiCad files and the drill files (the smallest spacing by re-running the DRC with a rising minimum clearance). The
-  0.25 mm tracks and spacing are to be confirmed against PCBWay's rules before ordering. Nothing ordered.
+  0.25 mm tracks and spacing and the 0.6 / 0.3 mm vias are within PCBWay's rules (capability page read 2026-12-17, table in
+  `commande.md`, which also holds the remarks to paste in the order form). Nothing ordered.
