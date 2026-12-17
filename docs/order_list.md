@@ -11,16 +11,17 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | 1N 5819 (DO-41, LUNSURE) | Datasheet (LSCE): 40 V, 1 A Schottky; drawing body 5.2 x 2.7 mm, lead 0.5 to 0.75 mm | 1 | 0.05 | OK. Footprint: DO-41, pitch 7.62 mm |
 | METALL 33,0 (MF0207FTE52-33R) | 0207, 1 %, 0.6 W | 2 | 0.07 | OK |
 | METALL 100 (MF0207FTE52-100R) | 0207, 1 %, 0.6 W, in stock 1 to 2 days | 2 | 0.09 | OK |
-| METALL 1,00K (MF0207FTE52-1K) | 0207, 1 %, 0.6 W | 24 | 0.08 | OK (23 on the boards + 1 spare) |
-| METALL 4,70K (MF0207FTE52-4K7) | 0207, 1 %, 0.6 W | 6 | 0.10 | OK |
+| METALL 470 (MF0207FTE52-470R) | **Not checked on the site** (article name, price and stock assumed like the other MF0207) | 3 | 0.08 | R45, R47 (470 Ω instead of 1 kΩ, Vivien 2026-12-17) + 1 spare. Look it up at order time |
+| METALL 1,00K (MF0207FTE52-1K) | 0207, 1 %, 0.6 W | 22 | 0.08 | OK (21 on the boards + 1 spare; R45 / R47 became 470 Ω on 2026-12-17) |
+| METALL 4,70K (MF0207FTE52-4K7) | 0207, 1 %, 0.6 W | 7 | 0.10 | OK (6 + 1 spare, 2026-12-17) |
 | METALL 10,0K (MF0207FTE52-10K) | 0207, 1 %, 0.6 W | 27 | 0.07 | OK (26 + 1 spare) |
-| METALL 12,0K (MF0207FTE52-12K) | 0207, 1 %, 0.6 W | 3 | 0.07 | OK |
-| METALL 18,0K (MF0207FTE52-18K) | 0207, 1 %, 0.6 W | 4 | 0.10 | OK (R8, R11, R39, R42) |
-| Z5U-2,5 100N (article 22977, KERKO) | 100 nF, 50 to 100 V, pitch 2.5 mm (text also says 2.54) | 10 | 0.05 | OK (C2, C8, C9 to C12, C14 to C16, C18; C18 added 2026-12-16, 5 V input filter) |
+| METALL 12,0K (MF0207FTE52-12K) | 0207, 1 %, 0.6 W | 4 | 0.07 | OK (3 + 1 spare, 2026-12-17) |
+| METALL 18,0K (MF0207FTE52-18K) | 0207, 1 %, 0.6 W | 5 | 0.10 | OK (R8, R11, R39, R42 + 1 spare, which is also R64 for a later 5 V level sensor; 2026-12-17) |
+| Z5U-2,5 100N (article 22977, KERKO) | 100 nF, 50 to 100 V, pitch 2.5 mm (text also says 2.54) | 11 | 0.05 | OK (C2, C8, C9 to C12, C14 to C16, C18; C18 added 2026-12-16, 5 V input filter; + 1 spare, 2026-12-17) |
 | KERKO 1,0N (article 9257) | 1 nF, pitch 2.5 mm, voltage 50 V in the specs, 63 V in the text | 2 | 0.06 | OK (both voltages suit). Datasheet not read |
-| TANTAL 10/16 (FREI, drip) | 10 µF, 16 V, pitch 2.5 mm. Diameter, height and polarity not stated on the page | 3 | 0.23 | OK for the pitch. **Polarity and body size unverified**: check on arrival, + on the supply side |
-| Z5U-5 1,0µ (article 22985) | 1 µF, 50 V, pitch 5 mm (not 2.5: bend the legs) | 1 | 0.25 | OK. The Reichelt name is "Z5U-5 1,0µ", not "22985" |
-| RAD FC 220/10 (Panasonic FC, ID 84634) | 220 µF, 10 V, 105 °C, pitch 2.5 mm, diameter 6.0 mm, height 11.0 mm | 2 | 0.30 | One for **C17** (5 V input filter of the interconnect board, added 2026-12-16). **ALT for C1**: its diameter is 6.0 mm, the footprint 6.3 mm. Verified on the page. The FR-A 220U 10 (6.3 mm, 11.2 mm) was seen only in a search snippet (in stock, not opened) |
+| TANTAL 10/16 (FREI, drip) | 10 µF, 16 V, pitch 2.5 mm. Diameter, height and polarity not stated on the page | 4 | 0.23 | OK for the pitch (C6, C7, C13 + 1 spare, 2026-12-17). **Polarity and body size unverified**: check on arrival, + on the supply side |
+| Z5U-5 1,0µ (article 22985) | 1 µF, 50 V, pitch 5 mm | 1 | 0.25 | OK. C5 gets a 5.08 mm footprint (Vivien, 2026-12-17): legs straight. The Reichelt name is "Z5U-5 1,0µ", not "22985" |
+| RAD FC 220/10 (Panasonic FC, ID 84634) | 220 µF, 10 V, 105 °C, pitch 2.5 mm, diameter 6.0 mm, height 11.0 mm | 2 | 0.30 | OK: **C1** (chosen by Vivien on 2026-12-17 instead of the FR-A 220U 10) and **C17** (5 V input filter of the interconnect board, 2026-12-16). Diameter 6.0 mm on the 6.3 mm footprint, verified on the page |
 | LD1117V33 (ST, TO-220) | 3.3 V, 800 mA; pin order GND, VOUT, VIN, tab = VOUT (ST datasheet read) | 1 | 0.34 | OK, in stock. Replaces the MCP1702-3302 (sold out; decided 2026-12-16) |
 | WSL 20G (ID 22825) | 2 x 10 box header, straight, pitch 2.54, 33.02 x 8.85 x 8.83 mm. Datasheet BH1S-XX-L read | 2 | 0.17 | OK |
 | PFL 20 (ID 14574) | 2 x 10 IDC socket, 1.27 mm ribbon, 29.96 x 7.00 x 15.5 mm, strain relief | 5 | 0.18 | OK |
@@ -28,19 +29,19 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | MPE 094-2-008 (Garry 094, ID 119928) | Female 2 x 4, 2.54, height 8.50 mm, 0.64 mm square mating pin. Datasheet read | 1 | 0.34 | OK |
 | FIS BL1 20 Z (ID 283794) | Female 1 x 20, separable, for 0.635 mm square pins, height 11.3 mm on the page (datasheet drawing shows an 8 mm body, read roughly). Quantity limited | 3 | 1.56 | OK. Check the total height of the MAX31865 stack |
 | JST XH2P ST (B2B-XH-A, ID 185073) | 2-pin straight header, pitch 2.5, body 7.4 x 7.0 x 5.75 mm | 7 | 0.17 | OK |
-| JST XH2P ST90 (S2B-XH-A, ID 185079) | 2-pin right angle, body 7.4 x 6.1 x 7.0 mm | 6 | 0.23 | OK |
+| JST XH2P ST90 (S2B-XH-A, ID 185079) | 2-pin right angle, body 7.4 x 6.1 x 7.0 mm | 7 | 0.23 | OK (6 + 1 spare, 2026-12-17) |
 | JST XH2P BU (XHP-2, ID 185085) | 2-pin crimp housing | 12 | 0.05 | OK |
 | JST XH3P ST (B3B-XH-A, ID 185074) | 3-pin straight header, body 9.9 x 7.0 x 5.75 mm | 6 | 0.21 | OK |
-| JST XH3P BU (XHP-3, ID 185086) | 3-pin crimp housing | 3 | 0.09 | OK |
+| JST XH3P BU (XHP-3, ID 185086) | 3-pin crimp housing | 3 | 0.09 | OK (J13 to J15). The pressure sensor and the Digmesa: Vivien has pre-crimped JST XH 3-pin leads, male and female (2026-12-17), so no more housings |
 | PSS 254/4W (right angle) | J3, J9 | 2 | 0.20 | OK in stock (decided 2026-12-16, replaces JST XH4P ST90) |
 | PSS 254/4G (straight) | J10, J11 | 2 | 0.15 | OK in stock |
 | PSK-KONTAKTE (crimp contacts, 20 pcs) | AWG30 to AWG22 on the page, AWG30 to AWG24 on the drawing: **use 0.25 mm² (AWG24) wire** | 1 | 0.35 | OK in stock |
-| PSK 254/4W (4-pin crimp housing) | plugs of J3, J9, J10, J11 | 4 | 0.03 | OK in stock (price very low: check in the cart) |
+| PSK 254/4W (4-pin crimp housing) | plugs of J3, J9, J10, J11 + 1 spare (2026-12-17) | 5 | 0.03 | OK in stock (price very low: check in the cart) |
 | JST XH1 CKS (SXH-001T-P0.6, ID 405981) | Crimp contact, female, tin, 0.08 to 0.34 mm² (28 to 22 AWG) | 50 | 0.04 | OK (33 needed: 2- and 3-pin XH plugs; the 4-pin links are PSS 254) |
 | AHS 4,8 (FREI, ID 53729) | Self-adhesive spacer, height 4.8 mm, base Ø 7.1 mm, hole Ø 4.0 mm | 4 | 0.35 | OK |
 | RPI ADC (Joy-it COM-KY053ADC, EAN 4250236815985, ID 226847) | 18 x 28 mm, 2.0 to 5.5 V, I2C, 16 bit, 4 inputs, pin header; pin order VDD, GND, SCL, SDA, ADDR, ALRT, A0 to A3 (as in the script) | 1 | 9.07 (incl. 0.10 WEEE) | OK. The drawing gives 26.2 x 13.5 mm and hole positions were not read: measure the module |
 
-**Total, Reichelt, at the unit prices above (no bulk tier), before delivery: about 35 EUR** (34.65 EUR, C17 / C18 included) (the ADS1115 module and the FIS sockets make most of it; the 10 m wire for the 5 V, SSR and switch wiring was dropped on 2026-12-16, too expensive), plus 7.90 EUR delivery. The earlier "about 30 EUR" estimate was too low. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
+**Total, Reichelt, at the unit prices above (no bulk tier), before delivery: about 35.50 EUR** (35.54 EUR, with C17 / C18 and the spares of 2026-12-17; the 470 Ω price is an estimate) (the ADS1115 module and the FIS sockets make most of it; the 10 m wire for the 5 V, SSR and switch wiring was dropped on 2026-12-16, too expensive), plus 7.90 EUR delivery. The earlier "about 30 EUR" estimate was too low. Funduino, not checked again: about 12.60 EUR plus 7.90 delivery.
 
 **Funduino** (not checked again on 2026-12-16)
 

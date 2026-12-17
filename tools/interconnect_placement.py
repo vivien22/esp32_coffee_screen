@@ -453,7 +453,7 @@ onb = ["TB1  supply in (+5 V, GND of the IRM-30-5ST, JST XH right angle), C17 22
        "      1 kΩ in series and 10 kΩ pull-up to 3V3P (R49 to R62, under U4; fit them pin by pin); C12 100 nF (dimmer), C13 10 µF (3V3P)",
        "J13, J14  spare inputs for 5 V sensors: 4.7 kΩ to +5 V (R37, R40), 10 kΩ series (R38, R41), 18 kΩ to GND (R39, R42), to P0_4 / P0_5;",
        "      J15  spare input for a 3.3 V sensor: 1 kΩ (R43) to P0_6, 10 kΩ (R44);  TB9, TB10  spare outputs, +5 V and '−' (Q4 / Q5 from",
-       "      P1_1 / P1_2 through R45 / R47 1 kΩ, R46 / R48 10 kΩ base to GND, D2 / D3 1N4148); 4 holes of 4.0 mm (AHS 4,8 spacers)"]
+       "      P1_1 / P1_2 through R45 / R47 470 Ω, R46 / R48 10 kΩ base to GND, D2 / D3 1N4148); 4 holes of 4.0 mm (AHS 4,8 spacers)"]
 for i, t in enumerate(onb):
     text(d, 100, ty2 + 34 + i * 24, t, 15, INK, False, 'lm')
 

@@ -287,8 +287,9 @@ cap(25.8, 31.4, 25.8, 33.94, "C4", 25.8, 32.67, name='C4')
 # J4 15 / 16 (the cable end)
 for i, name in enumerate(["R6", "R7", "R8", "R9", "R10", "R11", "R13", "R14"]):
     axial_v(28.9 + i * 3.0, 30.0, pitch=7.62, label=name, name=name)
-# U3 LD1117V33 (3V3P, TO-220 standing) with C5 / C6
-cap(47.2, 17.6, 47.2, 20.14, "C5", 47.2, 18.87, name='C5')
+# U3 LD1117V33 (3V3P, TO-220 standing) with C5 / C6. C5 (1 uF disc, 5 mm leads) on a 5.08 mm footprint (2026-12-17, Vivien):
+# its pads face U3 pin 1 (GND) and pin 3 (VIN), legs straight. Disc size not checked (body drawn 5.0 x 2.5 mm).
+cap(47.2, 17.06, 47.2, 22.14, "C5", 47.2, 19.6, name='C5')
 to220(50.8, 19.6, name='U3')
 silk(51.5, 13.4, "U3 3V3P", 7)
 cap(55.8, 20.14, 55.8, 17.6, "C6", 55.8, 18.87, name='C6', plus=(55.8, 22.2))

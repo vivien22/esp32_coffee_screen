@@ -329,6 +329,8 @@ KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = 
 - **Silkscreen at 0.8 mm:** the pin names of J5 (about 12 mm long) do not fit between the board edge and the shroud (8.5 mm);
   those of J4 would be hidden under the shroud; those of the XIAO (1.27 mm pitch) do not fit. Decide where to put them, for
   example in a table next to the connector.
+- **C5 (2026-12-17):** 5.08 mm footprint at x 47.2, pads at y 17.06 and 22.14 (facing U3 pins 1 and 3).
+- **R45 / R47 (2026-12-17):** value 470 Ω instead of 1 kΩ (footprint unchanged).
 - Then the work already listed: renumbering, the 2026-12-16 decisions, re-route, DRC, `images/carrier_1to1.pdf`, `fabrication/pcbway/`.
 
 ## To measure / check on the parts (2026-12-16, review)
@@ -387,7 +389,8 @@ KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = 
   pads 2 and 3 of U3 and re-route. The boards and Gerbers made so far are wrong on this point, and so is the pinout line of
   `review_kicad_2026-12-15.md` (it was checked against the spec).
 - To look at with the re-routing: C6 (output) now sits next to the VIN pad and C5 (input) on the far side of U3; swapping their
-  places would put the input capacitor about 3 mm from VIN. Not changed in the placement.
+  places would put the input capacitor about 3 mm from VIN. Not changed in the placement. *2026-12-17:* C5 now sits on a
+  5.08 mm footprint facing pins 1 (GND) and 3 (VIN), about 3.6 mm from them.
 
 ## 5 V input filter on the interconnect board (2026-12-16, Vivien)
 
@@ -404,3 +407,17 @@ KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = 
 
 Full table and status: `docs/review_2026-12-16.md`. The fixes that needed no choice were applied (spec, order list, scripts,
 images); the measurements and the choices are listed there.
+
+## Choices on the review of 2026-12-16 (2026-12-17, Vivien)
+
+Points of `docs/review_2026-12-16.md`:
+- **9, C1:** Panasonic FC (Reichelt RAD FC 220/10, 6.0 mm on the 6.3 mm footprint), the same part as C17; the FR-A is dropped.
+- **17, XHP-3 housings:** Vivien has pre-crimped JST XH 3-pin leads, male and female: the order stays at 3 housings.
+- **20, C5:** 5.08 mm footprint at x 47.2, pads facing U3 pin 1 (GND) and pin 3 (VIN); the legs are no longer bent. `--check`
+  passes. The size of the disc is not checked.
+- **27, TB9 / TB10:** R45 / R47 at 470 Ω (about 5.4 mA of base current, forced gain about 18 at 100 mA). The AW9523 output
+  current at that level is not checked in its data sheet.
+- **28, spares:** one more 100 nF, 4.7 kΩ, 12 kΩ, 18 kΩ (also R64 for a later 5 V level sensor), tantalum, S2B-XH-A and PSK
+  housing, and 470 Ω x3 (2 + 1); 1 kΩ down to 22. About 0.90 EUR.
+- **29, LD1117:** ST data sheet DocID2572 Rev 38 read (given by Vivien): pin order and tab confirmed, C_IN 100 nF and C_OUT
+  10 µF minimum, no ESR range given: C6 stays a tantalum.
