@@ -341,7 +341,8 @@ before 2026-12-16. Positions are taken from `tools/board_placement.py` and `tool
   the pin row, pin tips 12.65 mm, 10.16 mm wide). **J10 / J11: PSS 254/4G** straight
   (`Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical`, drill 1.1 mm, outline 10.2 x 6.0 mm: check them).
 - **Q1 to Q5: TO-92_Inline_Wide**, C B E from the back (symmetrical outline: an E-B-C part is soldered turned by 180 degrees).
-- **U5 spacer: slot** 3.2 x 5.2 mm (front to back).
+- **U5 spacer hole: 5.2 x 5.2 mm rounded square**, corner radius 1.6 (Edge.Cuts cutout, not plated): +/- 1 mm in both directions
+  (2026-12-17); 6 mm washer on each side. J10 at x 49.9, C13 at x 49.3, R65 at x 37.8.
 - **R45 / R47:** value 470 Ω instead of 1 kΩ (footprint unchanged).
 - **Margins and spacing of 2026-12-17** (section "More margin and an even spacing" below): new positions in both scripts.
 - **Net classes:** +5V 0.6 mm and 3V3P 0.4 mm tracks (in the DSN too); `netclass_assignments` is empty in both `.kicad_pro`.
@@ -359,9 +360,9 @@ before 2026-12-16. Positions are taken from `tools/board_placement.py` and `tool
 ## To measure / check on the parts (2026-12-16, review; updated 2026-12-17)
 
 None of these blocks the board order: the footprints keep margins for the parts not yet received (2026-12-17).
-- **On arrival:** mated heights of the FIS BL1 20 Z socket and of the PFL 20 plug; ADS1115 size, pin row and holes (26.2 x 13.5 mm
-  on Joy-it's drawing against the 28 x 18 reserved; row assumed 2.0 mm from the edge; module hole 2.7 mm against the 3.2 x 5.2 mm
-  slot), its own I2C pull-ups; PSS 254 /4W and /4G geometry; PN2222A pin order (diode mode); tantalum polarity and size; C5 disc
+- **On arrival:** mated heights of the FIS BL1 20 Z socket (8 mm body on Fischer's drawing) and of the PFL 20 plug; ADS1115 size, pin row and holes (26.2 x 13.5 mm
+  on Joy-it's drawing against the 28 x 18 reserved; row assumed 2.0 mm from the edge; module hole 2.7 mm against the 5.2 x 5.2 mm
+  board hole), its own I2C pull-ups; PSS 254 /4W and /4G geometry; PN2222A pin order (diode mode); tantalum polarity and size; C5 disc
   size; C9 / C10 / C15 / C16 discs under U5 (lay them flat if needed).
 - **Enclosure:** inside height 28 mm (confirmed 2026-12-17); diameter of the post at (51.5, 9) (C1 is 1.2 mm from it with 5 mm
   assumed); diameter and position of the cover studs (they can be removed); height of the base / cover joint (wall openings).
@@ -488,3 +489,14 @@ neighbours, no name changes.
   R19, R15, R16, R12 under the MAX31865 at a 3.3 mm pitch from y 47.0.
 - **Left as they were:** the 14 resistors of J12 under U4 (2.9 mm pitch, bound by the module's width), the bottom spare row
   (bound by C17 and TB7), C1 (moving it towards J4 would bring it closer to the post at (51.5, 9)), D1 and J3 (screw heads).
+
+## ADS1115 hole: play in both directions (2026-12-17, Vivien)
+
+- The spacer hole was a slot (+/- 1 mm front to back only). It is now a **5.2 x 5.2 mm rounded square** (corner radius 1.6):
+  the M2.5 screw can sit +/- 1 mm off front to back and left to right.
+- It needs a **6 mm M2.5 washer on each side** (under the screw head and under the spacer): the head and the hex spacer
+  (5 mm across flats) would otherwise go into the hole. At the very end of the play the washer bears on three sides only.
+- Room made around it: J10 0.9 mm to the right (x 49.9), C13 0.3 mm (x 49.3), R65 0.1 mm (x 37.8). `--check` passes.
+- **Socket height:** Fischer's drawing of the BL 120 G (sent by Vivien) gives a body of **8 mm** and pins of 3.3 mm (the
+  11.3 mm of the Reichelt page includes the pins); the FIS BL1 20 Z is assumed to have the same body. Spacer under U5: 10 mm
+  plus the 0.5 mm washer. MAX31865 about 10.5 mm over the carrier rather than 11.

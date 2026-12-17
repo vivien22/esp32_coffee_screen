@@ -52,7 +52,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | Mount for HC-SR04, plastic, swivel (other model) | | 1 | level sensor holder |
 | [Crimp terminal set 2.8 / 4.8 / 6.3 mm, 180 pieces](https://funduino.com/fr/products/jeu-de-cosses-de-cables-a-sertir-fiche-prise-manchon-2-8-4-8-6-3-mm-180-pieces) | | 1 | 6.35 mm terminals (chosen by Vivien, 2026-12-16, instead of the Reichelt ones). 4.54 EUR (given by Vivien). Contents and wire range **not read** (the page answered 429) |
 
-**Hardware store (not found at Reichelt nor Funduino):** self-tapping M2.5 screws 16 / 18 mm and 6 to 8 mm, plain M2.5 spacer 10 / 11 mm, one M2.5 hex spacer for the ADS1115, about 11 mm (socket 8.5 + plastic of the module's male header 2.5: measure on the assembled stack) with 2 screws, M2.5 nylon standoff of about 11 mm with 2 screws (MAX31865, measure on the assembled stack).
+**Hardware store (not found at Reichelt nor Funduino):** self-tapping M2.5 screws 16 / 18 mm and 6 to 8 mm, plain M2.5 spacer 10 / 11 mm, one M2.5 hex spacer for the ADS1115, 10 mm (socket 8 + plastic of the module's male header 2.5, less the 0.5 washer: check on the assembled stack) with 2 screws and 2 M2.5 washers of 6 mm (the board hole is 5.2 mm), M2.5 nylon standoff of about 11 mm with 2 screws (MAX31865, measure on the assembled stack).
 
 ---
 

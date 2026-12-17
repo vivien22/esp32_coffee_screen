@@ -283,15 +283,18 @@ for i in range(10):
     d.text((px(X(xx)), px(Y(UPY - 1.85))), ADS[i], font=F(5, True), fill=SILK, anchor='mm')
 rect(d, X(UX0 + UW / 2 - 12.7), Y(UPY - 1.27), X(UX0 + UW / 2 + 12.7), Y(UPY + 1.27), outline=SILK + (255,), width=2)
 body(UX0 + UW / 2 - 12.7, UPY - 1.27, UX0 + UW / 2 + 12.7, UPY + 1.27, 'U5 socket')
-# The hole is a SLOT, 3.2 mm wide and 5.2 mm long front to back (+/- 1 mm), because the module's size and holes are not measured.
+# The hole is a 5.2 x 5.2 mm rounded square (corner radius 1.6): the M2.5 screw can sit +/- 1 mm off, front to back AND left to
+# right (2026-12-17, Vivien), because the module's size and holes are not measured. One 6 mm washer on each side of the board
+# (under the screw head and under the spacer) keeps the screw and the hex spacer from going into the hole.
 for k in (9,):                                         # one spacer hole, under the module's right hole (M2.5 hex spacer, 5 mm across flats,
-                                                       # about 11 mm: socket 8.5 + plastic of the male header 2.5); left hole stays free
+                                                       # 10 mm + 0.5 mm washer: socket 8 + plastic of the male header 2.5); left hole stays free
     hx, hy = UX0 + UW / 2 + (k - 4.5) * 2.54, UPY - 10.46
-    rrect(d, X(hx - 1.6), Y(hy - 2.6), X(hx + 1.6), Y(hy + 2.6), 1.6 * K, fill=HOLE + (255,), outline=(120, 120, 126, 255), width=1)
-    rrect(d, X(hx - 2.75), Y(hy - 3.75), X(hx + 2.75), Y(hy + 3.75), 2.75 * K, outline=SILK + (255,), width=2)
-    reg_r(hx - 1.6, hy - 2.6, hx + 1.6, hy + 2.6, 'U5_hole')
-    for dy in (-1.0, 1.0):                             # the spacer at either end of the slot
-        HEADS.append((hx, hy + dy, 2.75, 'U5 spacer (%g, %g)' % (round(hx, 2), round(hy + dy, 2))))
+    rrect(d, X(hx - 2.6), Y(hy - 2.6), X(hx + 2.6), Y(hy + 2.6), 1.6 * K, fill=HOLE + (255,), outline=(120, 120, 126, 255), width=1)
+    rrect(d, X(hx - 4.0), Y(hy - 4.0), X(hx + 4.0), Y(hy + 4.0), 3.0 * K, outline=SILK + (255,), width=2)
+    reg_r(hx - 2.6, hy - 2.6, hx + 2.6, hy + 2.6, 'U5_hole')
+    for dx in (-1.0, 1.0):                             # the washer at the four ends of the play
+        for dy in (-1.0, 1.0):
+            HEADS.append((hx + dx, hy + dy, 3.0, 'U5 washer (%g, %g)' % (round(hx + dx, 2), round(hy + dy, 2))))
 # dividers 10 kOhm / 12 kOhm (R33 / R34: pressure sensor to A0, R35 / R36: +5 V rail to A1) and 100 nF C9 / C10, flat under the
 # module, left of its spacer
 # (2026-12-17: the seven resistors at a 3.0 mm pitch, the four capacitors evenly spread and 0.4 mm lower, with the module)
@@ -301,7 +304,7 @@ cap_h(25.65, 32.4, "", 'C9'); silk(26.92, 32.4, "C9", 5)
 cap_h(32.05, 32.4, "", 'C10'); silk(33.32, 32.4, "C10", 5)
 # the two analogue inputs on the top rows of J12: A2 (3.3 V sensor, R65 1 kOhm in series, C15) and A3 (5 V sensor, R66 10 kOhm /
 # R67 12 kOhm divider as for the pressure, C16)
-for name, xx in (("R66", 19.9), ("R67", 22.9), ("R65", 37.9)):
+for name, xx in (("R66", 19.9), ("R67", 22.9), ("R65", 37.8)):
     axial_v(xx, 25.8, label=name, name=name)
 cap_h(19.3, 32.4, "", 'C16'); silk(20.57, 32.4, "C16", 5)
 cap_h(38.4, 32.4, "", 'C15'); silk(39.67, 32.4, "C15", 5)
@@ -326,7 +329,7 @@ for k, (ref, name) in enumerate([("TB2", "PUMP"), ("TB3", "BOILER"), ("TB4", "VA
 # - HC-SR04P (3 to 5.5 V): JP1 pads 2-3 bridged (3V3P), R64 left out: Echo 3.3 V through R63 + R14 = 11 kOhm into a high
 #   impedance input (time constant about 0.55 us for 50 pF).
 # Trig is 3.3 V from GPIO 1 in both cases. C14 100 nF on the sensor supply, next to J11.
-pss4_v(49.0, 25.0, ["3V3P", "SCL", "SDA", "GND"], "J10 I2C")
+pss4_v(49.9, 25.0, ["3V3P", "SCL", "SDA", "GND"], "J10 I2C")     # 0.9 mm right (2026-12-17): room for the U5 washer
 pss4_v(61.5, 25.0, ["VCC", "TRIG D0", "ECHO D1", "GND"], "J11 LEVEL")   # D0 / D1 = XIAO pin names of GPIO 1 / GPIO 2
 # JP1: 3-pad solder jumper (KiCad SolderJumper_3_Open, pads 1.0 x 1.5 mm, pitch 1.3 mm): 1 = +5V, 2 = J11 VCC, 3 = 3V3P
 JPX, JPY = 59.6, 29.5
@@ -344,7 +347,7 @@ axial_h(56.2, 20.25, label="R63", name="R63")         # 0.3 mm apart each (2026-
 axial_h(66.8, 20.25, label="R64", name="R64")
 # 3V3P reservoir, near the I2C ports and the modules. Tantalum: square pad = + on the 3V3P side (exact side to be confirmed
 # at routing)
-cap_h(49.0, 29.8, "C13 10µ", 'C13', plus=True)
+cap_h(49.3, 29.8, "C13 10µ", 'C13', plus=True)
 
 # ================================================================= J12: 3 x 8 male header turned 90 degrees, between R24 and R29:
 # one row per free expander pin (3V3P / SIG / GND from left to right), the supply row last (3V3P / +5 V / GND)
