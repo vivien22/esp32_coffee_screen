@@ -566,3 +566,10 @@ neighbours, no name changes.
   sheet in the KiCad files and the drill files (the smallest spacing by re-running the DRC with a rising minimum clearance). The
   0.25 mm tracks and spacing and the 0.6 / 0.3 mm vias are within PCBWay's rules (capability page read 2026-12-17, table in
   `commande.md`, which also holds the remarks to paste in the order form). Nothing ordered.
+
+## R9 = 1 kΩ instead of 4.7 kΩ, flow Out pull-up (2026-12-21, Vivien) - to apply when soldering
+
+- **Fit 1 kΩ at R9** (a spare; everything was already ordered). KiCad, the Gerbers and the order list keep 4.7 kΩ: value only, same footprint.
+- **Why:** open collector output of the Digmesa: 3.11 V at GPIO 39 instead of 2.76 V, for a threshold of 2.48 V.
+- **Rejected:** R10 = 4.7 kΩ (about 4 V at the GPIO with a push-pull sensor); 22 kΩ / 39 kΩ divider (parts not ordered). R6 stays
+  4.7 kΩ. Details: `carrier_spec.md`, Circuits, flow sensors.
