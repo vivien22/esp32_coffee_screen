@@ -3,7 +3,7 @@
 Electronics for an espresso machine (Ascaso Steel Uno Pro; firmware in the separate repository `vivien22/coffee_screen`): a
 **carrier board** with a Seeed **XIAO ESP32-S3 Plus**, in the machine's enclosure, and an **interconnect board** (100 x 70 mm,
 AW9523 + ADS1115) in the machine, joined by a keyed 20-wire ribbon. Both boards and all the components are ordered
-(stated by Vivien on 2026-12-23), not received yet. This repository holds the design documents. Branch `main` (the older ESP32-S3 Nano design is branch `old`).
+(stated by Vivien on 2026-12-23), not received yet. This repository holds the design documents. Branch `main` (the older ESP32-S3 Nano design ends at commit 6b4c49f in this history; its branch `old` was deleted on 2026-12-23).
 
 ## Layout
 Everything about the boards is in `hardware/board/`. **The paths below, and those inside `hardware/board/`, are relative to `hardware/board/`.**
@@ -26,6 +26,9 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
   scripts tests pads, bodies, screw heads / spacers and board edges (exit code 1 on a failure).
 - `kicad/`: the KiCad 10 projects (both boards up to date) and their scripts; `pcbway/`: Gerbers and order sheet, written by
   `pcbway/export_pcbway.py`.
+- `tools/fpc_adapter_diagram.py`: writes `images/fpc_adapter_dimensions.svg` (FPC adapter measurements).
+- `hardware/display_mount/` (from the repository root): 3D-printed mount of the round screen; see its `README.md`.
+- Python dependencies: Pillow and numpy for the drawing scripts; numpy and scikit-image for `display_mount.py`.
 - `datasheets/`: data sheets by subject; `docs/reviews/`: past reviews.
 - The scripts load `C:/Windows/Fonts/arial.ttf` / `arialbd.ttf`. On Linux, run a copy with the font path replaced (for example
   `/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf` / `-Bold.ttf`) and copy the PNG back to `images/`.
@@ -38,4 +41,7 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
 - After moving pads, check pad clearances (a gap under about 0.3 mm between two pads is a defect).
 - Keep the line endings of each file (`git ls-files --eol`; some files are CRLF in the working copy, others LF).
 - Do not invent a dimension or a pinout: mark as "not checked" what was not read in a data sheet (data sheets are in `hardware/board/datasheets/`).
+- The boards were ordered from the files at git tag `ordered-2026-12`: do not run `build_*.py`, `route_*.py` (Freerouting never
+  gives the same routing twice) or `pcbway/export_pcbway.py` (it rewrites the Gerbers and re-dates `commande.md`) unless
+  Vivien asks for a board revision.
 - Commit locally. **Push only when Vivien writes "pousse"**; an automatic message about unpushed commits is not an approval.

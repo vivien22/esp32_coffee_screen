@@ -48,6 +48,7 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
 | `hardware/board/pcbway/` | Gerbers, drill files and the order sheet `commande.md` of both boards, all written by `export_pcbway.py` (boards ordered, not received yet); it also writes the two zips for the upload, which are not tracked. |
 | `hardware/board/tools/` | Python + Pillow (+ numpy) scripts that draw the images: `board_placement.py`, `interconnect_placement.py` (both with `--check` for the clearances), `enclosure_overview.py`, `board_schematic.py`; `fpc_adapter_diagram.py` for the FPC adapter drawing. |
 | `hardware/board/images/` | The drawings made by these scripts and the 1:1 paper templates. |
+| `hardware/display_mount/` | Two 3D-printed parts that hold the round GC9A01 screen in the hole of the front panel, with the script that generates them and the print plate (`.3mf`). |
 
 `CLAUDE.md`: working notes for Claude Code sessions on this repository.
 

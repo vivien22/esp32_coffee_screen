@@ -85,7 +85,7 @@ A record of the choices made while designing the carrier board (conversation wit
 - Commits are made locally; **push only when Vivien writes "pousse"** (the stop-hook message about unpushed commits is not an approval).
 - After any change: keep `docs/carrier_spec.md`, the three scripts in `tools/` and the images in `images/` consistent, and regenerate the images.
 
-## XIAO ESP32-S3 Plus + AW9523 (2026-12-10; written on branch xiao, now `main`: "`main`" in this section is the older Nano design, now branch `old`)
+## XIAO ESP32-S3 Plus + AW9523 (2026-12-10; written on branch xiao, now `main`: "`main`" in this section is the older Nano design, which ended at commit 6b4c49f)
 - **Asked by Vivien:** the Seeed XIAO ESP32-S3 Plus is the ESP32 board with an antenna connector that he can get easily in France at a fair price, and its size (21 x 17.8 mm) should keep the existing enclosure.
 - **Why the Plus and not the plain XIAO ESP32-S3:** the board needs 24 signals; the plain XIAO has 11 GPIOs (plus 2 pads), too few even with an expander. The Plus has 20 (19 usable: GPIO 10 reads the battery).
 - **Why an expander:** `main` has no GPIO left. With the XIAO Plus, 19 direct pins plus the AW9523 leave 10 expander pins free. What needs speed, an ADC, a counter or the buses stays direct, and **the three SSRs stay direct** (an expander keeps its outputs through an ESP32 reset; the base pull-downs only work on floating GPIOs).
