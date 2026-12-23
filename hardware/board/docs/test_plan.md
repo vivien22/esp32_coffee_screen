@@ -20,7 +20,7 @@ Bench procedure, from the bare boards to the first start in the machine. Do the 
 | D2 | PN2222A pin order | The CDIL sheet says 1 C, 2 B, 3 E in its list and E B C on its drawing (*dec*, order list). Pads are 1 C, 2 B, 3 E | Measured in 2.4; turn the part by 180° if it is E-B-C |
 | D3 | AW9523 inputs | Adafruit's schematic: "IO: 5V Safe". *AW*, absolute maximum: −0.3 V to VCC, so **3.3 V here** | The data sheet. Never 5 V on a U4 pin |
 | D4 | MAX31865 pin order | Text of the Adafruit guide: Vin, 3Vo, GND. Its photo, the *net* and the *spec*: **VIN, GND, 3V3** | The photo. Checked on the module in 2.8 |
-| D5 | MAX31865 reference resistor | *Ada*: 430 Ω. Test program (`tools/board_test/src/board_config.h`) and `coffee_screen`: 428 Ω | Both expected temperatures are given in 5.15 |
+| D5 | MAX31865 reference resistor | *Ada*: 430 Ω. Test program (`test/src/board_config.h`) and `coffee_screen`: 428 Ω | Both expected temperatures are given in 5.15 |
 | D6 | LD1117 data sheet | The *spec* quotes Rev 38, the file in the repository is Rev 31. Pin order, tab, 10 µF minimum and dropout at 100 mA agree | Rev 31 |
 | D7 | State line at the top of the *spec* | It says the interconnect board and `pcbway/` are still the version of 2026-12-15. *Dec*, `CLAUDE.md` and `commande.md` say rebuilt on 2026-12-17 | 2026-12-17 (names and nets match the KiCad files) |
 | D8 | J13 / J14 before the inputs are configured | *Spec*: "at most 0.33 mA" into a U4 output at 0. A 5 V push-pull sensor gives 5 V / 10 kΩ = 0.5 mA (*calc*) | Harmless either way |
@@ -115,7 +115,7 @@ Five of each were ordered. Choose one of each, number it.
 | R36 | 12 kΩ | 11.88 to 12.12 | |
 | R66 / R67 | 10 / 12 kΩ | as above | / |
 
-  Enter R33 to R36 in `tools/board_test/src/board_config.h` before you build the program.
+  Enter R33 to R36 in `test/src/board_config.h` before you build the program.
 - [ ] **2.2** Sort all resistors by measuring them, not by their bands: 33, 100, 470 Ω, 1, 4.7, 10, 12, 18 kΩ, each within 1 % (plus the meter). Put a **1 kΩ** in the bag marked **R9**, and set **R64 aside: it is not fitted**.
 - [ ] **2.3 Diodes.** DIODE, red on the end without band, black on the band. 1N5819: ______ V, *estimate 0.15 to 0.35*. 1N4148: ______ V, *estimate 0.5 to 0.7*. Reversed: OL for both.
 - [ ] **2.4 PN2222A pin order**, one part, then check that all have the same marking and shape. Flat side towards you, legs down: legs a (left), b (middle), c (right).
@@ -132,7 +132,7 @@ Five of each were ordered. Choose one of each, number it.
 - [ ] **2.11 Encoder.** GA – VCC = ______, GB – VCC = ______, *6.6 kΩ with the contacts open* (*spec*, measured). Turn slowly if a contact is closed. Order GA, GB, VCC, GND. Knob pushed: GA – GND = ______ (*not checked*; record).
 - [ ] **2.12 HC-SR04P.** "HC-SR04P" printed on it, no mode resistor fitted, order VCC, Trig, Echo, GND. If it says HC-SR04 only, stop: it needs 5 V, JP1 1-2 and R64.
 - [ ] **2.13 Ribbon**, both plugs crimped. BEEP pin n – pin n for the 20 wires. Then OL between each pair of neighbours at one end, and in particular **3 – 4** and **17 – 18, 17 – 19**. A plug crimped the wrong way round joins +5 V to GND.
-- [ ] **2.14 XIAO alone, on USB**, with nothing soldered to it, antenna plugged in. Flash the test program (`tools/board_test/README.md`). V DC, black on the metal shell of the USB-C:
+- [ ] **2.14 XIAO alone, on USB**, with nothing soldered to it, antenna plugged in. Flash the test program (`test/README.md`). V DC, black on the metal shell of the USB-C:
   - 5V half-hole: ______ V, *4.75 to 5.25 V*.
   - 3V3 half-hole: ______ V, *3.2 to 3.4 V (estimate; the converter's sheet is not in the repository)*.
   - D5, D8, D9 (GPIO 6, 7, 8, the SSR commands): ______ V, *under 0.1 V*.
@@ -317,7 +317,7 @@ For each: **power off, TP1 under 0.5 V**, plug the module with its pin 1 on the 
 
 ---
 
-## Stage 5: the test page (`tools/board_test/`), checked with the multimeter
+## Stage 5: the test page (`test/`), checked with the multimeter
 
 **Before opening the page:** gate 4 passed; no SSR, dimmer or sensor of the machine connected; 5 V on TB1; measured R33 to R36 in the program. At the start all outputs are off. They need the arm switch, and they go off by themselves when the page stops talking.
 

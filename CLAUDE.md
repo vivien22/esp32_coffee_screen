@@ -8,7 +8,7 @@ AW9523 + ADS1115) in the machine, joined by a keyed 20-wire ribbon. Both boards 
 ## Layout
 Everything about the boards is in `hardware/board/`. **The paths below, and those inside `hardware/board/`, are relative to `hardware/board/`.**
 
-The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmware: `tools/board_test/` is a board test program served as a web page, the others are empty until the port of `coffee_screen` (the ESP32 becomes both the bridge and the machine controller).
+The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmware: empty until the port of `coffee_screen` (the ESP32 becomes both the bridge and the machine controller).
 
 ## Read first
 - `docs/decisions.md`: why each choice was made, and what was rejected. Do not reopen a declined option without a new reason.
@@ -30,7 +30,7 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
   `pcbway/export_pcbway.py`.
 - `tools/fpc_adapter_diagram.py`: writes `images/fpc_adapter_dimensions.svg` (FPC adapter measurements).
 - `hardware/display_mount/` (from the repository root): 3D-printed mount of the round screen; see its `README.md`.
-- `tools/board_test/` (from the repository root): board test firmware (PlatformIO, web page); safety rules and times in its `README.md`.
+- `test/`: board test firmware (PlatformIO, web page); safety rules and times in its `README.md`.
 - Python dependencies: Pillow and numpy for the drawing scripts; numpy and scikit-image for `display_mount.py`.
 - `datasheets/`: data sheets by subject; `docs/reviews/`: past reviews.
 - The scripts load `C:/Windows/Fonts/arial.ttf` / `arialbd.ttf`. On Linux, run a copy with the font path replaced (for example
@@ -38,14 +38,14 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
 
 ## Editing the test tools (set up on 2026-12-23)
 Three pieces that must stay in step: the test firmware, its preview, and the test plan in two languages.
-- **Firmware `tools/board_test/`** (PlatformIO, `seeed_xiao_esp32s3` with 16 MB flash and PSRAM: the platform has no "Plus" board).
+- **Firmware `hardware/board/test/`** (PlatformIO, `seeed_xiao_esp32s3` with 16 MB flash and PSRAM: the platform has no "Plus" board).
   One file per concern in `src/`: `pins.h` (the only pin table, directions fixed), `board_config.h` (divider values R33 to R36,
   PT100 reference, flow constants: enter the measured values here), `safety_core.*` (arming, hold / rest times, one SSR at a
   time: pure logic, no Arduino), `guard.*` and `i2c_task.*` (what switches everything off), one file per peripheral, `web.cpp`
   (routes and the JSON of `/state`), `page.h` (the whole page: HTML + JS, nothing external). `wifi_secrets.h` is local and ignored.
-  Build: `%USERPROFILE%\.platformio\penv\Scripts\pio.exe run -d tools/board_test` (never pipe its output through `head`).
-  Host test of the safety logic: `sh tools/board_test/test/run.sh` (needs a host g++).
-- **Preview `tools/board_test/test/preview.py`** (`--absent` = XIAO alone): serves the real `page.h` with a simulated board on
+  Build: `%USERPROFILE%\.platformio\penv\Scripts\pio.exe run -d hardware/board/test` (never pipe its output through `head`).
+  Host test of the safety logic: `sh hardware/board/test/host/run.sh` (needs a host g++).
+- **Preview `hardware/board/test/host/preview.py`** (`--absent` = XIAO alone): serves the real `page.h` with a simulated board on
   http://127.0.0.1:8080/. It reads the page, limits, texts and pins from the sources, but the safety rules are written again in
   Python: **a rule changed in `safety_core.cpp`, or a key changed in the JSON of `web.cpp`, must be changed in `preview.py` too.**
   Look at a page change in the preview before flashing.
@@ -54,7 +54,7 @@ Three pieces that must stay in step: the test firmware, its preview, and the tes
   After any edit of a `.md`: `python hardware/board/tools/render_test_plan.py` (needs the `markdown` package), and commit the
   two `.html` with it. Stage 5 of the plan uses the section names and labels of `page.h`, and expected values that depend on
   `board_config.h` (for example the PT100 reference in step 5.15): change them together.
-- Changing a safety time or limit touches four places: `safety_core.*`, `preview.py`, `tools/board_test/README.md`, and the
+- Changing a safety time or limit touches four places: `safety_core.*`, `preview.py`, the firmware's `README.md`, and the
   plan (stage 5, both languages). Nothing here has run on hardware yet: see "Not verified" in the firmware's README.
 
 ## Rules

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Host test of the safety rules (needs g++): ./test/run.sh
+# Host test of the safety rules (needs g++): ./host/run.sh
 set -e
 cd "$(dirname "$0")"
 mkdir -p build

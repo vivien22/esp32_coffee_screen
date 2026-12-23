@@ -37,7 +37,7 @@ from one table each, placement from the two placement scripts, routing by Freero
 
 ## Contents
 Everything about the boards is in `hardware/board/`; paths inside its documents and scripts are relative to it.
-The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmware: `tools/board_test/` is a board test program served as a web page, the others are empty until the port of `coffee_screen` (the ESP32 becomes both the bridge and the machine controller).
+The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmware: empty until the port of `coffee_screen` (the ESP32 becomes both the bridge and the machine controller).
 
 | Folder | What is in it |
 |---|---|
@@ -49,7 +49,7 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
 | `hardware/board/tools/` | Python + Pillow (+ numpy) scripts that draw the images: `board_placement.py`, `interconnect_placement.py` (both with `--check` for the clearances), `enclosure_overview.py`, `board_schematic.py`; `fpc_adapter_diagram.py` for the FPC adapter drawing. |
 | `hardware/board/images/` | The drawings made by these scripts and the 1:1 paper templates. |
 | `hardware/display_mount/` | Two 3D-printed parts that hold the round GC9A01 screen in the hole of the front panel, with the script that generates them and the print plate (`.3mf`). |
-| `tools/board_test/` | Board test program for the XIAO (PlatformIO): one web page to test the inputs, the outputs, the ADC and every module, with armed and timed outputs. Builds; not tried on a board yet. |
+| `hardware/board/test/` | Board test program for the XIAO (PlatformIO): one web page to test the inputs, the outputs, the ADC and every module, with armed and timed outputs. Builds; not tried on a board yet. |
 
 `CLAUDE.md`: working notes for Claude Code sessions on this repository.
 

@@ -1,4 +1,4 @@
-// SafetyCore: the rules that decide whether an output may be on. Pure logic, no Arduino: tested on the PC (test/test_safety.cpp).
+// SafetyCore: the rules that decide whether an output may be on. Pure logic, no Arduino: tested on the PC (host/test_safety.cpp).
 // Not thread-safe: guard.cpp puts a lock around it.
 //
 //   - Nothing can be switched on unless armed. Arming gives a token to ONE page; it ends after armMs, or when that page is silent

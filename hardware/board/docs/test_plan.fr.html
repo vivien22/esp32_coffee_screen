@@ -57,7 +57,7 @@ input.blank{border-bottom:1px solid #000}
 <li>Modes : <strong>Ω</strong>, <strong>BEEP</strong> (continuité), <strong>DIODE</strong> (test diode), <strong>V DC</strong>, <strong>mA DC</strong>.</li>
 <li>Tolérance par défaut : ±3 % sur une résistance ou la tension d'un pont diviseur (résistances 1 % plus le multimètre).</li>
 </ul>
-<nav><p><strong>Sommaire</strong></p><ul><li><a href="#divergences-constatees">Divergences constatées</a></li><li><a href="#phase-0-regles-et-materiel">Phase 0 : règles et matériel</a></li><li><a href="#phase-1-cartes-nues-avant-soudure">Phase 1 : cartes nues, avant soudure</a></li><li><a href="#phase-2-composants-en-vrac-avant-soudure">Phase 2 : composants en vrac, avant soudure</a></li><li><a href="#phase-3-assemblage-avec-des-tests-entre-les-deux">Phase 3 : assemblage, avec des tests entre les deux</a></li><li><a href="#phase-4-mise-sous-tension-separement-puis-reunies">Phase 4 : mise sous tension, séparément puis réunies</a></li><li><a href="#phase-5-la-page-de-test-toolsboard_test-verifiee-au-multimetre">Phase 5 : la page de test (tools/board_test/), vérifiée au multimètre</a></li><li><a href="#phase-6-dans-la-machine">Phase 6 : dans la machine</a></li><li><a href="#annexe-pieges-connus-de-ces-cartes">Annexe : pièges connus de ces cartes</a></li></ul></nav>
+<nav><p><strong>Sommaire</strong></p><ul><li><a href="#divergences-constatees">Divergences constatées</a></li><li><a href="#phase-0-regles-et-materiel">Phase 0 : règles et matériel</a></li><li><a href="#phase-1-cartes-nues-avant-soudure">Phase 1 : cartes nues, avant soudure</a></li><li><a href="#phase-2-composants-en-vrac-avant-soudure">Phase 2 : composants en vrac, avant soudure</a></li><li><a href="#phase-3-assemblage-avec-des-tests-entre-les-deux">Phase 3 : assemblage, avec des tests entre les deux</a></li><li><a href="#phase-4-mise-sous-tension-separement-puis-reunies">Phase 4 : mise sous tension, séparément puis réunies</a></li><li><a href="#phase-5-la-page-de-test-test-verifiee-au-multimetre">Phase 5 : la page de test (test/), vérifiée au multimètre</a></li><li><a href="#phase-6-dans-la-machine">Phase 6 : dans la machine</a></li><li><a href="#annexe-pieges-connus-de-ces-cartes">Annexe : pièges connus de ces cartes</a></li></ul></nav>
 <h2 id="divergences-constatees">Divergences constatées</h2>
 <div class="scroll"><table>
 <thead>
@@ -96,7 +96,7 @@ input.blank{border-bottom:1px solid #000}
 <tr>
 <td>D5</td>
 <td>Résistance de référence du MAX31865</td>
-<td><em>Ada</em> : 430 Ω. Programme de test (<code>tools/board_test/src/board_config.h</code>) et <code>coffee_screen</code> : 428 Ω</td>
+<td><em>Ada</em> : 430 Ω. Programme de test (<code>test/src/board_config.h</code>) et <code>coffee_screen</code> : 428 Ω</td>
 <td>Les deux températures attendues sont données en 5.15</td>
 </tr>
 <tr>
@@ -358,7 +358,7 @@ input.blank{border-bottom:1px solid #000}
 </tr>
 </tbody>
 </table></div>
-<p>Saisissez R33 à R36 dans <code>tools/board_test/src/board_config.h</code> avant de compiler le programme.</p>
+<p>Saisissez R33 à R36 dans <code>test/src/board_config.h</code> avant de compiler le programme.</p>
 <ul>
 <li class="task"><input type="checkbox" data-k="2.2:c1" data-step="2.2"> <strong>2.2</strong> Triez toutes les résistances en les mesurant, pas d'après leurs anneaux : 33, 100, 470 Ω, 1, 4.7, 10, 12, 18 kΩ, chacune à 1 % près (plus le multimètre). Mettez une <strong>1 kΩ</strong> dans le sachet marqué <strong>R9</strong>, et mettez <strong>R64 de côté : elle n'est pas montée</strong>.</li>
 <li class="task"><input type="checkbox" data-k="2.3:c1" data-step="2.3"> <strong>2.3 Diodes.</strong> DIODE, rouge sur l'extrémité sans bague, noir sur la bague. 1N5819 : <input type="text" class="blank" data-k="2.3:v1" data-step="2.3" size="7" autocomplete="off" aria-label="valeur 2.3"> V, <em>estimation 0.15 à 0.35</em>. 1N4148 : <input type="text" class="blank" data-k="2.3:v2" data-step="2.3" size="7" autocomplete="off" aria-label="valeur 2.3"> V, <em>estimation 0.5 à 0.7</em>. En inverse : OL pour les deux.</li>
@@ -379,7 +379,7 @@ input.blank{border-bottom:1px solid #000}
 <li class="task"><input type="checkbox" data-k="2.12:c1" data-step="2.12"> <strong>2.12 HC-SR04P.</strong> « HC-SR04P » imprimé dessus, aucune résistance de mode montée, ordre VCC, Trig, Echo, GND. S'il est marqué HC-SR04 seulement, stop : il lui faut 5 V, JP1 1-2 et R64.</li>
 <li class="task"><input type="checkbox" data-k="2.13:c1" data-step="2.13"> <strong>2.13 Nappe</strong>, les deux fiches serties. BEEP broche n – broche n pour les 20 fils. Puis OL entre chaque paire de voisines à une extrémité, et en particulier <strong>3 – 4</strong> et <strong>17 – 18, 17 – 19</strong>. Une fiche sertie à l'envers relie le +5 V à GND.</li>
 <li class="task">
-<p><input type="checkbox" data-k="2.14:c1" data-step="2.14"> <strong>2.14 XIAO seul, sur USB</strong>, sans rien de soudé dessus, antenne branchée. Flashez le programme de test (<code>tools/board_test/README.md</code>). V DC, pointe noire sur le blindage métallique de l'USB-C :</p>
+<p><input type="checkbox" data-k="2.14:c1" data-step="2.14"> <strong>2.14 XIAO seul, sur USB</strong>, sans rien de soudé dessus, antenne branchée. Flashez le programme de test (<code>test/README.md</code>). V DC, pointe noire sur le blindage métallique de l'USB-C :</p>
 <ul>
 <li>demi-trou 5V : <input type="text" class="blank" data-k="2.14:v1" data-step="2.14" size="7" autocomplete="off" aria-label="valeur 2.14"> V, <em>4.75 à 5.25 V</em>.</li>
 <li>demi-trou 3V3 : <input type="text" class="blank" data-k="2.14:v2" data-step="2.14" size="7" autocomplete="off" aria-label="valeur 2.14"> V, <em>3.2 à 3.4 V (estimation ; la fiche du régulateur n'est pas dans le dépôt)</em>.</li>
@@ -1062,7 +1062,7 @@ Puis sans les 66 Ω : TP1 = <input type="text" class="blank" data-k="3.11:v3" da
 </ul>
 <p><strong>POINT DE CONTRÔLE 4 :</strong> TP2 dans la plage avec tous les modules, U3 à peine tiède, aucune sortie active.</p>
 <hr />
-<h2 id="phase-5-la-page-de-test-toolsboard_test-verifiee-au-multimetre">Phase 5 : la page de test (<code>tools/board_test/</code>), vérifiée au multimètre</h2>
+<h2 id="phase-5-la-page-de-test-test-verifiee-au-multimetre">Phase 5 : la page de test (<code>test/</code>), vérifiée au multimètre</h2>
 <p><strong>Avant d'ouvrir la page :</strong> point de contrôle 4 validé ; aucun SSR, variateur ou capteur de la machine connecté ; 5 V sur TB1 ; R33 à R36 mesurées dans le programme. Au démarrage, toutes les sorties sont coupées. Elles exigent l'armement (bouton « Arm outputs »), et elles se coupent d'elles-mêmes quand la page cesse de communiquer.</p>
 <h3 id="i2c-scan">I2C scan</h3>
 <ul>

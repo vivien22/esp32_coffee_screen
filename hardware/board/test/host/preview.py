@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shows the page of the board test program without any hardware: python test/preview.py [--absent] [--port 8080]
+"""Shows the page of the board test program without any hardware: python host/preview.py [--absent] [--port 8080]
 
 The page is the real one, read from src/page.h at each load. The board is simulated: same routes, same JSON and same rules as
 src/web.cpp and src/safety_core.cpp. The output table, the refusal texts, the pins and the times are read from the sources; the
@@ -90,7 +90,7 @@ class Board:
             for text in ("3V3P present: starting the modules", "AW9523 found: reset, outputs at 0",
                          "Dimmer found: waiting for ready, then level 0", "ADS1115 found", "MAX31865 found"):
                 self.log(text)
-        self.log("Page: simulated by test/preview.py")
+        self.log("Page: simulated by host/preview.py")
 
     def now(self):
         return int((time.monotonic() - self.start) * 1000) + 1500

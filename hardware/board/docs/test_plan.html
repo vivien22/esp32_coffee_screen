@@ -54,7 +54,7 @@ input.blank{border-bottom:1px solid #000}
 <li>Modes: <strong>Ω</strong>, <strong>BEEP</strong> (continuity), <strong>DIODE</strong>, <strong>V DC</strong>, <strong>mA DC</strong>.</li>
 <li>Default tolerance: ±3 % on a resistance or a divider voltage (1 % resistors plus the meter).</li>
 </ul>
-<nav><p><strong>Contents</strong></p><ul><li><a href="#discrepancies-found">Discrepancies found</a></li><li><a href="#stage-0-rules-and-equipment">Stage 0: rules and equipment</a></li><li><a href="#stage-1-bare-boards-before-soldering">Stage 1: bare boards, before soldering</a></li><li><a href="#stage-2-loose-parts-before-soldering">Stage 2: loose parts, before soldering</a></li><li><a href="#stage-3-assembly-with-tests-in-between">Stage 3: assembly, with tests in between</a></li><li><a href="#stage-4-power-up-alone-then-joined">Stage 4: power-up, alone then joined</a></li><li><a href="#stage-5-the-test-page-toolsboard_test-checked-with-the-multimeter">Stage 5: the test page (tools/board_test/), checked with the multimeter</a></li><li><a href="#stage-6-in-the-machine">Stage 6: in the machine</a></li><li><a href="#appendix-known-traps-of-these-boards">Appendix: known traps of these boards</a></li></ul></nav>
+<nav><p><strong>Contents</strong></p><ul><li><a href="#discrepancies-found">Discrepancies found</a></li><li><a href="#stage-0-rules-and-equipment">Stage 0: rules and equipment</a></li><li><a href="#stage-1-bare-boards-before-soldering">Stage 1: bare boards, before soldering</a></li><li><a href="#stage-2-loose-parts-before-soldering">Stage 2: loose parts, before soldering</a></li><li><a href="#stage-3-assembly-with-tests-in-between">Stage 3: assembly, with tests in between</a></li><li><a href="#stage-4-power-up-alone-then-joined">Stage 4: power-up, alone then joined</a></li><li><a href="#stage-5-the-test-page-test-checked-with-the-multimeter">Stage 5: the test page (test/), checked with the multimeter</a></li><li><a href="#stage-6-in-the-machine">Stage 6: in the machine</a></li><li><a href="#appendix-known-traps-of-these-boards">Appendix: known traps of these boards</a></li></ul></nav>
 <h2 id="discrepancies-found">Discrepancies found</h2>
 <div class="scroll"><table>
 <thead>
@@ -93,7 +93,7 @@ input.blank{border-bottom:1px solid #000}
 <tr>
 <td>D5</td>
 <td>MAX31865 reference resistor</td>
-<td><em>Ada</em>: 430 Ω. Test program (<code>tools/board_test/src/board_config.h</code>) and <code>coffee_screen</code>: 428 Ω</td>
+<td><em>Ada</em>: 430 Ω. Test program (<code>test/src/board_config.h</code>) and <code>coffee_screen</code>: 428 Ω</td>
 <td>Both expected temperatures are given in 5.15</td>
 </tr>
 <tr>
@@ -355,7 +355,7 @@ input.blank{border-bottom:1px solid #000}
 </tr>
 </tbody>
 </table></div>
-<p>Enter R33 to R36 in <code>tools/board_test/src/board_config.h</code> before you build the program.</p>
+<p>Enter R33 to R36 in <code>test/src/board_config.h</code> before you build the program.</p>
 <ul>
 <li class="task"><input type="checkbox" data-k="2.2:c1" data-step="2.2"> <strong>2.2</strong> Sort all resistors by measuring them, not by their bands: 33, 100, 470 Ω, 1, 4.7, 10, 12, 18 kΩ, each within 1 % (plus the meter). Put a <strong>1 kΩ</strong> in the bag marked <strong>R9</strong>, and set <strong>R64 aside: it is not fitted</strong>.</li>
 <li class="task"><input type="checkbox" data-k="2.3:c1" data-step="2.3"> <strong>2.3 Diodes.</strong> DIODE, red on the end without band, black on the band. 1N5819: <input type="text" class="blank" data-k="2.3:v1" data-step="2.3" size="7" autocomplete="off" aria-label="value 2.3"> V, <em>estimate 0.15 to 0.35</em>. 1N4148: <input type="text" class="blank" data-k="2.3:v2" data-step="2.3" size="7" autocomplete="off" aria-label="value 2.3"> V, <em>estimate 0.5 to 0.7</em>. Reversed: OL for both.</li>
@@ -376,7 +376,7 @@ input.blank{border-bottom:1px solid #000}
 <li class="task"><input type="checkbox" data-k="2.12:c1" data-step="2.12"> <strong>2.12 HC-SR04P.</strong> "HC-SR04P" printed on it, no mode resistor fitted, order VCC, Trig, Echo, GND. If it says HC-SR04 only, stop: it needs 5 V, JP1 1-2 and R64.</li>
 <li class="task"><input type="checkbox" data-k="2.13:c1" data-step="2.13"> <strong>2.13 Ribbon</strong>, both plugs crimped. BEEP pin n – pin n for the 20 wires. Then OL between each pair of neighbours at one end, and in particular <strong>3 – 4</strong> and <strong>17 – 18, 17 – 19</strong>. A plug crimped the wrong way round joins +5 V to GND.</li>
 <li class="task">
-<p><input type="checkbox" data-k="2.14:c1" data-step="2.14"> <strong>2.14 XIAO alone, on USB</strong>, with nothing soldered to it, antenna plugged in. Flash the test program (<code>tools/board_test/README.md</code>). V DC, black on the metal shell of the USB-C:</p>
+<p><input type="checkbox" data-k="2.14:c1" data-step="2.14"> <strong>2.14 XIAO alone, on USB</strong>, with nothing soldered to it, antenna plugged in. Flash the test program (<code>test/README.md</code>). V DC, black on the metal shell of the USB-C:</p>
 <ul>
 <li>5V half-hole: <input type="text" class="blank" data-k="2.14:v1" data-step="2.14" size="7" autocomplete="off" aria-label="value 2.14"> V, <em>4.75 to 5.25 V</em>.</li>
 <li>3V3 half-hole: <input type="text" class="blank" data-k="2.14:v2" data-step="2.14" size="7" autocomplete="off" aria-label="value 2.14"> V, <em>3.2 to 3.4 V (estimate; the converter's sheet is not in the repository)</em>.</li>
@@ -1059,7 +1059,7 @@ Then without the 66 Ω: TP1 = <input type="text" class="blank" data-k="3.11:v3" 
 </ul>
 <p><strong>GATE 4:</strong> TP2 in range with every module, U3 barely warm, no output on.</p>
 <hr />
-<h2 id="stage-5-the-test-page-toolsboard_test-checked-with-the-multimeter">Stage 5: the test page (<code>tools/board_test/</code>), checked with the multimeter</h2>
+<h2 id="stage-5-the-test-page-test-checked-with-the-multimeter">Stage 5: the test page (<code>test/</code>), checked with the multimeter</h2>
 <p><strong>Before opening the page:</strong> gate 4 passed; no SSR, dimmer or sensor of the machine connected; 5 V on TB1; measured R33 to R36 in the program. At the start all outputs are off. They need the arm switch, and they go off by themselves when the page stops talking.</p>
 <h3 id="i2c-scan">I2C scan</h3>
 <ul>

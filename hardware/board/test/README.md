@@ -11,7 +11,7 @@ PlatformIO, versions pinned in `platformio.ini`. From this folder:
     pio run                   # build
     pio run -t upload         # flash over USB (if it does not start: hold BOOT, press and release RESET, release BOOT)
     pio device monitor        # log, address of the page
-    ./test/run.sh             # host test of the safety rules (needs g++)
+    ./host/run.sh             # host test of the safety rules (needs g++)
 
 No update over Wi-Fi, no file upload, nothing saved by the program.
 
@@ -24,7 +24,7 @@ No update over Wi-Fi, no file upload, nothing saved by the program.
 The page has no login: anyone on the same Wi-Fi can arm the outputs. Use it on a trusted network.
 
 ## Preview without hardware
-`python test/preview.py` (Python 3, nothing to install) serves the real page of `src/page.h` with a simulated board on
+`python host/preview.py` (Python 3, nothing to install) serves the real page of `src/page.h` with a simulated board on
 http://127.0.0.1:8080/ (another port if it is taken: it is printed). A banner says that it is a simulation.
 With `--absent` it shows the XIAO alone: no 3V3P, every module absent.
 

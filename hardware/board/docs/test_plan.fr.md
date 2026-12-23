@@ -22,7 +22,7 @@ Procédure d'établi, des cartes nues au premier démarrage dans la machine. Fai
 | D2 | Brochage du PN2222A | La fiche CDIL indique 1 C, 2 B, 3 E dans sa liste et E B C sur son dessin (*dec*, liste de commande). Les pastilles sont 1 C, 2 B, 3 E | Mesuré en 2.4 ; tournez le composant de 180° s'il est E-B-C |
 | D3 | Entrées de l'AW9523 | Schéma Adafruit : « IO: 5V Safe ». *AW*, valeur maximale absolue : −0.3 V à VCC, donc **3.3 V ici** | La fiche technique. Jamais 5 V sur une broche de U4 |
 | D4 | Ordre des broches du MAX31865 | Texte du guide Adafruit : Vin, 3Vo, GND. Sa photo, le *net* et la *spec* : **VIN, GND, 3V3** | La photo. Vérifié sur le module en 2.8 |
-| D5 | Résistance de référence du MAX31865 | *Ada* : 430 Ω. Programme de test (`tools/board_test/src/board_config.h`) et `coffee_screen` : 428 Ω | Les deux températures attendues sont données en 5.15 |
+| D5 | Résistance de référence du MAX31865 | *Ada* : 430 Ω. Programme de test (`test/src/board_config.h`) et `coffee_screen` : 428 Ω | Les deux températures attendues sont données en 5.15 |
 | D6 | Fiche technique du LD1117 | La *spec* cite la Rev 38, le fichier du dépôt est la Rev 31. Brochage, languette, minimum de 10 µF et tension de déchet à 100 mA concordent | Rev 31 |
 | D7 | Ligne d'état en tête de la *spec* | Elle dit que la carte d'interconnexion et `pcbway/` sont encore à la version du 2026-12-15. *Dec*, `CLAUDE.md` et `commande.md` disent reconstruits le 2026-12-17 | 2026-12-17 (noms et nets concordent avec les fichiers KiCad) |
 | D8 | J13 / J14 avant la configuration des entrées | *Spec* : « at most 0.33 mA » dans une sortie de U4 à 0. Un capteur push-pull 5 V donne 5 V / 10 kΩ = 0.5 mA (*calc*) | Sans danger dans les deux cas |
@@ -117,7 +117,7 @@ Cinq exemplaires de chaque ont été commandés. Choisissez-en un de chaque, num
 | R36 | 12 kΩ | 11.88 à 12.12 | |
 | R66 / R67 | 10 / 12 kΩ | comme ci-dessus | / |
 
-  Saisissez R33 à R36 dans `tools/board_test/src/board_config.h` avant de compiler le programme.
+  Saisissez R33 à R36 dans `test/src/board_config.h` avant de compiler le programme.
 - [ ] **2.2** Triez toutes les résistances en les mesurant, pas d'après leurs anneaux : 33, 100, 470 Ω, 1, 4.7, 10, 12, 18 kΩ, chacune à 1 % près (plus le multimètre). Mettez une **1 kΩ** dans le sachet marqué **R9**, et mettez **R64 de côté : elle n'est pas montée**.
 - [ ] **2.3 Diodes.** DIODE, rouge sur l'extrémité sans bague, noir sur la bague. 1N5819 : ______ V, *estimation 0.15 à 0.35*. 1N4148 : ______ V, *estimation 0.5 à 0.7*. En inverse : OL pour les deux.
 - [ ] **2.4 Brochage du PN2222A**, sur un composant, puis vérifiez que tous ont le même marquage et la même forme. Face plate vers vous, pattes en bas : pattes a (gauche), b (milieu), c (droite).
@@ -134,7 +134,7 @@ Cinq exemplaires de chaque ont été commandés. Choisissez-en un de chaque, num
 - [ ] **2.11 Encodeur.** GA – VCC = ______, GB – VCC = ______, *6.6 kΩ avec les contacts ouverts* (*spec*, mesuré). Tournez doucement si un contact est fermé. Ordre GA, GB, VCC, GND. Bouton enfoncé : GA – GND = ______ (*non vérifié* ; notez-le).
 - [ ] **2.12 HC-SR04P.** « HC-SR04P » imprimé dessus, aucune résistance de mode montée, ordre VCC, Trig, Echo, GND. S'il est marqué HC-SR04 seulement, stop : il lui faut 5 V, JP1 1-2 et R64.
 - [ ] **2.13 Nappe**, les deux fiches serties. BEEP broche n – broche n pour les 20 fils. Puis OL entre chaque paire de voisines à une extrémité, et en particulier **3 – 4** et **17 – 18, 17 – 19**. Une fiche sertie à l'envers relie le +5 V à GND.
-- [ ] **2.14 XIAO seul, sur USB**, sans rien de soudé dessus, antenne branchée. Flashez le programme de test (`tools/board_test/README.md`). V DC, pointe noire sur le blindage métallique de l'USB-C :
+- [ ] **2.14 XIAO seul, sur USB**, sans rien de soudé dessus, antenne branchée. Flashez le programme de test (`test/README.md`). V DC, pointe noire sur le blindage métallique de l'USB-C :
   - demi-trou 5V : ______ V, *4.75 à 5.25 V*.
   - demi-trou 3V3 : ______ V, *3.2 à 3.4 V (estimation ; la fiche du régulateur n'est pas dans le dépôt)*.
   - D5, D8, D9 (GPIO 6, 7, 8, les commandes des SSR) : ______ V, *moins de 0.1 V*.
@@ -319,7 +319,7 @@ Pour chacun : **hors tension, TP1 sous 0.5 V**, enfichez le module avec sa broch
 
 ---
 
-## Phase 5 : la page de test (`tools/board_test/`), vérifiée au multimètre
+## Phase 5 : la page de test (`test/`), vérifiée au multimètre
 
 **Avant d'ouvrir la page :** point de contrôle 4 validé ; aucun SSR, variateur ou capteur de la machine connecté ; 5 V sur TB1 ; R33 à R36 mesurées dans le programme. Au démarrage, toutes les sorties sont coupées. Elles exigent l'armement (bouton « Arm outputs »), et elles se coupent d'elles-mêmes quand la page cesse de communiquer.
 
