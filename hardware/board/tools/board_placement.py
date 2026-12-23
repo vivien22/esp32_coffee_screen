@@ -3,12 +3,13 @@
 
 Third placement (2026-12-14, after a sketch by Vivien and the notes X17 to X21 of the spec): J4 lies along the back,
 its ribbon leaves through the BACK wall; the FPC adapter and the MAX31865 stand side by side, both connectors towards the FRONT
-wall, with J3; J6 leaves through the RIGHT wall, the USB-C through the LEFT one. The FPC adapter's screw goes through the carrier
-into the enclosure post at (6.5, 59).
-Changes of 2026-12-16 (docs/decisions.md), drawn here only: J6, R33, R34, R35, R36, C9, C10 moved to the interconnect board (ADS1115),
-so the right wall opening is gone; GPIO 1 / 2 take the water level sensor (HC-SR04P Trig / Echo, R13 / R14 1 kOhm right of R11, J4 15 / 16); J1 0.5 mm to the right; J3 right angle (PSS 254/4W) under the display
-ribbon, partly under the FPC adapter (wanted); MAX31865 on a standard-height socket with a right-angle JST XH 2-pin instead of its
-terminal blocks; display RES on GPIO 43 through R12, flow Out on GPIO 39; optional backlight stage (former R4 / R8 / Q4) left out (2026-12-15). Renumbered without gaps
+wall, with J3; the USB-C is reached through the LEFT wall; no opening in the right wall. The FPC adapter's screw goes through
+the carrier into the enclosure post at (6.5, 59).
+Changes of 2026-12-16 (docs/decisions.md): J6, R33, R34, R35, R36, C9, C10 moved to the interconnect board (ADS1115);
+GPIO 1 / 2 take the water level sensor (HC-SR04P Trig / Echo, R13 / R14 1 kOhm right of R11, J4 15 / 16); J1 0.5 mm to the
+right; J3 right angle (PSS 254/4W) under the display ribbon, partly under the FPC adapter (wanted); MAX31865 on a
+standard-height socket with a right-angle JST XH 2-pin instead of its terminal blocks; display RES on GPIO 43 through R12,
+flow Out on GPIO 39; optional backlight stage (former R4 / R8 / Q4) left out (2026-12-15). Renumbered without gaps
 (2026-12-16): carrier first, then the interconnect board. More margin on 2026-12-17 (C8, R4 / R5, C4, the resistor rows).
 Run with --check to test every clearance (pads, bodies, screw heads, board edges); exit code 1 if one is under its minimum.
 """
@@ -40,7 +41,7 @@ def line(dr, pts, c, w=2): dr.line([(px(x), px(y)) for x, y in pts], fill=c, wid
 def text(dr, x, y, s, sz=14, c=(30, 30, 36), b=False, a='mm'): dr.text((px(x), px(y)), s, font=F(sz, b), fill=c, anchor=a)
 
 INK = (30, 30, 36); GRY = (110, 110, 116)
-MASK = (20, 100, 62); MASK2 = (26, 116, 72)
+MASK = (20, 100, 62)
 SILK = (240, 240, 232); PAD = (205, 205, 210); HOLE = (36, 36, 40)
 
 # ---------------------------------------------------------------- copper registry for the pad-clearance check
@@ -109,7 +110,6 @@ def silk(x, y, s, sz=12, a='mm'):
 
 # mounting holes on the enclosure's small posts (45 x 50, centred). Three only (X19): the one at (51.5, 9) is dropped. The one at
 # (6.5, 59) is shared: the FPC adapter's screw goes through a plain spacer and the carrier into the post.
-HEAD = 4.5                                             # M2.5 screw head
 POSTS = [(51.5, 9.0, 2.5, 'post (51.5, 9)')]           # no screw, but the post is under the board: radius to measure
 MH = [(6.5, 9.0, 4.5), (6.5, 59.0, 6.0), (51.5, 59.0, 4.5)]
 for (cx, cy, hd) in MH:
@@ -118,7 +118,7 @@ for (cx, cy, hd) in MH:
     HEADS.append((cx, cy, hd / 2, 'screw (%g, %g)' % (cx, cy)))
 
 # ---------------------------------------------------------------- generic footprints
-def axial(cx, cy, pitch=10.16, label=None, lab_dx=None, name='R'):
+def axial(cx, cy, pitch=10.16, label=None, name='R'):
     x0, x1 = cx - pitch / 2, cx + pitch / 2
     body(cx - 3.15, cy - 1.2, cx + 3.15, cy + 1.2, name)
     line(d, [(X(x0), Y(cy)), (X(x1), Y(cy))], (190, 190, 196, 255), 2)
@@ -214,10 +214,10 @@ axial(15.6, 40.6, pitch=7.62, label="R5", name='R5')
 
 # ================================================================= J4: straight 2 x 10 box header (keyed shroud) along the back.
 # Pin 1 at the front left (odd row towards the XIAO, key notch too); the ribbon leaves the plug flat towards the back wall (no fold).
-J12X, J12Y = 29.0, 5.5                                 # centred on the board (2026-12-16, was 26.85); pins 2.54 apart
-J12_SIG = ["+5V", "+5V", "+5V", "GND", "GND", "PUMP", "BOIL", "VALV", "GND", "SDA",
-           "GND", "SCL", "GND", "INT", "TRIG", "ECHO", "3V3P", "FIN", "GND", "FOUT"]
-SH = (J12X - 16.5, J12Y - 4.45, J12X + 16.5, J12Y + 4.45)            # shroud 33.0 x 8.9
+J4X, J4Y = 29.0, 5.5                                   # centred on the board (2026-12-16, was 26.85); pins 2.54 apart
+J4_SIG = ["+5V", "+5V", "+5V", "GND", "GND", "PUMP", "BOIL", "VALV", "GND", "SDA",
+          "GND", "SCL", "GND", "INT", "TRIG", "ECHO", "3V3P", "FIN", "GND", "FOUT"]
+SH = (J4X - 16.5, J4Y - 4.45, J4X + 16.5, J4Y + 4.45)            # shroud 33.0 x 8.9
 body(*SH, 'J4')
 def vtext(x, y, s, sz):                                # text turned 90 degrees, read from the right
     f = F(sz, True); bb = f.getbbox(s); im = Image.new('RGBA', (bb[2] + 4, bb[3] + 4), (0, 0, 0, 0))
@@ -225,21 +225,21 @@ def vtext(x, y, s, sz):                                # text turned 90 degrees,
     im = im.rotate(90, expand=True)
     base.alpha_composite(im, (int(px(X(x)) - im.width / 2), int(px(Y(y)) - im.height / 2)))
 for k in range(10):
-    xx = J12X - 11.43 + k * 2.54
-    tpad(xx, J12Y + 1.27, square=(k == 0), ring=1.7, drill=1.0, name='J4')
-    tpad(xx, J12Y - 1.27, ring=1.7, drill=1.0, name='J4')
-    vtext(xx, J12Y + 3.2, "%d %s" % (2 * k + 1, J12_SIG[2 * k]), 5.5)
-    vtext(xx, J12Y - 3.2, "%s %d" % (J12_SIG[2 * k + 1], 2 * k + 2), 5.5)
+    xx = J4X - 11.43 + k * 2.54
+    tpad(xx, J4Y + 1.27, square=(k == 0), ring=1.7, drill=1.0, name='J4')
+    tpad(xx, J4Y - 1.27, ring=1.7, drill=1.0, name='J4')
+    vtext(xx, J4Y + 3.2, "%d %s" % (2 * k + 1, J4_SIG[2 * k]), 5.5)
+    vtext(xx, J4Y - 3.2, "%s %d" % (J4_SIG[2 * k + 1], 2 * k + 2), 5.5)
 rect(d, X(SH[0]), Y(SH[1]), X(SH[2]), Y(SH[3]), outline=SILK + (255,), width=2)
-line(d, [(X(J12X - 2.25), Y(SH[3])), (X(J12X + 2.25), Y(SH[3]))], (250, 200, 60, 255), 5)          # key notch (towards the XIAO)
-silk(J12X + 8.5, SH[3] + 1.0, "J4  ribbon (yellow: key notch)", 8)
+line(d, [(X(J4X - 2.25), Y(SH[3])), (X(J4X + 2.25), Y(SH[3]))], (250, 200, 60, 255), 5)          # key notch (towards the XIAO)
+silk(J4X + 8.5, SH[3] + 1.0, "J4  ribbon (yellow: key notch)", 8)
 # the ribbon (translucent), from the plug to the back wall, about 11.6 mm over the board
-rect(o, px(X(J12X - 12.7)) / SS, px(Y(-11.5)) / SS, px(X(J12X + 12.7)) / SS, px(Y(SH[1] - 0.3)) / SS, fill=(170, 170, 178, 130), outline=(220, 220, 228, 220), width=2)
+rect(o, px(X(J4X - 12.7)) / SS, px(Y(-11.5)) / SS, px(X(J4X + 12.7)) / SS, px(Y(SH[1] - 0.3)) / SS, fill=(170, 170, 178, 130), outline=(220, 220, 228, 220), width=2)
 for k in range(1, 20):
-    xx = J12X - 12.7 + k * 1.27
+    xx = J4X - 12.7 + k * 1.27
     o.line([(px(X(xx)), px(Y(-11.5))), (px(X(xx)), px(Y(SH[1] - 0.3)))], fill=(120, 120, 128, 140), width=SS)
-o.line([(px(X(J12X - 12.7 + 0.635)), px(Y(-11.5))), (px(X(J12X - 12.7 + 0.635)), px(Y(SH[1] - 0.3)))], fill=(200, 40, 40, 220), width=2 * SS)   # red wire = pin 1
-text(o, X(J12X), Y(-5.0), "20-wire ribbon", 9, (20, 20, 24), True)
+o.line([(px(X(J4X - 12.7 + 0.635)), px(Y(-11.5))), (px(X(J4X - 12.7 + 0.635)), px(Y(SH[1] - 0.3)))], fill=(200, 40, 40, 220), width=2 * SS)   # red wire = pin 1
+text(o, X(J4X), Y(-5.0), "20-wire ribbon", 9, (20, 20, 24), True)
 
 # C1 220 uF (6.3 mm, 11 mm tall) right of J4 (2026-12-16, was on the back tab); C2 100 nF left of J4, near its +5 V pins, moved
 # away from the screw at (6.5, 9) into the room freed by centring J4; D1 at x 2.1 for the same screw: pads 1.0 mm from the edge,
@@ -289,12 +289,12 @@ silk(15.4, 55.9, "J3 encoder", 7)
 FX0, FY0 = 6.5 - 3.0, 59.0 - 17.0                      # 3.5, 42.0
 FX1, FY1 = FX0 + 19.5, FY0 + 26.5
 # J1 sits 0.5 mm right of the adapter's centre (its header is off centre: printed template, 2026-12-16)
-J5X = FX1 - 9.75 + 0.5
+J1X = FX1 - 9.75 + 0.5
 for c_, dy in enumerate((3.5, 6.0)):
     for r_ in range(4):
-        tpad(J5X - (r_ - 1.5) * 2.54, FY0 + dy, square=(c_ == 1 and r_ == 0), ring=1.7, drill=1.0, name='J1')
-rect(d, X(J5X - 5.3), Y(FY0 + 1.8), X(J5X + 5.3), Y(FY0 + 7.3), outline=SILK + (255,), width=2)
-body(J5X - 5.3, FY0 + 1.8, J5X + 5.3, FY0 + 7.3, 'J1')
+        tpad(J1X - (r_ - 1.5) * 2.54, FY0 + dy, square=(c_ == 1 and r_ == 0), ring=1.7, drill=1.0, name='J1')
+rect(d, X(J1X - 5.3), Y(FY0 + 1.8), X(J1X + 5.3), Y(FY0 + 7.3), outline=SILK + (255,), width=2)
+body(J1X - 5.3, FY0 + 1.8, J1X + 5.3, FY0 + 7.3, 'J1')
 silk(FX1 - 1.4, FY0 + 4.5, "J1", 9)
 
 # ================================================================= MAX31865 (25.4 x 27.94) on a standard-height 1 x 8 socket (offcut of

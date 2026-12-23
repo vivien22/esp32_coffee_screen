@@ -6,7 +6,7 @@ Steps (KiCad's Python, Java 21, Freerouting 2.1.0 in ~/.kicad-mcp/freerouting.ja
   1. build_carrier.py                       (schematic, placement, outline, legends, keep-out)
   2. route_carrier.py does 2 to 4: pcbnew.ExportSpecctraDSN (net classes from carrier.kicad_pro), clearance 0.3, then
      edge keep-out strips
-  3. java -jar freerouting.jar -de in.dsn -do out.ses -mp 40
+  3. java -jar freerouting.jar -de in.dsn -do out.ses [options: see route_carrier.py]
   4. "C:/Program Files/KiCad/10.0/bin/python.exe" import_routing.py out.ses       (without argument: only pours and pcb.png)
 """
 import os, re, subprocess, sys

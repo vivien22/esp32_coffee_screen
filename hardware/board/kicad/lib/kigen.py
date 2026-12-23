@@ -251,7 +251,7 @@ def set_netclasses(pro_path, classes, default_width=0.3, default_clear=0.2):
     json.dump(p, open(pro_path, "w", encoding="utf-8", newline="\n"), indent=2)
 
 def add_logo(pcbnew, board, OX, OY, png, x, y, w, ref="LOGO1", pxmm=0.15):
-    """Coffee cup logo on F.SilkS (from interconnect/place_interconnect.py, 2026-12-15): bright pixels solid, medium ones in stripes.
+    """Coffee cup logo on F.SilkS (used by build_carrier.py and build_interconnect.py): bright pixels solid, medium ones in stripes.
     (x, y) = top-left corner on the board (mm), w = width (mm). Returns the height."""
     from PIL import Image
     img = Image.open(png).convert("L")

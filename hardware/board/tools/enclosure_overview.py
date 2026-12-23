@@ -118,7 +118,6 @@ CX0, CY0 = WALL + 1.0, WALL + 8.5     # origin of the carrier (58 x 68)
 PCB_Z = FLOOR + 4.0                   # on the small posts of 4 mm (measured 2026-12-15)
 PCBT = 1.6
 top = PCB_Z + PCBT
-GOLD = (214, 178, 70)
 BLACK = (24, 24, 28)
 WHITE = (238, 236, 226)
 CREAM = (225, 215, 190)

@@ -5,7 +5,7 @@
 Sources: nets from docs/carrier_spec.md (names renumbered on 2026-12-16, wiring of 2026-12-16 / 17), positions from
 tools/board_placement.py (they prevail). Run with KiCad's own Python:
     "C:/Program Files/KiCad/10.0/bin/python.exe" build_carrier.py
-This replaces place_carrier.py (placement of 2026-12-15, old names). Running it again rebuilds the board WITHOUT tracks.
+It places the parts itself: running it again rebuilds the board WITHOUT tracks.
 
 Board coordinates: origin at the back-left corner of the main body, x to the right, y towards the front (down on screen);
 the board sits at (OX, OY) on the KiCad page.
@@ -71,6 +71,7 @@ for ref, a, b in (("R1", "PUMP", "PUMP_IO"), ("R2", "BOIL", "BOIL_IO"), ("R3", "
     R(ref, "1k", a, b, descr="SSR base resistor (Q1 to Q3 on the interconnect board)")
 R("R4", "1k", "GA_IO", "GA", descr="encoder series"); R("R5", "1k", "GB_IO", "GB", descr="encoder series")
 R("R6", "4.7k", "+5V", "FIN"); R("R7", "10k", "FIN", "FIN_IO"); R("R8", "18k", "FIN_IO", "GND")
+# R9: SOLDER 1 kOhm, not 4.7 kOhm (docs/decisions.md, "R9 = 1 kOhm instead of 4.7 kOhm"); the ordered board says 4.7k
 R("R9", "4.7k", "+5V", "FOUT"); R("R10", "10k", "FOUT", "FOUT_IO"); R("R11", "18k", "FOUT_IO", "GND")
 R("R12", "1k", "RES_IO", "RES", R_FP10, "display RES (GPIO 43)")
 R("R13", "1k", "TRIG", "TRIG_IO", descr="level sensor Trig (GPIO 1)"); R("R14", "1k", "ECHO", "ECHO_IO", descr="level sensor Echo (GPIO 2)")
@@ -100,8 +101,8 @@ def pl(ref, pa, a, pb=None, b=None, tol=0.06): return kigen.place2(pcbnew, board
 
 # positions: tools/board_placement.py (comments give its lines)
 pl("U1", "14", (4.24, 16.05), "7", (19.48, 33.83))                     # XIAO, USB-C to the left wall
-pl("J4", "1", (17.57, 6.77), "3", (20.11, 6.77))                       # J12X 29.0, J12Y 5.5: odd row y 6.77 (front), even 4.23
-pl("J1", "1", (17.56, 48.0), "3", (15.02, 48.0))                       # J5X 13.75 + 3.81, odd row y 48.0 (front)
+pl("J4", "1", (17.57, 6.77), "3", (20.11, 6.77))                       # J4X 29.0, J4Y 5.5: odd row y 6.77 (front), even 4.23
+pl("J1", "1", (17.56, 48.0), "3", (15.02, 48.0))                       # J1X 13.75 + 3.81, odd row y 48.0 (front)
 pl("J2", "1", (51.59, 41.97), "8", (51.59 - 7 * 2.54, 41.97))          # MX1 - 3.81, MY0 + 2.67, pin 1 on the right
 pl("J3", "1", (15.4 - 3.81, 59.5), "4", (15.4 + 3.81, 59.5))           # pss4_ra(15.4, 59.5)
 pl("U3", "1", (47.2, 17.06), "3", (47.2, 22.14))                       # to220(47.2, 19.6), pin 1 at the back

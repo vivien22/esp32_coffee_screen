@@ -1,7 +1,7 @@
 import os
 # -*- coding: utf-8 -*-
 # Connection schematic of the carrier board and its interconnect board. References renumbered without gaps on 2026-12-16
-# (docs/decisions.md): carrier first, then the interconnect board. KiCad still uses the former names.
+# (docs/decisions.md): carrier first, then the interconnect board.
 from PIL import Image, ImageDraw, ImageFont
 S = 2
 W, H = 1800, 1740
@@ -10,7 +10,6 @@ d = ImageDraw.Draw(im)
 
 def F(sz, b=False):
     return ImageFont.truetype('C:/Windows/Fonts/%s.ttf' % ('arialbd' if b else 'arial'), int(sz * S))
-def R(x0, y0, x1, y1, **k): d.rectangle([x0 * S, y0 * S, x1 * S, y1 * S], **k)
 def RR(x0, y0, x1, y1, r, **k): d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], r * S, **k)
 def E(x0, y0, x1, y1, **k): d.ellipse([x0 * S, y0 * S, x1 * S, y1 * S], **k)
 def L(pts, c, w=3): d.line([(x * S, y * S) for x, y in pts], fill=c, width=int(w * S), joint='curve')
@@ -22,7 +21,7 @@ MAG = (196, 40, 130)                # AW9523 expander lines
 TEAL = (20, 130, 140)               # ADS1115 (analog)
 
 T(W / 2, 36, "Carrier board: connection schematic (XIAO ESP32-S3 Plus; interconnect board with the AW9523 and the ADS1115)", F(29, True))
-T(W / 2, 74, "Concept schematic, references of 2026-12-16 (KiCad still has the former names). Through-hole parts, except the XIAO soldered flat.", F(19), GRY)
+T(W / 2, 74, "Concept schematic, references of 2026-12-16. Through-hole parts, except the XIAO soldered flat.", F(19), GRY)
 
 # ================================================================ 1. connectors
 def pin(x, y, label, fill, size=15, w=84, h=44, txt=(255, 255, 255)):

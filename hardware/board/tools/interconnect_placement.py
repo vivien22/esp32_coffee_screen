@@ -8,7 +8,7 @@ resistors, the JST XH connectors of the machine wiring (pressure, flows, SSRs, c
 inputs, two spare 5 V outputs and a header with the 7 expander pins left. No mains voltage on this board.
 Board origin at the top-left corner, x to the right, y down (mm). Run with --check to test the clearances.
 Fourth placement (2026-12-16, sections of that date in docs/decisions.md): board 100 x 70 mm; field row J6, J7, J8, TB2, TB3,
-TB4 from left to right; ADS1115 (U5) on a 1 x 10 socket above J6 / J7 / J8 with its dividers under it; J12 3 x 8 turned 90 degrees
+TB4 from left to right; ADS1115 (U5) on a 1 x 10 socket above J6 / J7 / J8 with its dividers under it; J12 3 x 10 turned 90 degrees
 between R24 and R29, its 14 resistors under the AW9523; TB1, TB5 to TB8 and the dimmer plug J9 right angle, opening to the edge;
 J10 "I2C" (3V3P, SCL, SDA, GND) and J11 "LEVEL" (VCC, TRIG, ECHO, GND on ribbon wires 15 / 16 to GPIO 1 / 2; VCC +5 V or 3V3P chosen
 by the solder jumper JP1; R63 10 k is always fitted, R64 18 k only at 5 V (Echo divider)),
@@ -181,16 +181,6 @@ def pss4_v(x0, y0, labels, title):
     rect(d, X(x0 - 1.29), Y(y0 - 3.0), X(x0 + 3 * 2.54 + 1.29), Y(y0 + 3.0), outline=SILK + (255,), width=2)
     text(d, X(x0 + 3 * 1.27), Y(y0 - 1.9), title, 7, SILK, True)
 
-def strip_h(x0, y0, labels, title):
-    """Straight 1 x n header turned to lie along x: pin 1 on the left, names under the pins, title above."""
-    n = len(labels)
-    body(x0 - 1.4, y0 - 1.4, x0 + (n - 1) * 2.54 + 1.4, y0 + 1.4, title.split()[0])
-    for i in range(n):
-        tpad(x0 + i * 2.54, y0, square=(i == 0), ring=1.7, drill=1.0, name=title.split()[0])
-        d.text((px(X(x0 + i * 2.54)), px(Y(y0 + 2.1))), labels[i], font=F(5.5, True), fill=SILK, anchor='mm')
-    rect(d, X(x0 - 1.4), Y(y0 - 1.4), X(x0 + (n - 1) * 2.54 + 1.4), Y(y0 + 1.4), outline=SILK + (255,), width=2)
-    text(d, X(x0 + (n - 1) * 1.27), Y(y0 - 2.4), title, 7.5, SILK, True)
-
 # mounting holes, 4.0 mm, not plated, in the four corners, for self-adhesive spacers (Reichelt AHS 4,8: base 7.1 mm, drawn as a circle)
 for (cx, cy) in [(4.0, 4.0), (96.0, 4.0), (4.0, 66.0), (96.0, 66.0)]:
     circ(d, X(cx), Y(cy), 2.0 * K, fill=HOLE + (255,), outline=(120, 120, 126, 255), width=1)
@@ -199,25 +189,25 @@ for (cx, cy) in [(4.0, 4.0), (96.0, 4.0), (4.0, 66.0), (96.0, 66.0)]:
     circ(d, X(cx), Y(cy), 3.55 * K, outline=SILK + (255,), width=2)
 
 # ================================================================= J5: straight 2 x 10 box header, ribbon leaving to the left edge
-J20X, J20Y = 13.0, 19.6
-J20_SIG = ["+5V", "+5V", "+5V", "GND", "GND", "PUMP", "BOIL", "VALV", "GND", "SDA",
-           "GND", "SCL", "GND", "INT", "TRIG", "ECHO", "3V3P", "FIN", "GND", "FOUT"]
+J5X, J5Y = 13.0, 19.6
+J5_SIG = ["+5V", "+5V", "+5V", "GND", "GND", "PUMP", "BOIL", "VALV", "GND", "SDA",
+          "GND", "SCL", "GND", "INT", "TRIG", "ECHO", "3V3P", "FIN", "GND", "FOUT"]
 for k in range(10):
-    yy = J20Y - 11.43 + k * 2.54
-    tpad(J20X - 1.27, yy, square=(k == 0), ring=1.7, drill=1.0, name='J5')
-    tpad(J20X + 1.27, yy, ring=1.7, drill=1.0, name='J5')
-    d.text((px(X(J20X - 5.4)), px(Y(yy))), "%d %s | %d %s" % (2 * k + 1, J20_SIG[2 * k], 2 * k + 2, J20_SIG[2 * k + 1]), font=F(5.5, True),
+    yy = J5Y - 11.43 + k * 2.54
+    tpad(J5X - 1.27, yy, square=(k == 0), ring=1.7, drill=1.0, name='J5')
+    tpad(J5X + 1.27, yy, ring=1.7, drill=1.0, name='J5')
+    d.text((px(X(J5X - 5.4)), px(Y(yy))), "%d %s | %d %s" % (2 * k + 1, J5_SIG[2 * k], 2 * k + 2, J5_SIG[2 * k + 1]), font=F(5.5, True),
            fill=ORNG if k == 7 else SILK, anchor='rm')
-SH = (J20X - 4.45, J20Y - 16.5, J20X + 4.45, J20Y + 16.5)
+SH = (J5X - 4.45, J5Y - 16.5, J5X + 4.45, J5Y + 16.5)
 body(*SH, 'J5')
 rect(d, X(SH[0]), Y(SH[1]), X(SH[2]), Y(SH[3]), outline=SILK + (255,), width=2)
-rect(d, X(SH[0]) - 0.6 * K, Y(J20Y - 2.25), X(SH[0]) + 0.6 * K, Y(J20Y + 2.25), fill=MASK + (255,), outline=SILK + (255,), width=2)   # key notch
-silk(J20X, SH[1] - 1.1, "J5 ribbon", 7.5)
+rect(d, X(SH[0]) - 0.6 * K, Y(J5Y - 2.25), X(SH[0]) + 0.6 * K, Y(J5Y + 2.25), fill=MASK + (255,), outline=SILK + (255,), width=2)   # key notch
+silk(J5X, SH[1] - 1.1, "J5 ribbon", 7.5)
 # the ribbon arriving from the left (translucent over the board, so the pin names stay readable), red wire = pin 1
-rect(o, px(X(-12.0)) / SS, px(Y(J20Y - 12.7)) / SS, px(X(0)) / SS, px(Y(J20Y + 12.7)) / SS, fill=(170, 170, 178, 170), outline=(120, 120, 128, 220), width=2)
-rect(o, px(X(0)) / SS, px(Y(J20Y - 12.7)) / SS, px(X(SH[0] + 0.8)) / SS, px(Y(J20Y + 12.7)) / SS, fill=(170, 170, 178, 55), outline=(120, 120, 128, 160), width=2)
-o.line([(px(X(-12.0)), px(Y(J20Y - 12.7 + 0.635))), (px(X(SH[0] + 0.8)), px(Y(J20Y - 12.7 + 0.635)))], fill=(200, 40, 40, 230), width=2 * SS)
-text(o, X(-7.0), Y(J20Y - 14.2), "to J4", 9, INK, True)
+rect(o, px(X(-12.0)) / SS, px(Y(J5Y - 12.7)) / SS, px(X(0)) / SS, px(Y(J5Y + 12.7)) / SS, fill=(170, 170, 178, 170), outline=(120, 120, 128, 220), width=2)
+rect(o, px(X(0)) / SS, px(Y(J5Y - 12.7)) / SS, px(X(SH[0] + 0.8)) / SS, px(Y(J5Y + 12.7)) / SS, fill=(170, 170, 178, 55), outline=(120, 120, 128, 160), width=2)
+o.line([(px(X(-12.0)), px(Y(J5Y - 12.7 + 0.635))), (px(X(SH[0] + 0.8)), px(Y(J5Y - 12.7 + 0.635)))], fill=(200, 40, 40, 230), width=2 * SS)
+text(o, X(-7.0), Y(J5Y - 14.2), "to J4", 9, INK, True)
 
 # ================================================================= left edge, under the ribbon: dimmer plug J9, then 5 V in TB1
 # (J9 PSS 254/4W, TB1 JST XH right angle, both opening to the left edge)
@@ -252,12 +242,12 @@ for ey in (2.54, 15.24):
     body(xa - 1.27, ya - 1.27, xb + 1.27, yb + 1.27, 'U4 socket')
 # under the AW9523 (flat, 8.5 mm free): the 14 resistors of J12, 1 kOhm in series (R49, R51, ...) and 10 kOhm pull-up to 3V3P
 # (R50, R52, ...) for each signal pin, from P0_7 on the left to P1_7 on the right
-J13_PINS = ["P0_7", "P1_0", "P1_3", "P1_4", "P1_5", "P1_6", "P1_7"]
+J12_PINS = ["P0_7", "P1_0", "P1_3", "P1_4", "P1_5", "P1_6", "P1_7"]
 for i in range(14):
     axial_v(AX0 + AWW / 2 + (i - 6.5) * 2.9, AY0 + AWH / 2, label="R%d" % (49 + i), name="R%d" % (49 + i))
 
 # coffee cup logo (silkscreen), right of the AW9523, between its sockets and R27 / R28, above R63 / R64: kicad/interconnect/
-# coffee_logo.png, drawn as in place_interconnect.py (bright = solid, medium = stripes 0.3 mm wide, every 0.6 mm)
+# coffee_logo.png, drawn as kigen.add_logo does (bright = solid, medium = stripes 0.3 mm wide, every 0.6 mm)
 LGX, LGY, LGW = 58.6, 1.2, 14.0                       # top-left corner and width of the png (mm), as in the KiCad board (2026-12-17):
                                                       # 14 mm wide, "Rev 1.0" under it, JP1 under that
 lg_img = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kicad', 'interconnect',
@@ -352,30 +342,30 @@ axial_h(66.8, 20.25, label="R64", name="R64")
 # at routing)
 cap_h(49.3, 29.8, "C13 10µ", 'C13', plus=True)
 
-# ================================================================= J12: 3 x 8 male header turned 90 degrees, between R24 and R29:
+# ================================================================= J12: 3 x 10 male header turned 90 degrees, between R24 and R29:
 # one row per free expander pin (3V3P / SIG / GND from left to right), the supply row last (3V3P / +5 V / GND)
-J13X, J13Y = 75.6, 23.6                                # 0.6 mm to the right (2026-12-17): 1.6 mm from R24, room for its row names
-J12 = J13_PINS + ["PWR"]
+J12X, J12Y = 75.6, 23.6                                # 0.6 mm to the right (2026-12-17): 1.6 mm from R24, room for its row names
+J12 = J12_PINS + ["PWR"]
 for i in range(8):
     for c_ in range(3):
-        tpad(J13X + c_ * 2.54, J13Y + i * 2.54, square=False, ring=1.7, drill=1.0, name='J12')
-    d.text((px(X(J13X + 6.6)), px(Y(J13Y + i * 2.54))), J12[i], font=F(5.5, True), fill=ORNG if i == 7 else SILK, anchor='lm')
+        tpad(J12X + c_ * 2.54, J12Y + i * 2.54, square=False, ring=1.7, drill=1.0, name='J12')
+    d.text((px(X(J12X + 6.6)), px(Y(J12Y + i * 2.54))), J12[i], font=F(5.5, True), fill=ORNG if i == 7 else SILK, anchor='lm')
 for c_, lab in enumerate(("V+", "SIG", "GND")):
-    d.text((px(X(J13X + c_ * 2.54)), px(Y(J13Y - 2 * 2.54 - 2.0))), lab, font=F(5, True), fill=SILK, anchor='mm')
-d.text((px(X(J13X + 2.54)), px(Y(J13Y + 7 * 2.54 + 2.0))), "3V3P  +5V  GND", font=F(5, True), fill=ORNG, anchor='mm')
+    d.text((px(X(J12X + c_ * 2.54)), px(Y(J12Y - 2 * 2.54 - 2.0))), lab, font=F(5, True), fill=SILK, anchor='mm')
+d.text((px(X(J12X + 2.54)), px(Y(J12Y + 7 * 2.54 + 2.0))), "3V3P  +5V  GND", font=F(5, True), fill=ORNG, anchor='mm')
 # the two ADC rows above P0_7 (3 x 10 in all): 5 V input at the top, then 3.3 V; supply / signal / GND like the others
 for j, (name, supply) in enumerate((("A3 5V", "+5V"), ("A2 3V3", "3V3P"))):
-    yy = J13Y - (2 - j) * 2.54
+    yy = J12Y - (2 - j) * 2.54
     for c_ in range(3):
-        tpad(J13X + c_ * 2.54, yy, square=(c_ == 0 and j == 0), ring=1.7, drill=1.0, name='J12')
-    d.text((px(X(J13X - 1.7)), px(Y(yy))), supply, font=F(5.5, True), fill=ORNG, anchor='rm')
-    d.text((px(X(J13X + 6.6)), px(Y(yy))), name, font=F(5.5, True), fill=ORNG, anchor='lm')
-line(d, [(X(J13X - 1.4), Y(J13Y - 1.27)), (X(J13X + 6.48), Y(J13Y - 1.27))], ORNG + (255,), 2)
-JB = (J13X - 1.4, J13Y - 2 * 2.54 - 1.4, J13X + 5.08 + 1.4, J13Y + 7 * 2.54 + 1.4)
+        tpad(J12X + c_ * 2.54, yy, square=(c_ == 0 and j == 0), ring=1.7, drill=1.0, name='J12')
+    d.text((px(X(J12X - 1.7)), px(Y(yy))), supply, font=F(5.5, True), fill=ORNG, anchor='rm')
+    d.text((px(X(J12X + 6.6)), px(Y(yy))), name, font=F(5.5, True), fill=ORNG, anchor='lm')
+line(d, [(X(J12X - 1.4), Y(J12Y - 1.27)), (X(J12X + 6.48), Y(J12Y - 1.27))], ORNG + (255,), 2)
+JB = (J12X - 1.4, J12Y - 2 * 2.54 - 1.4, J12X + 5.08 + 1.4, J12Y + 7 * 2.54 + 1.4)
 rect(d, X(JB[0]), Y(JB[1]), X(JB[2]), Y(JB[3]), outline=SILK + (255,), width=2)
-line(d, [(X(JB[0]), Y(J13Y + 6.5 * 2.54)), (X(JB[2]), Y(J13Y + 6.5 * 2.54))], ORNG + (255,), 2)
+line(d, [(X(JB[0]), Y(J12Y + 6.5 * 2.54)), (X(JB[2]), Y(J12Y + 6.5 * 2.54))], ORNG + (255,), 2)
 body(*JB, 'J12')
-silk(J13X + 2.54, J13Y - 2 * 2.54 - 3.4, "J12 free pins + ADC", 7)
+silk(J12X + 2.54, J12Y - 2 * 2.54 - 3.4, "J12 free pins + ADC", 7)
 
 # ================================================================= the controls: JST XH right angle on the right edge (dry contacts,
 # SIG / GND), opening to the edge. Each has its 1 kOhm series resistor and 10 kOhm pull-up to 3V3P; the pairs of ON/OFF, STEAM and

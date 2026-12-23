@@ -7,7 +7,7 @@ Steps (KiCad's Python, Java 21, Freerouting 2.1.0 in ~/.kicad-mcp/freerouting.ja
   1. build_interconnect.py                  (schematic, placement, outline, legends)
   2. route_interconnect.py does 2 to 4: pcbnew.ExportSpecctraDSN (net classes from interconnect.kicad_pro), clearance 0.3, then
      edge and U5-hole keep-outs
-  3. java -jar freerouting.jar -de in.dsn -do out.ses -mp 40
+  3. java -jar freerouting.jar -de in.dsn -do out.ses [options: see route_interconnect.py]
   4. "C:/Program Files/KiCad/10.0/bin/python.exe" import_routing.py out.ses       (without argument: only pours and pcb.png)
 """
 import os, re, subprocess, sys
@@ -108,8 +108,6 @@ if len(sys.argv) > 1:
             if not (touched(t, t.GetStart()) and touched(t, t.GetEnd())):
                 board.RemoveNative(t); removed += 1
     print("tracks left", len([t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK"]))
-
-    # (the J11 / GB post-fix of 2026-12-15, guarded by the coordinates of the old placement, was removed on 2026-12-17)
 
 # GND pours: one per copper layer (idempotent)
 for z in list(board.Zones()):

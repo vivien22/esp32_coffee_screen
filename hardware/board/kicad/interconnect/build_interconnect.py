@@ -7,7 +7,7 @@ Sources: nets from docs/carrier_spec.md ("Interconnect board and ribbon", "J12",
 positions from tools/interconnect_placement.py (they prevail); pin orders checked at their primary source on 2026-12-17
 (Adafruit_AW9523.brd, Joy-it COM-KY053ADC manual 2024-04-09, SEN-US01 manual, DimmerLink README). Run with KiCad's own Python:
     "C:/Program Files/KiCad/10.0/bin/python.exe" build_interconnect.py
-This replaces place_interconnect.py (placement of 2026-12-15, old names). Running it again rebuilds the board WITHOUT tracks.
+It places the parts itself: running it again rebuilds the board WITHOUT tracks.
 
 Board coordinates: origin at the top-left corner, x to the right, y down; the board sits at (OX, OY) on the KiCad page.
 """
@@ -186,7 +186,7 @@ def fbox(ref):
     return tuple(round(v, 2) for v in (pcbnew.ToMM(bb.GetX()) - OX, pcbnew.ToMM(bb.GetY()) - OY, pcbnew.ToMM(bb.GetRight()) - OX, pcbnew.ToMM(bb.GetBottom()) - OY))
 
 # ---------------------------------------------------------------- positions: tools/interconnect_placement.py (its names in comments)
-pl("J5", "1", (11.73, 8.17), "2", (14.27, 8.17))                       # J20X 13.0, J20Y 19.6: odd row x 11.73, pin 1 at the top
+pl("J5", "1", (11.73, 8.17), "2", (14.27, 8.17))                       # J5X 13.0, J5Y 19.6: odd row x 11.73, pin 1 at the top
 pl("J9", "1", (11.86, 39.09), "4", (11.86, 39.09 + 3 * 2.54))          # pss4_ra_left: face towards the left edge
 pl("TB1", "1", (9.8, 52.25), "2", (9.8, 54.75))                        # xh_ra(9.8, 52.25, side -1)
 pl("C12", "1", (15.0, 38.0), "2", (15.0, 40.54))
@@ -216,7 +216,7 @@ pl("C14", "1", (66.4, 29.8), "2", (68.94, 29.8))
 pl("R63", "1", (56.2 - 3.81, 20.25), "2", (56.2 + 3.81, 20.25))
 pl("R64", "1", (66.8 - 3.81, 20.25), "2", (66.8 + 3.81, 20.25))
 pl("C13", "1", (49.3, 29.8), "2", (49.3 + 2.5, 29.8))                  # + on the left (3V3P)
-pl("J12", "1", (75.6, 23.6 - 2 * 2.54), "3", (75.6 + 5.08, 23.6 - 2 * 2.54))   # J13X 75.6, A3 row at the top
+pl("J12", "1", (75.6, 23.6 - 2 * 2.54), "3", (75.6 + 5.08, 23.6 - 2 * 2.54))   # J12X 75.6, A3 row at the top
 # right-hand column (right-angle XH, face towards the right edge): with the face at +x, pin 1 of an S2B is the LOWER one
 CY = {"TB6": 12.25, "TB5": 27.4, "TB8": 42.6, "TB7": 57.75}
 for tb, cy in CY.items():
@@ -455,8 +455,7 @@ for fp in board.GetFootprints():
         r = pcbnew.PCB_SHAPE(fp); r.SetShape(pcbnew.SHAPE_T_RECT); r.SetLayer(pcbnew.F_SilkS); r.SetWidth(mm(0.12))
         r.SetStart(pcbnew.VECTOR2I(min(xs) - mm(0.06), min(ys) - mm(0.06))); r.SetEnd(pcbnew.VECTOR2I(max(xs) + mm(0.06), max(ys) + mm(0.06)))
         fp.Add(r)
-c17 = board.FindFootprintByReference("C17"); c = c17.GetPosition()            # C17: circle and "+" only, no hatching
-cc = board.FindFootprintByReference("C17").FindPadByNumber("1").GetPosition()
+c17 = board.FindFootprintByReference("C17")                                    # C17: circle and "+" only, no hatching
 cx_, cy_ = (c17.FindPadByNumber("1").GetPosition().x + c17.FindPadByNumber("2").GetPosition().x) / 2, c17.FindPadByNumber("1").GetPosition().y
 for g in list(c17.GraphicalItems()):                      # (the library "+" sat on TB1's outline: drawn again inside the circle)
     if g.GetLayer() == pcbnew.F_SilkS and g.GetClass() == "PCB_SHAPE" and g.GetShape() == pcbnew.SHAPE_T_SEGMENT:
