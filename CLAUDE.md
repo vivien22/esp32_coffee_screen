@@ -14,6 +14,7 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
 - `docs/decisions.md`: why each choice was made, and what was rejected. Do not reopen a declined option without a new reason.
   Its section "To measure / check on the parts" is the current list.
 - `docs/carrier_spec.md`: the specification of both boards.
+- `docs/test_plan.md`: multimeter test plan of the two boards (reception, assembly, first power-up, test page, machine).
 - `docs/order_list.md`: parts list (Reichelt, Funduino for a few parts); the lists under "Older lists" are history.
 - Prevailing, in this order: `docs/decisions.md`, `tools/board_placement.py`, `tools/interconnect_placement.py`, then the spec,
   `docs/order_list.md`, `docs/enclosure_measurements.md`, `tools/board_schematic.py`, `tools/enclosure_overview.py`.

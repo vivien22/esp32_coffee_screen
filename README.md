@@ -41,7 +41,7 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
 
 | Folder | What is in it |
 |---|---|
-| `hardware/board/docs/` | `carrier_spec.md`: full specification of both boards (dimensions, connectors, pin assignment, circuits, bill of materials, points to confirm). `decisions.md`: why each design choice was made, what was rejected, and the current "To do in KiCad" and "To measure" lists. `order_list.md`: parts to order (Reichelt, Funduino for a few parts); older lists below it are history. `enclosure_measurements.md`: the enclosure. |
+| `hardware/board/docs/` | `carrier_spec.md`: full specification of both boards (dimensions, connectors, pin assignment, circuits, bill of materials, points to confirm). `decisions.md`: why each design choice was made, what was rejected, and the current "To do in KiCad" and "To measure" lists. `test_plan.md`: multimeter test plan, from the bare boards to the first start in the machine. `order_list.md`: parts to order (Reichelt, Funduino for a few parts); older lists below it are history. `enclosure_measurements.md`: the enclosure. |
 | `hardware/board/docs/reviews/` | Reviews of the KiCad boards (2026-12-15) and of the order list against the two boards (2026-12-16), with the status of each finding. |
 | `hardware/board/datasheets/` | Data sheets by subject: `xiao/` (schematic and KiCad files), `aw9523/` (with the Adafruit Eagle files, CC BY-SA 3.0, see `SOURCE.md`), `display_gc9a01/`, `sensors/`, `power/` (IRM-30 supply, LD1117 regulator), `modules/` (DimmerLink, ADS1115 module). |
 | `hardware/board/kicad/` | The KiCad 10 projects `carrier/` and `interconnect/` with their scripts, and the shared `lib/`. |
