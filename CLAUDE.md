@@ -8,7 +8,7 @@ AW9523 + ADS1115) in the machine, joined by a keyed 20-wire ribbon. Both boards 
 ## Layout
 Everything about the boards is in `hardware/board/`. **The paths below, and those inside `hardware/board/`, are relative to `hardware/board/`.**
 
-The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmware and are empty for now: first a board test program served as a web page, then the port of `coffee_screen` (the ESP32 becomes both the bridge and the machine controller).
+The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmware: `tools/board_test/` is a board test program served as a web page, the others are empty until the port of `coffee_screen` (the ESP32 becomes both the bridge and the machine controller).
 
 ## Read first
 - `docs/decisions.md`: why each choice was made, and what was rejected. Do not reopen a declined option without a new reason.
@@ -28,6 +28,7 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
   `pcbway/export_pcbway.py`.
 - `tools/fpc_adapter_diagram.py`: writes `images/fpc_adapter_dimensions.svg` (FPC adapter measurements).
 - `hardware/display_mount/` (from the repository root): 3D-printed mount of the round screen; see its `README.md`.
+- `tools/board_test/` (from the repository root): board test firmware (PlatformIO, web page); safety rules and times in its `README.md`.
 - Python dependencies: Pillow and numpy for the drawing scripts; numpy and scikit-image for `display_mount.py`.
 - `datasheets/`: data sheets by subject; `docs/reviews/`: past reviews.
 - The scripts load `C:/Windows/Fonts/arial.ttf` / `arialbd.ttf`. On Linux, run a copy with the font path replaced (for example
