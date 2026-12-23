@@ -5,7 +5,7 @@
 
 static const char PAGE[] PROGMEM = R"PAGE(<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Board test</title>
+<title>Board test</title><link rel="icon" href="data:,">
 <style>
 :root{color-scheme:light dark;--line:#8886;--bad:#d33;--good:#2a8a4a}
 body{font:15px/1.4 system-ui,sans-serif;margin:0 auto;max-width:900px;padding:0 10px 40px}

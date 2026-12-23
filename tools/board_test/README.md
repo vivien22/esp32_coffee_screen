@@ -23,6 +23,11 @@ No update over Wi-Fi, no file upload, nothing saved by the program.
 
 The page has no login: anyone on the same Wi-Fi can arm the outputs. Use it on a trusted network.
 
+## Preview without hardware
+`python test/preview.py` (Python 3, nothing to install) serves the real page of `src/page.h` with a simulated board on
+http://127.0.0.1:8080/ (another port if it is taken: it is printed). A banner says that it is a simulation.
+With `--absent` it shows the XIAO alone: no 3V3P, every module absent.
+
 ## Safety rules
 The rules are in `src/safety_core.cpp` (pure logic, host-tested); the times are in `src/board_config.h`.
 - Nothing switches on before **Arm outputs**. The arming ends **60 s** after it was given (arm again to go on) and belongs to the page
