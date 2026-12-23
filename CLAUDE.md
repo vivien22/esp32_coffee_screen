@@ -8,9 +8,11 @@ design documents. Branch `main` (the older ESP32-S3 Nano design is branch `old`)
 ## Layout
 Everything about the boards is in `hardware/board/`. **The paths below, and those inside `hardware/board/`, are relative to `hardware/board/`.**
 
+The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmware and are empty for now: first a board test program served as a web page, then the port of `coffee_screen` (the ESP32 becomes both the bridge and the machine controller).
+
 ## Read first
 - `docs/decisions.md`: why each choice was made, and what was rejected. Do not reopen a declined option without a new reason.
-  Its sections "To do in KiCad" and "To measure / check on the parts" are the current lists.
+  Its section "To measure / check on the parts" is the current list.
 - `docs/carrier_spec.md`: the specification of both boards.
 - `docs/order_list.md`: parts list (Reichelt, Funduino for a few parts); the lists under "Older lists" are history.
 - Prevailing, in this order: `docs/decisions.md`, `tools/board_placement.py`, `tools/interconnect_placement.py`, then the spec,

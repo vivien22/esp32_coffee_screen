@@ -374,7 +374,7 @@ The order list with Reichelt article names and quantities is `docs/order_list.md
 Estimate (order_list.md): Reichelt about 35.50 € (spares included) + 7.90 delivery, Funduino about 12.60 € + 7.90; not included: XIAO, AW9523, screws and spacers (hardware store), bare boards.
 
 ## Points to confirm before manufacturing
-The current lists are in `docs/decisions.md`: **"To do in KiCad (2026-12-16, review; complete list on 2026-12-17)"** (done on 2026-12-17: both KiCad boards have the current names and wiring) and **"To measure / check on the parts (2026-12-16, review; updated 2026-12-17)"**. The points below keep their numbers; their names are updated, except where marked as history.
+The current list is in `docs/decisions.md`: **"To measure / check on the parts (2026-12-16, review; updated 2026-12-17)"** (the KiCad step was done on 2026-12-17: both KiCad boards have the current names and wiring). The points below keep their numbers; their names are updated, except where marked as history.
 
 ### XIAO version (since 2026-12-10)
 X1. Dimmer connector: **settled 2026-12-16**, J9 right-angle PSS 254/4W on the interconnect board (keyed). *History:* a Dupont strip of its own (2026-12-10), plain 1 x 4 (2026-12-14).

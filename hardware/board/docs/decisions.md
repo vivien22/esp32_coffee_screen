@@ -85,7 +85,7 @@ A record of the choices made while designing the carrier board (conversation wit
 - Commits are made locally; **push only when Vivien writes "pousse"** (the stop-hook message about unpushed commits is not an approval).
 - After any change: keep `docs/carrier_spec.md`, the three scripts in `tools/` and the images in `images/` consistent, and regenerate the images.
 
-## Branch xiao: XIAO ESP32-S3 Plus + AW9523 (2026-12-10, draft)
+## XIAO ESP32-S3 Plus + AW9523 (2026-12-10; written on branch xiao, now `main`: "`main`" in this section is the older Nano design, now branch `old`)
 - **Asked by Vivien:** the Seeed XIAO ESP32-S3 Plus is the ESP32 board with an antenna connector that he can get easily in France at a fair price, and its size (21 x 17.8 mm) should keep the existing enclosure.
 - **Why the Plus and not the plain XIAO ESP32-S3:** the board needs 24 signals; the plain XIAO has 11 GPIOs (plus 2 pads), too few even with an expander. The Plus has 20 (19 usable: GPIO 10 reads the battery).
 - **Why an expander:** `main` has no GPIO left. With the XIAO Plus, 19 direct pins plus the AW9523 leave 10 expander pins free. What needs speed, an ADC, a counter or the buses stays direct, and **the three SSRs stay direct** (an expander keeps its outputs through an ESP32 reset; the base pull-downs only work on floating GPIOs).
@@ -122,11 +122,6 @@ All ten connectors TB1 to TB10 change, the spare outputs included; they keep the
 - **Board holes change from M3 to 4.0 mm** on the interconnect board (`tools/interconnect_placement.py`, `images/interconnect_placement.png`, and the spec: done on 2026-12-14, holes 4 mm from the edges).
 - **To check at drawing time:** the adhesive base is small (7.1 mm), so the board may need a second fixing point or double-sided foam on its back; the surface where the spacers go must be clean and grease-free.
 - **Top mounting holes of the interconnect board moved outwards when the screw terminals go (2026-12-10, Vivien):** the two top holes sit further out, like the bottom ones, once the terminal blocks are replaced by JST XH. Done on 2026-12-14: both at y 4, in the corners.
-
-## To analyse later: water level sensor in I2C mode (2026-12-11, Vivien, not decided)
-- **Step 1:** Vivien buys the level sensor (HC-SR04P, one-wire mode on GPIO 39 for now) and tests it.
-- **Step 2:** if it works in I2C mode, use I2C, which frees GPIO 39 for another use.
-- **To check at analysis time:** the earlier refusal of the I2C mode (no free I2C bus on VDIM, see the section "Select button and water level sensor") no longer holds on branch xiao, where the dimmer, the AW9523 and the level sensor could share the bus on GPIO 40 / 41; the sensor's address and the bus load must be checked first.
 
 ## KiCad project of the interconnect board (2026-12-15, Vivien)
 - `kicad/interconnect/`: schematic (net labels, ERC 0), PCB 86 x 78 mm placed as in `tools/interconnect_placement.py` (`place_interconnect.py`, KiCad Python), routed with Freerouting 2.1.0 (Java 21) in two layers, +5V tracks 0.6 mm (Power class), others 0.3 mm, GND pours on both faces (`import_routing.py`). DRC: no unconnected item, no clearance error; left: silkscreen and courtyard warnings (J13 is 7 adjacent 1 x 3 headers, KiCad has no 3 x 7 footprint). Function legends on the silkscreen next to every connector. Not checked yet against the minimum distances of the spec, not sent to manufacture. Done with the KiCad MCP server (mixelpixx/KiCAD-MCP-Server) and the files in `kicad/`; the main board is not started.
@@ -320,50 +315,9 @@ scripts and images (e9e0a4a), then in `order_list.md` and `tools/enclosure_overv
 
 ## To do in KiCad (2026-12-16, review; complete list on 2026-12-17) - DONE on 2026-12-17
 
-**State (2026-12-17):** everything to do before KiCad is done and pushed (margins and spacing 6c7e0e4, J11 silkscreen a82d78e);
-the list below is the whole of the KiCad step. **Every item is done (2026-12-17):** carrier and interconnect boards rebuilt,
-`pcbway/` exported again for both boards (sections "KiCad step 2: carrier board" and "KiCad step 2: interconnect
-board" below).
-
-**Carrier: DONE on 2026-12-17** (section "KiCad step 2: carrier board" below): every carrier item of this list (renumbering and
-wiring, U3, C5 / C6 / C1, J1 x 17.56, D1 x 2.1 in DO-41, J3 PSS 254/4W, net classes, polarised footprints, 0.8 mm silkscreen,
-re-route, ERC, DRC, nets checked pad by pad, `images/carrier_1to1.pdf`).
-
-**Interconnect and `pcbway/`: DONE on 2026-12-17** (section "KiCad step 2: interconnect board" below): every
-interconnect item of this list, `images/interconnect_1to1.pdf`, Gerbers and order sheet of both boards.
-
-KiCad still uses the names before the renumbering (J1 = J5 there, D1 = D2, J3 = J11, J4 = J12, C6 = C8, C7 = C10) and the wiring
-before 2026-12-16. Positions are taken from `tools/board_placement.py` and `tools/interconnect_placement.py`.
-- **Renumbering** (table in "Water level back to Trig / Echo") and every decision of 2026-12-16 / 17: display RES on GPIO 43
-  through R12, flow Out on GPIO 39, Trig / Echo on GPIO 1 / 2 (R13 / R14, ribbon 15 / 16); interconnect 100 x 70 mm with U5
-  (ADS1115) and its dividers, J6 to J8, J9 dimmer, J10 / J11, JP1, R63 / R64, C14, J12 3 x 10 with R49 to R62, R65 to R67,
-  C15 / C16, C17 / C18, TB1 / TB5 to TB8 right angle.
-- **U3 = LD1117V33**, TO-220 standing (TO-220-3_Vertical), **1 GND, 2 VOUT (3V3P), 3 VIN (+5V)**, drill 1.2 mm, at (47.2, 19.6),
-  pin 1 towards the back, tab towards the right edge. The library symbol is the MCP1700's (1 GND, 2 VIN, 3 VOUT): replace it.
-- **C5** 5.08 mm footprint at x 52.6, pads at y 17.06 and 22.14 (facing U3 pins 1 and 3); **C6** at x 56.1; **C1** (RAD FC 220/10)
-  at (49.3, 4.5), then (49.8, 5.0) in KiCad (Vivien, 2026-12-17: clear of the J4 courtyard).
-- **J1 x 17.06 -> 17.56** (`place_carrier.py`, `put("J5", ...)`), see "J5 0.5 mm to the right" above.
-- **D1 x 2.1** (`place_carrier.py`, `put("D2", ...)`, today 2.2) with the real DO-41 footprint (pads 2.2 mm).
-- **J3 and J9: PSS 254/4W right angle**: no KiCad footprint fits (no KK 254 right angle in the library, `PinHeader_1x04_Horizontal`
-  has the wrong outline): own footprint, pads 1.8 mm, drill 1.0 mm, outline as in the scripts (body 3.05 to 11.25 mm in front of
-  the pin row, pin tips 12.65 mm, 10.16 mm wide). **J10 / J11: PSS 254/4G** straight
-  (`Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical`, drill 1.1 mm, outline 10.2 x 6.0 mm: check them).
-- **Q1 to Q5: TO-92_Inline_Wide**, C B E from the back (symmetrical outline: an E-B-C part is soldered turned by 180 degrees).
-- **U5 spacer hole: 5.2 x 5.2 mm rounded square**, corner radius 1.6 (Edge.Cuts cutout, not plated): +/- 1 mm in both directions
-  (2026-12-17); 6 mm washer on each side. J10 at x 49.9, C13 at x 49.3, R65 at x 37.8.
-- **R45 / R47:** value 470 Ω instead of 1 kΩ (footprint unchanged).
-- **Margins and spacing of 2026-12-17** (section "More margin and an even spacing" below): new positions in both scripts.
-- **Net classes:** +5V 0.6 mm and 3V3P 0.4 mm tracks (in the DSN too); `netclass_assignments` is empty in both `.kicad_pro`.
-- **Polarised footprints** for C1, C6, C7 (carrier), C13, C17 (interconnect), + towards the supply, marked on the silkscreen.
-- **Silkscreen at 0.8 mm, on the top face, under the parts:** the pin names of J5 (about 12 mm long) do not fit between the board
-  edge and the shroud (8.5 mm); those of J4 would be hidden under the shroud; those of the XIAO (1.27 mm pitch) do not fit.
-  Decide where to put them, for example in a table next to the connector.
-- **J11 silkscreen** (2026-12-17, Vivien): pin names **VCC, TRIG D0, ECHO D1, GND**, D0 / D1 being the XIAO pin names of
-  GPIO 1 / GPIO 2 (as in `tools/interconnect_placement.py`).
-- **J12 A3 row:** its supply pin is +5 V, the others 3V3P (review point 26): make it stand out on the silkscreen (for example
-  "+5V" next to the row and a line between the A3 and A2 rows, as drawn in orange in the script).
-- Then re-route, ERC, DRC, check net by net the parts whose pin order matters (U3, Q1 to Q5, J3, J4 / J5, J9 to J12, diodes,
-  tantalums, C1, C17), `images/carrier_1to1.pdf` (and the interconnect equivalent), `pcbway/`.
+Every item of this list was done on 2026-12-17: carrier and interconnect boards rebuilt, `pcbway/` exported again for both
+boards (sections "KiCad step 2: carrier board" and "KiCad step 2: interconnect board" below). The item list was removed on
+2026-12-23; it is in the git history (commit db914f9).
 
 ## To measure / check on the parts (2026-12-16, review; updated 2026-12-17)
 

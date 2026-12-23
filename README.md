@@ -37,6 +37,7 @@ from one table each, placement from the two placement scripts, routing by Freero
 
 ## Contents
 Everything about the boards is in `hardware/board/`; paths inside its documents and scripts are relative to it.
+The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmware and are empty for now: first a board test program served as a web page, then the port of `coffee_screen` (the ESP32 becomes both the bridge and the machine controller).
 
 | Folder | What is in it |
 |---|---|
@@ -58,4 +59,4 @@ Everything about the boards is in `hardware/board/`; paths inside its documents 
   disturbed by the radio).
 
 ## To confirm before manufacturing
-See `hardware/board/docs/decisions.md` ("To do in KiCad", "To measure / check on the parts") and the end of `hardware/board/docs/carrier_spec.md`.
+See `hardware/board/docs/decisions.md` ("To measure / check on the parts") and the end of `hardware/board/docs/carrier_spec.md`.
