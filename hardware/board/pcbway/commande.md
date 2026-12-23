@@ -2,7 +2,7 @@
 
 Written by `export_pcbway.py` (2026-12-17): every value of the board tables is read from the KiCad files
 (`kicad/carrier/`, `kicad/interconnect/`) or counted in the drill files exported here. Do not edit the
-tables by hand: re-run the script after any change to a board. **Nothing has been ordered.**
+tables by hand: re-run the script after any change to a board. **Both boards are ordered (stated by Vivien on 2026-12-23), not received yet.**
 
 Two boards, **5 of each**, standard lead time, ordered separately (a second design in the same order costs about 5 $ more, see
 `docs/carrier_spec.md`).

@@ -2,8 +2,8 @@
 
 Electronics for an espresso machine (Ascaso Steel Uno Pro; firmware in the separate repository `vivien22/coffee_screen`): a
 **carrier board** with a Seeed **XIAO ESP32-S3 Plus**, in the machine's enclosure, and an **interconnect board** (100 x 70 mm,
-AW9523 + ADS1115) in the machine, joined by a keyed 20-wire ribbon. Nothing is manufactured yet: this repository holds the
-design documents. Branch `main` (the older ESP32-S3 Nano design is branch `old`).
+AW9523 + ADS1115) in the machine, joined by a keyed 20-wire ribbon. Both boards and all the components are ordered
+(stated by Vivien on 2026-12-23), not received yet. This repository holds the design documents. Branch `main` (the older ESP32-S3 Nano design is branch `old`).
 
 ## Layout
 Everything about the boards is in `hardware/board/`. **The paths below, and those inside `hardware/board/`, are relative to `hardware/board/`.**

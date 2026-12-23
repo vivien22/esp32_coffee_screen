@@ -8,9 +8,9 @@ to a **Seeed XIAO ESP32-S3 Plus**. Two boards joined by a keyed 20-wire ribbon:
   AW9523 I2C expander, the ADS1115 ADC (pressure and 5 V rail), the SSR transistor stages, the button and ON/OFF parts, the
   JST XH connectors of the machine wiring, the dimmer, I2C and water level ports, spare inputs and outputs.
 
-Status (2026-12-17): **working design, nothing has been manufactured.** The two placements below are to scale and checked by
+Status (2026-12-23): **both boards (PCBWay) and all the components are ordered (stated by Vivien on 2026-12-23), not received yet.** The two placements below are to scale and checked by
 script; both boards were rebuilt in KiCad on 2026-12-17 (ERC 0, DRC 0, nets checked pad by pad) and their Gerbers are in
-`hardware/board/pcbway/` with the order sheet `commande.md`. **Not ordered yet:** see the points to confirm in `commande.md` and the
+`hardware/board/pcbway/` with the order sheet `commande.md`. To check when the boards and parts arrive: the
 list "To measure / check on the parts" in `docs/decisions.md`.
 
 ## Overview
@@ -45,7 +45,7 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
 | `hardware/board/docs/reviews/` | Reviews of the KiCad boards (2026-12-15) and of the order list against the two boards (2026-12-16), with the status of each finding. |
 | `hardware/board/datasheets/` | Data sheets by subject: `xiao/` (schematic and KiCad files), `aw9523/` (with the Adafruit Eagle files, CC BY-SA 3.0, see `SOURCE.md`), `display_gc9a01/`, `sensors/`, `power/` (IRM-30 supply, LD1117 regulator), `modules/` (DimmerLink, ADS1115 module). |
 | `hardware/board/kicad/` | The KiCad 10 projects `carrier/` and `interconnect/` with their scripts, and the shared `lib/`. |
-| `hardware/board/pcbway/` | Gerbers, drill files and the order sheet `commande.md` of both boards, all written by `export_pcbway.py` (nothing ordered); it also writes the two zips for the upload, which are not tracked. |
+| `hardware/board/pcbway/` | Gerbers, drill files and the order sheet `commande.md` of both boards, all written by `export_pcbway.py` (boards ordered, not received yet); it also writes the two zips for the upload, which are not tracked. |
 | `hardware/board/tools/` | Python + Pillow (+ numpy) scripts that draw the images: `board_placement.py`, `interconnect_placement.py` (both with `--check` for the clearances), `enclosure_overview.py`, `board_schematic.py`; `fpc_adapter_diagram.py` for the FPC adapter drawing. |
 | `hardware/board/images/` | The drawings made by these scripts and the 1:1 paper templates. |
 
@@ -58,5 +58,5 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
 - SSRs kept, driven by PN2222A stages on the interconnect board; pressure and 5 V rail read by the ADS1115 (the ESP32 ADC is
   disturbed by the radio).
 
-## To confirm before manufacturing
+## To check when the boards arrive
 See `hardware/board/docs/decisions.md` ("To measure / check on the parts") and the end of `hardware/board/docs/carrier_spec.md`.
