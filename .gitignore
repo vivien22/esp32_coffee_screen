@@ -4,3 +4,6 @@ hardware/board/kicad/**/.mcp-backups/
 hardware/board/kicad/**/*.kicad_prl
 hardware/board/kicad/**/fp-info-cache
 __pycache__/
+
+# Written by hardware/board/pcbway/export_pcbway.py from the Gerber folders
+hardware/board/pcbway/*.zip

@@ -415,20 +415,9 @@ None of these blocks the board order: the footprints keep margins for the parts 
   the legs can be bent to lean it towards -x.
 - **Q1 to Q5:** CDIL PN 2222A CD kept; the schematic pinout changes to **C-B-E**. Its datasheet contradicts itself: measure one
   part before soldering.
-- **Done in KiCad (step 2, 2026-12-17):** TO-220 vertical footprint and symbol with 1 GND, 2 VOUT, 3 VIN for U3; C-B-E for Q1 to Q5. The
-  "MCP1702 pin order" section below is history for U3.
-
-## MCP1702 pin order (2026-12-16): NOT the MCP1700's
-
-- Microchip DS22008D (`datasheets/power/MCP1702-DS22008D.pdf`, given by Vivien), table 3-1, TO-92: **1 GND, 2 VOUT, 3 VIN**. The MCP1700 is
-  1 GND, 2 VIN, 3 VOUT. "Same pin order", written when the MCP1702 replaced the MCP1700, was not checked and was wrong.
-- Corrected in the spec and `order_list.md`: U3 pin 2 = 3V3P, pin 3 = +5 V. C5 stays the input capacitor, C6 the output one.
-- **To do in KiCad, before any order:** the carrier library has the MCP1700 symbol (1 GND, 2 VIN, 3 VOUT): swap the nets of
-  pads 2 and 3 of U3 and re-route. The boards and Gerbers made so far are wrong on this point, and so is the pinout line of
-  `reviews/review_kicad_2026-12-15.md` (it was checked against the spec).
-- To look at with the re-routing: C6 (output) now sits next to the VIN pad and C5 (input) on the far side of U3; swapping their
-  places would put the input capacitor about 3 mm from VIN. Not changed in the placement. *2026-12-17:* C5 now sits on a
-  5.08 mm footprint facing pins 1 (GND) and 3 (VIN), about 3.6 mm from them.
+- **Done in KiCad (step 2, 2026-12-17):** TO-220 vertical footprint and symbol with 1 GND, 2 VOUT, 3 VIN for U3; C-B-E for Q1 to Q5.
+- **Data sheet:** `datasheets/power/LD1117-DocID2572-Rev31.pdf` (ST, added 2026-12-23), figure 2, TO-220: 1 GND, 2 VOUT, 3 VIN,
+  the tab is VOUT; absolute maximum input 15 V, dropout 1.1 V max at 100 mA, 10 µF minimum on the output.
 
 ## 5 V input filter on the interconnect board (2026-12-16, Vivien)
 
