@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multimeter test plan: carrier and interconnect boards</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#151515;--line:#999;--head:#ececec;--code:#f0f0f0;--link:#0b57a4;--note:#f6f6f6}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#e8e8e8;--line:#666;--head:#2a2a2a;--code:#262626;--link:#8ab8ff;--note:#1f1f1f}}
+body{font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;max-width:1000px;margin:0 auto;padding:0 14px 60px;background:var(--bg);color:var(--fg)}
+a{color:var(--link)}
+h1{font-size:1.6em;line-height:1.25}h2{border-bottom:2px solid var(--line);margin-top:2em;line-height:1.3}
+h2,h3{scroll-margin-top:70px}
+hr{border:0;border-top:1px solid var(--line)}
+blockquote{margin:0;padding:6px 12px;border-left:4px solid var(--line);background:var(--note)}blockquote p{margin:0}
+code{background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere;font-size:.92em}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left}th{background:var(--head)}
+li{margin:.4em 0}ul{padding-left:1.2em}li.task{list-style:none;margin-left:-1.2em;padding-left:1.9em;text-indent:0;position:relative}
+li.task input[type=checkbox]:first-of-type{position:absolute;left:0;top:.15em;margin:0}
+input[type=checkbox]{width:1.25em;height:1.25em}
+input.blank{font:inherit;width:6.5em;max-width:100%;border:0;border-bottom:2px solid var(--line);background:var(--note);color:inherit;padding:0 4px;text-align:center}
+input.blank.cell{width:100%;min-width:4.5em;box-sizing:border-box}
+#bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--line);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+#bar .count{font-weight:700;flex:1 1 9em}
+button{font:inherit;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:var(--head);color:var(--fg);cursor:pointer}
+nav ul{padding-left:1.2em}
+#panel{border:2px solid var(--line);padding:10px;margin:10px 0}#panel[hidden]{display:none}
+#panel textarea{width:100%;box-sizing:border-box;height:14em;font:13px/1.4 Consolas,monospace;background:var(--note);color:inherit}
+@media (max-width:600px){body{font-size:15px;padding:0 8px 40px}td,th{padding:4px;font-size:.9em}}
+@page{margin:12mm}
+@media print{
+:root{color-scheme:light;--bg:#fff;--fg:#000;--line:#555;--head:#e6e6e6;--code:#f2f2f2;--link:#000;--note:#fff}
+body{font-size:10.5pt;max-width:none;padding:0}
+#bar,#panel,nav,hr{display:none}
+h2{break-before:page;margin-top:0}h2,h3{break-after:avoid}
+tr,li,blockquote{break-inside:avoid}thead{display:table-header-group}
+.scroll{overflow:visible}
+input.blank{border-bottom:1px solid #000}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head>
+<body>
+<div id="bar"><span class="count" id="count"></span><a href="test_plan.fr.html">Français</a><button id="export" type="button">Export results</button><button id="clear" type="button">Clear all</button></div>
+<div id="panel" hidden><p><span id="said"></span> <a id="download" download="test_plan_results.txt">Download</a> <button id="close" type="button">Close</button></p><textarea readonly></textarea></div>
+<h1 id="multimeter-test-plan-carrier-and-interconnect-boards">Multimeter test plan: carrier and interconnect boards</h1>
+<p>Bench procedure, from the bare boards to the first start in the machine. Do the steps in order, tick the box, write the value on the line. <strong>Every stage ends with a gate: do not go on until it passes.</strong> Nothing here has been tried on the real boards yet.</p>
+<p><strong>Sources</strong> (short names used below): <em>spec</em> = <code>carrier_spec.md</code>; <em>dec</em> = <code>decisions.md</code>; <em>net</em> = the net tables of <code>kicad/carrier/build_carrier.py</code> and <code>kicad/interconnect/build_interconnect.py</code>, read again pad by pad in the two <code>.kicad_pcb</code> files; <em>LD</em> = <code>datasheets/power/LD1117-DocID2572-Rev31.pdf</code>; <em>AW</em> = AW9523B data sheet; <em>IRM</em> = IRM-30 data sheet; <em>Ada</em> = Adafruit MAX31865 guide; <em>calc</em> = computed here from the resistor values; <em>estimate</em> = usual behaviour of such a part, no source in the repository.</p>
+<p><strong>Notation</strong></p>
+<ul>
+<li><code>J4.17</code> = pin 17 of J4. Pin 1 is the square pad.</li>
+<li><code>(x, y)</code> = position in mm on the board. Carrier: from the back-left corner of the main body, y towards the front, as on <code>images/board_placement.png</code>. Interconnect: from the top-left corner, y down, as on <code>images/interconnect_placement.png</code>.</li>
+<li><strong>VR</strong> = the +5 V rail you really measure (TB1.1 to TB1.2). Voltages below are for VR = 5.00 V; the factor is given where it matters.</li>
+<li>OL = open circuit. "0 Ω" = under 1 Ω after subtracting the resistance of the leads (touch the probes together first).</li>
+<li>Modes: <strong>Ω</strong>, <strong>BEEP</strong> (continuity), <strong>DIODE</strong>, <strong>V DC</strong>, <strong>mA DC</strong>.</li>
+<li>Default tolerance: ±3 % on a resistance or a divider voltage (1 % resistors plus the meter).</li>
+</ul>
+<nav><p><strong>Contents</strong></p><ul><li><a href="#discrepancies-found">Discrepancies found</a></li><li><a href="#stage-0-rules-and-equipment">Stage 0: rules and equipment</a></li><li><a href="#stage-1-bare-boards-before-soldering">Stage 1: bare boards, before soldering</a></li><li><a href="#stage-2-loose-parts-before-soldering">Stage 2: loose parts, before soldering</a></li><li><a href="#stage-3-assembly-with-tests-in-between">Stage 3: assembly, with tests in between</a></li><li><a href="#stage-4-power-up-alone-then-joined">Stage 4: power-up, alone then joined</a></li><li><a href="#stage-5-the-test-page-toolsboard_test-checked-with-the-multimeter">Stage 5: the test page (tools/board_test/), checked with the multimeter</a></li><li><a href="#stage-6-in-the-machine">Stage 6: in the machine</a></li><li><a href="#appendix-known-traps-of-these-boards">Appendix: known traps of these boards</a></li></ul></nav>
+<h2 id="discrepancies-found">Discrepancies found</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Where</th>
+<th>Disagreement</th>
+<th>Used in this plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>R9</td>
+<td><em>Net</em>, bill of materials in KiCad and order list: 4.7 kΩ. <em>Spec</em> and <em>dec</em> (2026-12-21): <strong>1 kΩ</strong></td>
+<td>1 kΩ. Steps 2.2, 3.12, 4.5</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>PN2222A pin order</td>
+<td>The CDIL sheet says 1 C, 2 B, 3 E in its list and E B C on its drawing (<em>dec</em>, order list). Pads are 1 C, 2 B, 3 E</td>
+<td>Measured in 2.4; turn the part by 180° if it is E-B-C</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>AW9523 inputs</td>
+<td>Adafruit's schematic: "IO: 5V Safe". <em>AW</em>, absolute maximum: −0.3 V to VCC, so <strong>3.3 V here</strong></td>
+<td>The data sheet. Never 5 V on a U4 pin</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>MAX31865 pin order</td>
+<td>Text of the Adafruit guide: Vin, 3Vo, GND. Its photo, the <em>net</em> and the <em>spec</em>: <strong>VIN, GND, 3V3</strong></td>
+<td>The photo. Checked on the module in 2.8</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>MAX31865 reference resistor</td>
+<td><em>Ada</em>: 430 Ω. Test program (<code>tools/board_test/src/board_config.h</code>) and <code>coffee_screen</code>: 428 Ω</td>
+<td>Both expected temperatures are given in 5.15</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>LD1117 data sheet</td>
+<td>The <em>spec</em> quotes Rev 38, the file in the repository is Rev 31. Pin order, tab, 10 µF minimum and dropout at 100 mA agree</td>
+<td>Rev 31</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>State line at the top of the <em>spec</em></td>
+<td>It says the interconnect board and <code>pcbway/</code> are still the version of 2026-12-15. <em>Dec</em>, <code>CLAUDE.md</code> and <code>commande.md</code> say rebuilt on 2026-12-17</td>
+<td>2026-12-17 (names and nets match the KiCad files)</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>J13 / J14 before the inputs are configured</td>
+<td><em>Spec</em>: "at most 0.33 mA" into a U4 output at 0. A 5 V push-pull sensor gives 5 V / 10 kΩ = 0.5 mA (<em>calc</em>)</td>
+<td>Harmless either way</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pin numbers of the <em>net</em> tables, the KiCad boards and the <em>spec</em> agree everywhere they were compared (ribbon, U1, U3, U4, U5, J1 to J15, TB1 to TB10, JP1, transistors, polarised parts).</p>
+<hr />
+<h2 id="stage-0-rules-and-equipment">Stage 0: rules and equipment</h2>
+<p><strong>Mains</strong></p>
+<ul>
+<li>Stages 1 to 5 are done on a table, boards <strong>out of the machine</strong>, with <strong>no 230 V anywhere</strong>: no SSR output, no dimmer terminal and no IRM-30 connected.</li>
+<li>Stage 6 is the only one near the mains. Before touching anything there: <strong>pull the machine's plug out of the wall</strong>. The ON/OFF switch is not enough, the electronics stay powered (<em>spec</em>).</li>
+<li>Never put a probe on the 230 V side while the machine is plugged in. If you are not at ease with mains work, have stage 6 done or checked by a qualified person.</li>
+</ul>
+<p><strong>Two supplies: the exact rule</strong> (<em>spec</em>, "Circuits", D1, and XIAO schematic)</p>
+<ul>
+<li>The XIAO 5V pin <strong>is</strong> the USB VBUS, with nothing in between. D1 (1N5819) lets current go from the +5 V rail to the XIAO, not back.</li>
+<li><strong>USB plugged with the 5 V supply on:</strong> allowed once D1 is fitted and tested (3.10, 4.8).</li>
+<li><strong>USB alone:</strong> only the XIAO runs; the rail, 3V3P and all modules must stay off.</li>
+<li><strong>Never connect 5 V to U1 pad 14 or to D1.1 yourself.</strong> Before D1 is tested, never use both supplies.</li>
+</ul>
+<p><strong>Bench habits</strong></p>
+<ul>
+<li>Power off, and TP1 under 0.5 V, before you solder, plug or unplug anything (C1 + C17 = 440 µF).</li>
+<li>One hand for the probe. Clip the black probe to GND with a crocodile clip and move only the red one.</li>
+<li><strong>The most dangerous probe slip is +5 V onto 3V3P</strong>: it can destroy the display (3.6 V maximum), the XIAO inputs and U4's inputs at once. The two touch at U3.2 / U3.3, J12.28 / J12.29, J12.1 / J12.4 and JP1. Measure the rails at <strong>TP1, TP2, TP3</strong>, not there.</li>
+<li>Never leave the red lead in the mA / 10 A socket: in that socket the meter is a short circuit.</li>
+<li>Touch earthed metal before handling the XIAO and the modules; hold boards by their edges.</li>
+</ul>
+<p><strong>Equipment</strong></p>
+<ul>
+<li class="task"><input type="checkbox" data-k="0.1:c1" data-step="0.1"> <strong>0.1</strong> Multimeter with Ω, BEEP, DIODE, V DC, mA DC; fine probes; crocodile clips; a few female jumper wires. Battery and leads checked: probes together = <input type="text" class="blank" data-k="0.1:v1" data-step="0.1" size="7" autocomplete="off" aria-label="value 0.1"> Ω.</li>
+<li class="task"><input type="checkbox" data-k="0.2:c1" data-step="0.2"> <strong>0.2</strong> 5 V bench source: a USB charger or power bank with a cut USB cable, ending in a <strong>JST XH 2-pin plug for TB1</strong>. Find + and − with the meter, not by wire colour. Open voltage = <input type="text" class="blank" data-k="0.2:v1" data-step="0.2" size="7" autocomplete="off" aria-label="value 0.2"> V. <em>Expected 4.75 to 5.25 V.</em> Outside: do not use it. (Many power banks switch off at a low current: use a charger if that happens.)</li>
+<li class="task"><input type="checkbox" data-k="0.3:c1" data-step="0.3"> <strong>0.3</strong> <strong>Current limiter:</strong> two spare 33 Ω resistors in series (66 Ω) in the + wire. A dead short then draws 5 / 66 = 76 mA, 0.19 W in each 0.6 W resistor. Measured = <input type="text" class="blank" data-k="0.3:v1" data-step="0.3" size="7" autocomplete="off" aria-label="value 0.3"> Ω. <em>Expected 66 Ω.</em></li>
+<li class="task"><input type="checkbox" data-k="0.4:c1" data-step="0.4"> <strong>0.4</strong> For the runs without the 66 Ω: a 500 mA fuse in the + wire if you have one (1 A once the XIAO uses Wi-Fi: the <em>spec</em> counts 0.4 to 0.6 A at most).</li>
+<li class="task"><input type="checkbox" data-k="0.5:c1" data-step="0.5"> <strong>0.5</strong> Test parts, all from the order's spares: 470 Ω (dummy load), 10 kΩ, two 1 kΩ, 100 Ω, 33 Ω. One 1.5 V cell.</li>
+</ul>
+<p><em>With a current-limited bench supply</em> (none is mentioned in the documents): set 5.00 V and 100 mA instead of the 66 Ω, then 300 mA with modules, 800 mA with the XIAO. You gain a current reading and a rail that stays at 5.00 V. It replaces 0.2 to 0.4.</p>
+<p><strong>GATE 0:</strong> the source is between 4.75 and 5.25 V, its polarity is known and marked, the 66 Ω is in place.</p>
+<hr />
+<h2 id="stage-1-bare-boards-before-soldering">Stage 1: bare boards, before soldering</h2>
+<p>Five of each were ordered. Choose one of each, number it.</p>
+<ul>
+<li class="task"><input type="checkbox" data-k="1.1:c1" data-step="1.1"> <strong>1.1</strong> Look at both faces: no scratch, no copper bridge between close pads (J4 / J5, U1 half-holes, U4 / U5 rows), outline and holes right. Interconnect: the 5.2 x 5.2 mm cutout near (43.8, 25.5) exists.</li>
+<li class="task"><input type="checkbox" data-k="1.2:c1" data-step="1.2"> <strong>1.2</strong> Lay the XIAO on its pads: the 23 half-holes fall on them, USB-C towards the left edge. (It is a print check too: <em>dec</em>, "XIAO checked".)</li>
+<li class="task"><input type="checkbox" data-k="1.3:c1" data-step="1.3"> <strong>1.3</strong> Lay the AW9523 and the ADS1115 on the interconnect board, the MAX31865 and the FPC adapter on the carrier: the <strong>pin names on the module match the names printed on the board</strong>, pin for pin.</li>
+</ul>
+<p><strong>Shorts between rails.</strong> Mode Ω, highest range. <em>Expected: OL for every pair</em> (a bare board has no component). Any reading, even 1 MΩ: clean, measure again, otherwise take another board.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Step</th>
+<th>Board</th>
+<th>Probes</th>
+<th>Pair</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input type="checkbox" data-k="1.4:c1" data-step="1.4"></td>
+<td>1.4</td>
+<td>carrier</td>
+<td>TP1 – TP3</td>
+<td>+5V / GND</td>
+<td><input type="text" class="blank cell" data-k="1.4:v1" data-step="1.4" size="7" autocomplete="off" aria-label="value 1.4"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.5:c1" data-step="1.5"></td>
+<td>1.5</td>
+<td>carrier</td>
+<td>TP2 – TP3</td>
+<td>3V3P / GND</td>
+<td><input type="text" class="blank cell" data-k="1.5:v1" data-step="1.5" size="7" autocomplete="off" aria-label="value 1.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.6:c1" data-step="1.6"></td>
+<td>1.6</td>
+<td>carrier</td>
+<td>TP1 – TP2</td>
+<td>+5V / 3V3P</td>
+<td><input type="text" class="blank cell" data-k="1.6:v1" data-step="1.6" size="7" autocomplete="off" aria-label="value 1.6"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.7:c1" data-step="1.7"></td>
+<td>1.7</td>
+<td>carrier</td>
+<td>U1.12 (9.3, 16.0) – TP3, then – TP1, – TP2, – U1.14</td>
+<td>XIAO 3V3 / all</td>
+<td><input type="text" class="blank cell" data-k="1.7:v1" data-step="1.7" size="7" autocomplete="off" aria-label="value 1.7"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.8:c1" data-step="1.8"></td>
+<td>1.8</td>
+<td>carrier</td>
+<td>U1.14 (4.2, 16.0) – TP3, then – TP1, – TP2</td>
+<td>XIAO 5V / all</td>
+<td><input type="text" class="blank cell" data-k="1.8:v1" data-step="1.8" size="7" autocomplete="off" aria-label="value 1.8"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.9:c1" data-step="1.9"></td>
+<td>1.9</td>
+<td>interconnect</td>
+<td>TB1.1 – TB1.2</td>
+<td>+5V / GND</td>
+<td><input type="text" class="blank cell" data-k="1.9:v1" data-step="1.9" size="7" autocomplete="off" aria-label="value 1.9"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.10:c1" data-step="1.10"></td>
+<td>1.10</td>
+<td>interconnect</td>
+<td>J9.1 – TB1.2</td>
+<td>3V3P / GND</td>
+<td><input type="text" class="blank cell" data-k="1.10:v1" data-step="1.10" size="7" autocomplete="off" aria-label="value 1.10"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.11:c1" data-step="1.11"></td>
+<td>1.11</td>
+<td>interconnect</td>
+<td>TB1.1 – J9.1</td>
+<td>+5V / 3V3P</td>
+<td><input type="text" class="blank cell" data-k="1.11:v1" data-step="1.11" size="7" autocomplete="off" aria-label="value 1.11"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Continuity of the nets that matter most.</strong> Mode BEEP. <em>Expected: 0 Ω inside each row</em> (<em>net</em>).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Step</th>
+<th>Board</th>
+<th>These points are all joined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input type="checkbox" data-k="1.12:c1" data-step="1.12"></td>
+<td>1.12</td>
+<td>carrier</td>
+<td><strong>+5V:</strong> TP1, J4.1, J4.2, J4.3, <strong>U3.3</strong> (47.2, 22.1), C1.1, C2.1, C5.2, D1.2 (2.1, 5.8), R6.1, R9.1</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.13:c1" data-step="1.13"></td>
+<td>1.13</td>
+<td>carrier</td>
+<td><strong>3V3P:</strong> TP2, J4.17, <strong>U3.2</strong> (47.2, 19.6), C6.1, J1.7, J2.1, J3.3, R15.1, R16.1, R19.1</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.14:c1" data-step="1.14"></td>
+<td>1.14</td>
+<td>carrier</td>
+<td><strong>GND:</strong> TP3, J4.4, .5, .9, .11, .13, .19, <strong>U3.1</strong> (47.2, 17.1), C1.2, C6.2, J1.8, <strong>J2.2</strong>, J3.4, U1.13</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.15:c1" data-step="1.15"></td>
+<td>1.15</td>
+<td>carrier</td>
+<td><strong>XIAO supply:</strong> D1.1 (2.1, 13.4) – U1.14. And C7.1, C8.1 – U1.12</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.16:c1" data-step="1.16"></td>
+<td>1.16</td>
+<td>interconnect</td>
+<td><strong>+5V:</strong> TB1.1, J5.1, .2, .3, C17.1, J6.1, J7.1, J8.1, J13.1, J14.1, TB2.1, TB3.1, TB4.1, TB9.1, TB10.1, J12.1, J12.29, JP1.1</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.17:c1" data-step="1.17"></td>
+<td>1.17</td>
+<td>interconnect</td>
+<td><strong>3V3P:</strong> J9.1, J5.17, J10.1, C13.1, U4.1, U5.1, J15.1, J12.4, J12.7, J12.28, JP1.3</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.18:c1" data-step="1.18"></td>
+<td>1.18</td>
+<td>interconnect</td>
+<td><strong>GND:</strong> TB1.2, J5.4, .5, .9, .11, .13, .19, U4.2, U5.2, U5.5, J9.2, J10.4, J11.4, Q1.3 to Q5.3</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.19:c1" data-step="1.19"></td>
+<td>1.19</td>
+<td>interconnect</td>
+<td><strong>Transistors:</strong> C pads (square): Q1.1 – TB2.2, Q2.1 – TB3.2, Q3.1 – TB4.2, Q4.1 – TB9.2, Q5.1 – TB10.2. B pads (middle): Q1.2 – J5.6, Q2.2 – J5.7, Q3.2 – J5.8</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="1.20:c1" data-step="1.20"></td>
+<td>1.20</td>
+<td>interconnect</td>
+<td><strong>JP1:</strong> JP1.2 – J11.1. And <strong>OL</strong> between JP1.1, .2 and .3 (nothing bridged yet)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li class="task"><input type="checkbox" data-k="1.21:c1" data-step="1.21"> <strong>1.21</strong> Ribbon orientation. Carrier J4: pin 1 (square) at (17.6, 6.8), front row, on the XIAO side; the odd row and the key notch are towards the front. Interconnect J5: pin 1 at (11.7, 8.2), top left; odd row and key notch on the left. Hold each box header on its pads: its notch and its triangle must match before you solder it.</li>
+</ul>
+<p><strong>GATE 1:</strong> no reading between any two rails, every row continuous.</p>
+<hr />
+<h2 id="stage-2-loose-parts-before-soldering">Stage 2: loose parts, before soldering</h2>
+<ul>
+<li class="task"><input type="checkbox" data-k="2.1:c1" data-step="2.1"> <strong>2.1 Divider resistors for the ADC.</strong> Read R33, R34, R35, R36 with the same meter, same 20 k range, same session, without touching both leads (<em>dec</em>). Label each one. Read R66 / R67 too.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Nominal</th>
+<th>Expected (1 %)</th>
+<th>Measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R33</td>
+<td>10 kΩ</td>
+<td>9.90 to 10.10</td>
+<td><input type="text" class="blank cell" data-k="2.1:v1" data-step="2.1" size="7" autocomplete="off" aria-label="value 2.1"></td>
+</tr>
+<tr>
+<td>R34</td>
+<td>12 kΩ</td>
+<td>11.88 to 12.12</td>
+<td><input type="text" class="blank cell" data-k="2.1:v2" data-step="2.1" size="7" autocomplete="off" aria-label="value 2.1"></td>
+</tr>
+<tr>
+<td>R35</td>
+<td>10 kΩ</td>
+<td>9.90 to 10.10</td>
+<td><input type="text" class="blank cell" data-k="2.1:v3" data-step="2.1" size="7" autocomplete="off" aria-label="value 2.1"></td>
+</tr>
+<tr>
+<td>R36</td>
+<td>12 kΩ</td>
+<td>11.88 to 12.12</td>
+<td><input type="text" class="blank cell" data-k="2.1:v4" data-step="2.1" size="7" autocomplete="off" aria-label="value 2.1"></td>
+</tr>
+<tr>
+<td>R66 / R67</td>
+<td>10 / 12 kΩ</td>
+<td>as above</td>
+<td><input type="text" class="blank cell" data-k="2.1:v5" data-step="2.1" size="7" autocomplete="off" aria-label="value 2.1"></td>
+</tr>
+</tbody>
+</table></div>
+<p>Enter R33 to R36 in <code>tools/board_test/src/board_config.h</code> before you build the program.</p>
+<ul>
+<li class="task"><input type="checkbox" data-k="2.2:c1" data-step="2.2"> <strong>2.2</strong> Sort all resistors by measuring them, not by their bands: 33, 100, 470 Ω, 1, 4.7, 10, 12, 18 kΩ, each within 1 % (plus the meter). Put a <strong>1 kΩ</strong> in the bag marked <strong>R9</strong>, and set <strong>R64 aside: it is not fitted</strong>.</li>
+<li class="task"><input type="checkbox" data-k="2.3:c1" data-step="2.3"> <strong>2.3 Diodes.</strong> DIODE, red on the end without band, black on the band. 1N5819: <input type="text" class="blank" data-k="2.3:v1" data-step="2.3" size="7" autocomplete="off" aria-label="value 2.3"> V, <em>estimate 0.15 to 0.35</em>. 1N4148: <input type="text" class="blank" data-k="2.3:v2" data-step="2.3" size="7" autocomplete="off" aria-label="value 2.3"> V, <em>estimate 0.5 to 0.7</em>. Reversed: OL for both.</li>
+<li class="task"><input type="checkbox" data-k="2.4:c1" data-step="2.4"> <strong>2.4 PN2222A pin order</strong>, one part, then check that all have the same marking and shape. Flat side towards you, legs down: legs a (left), b (middle), c (right).<ol>
+<li>DIODE, red on b, black on a, then on c: <em>both 0.55 to 0.75 V (estimate)</em>: b is the base, NPN. Otherwise stop: not the expected part.</li>
+<li>Which one is the collector? 5 V source with its 66 Ω. <strong>470 Ω</strong> from + to leg a, leg c to −, <strong>10 kΩ</strong> from + to b. Read V DC across the 470 Ω: <input type="text" class="blank" data-k="2.4:v1" data-step="2.4" size="7" autocomplete="off" aria-label="value 2.4"> V. Swap a and c: <input type="text" class="blank" data-k="2.4:v2" data-step="2.4" size="7" autocomplete="off" aria-label="value 2.4"> V.</li>
+<li>The connection with the <strong>higher</strong> voltage (<em>estimate over 4 V</em>, against under 3 V the other way) has the collector on the 470 Ω. If the two values are close, repeat with another part; do not guess.</li>
+<li>Write it down: a = <input type="text" class="blank" data-k="2.4:v3" data-step="2.4" size="7" autocomplete="off" aria-label="value 2.4">, b = B, c = <input type="text" class="blank" data-k="2.4:v4" data-step="2.4" size="7" autocomplete="off" aria-label="value 2.4">. On the board, C goes in the <strong>square</strong> pad, at the back / top (letters C, B, E are printed). An E-B-C part is only turned by 180° (<em>dec</em>).</li>
+</ol>
+</li>
+<li class="task"><input type="checkbox" data-k="2.5:c1" data-step="2.5"> <strong>2.5 LD1117V33.</strong> Printed side towards you, legs down: 1 GND, 2 VOUT, 3 VIN from left to right; tab = VOUT (<em>LD</em>, figure 2). BEEP tab – middle leg = 0 Ω. The tab is a <strong>live 3.3 V</strong> surface.</li>
+<li class="task"><input type="checkbox" data-k="2.6:c1" data-step="2.6"> <strong>2.6 Capacitors.</strong> Electrolytics C1, C17: stripe = −, long leg = +. Tantalums C6, C7, C13: find the <strong>+</strong> mark on the body (polarity not given by the shop: not checked). No + mark visible: do not fit it. Mode Ω on each: rises towards OL, never stays near 0.</li>
+<li class="task"><input type="checkbox" data-k="2.7:c1" data-step="2.7"> <strong>2.7 Joy-it ADS1115.</strong> Printed order VDD, GND, SCL, SDA, ADDR, ALRT, A0 to A3 (manual). Ω: VDD – GND = <input type="text" class="blank" data-k="2.7:v1" data-step="2.7" size="7" autocomplete="off" aria-label="value 2.7"> (<em>not a short; value not checked</em>). <strong>ADDR – VDD must not be 0 Ω</strong>: the board ties ADDR to GND, so a link there would short 3V3P. SDA – VDD = <input type="text" class="blank" data-k="2.7:v2" data-step="2.7" size="7" autocomplete="off" aria-label="value 2.7">, SCL – VDD = <input type="text" class="blank" data-k="2.7:v3" data-step="2.7" size="7" autocomplete="off" aria-label="value 2.7"> (<em>10 kΩ assumed in dec, not checked</em>; needed in 4.17).</li>
+<li class="task"><input type="checkbox" data-k="2.8:c1" data-step="2.8"> <strong>2.8 MAX31865.</strong> Printed order VIN, GND, 3V3, CLK, SDO, SDI, CS, RDY. If pins 2 and 3 are the other way round, stop: do not plug it. VIN – GND not a short. The two "2 Wire" jumpers are closed: F+ – RTD+ = 0 Ω and F− – RTD− = 0 Ω. Check this <strong>before</strong> removing the terminal blocks (<em>spec</em>). Rref marking 4300 (= 430 Ω).</li>
+<li class="task"><input type="checkbox" data-k="2.9:c1" data-step="2.9"> <strong>2.9 Adafruit AW9523.</strong> VIN – GND not a short. SCL – VIN, SDA – VIN and RST – VIN = 10 kΩ each; INT – VIN not 10 kΩ (no pull-up); A0 and A1 jumpers open (address 0x58). <strong>Solder the pins in the outer row P0_1 ... P1_7 and in the row VIN ... P0_0.</strong> The row just inside P0_1 ... P1_7 is all VCC (JP2 on Adafruit's board): pins there do not fit the sockets and would join VCC to everything. Check: P0_1 – VIN is not 0 Ω.</li>
+<li class="task"><input type="checkbox" data-k="2.10:c1" data-step="2.10"> <strong>2.10 Display chain</strong>, adapter + ribbon + display, plugged into nothing. The mapping FPC pin n = header pin n is an <strong>assumption</strong> of the <em>spec</em>. BEEP from each header pin of the adapter to the named contact of the display's FPC connector: 1 BLK, 2 CS, 3 DC, 4 RES, 5 SDA, 6 SCL, <strong>7 VCC, 8 GND</strong>. <em>Expected 0 Ω each.</em> If the order is reversed (1 on GND), <strong>do not plug it into J1</strong>. Header pin 7 – pin 8 is not a short.</li>
+<li class="task"><input type="checkbox" data-k="2.11:c1" data-step="2.11"> <strong>2.11 Encoder.</strong> GA – VCC = <input type="text" class="blank" data-k="2.11:v1" data-step="2.11" size="7" autocomplete="off" aria-label="value 2.11">, GB – VCC = <input type="text" class="blank" data-k="2.11:v2" data-step="2.11" size="7" autocomplete="off" aria-label="value 2.11">, <em>6.6 kΩ with the contacts open</em> (<em>spec</em>, measured). Turn slowly if a contact is closed. Order GA, GB, VCC, GND. Knob pushed: GA – GND = <input type="text" class="blank" data-k="2.11:v3" data-step="2.11" size="7" autocomplete="off" aria-label="value 2.11"> (<em>not checked</em>; record).</li>
+<li class="task"><input type="checkbox" data-k="2.12:c1" data-step="2.12"> <strong>2.12 HC-SR04P.</strong> "HC-SR04P" printed on it, no mode resistor fitted, order VCC, Trig, Echo, GND. If it says HC-SR04 only, stop: it needs 5 V, JP1 1-2 and R64.</li>
+<li class="task"><input type="checkbox" data-k="2.13:c1" data-step="2.13"> <strong>2.13 Ribbon</strong>, both plugs crimped. BEEP pin n – pin n for the 20 wires. Then OL between each pair of neighbours at one end, and in particular <strong>3 – 4</strong> and <strong>17 – 18, 17 – 19</strong>. A plug crimped the wrong way round joins +5 V to GND.</li>
+<li class="task">
+<p><input type="checkbox" data-k="2.14:c1" data-step="2.14"> <strong>2.14 XIAO alone, on USB</strong>, with nothing soldered to it, antenna plugged in. Flash the test program (<code>tools/board_test/README.md</code>). V DC, black on the metal shell of the USB-C:</p>
+<ul>
+<li>5V half-hole: <input type="text" class="blank" data-k="2.14:v1" data-step="2.14" size="7" autocomplete="off" aria-label="value 2.14"> V, <em>4.75 to 5.25 V</em>.</li>
+<li>3V3 half-hole: <input type="text" class="blank" data-k="2.14:v2" data-step="2.14" size="7" autocomplete="off" aria-label="value 2.14"> V, <em>3.2 to 3.4 V (estimate; the converter's sheet is not in the repository)</em>.</li>
+<li>D5, D8, D9 (GPIO 6, 7, 8, the SSR commands): <input type="text" class="blank" data-k="2.14:v3" data-step="2.14" size="7" autocomplete="off" aria-label="value 2.14"> V, <em>under 0.1 V</em>.</li>
+</ul>
+<p>5V, GND and 3V3 are neighbours: use a fine probe. The page opens; "Rails &amp; ADC" shows 3V3P absent, "I2C scan" finds nothing, outputs are refused.</p>
+</li>
+</ul>
+<p><strong>GATE 2:</strong> resistors noted, transistor order known, U3 identified, ribbon perfect, XIAO flashed and its page seen. <strong>The XIAO cannot be unplugged once soldered: do not solder a XIAO that failed 2.14.</strong></p>
+<hr />
+<h2 id="stage-3-assembly-with-tests-in-between">Stage 3: assembly, with tests in between</h2>
+<p>Solder in the order given. After each block: look at the joints with a lens, brush off the residue, measure with the <strong>power off</strong> unless V DC is written.</p>
+<h3 id="3a-interconnect-board">3A. Interconnect board</h3>
+<ul>
+<li class="task"><input type="checkbox" data-k="3.1:c1" data-step="3.1"> <strong>3.1 Power entry:</strong> TB1, C17 (+ at the left, square pad), C18, J5. Ω, red on TB1.1, black on TB1.2: the value climbs to OL (C17 charging). <em>Stays under 1 kΩ: short, stop.</em></li>
+<li class="task"><input type="checkbox" data-k="3.2:c1" data-step="3.2"> <strong>3.2</strong> 5 V through the 66 Ω on TB1. V DC, TB1.1 – TB1.2: <input type="text" class="blank" data-k="3.2:v1" data-step="3.2" size="7" autocomplete="off" aria-label="value 3.2"> V, <em>within 0.05 V of the source</em>. J5.1, .2, .3 – J5.4: the same. J9.1 – TB1.2: <em>0 V</em>. Power off.</li>
+<li class="task"><input type="checkbox" data-k="3.3:c1" data-step="3.3"> <strong>3.3 Resistors</strong> R22 to R63 and R65 to R67, <strong>not R64</strong>; capacitors C9 to C16 (C13: + at the left, square pad); JP1: <strong>bridge pads 2-3 only</strong> (middle and right, "3V3").</li>
+<li class="task"><input type="checkbox" data-k="3.4:c1" data-step="3.4"> <strong>3.4 JP1.</strong> BEEP: J11.1 – J9.1 = 0 Ω. J11.1 – TB1.1 = <strong>not 0</strong>. J9.1 – TB1.1 = <strong>not 0</strong> (all three pads bridged would put 5 V on 3V3P). R64 empty.</li>
+<li class="task"><input type="checkbox" data-k="3.5:c1" data-step="3.5"> <strong>3.5</strong> Ω, no transistor, no module, ribbon unplugged:</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Probes</th>
+<th>Expected</th>
+<th>From</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input type="checkbox" data-k="3.5:c2" data-step="3.5"></td>
+<td>TB1.1 – TB1.2</td>
+<td><strong>9.4 kΩ</strong> (wait for C17)</td>
+<td>22 k // 32.7 k // 32.7 k</td>
+<td><input type="text" class="blank cell" data-k="3.5:v1" data-step="3.5" size="7" autocomplete="off" aria-label="value 3.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.5:c3" data-step="3.5"></td>
+<td>J9.1 – TB1.2 (3V3P – GND)</td>
+<td>climbs to OL</td>
+<td>only capacitors</td>
+<td><input type="text" class="blank cell" data-k="3.5:v2" data-step="3.5" size="7" autocomplete="off" aria-label="value 3.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.5:c4" data-step="3.5"></td>
+<td>J5.6, J5.7, J5.8 – GND</td>
+<td>10 kΩ each</td>
+<td>R22, R23, R24</td>
+<td><input type="text" class="blank cell" data-k="3.5:v3" data-step="3.5" size="7" autocomplete="off" aria-label="value 3.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.5:c5" data-step="3.5"></td>
+<td>J6.2 – GND</td>
+<td>22.0 kΩ</td>
+<td>R33 + R34</td>
+<td><input type="text" class="blank cell" data-k="3.5:v4" data-step="3.5" size="7" autocomplete="off" aria-label="value 3.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.5:c6" data-step="3.5"></td>
+<td>J12.2 – GND</td>
+<td>22.0 kΩ</td>
+<td>R66 + R67</td>
+<td><input type="text" class="blank cell" data-k="3.5:v5" data-step="3.5" size="7" autocomplete="off" aria-label="value 3.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.5:c7" data-step="3.5"></td>
+<td>TB6.1, TB7.1, TB8.1, TB5.1 – J9.1</td>
+<td>11.0 kΩ each</td>
+<td>1 k + 10 k</td>
+<td><input type="text" class="blank cell" data-k="3.5:v6" data-step="3.5" size="7" autocomplete="off" aria-label="value 3.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.5:c8" data-step="3.5"></td>
+<td>J15.2 – J9.1</td>
+<td>11.0 kΩ</td>
+<td>R43 + R44</td>
+<td><input type="text" class="blank cell" data-k="3.5:v7" data-step="3.5" size="7" autocomplete="off" aria-label="value 3.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.5:c9" data-step="3.5"></td>
+<td>J12.8, .11, .14, .17, .20, .23, .26 – J9.1</td>
+<td>11.0 kΩ each</td>
+<td>R49 to R62</td>
+<td><input type="text" class="blank cell" data-k="3.5:v8" data-step="3.5" size="7" autocomplete="off" aria-label="value 3.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.5:c10" data-step="3.5"></td>
+<td>J12.5 – U5.9</td>
+<td>1.0 kΩ</td>
+<td>R65</td>
+<td><input type="text" class="blank cell" data-k="3.5:v9" data-step="3.5" size="7" autocomplete="off" aria-label="value 3.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.5:c11" data-step="3.5"></td>
+<td>J11.3 – J5.16</td>
+<td>10 kΩ</td>
+<td>R63</td>
+<td><input type="text" class="blank cell" data-k="3.5:v10" data-step="3.5" size="7" autocomplete="off" aria-label="value 3.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.5:c12" data-step="3.5"></td>
+<td>J5.16 – GND</td>
+<td>OL</td>
+<td>R64 not fitted</td>
+<td><input type="text" class="blank cell" data-k="3.5:v11" data-step="3.5" size="7" autocomplete="off" aria-label="value 3.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.5:c13" data-step="3.5"></td>
+<td>U4.8 – Q4.2, U4.9 – Q5.2</td>
+<td>470 Ω</td>
+<td>R45, R47</td>
+<td><input type="text" class="blank cell" data-k="3.5:v12" data-step="3.5" size="7" autocomplete="off" aria-label="value 3.5"></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li class="task"><input type="checkbox" data-k="3.6:c1" data-step="3.6"> <strong>3.6 Transistors and diodes:</strong> Q1 to Q5 with C in the square pad (2.4); D2, D3 with the <strong>band at the top</strong> (pad 1, +5V). Then the connectors, sockets (use the module as a jig) and J12. Do not plug any module.</li>
+<li class="task"><input type="checkbox" data-k="3.7:c1" data-step="3.7"> <strong>3.7</strong> DIODE, black on GND: red on J5.6, J5.7, J5.8: <em>0.55 to 0.75 V (estimate)</em> <input type="text" class="blank" data-k="3.7:v1" data-step="3.7" size="7" autocomplete="off" aria-label="value 3.7"> / <input type="text" class="blank" data-k="3.7:v2" data-step="3.7" size="7" autocomplete="off" aria-label="value 3.7"> / <input type="text" class="blank" data-k="3.7:v3" data-step="3.7" size="7" autocomplete="off" aria-label="value 3.7">. Red on TB9.2, black on TB9.1: <em>0.5 to 0.7 V (estimate)</em> (D2) <input type="text" class="blank" data-k="3.7:v4" data-step="3.7" size="7" autocomplete="off" aria-label="value 3.7">; the same on TB10 (D3) <input type="text" class="blank" data-k="3.7:v5" data-step="3.7" size="7" autocomplete="off" aria-label="value 3.7">; about 0.0 = diode shorted; no reading below 1 V = diode reversed or open. Repeat the first two lines of 3.5.</li>
+<li class="task"><input type="checkbox" data-k="3.8:c1" data-step="3.8"> <strong>3.8 Each transistor stage, powered.</strong> 5 V through the 66 Ω on TB1. Dummy load <strong>470 Ω</strong> across the output connector (5 / 470 = 10.6 mA, like an SSR input: 10 to 15 mA in the <em>spec</em>). Drive: touch the free end of a <strong>10 kΩ</strong> joined to TB1.1 on the point given. V DC <strong>across the 470 Ω</strong>.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Output (load)</th>
+<th>Touch</th>
+<th>Not touched: 0 V</th>
+<th>Touched: over 3.8 V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input type="checkbox" data-k="3.8:c2" data-step="3.8"></td>
+<td>TB2 pump</td>
+<td>J5.6</td>
+<td><input type="text" class="blank cell" data-k="3.8:v1" data-step="3.8" size="7" autocomplete="off" aria-label="value 3.8"></td>
+<td><input type="text" class="blank cell" data-k="3.8:v2" data-step="3.8" size="7" autocomplete="off" aria-label="value 3.8"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.8:c3" data-step="3.8"></td>
+<td>TB3 boiler</td>
+<td>J5.7</td>
+<td><input type="text" class="blank cell" data-k="3.8:v3" data-step="3.8" size="7" autocomplete="off" aria-label="value 3.8"></td>
+<td><input type="text" class="blank cell" data-k="3.8:v4" data-step="3.8" size="7" autocomplete="off" aria-label="value 3.8"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.8:c4" data-step="3.8"></td>
+<td>TB4 valve</td>
+<td>J5.8</td>
+<td><input type="text" class="blank cell" data-k="3.8:v5" data-step="3.8" size="7" autocomplete="off" aria-label="value 3.8"></td>
+<td><input type="text" class="blank cell" data-k="3.8:v6" data-step="3.8" size="7" autocomplete="off" aria-label="value 3.8"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.8:c5" data-step="3.8"></td>
+<td>TB9</td>
+<td>Q4.2 (57.5, 56.3)</td>
+<td><input type="text" class="blank cell" data-k="3.8:v7" data-step="3.8" size="7" autocomplete="off" aria-label="value 3.8"></td>
+<td><input type="text" class="blank cell" data-k="3.8:v8" data-step="3.8" size="7" autocomplete="off" aria-label="value 3.8"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.8:c6" data-step="3.8"></td>
+<td>TB10</td>
+<td>Q5.2 (74.5, 56.3)</td>
+<td><input type="text" class="blank cell" data-k="3.8:v9" data-step="3.8" size="7" autocomplete="off" aria-label="value 3.8"></td>
+<td><input type="text" class="blank cell" data-k="3.8:v10" data-step="3.8" size="7" autocomplete="off" aria-label="value 3.8"></td>
+</tr>
+</tbody>
+</table></div>
+<p>(The 66 Ω takes about 0.7 V: a correct stage gives about 4.2 V.) Voltage without the touch: shorted or wrong part. Touched but clearly lower: transistor turned the wrong way. <strong>Never touch J5.6 to .8 with a bare +5 V wire: it burns the base.</strong></p>
+<ul>
+<li class="task"><input type="checkbox" data-k="3.9:c1" data-step="3.9"> <strong>3.9</strong> 5 V without the 66 Ω (fuse if you have one), no load. VR = <input type="text" class="blank" data-k="3.9:v1" data-step="3.9" size="7" autocomplete="off" aria-label="value 3.9"> V. V DC, black on TB1.2:</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Point</th>
+<th>Expected</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input type="checkbox" data-k="3.9:c2" data-step="3.9"></td>
+<td>J9.1, J5.17 (3V3P)</td>
+<td>under 0.1 V: it comes from the carrier</td>
+<td><input type="text" class="blank cell" data-k="3.9:v2" data-step="3.9" size="7" autocomplete="off" aria-label="value 3.9"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.9:c3" data-step="3.9"></td>
+<td>U5.8 (38.8, 36.0)</td>
+<td>2.73 V = VR x 12 / 22</td>
+<td><input type="text" class="blank cell" data-k="3.9:v3" data-step="3.9" size="7" autocomplete="off" aria-label="value 3.9"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.9:c4" data-step="3.9"></td>
+<td>U5.7, U5.10 (A0, A3)</td>
+<td>0 V</td>
+<td><input type="text" class="blank cell" data-k="3.9:v4" data-step="3.9" size="7" autocomplete="off" aria-label="value 3.9"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.9:c5" data-step="3.9"></td>
+<td>J13.2, J14.2</td>
+<td>4.28 V = VR x 28 / 32.7</td>
+<td><input type="text" class="blank cell" data-k="3.9:v5" data-step="3.9" size="7" autocomplete="off" aria-label="value 3.9"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.9:c6" data-step="3.9"></td>
+<td>U4.15, U4.16 (P0_4, P0_5)</td>
+<td><strong>2.75 V</strong> = VR x 18 / 32.7. Over 3.3 V: stop, R39 / R42</td>
+<td><input type="text" class="blank cell" data-k="3.9:v6" data-step="3.9" size="7" autocomplete="off" aria-label="value 3.9"></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3b-carrier-board-without-the-xiao">3B. Carrier board, without the XIAO</h3>
+<ul>
+<li class="task"><input type="checkbox" data-k="3.10:c1" data-step="3.10"> <strong>3.10 Power path:</strong> J4, C1 (+ at the left, square pad), C2, <strong>U3</strong> (tab towards the right edge), C5, C6 (+ = square pad, towards the <strong>front</strong>), D1 (<strong>band towards the front</strong>, next to the XIAO). Then:<ul>
+<li>Ω TP1 – TP3 and TP2 – TP3, red on TP1 / TP2: <em>no short; the value through U3 is not checked</em> <input type="text" class="blank" data-k="3.10:v1" data-step="3.10" size="7" autocomplete="off" aria-label="value 3.10"> / <input type="text" class="blank" data-k="3.10:v2" data-step="3.10" size="7" autocomplete="off" aria-label="value 3.10">. TP1 – TP2 not 0 Ω: <input type="text" class="blank" data-k="3.10:v3" data-step="3.10" size="7" autocomplete="off" aria-label="value 3.10">.</li>
+<li>DIODE red TP1, black U1.14: <em>0.15 to 0.35 V (estimate)</em> <input type="text" class="blank" data-k="3.10:v4" data-step="3.10" size="7" autocomplete="off" aria-label="value 3.10">. Reversed: must not conduct.</li>
+<li>C6.1 – TP2 = 0 Ω and C6.2 – TP3 = 0 Ω, the + mark of the part on C6.1.</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" data-k="3.11:c1" data-step="3.11"> <strong>3.11</strong> 5 V through the 66 Ω: + on <strong>TP1</strong>, − on <strong>TP3</strong> (wire loops). V DC, black on TP3:</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Point</th>
+<th>Expected</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input type="checkbox" data-k="3.11:c2" data-step="3.11"></td>
+<td>TP1</td>
+<td>the source less 0.3 to 0.7 V (U3 takes 5 to 10 mA, <em>LD</em> table 7)</td>
+<td><input type="text" class="blank cell" data-k="3.11:v1" data-step="3.11" size="7" autocomplete="off" aria-label="value 3.11"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.11:c3" data-step="3.11"></td>
+<td>TP2</td>
+<td>3.1 to 3.37 V (its input is under the 4.75 V of the data sheet here)</td>
+<td><input type="text" class="blank cell" data-k="3.11:v2" data-step="3.11" size="7" autocomplete="off" aria-label="value 3.11"></td>
+</tr>
+</tbody>
+</table></div>
+<p>TP1 more than 1 V under the source, TP2 over 3.4 V or U3 warm: power off at once. Swapped legs or C6 reversed.
+Then without the 66 Ω: TP1 = <input type="text" class="blank" data-k="3.11:v3" data-step="3.11" size="7" autocomplete="off" aria-label="value 3.11"> V; TP2 = <input type="text" class="blank" data-k="3.11:v4" data-step="3.11" size="7" autocomplete="off" aria-label="value 3.11"> V, <strong><em>3.235 to 3.365 V</em></strong> (<em>LD</em> table 7). U1.14 = <input type="text" class="blank" data-k="3.11:v5" data-step="3.11" size="7" autocomplete="off" aria-label="value 3.11"> V, <em>a little under TP1 (no load; 4.6 to 4.7 V once the XIAO draws, spec)</em>. U1.12 = 0 V.</p>
+<ul>
+<li class="task"><input type="checkbox" data-k="3.12:c1" data-step="3.12"> <strong>3.12 The rest except the XIAO:</strong> resistors R1 to R21 (<strong>R9 = 1 kΩ</strong>), C3, C4, C7 (+ at the left, square pad), C8, sockets J1, J2, connector J3. Offer the XIAO first: if C7 / C8 stop the iron from reaching its back row, fit them after it. Ω, power off, ribbon unplugged:</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Probes</th>
+<th>Expected</th>
+<th>From</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input type="checkbox" data-k="3.12:c2" data-step="3.12"></td>
+<td>TP1 – J4.20</td>
+<td><strong>1.0 kΩ</strong> (4.0 to 4.7 kΩ = R9 is a 4.7 k: replace it)</td>
+<td>R9 // the rest</td>
+<td><input type="text" class="blank cell" data-k="3.12:v1" data-step="3.12" size="7" autocomplete="off" aria-label="value 3.12"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.12:c3" data-step="3.12"></td>
+<td>TP1 – J4.18</td>
+<td>4.0 to 4.7 kΩ</td>
+<td>R6 // the rest</td>
+<td><input type="text" class="blank cell" data-k="3.12:v2" data-step="3.12" size="7" autocomplete="off" aria-label="value 3.12"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.12:c4" data-step="3.12"></td>
+<td>J4.18 – U1.8, J4.20 – U1.16</td>
+<td>6.5 to 8.5 kΩ</td>
+<td>R7, R10 // the rest</td>
+<td><input type="text" class="blank cell" data-k="3.12:v3" data-step="3.12" size="7" autocomplete="off" aria-label="value 3.12"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.12:c5" data-step="3.12"></td>
+<td>J4.6 – U1.6, J4.7 – U1.9, J4.8 – U1.10</td>
+<td>1.0 kΩ</td>
+<td>R1, R2, R3</td>
+<td><input type="text" class="blank cell" data-k="3.12:v4" data-step="3.12" size="7" autocomplete="off" aria-label="value 3.12"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.12:c6" data-step="3.12"></td>
+<td>J4.15 – U1.1, J4.16 – U1.2</td>
+<td>1.0 kΩ</td>
+<td>R13, R14</td>
+<td><input type="text" class="blank cell" data-k="3.12:v5" data-step="3.12" size="7" autocomplete="off" aria-label="value 3.12"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.12:c7" data-step="3.12"></td>
+<td>J4.10 – U1.17, J4.12 – U1.18</td>
+<td>100 Ω</td>
+<td>R20, R21</td>
+<td><input type="text" class="blank cell" data-k="3.12:v6" data-step="3.12" size="7" autocomplete="off" aria-label="value 3.12"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.12:c8" data-step="3.12"></td>
+<td>TP2 – U1.17, TP2 – U1.18</td>
+<td>4.7 kΩ</td>
+<td>R15, R16</td>
+<td><input type="text" class="blank cell" data-k="3.12:v7" data-step="3.12" size="7" autocomplete="off" aria-label="value 3.12"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.12:c9" data-step="3.12"></td>
+<td>TP2 – U1.3</td>
+<td>10 kΩ</td>
+<td>R19</td>
+<td><input type="text" class="blank cell" data-k="3.12:v8" data-step="3.12" size="7" autocomplete="off" aria-label="value 3.12"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.12:c10" data-step="3.12"></td>
+<td>J3.1 – U1.4, J3.2 – U1.5</td>
+<td>1.0 kΩ</td>
+<td>R4, R5</td>
+<td><input type="text" class="blank cell" data-k="3.12:v9" data-step="3.12" size="7" autocomplete="off" aria-label="value 3.12"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.12:c11" data-step="3.12"></td>
+<td>J1.4 – U1.7</td>
+<td>1.0 kΩ</td>
+<td>R12</td>
+<td><input type="text" class="blank cell" data-k="3.12:v10" data-step="3.12" size="7" autocomplete="off" aria-label="value 3.12"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.12:c12" data-step="3.12"></td>
+<td>J1.5 – U1.21, J1.6 – U1.22</td>
+<td>33 Ω</td>
+<td>R18, R17</td>
+<td><input type="text" class="blank cell" data-k="3.12:v11" data-step="3.12" size="7" autocomplete="off" aria-label="value 3.12"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.12:c13" data-step="3.12"></td>
+<td>J1.1 – U1.20, J1.2 – U1.19, J1.3 – U1.11</td>
+<td>0 Ω</td>
+<td>direct</td>
+<td><input type="text" class="blank cell" data-k="3.12:v12" data-step="3.12" size="7" autocomplete="off" aria-label="value 3.12"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="3.12:c14" data-step="3.12"></td>
+<td>J2.4 – U1.22, J2.5 – U1.23, J2.6 – U1.21, J2.7 – U1.15</td>
+<td>0 Ω</td>
+<td>direct</td>
+<td><input type="text" class="blank cell" data-k="3.12:v13" data-step="3.12" size="7" autocomplete="off" aria-label="value 3.12"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>GATE 3:</strong> the five stages switch, no voltage over 3.3 V on U4.15 / U4.16, TP2 between 3.235 and 3.365 V, R9 = 1 kΩ. The XIAO and the modules are still in their bags.</p>
+<hr />
+<h2 id="stage-4-power-up-alone-then-joined">Stage 4: power-up, alone then joined</h2>
+<h3 id="4a-the-two-boards-joined-no-xiao-no-module">4A. The two boards joined, no XIAO, no module</h3>
+<ul>
+<li class="task"><input type="checkbox" data-k="4.1:c1" data-step="4.1"> <strong>4.1</strong> Ribbon plugged, power off. Ω TB1.1 – TB1.2: <input type="text" class="blank" data-k="4.1:v1" data-step="4.1" size="7" autocomplete="off" aria-label="value 4.1"> <em>(not a short; U3 is in parallel with 5.8 kΩ of resistors)</em>. BEEP TB1.1 – TP1, TB1.2 – TP3, J9.1 – TP2 = 0 Ω. TB1.1 – J9.1 not 0 Ω.</li>
+<li class="task"><input type="checkbox" data-k="4.2:c1" data-step="4.2"> <strong>4.2</strong> 5 V through the 66 Ω on <strong>TB1</strong> (never on TP1 any more). TP1: <input type="text" class="blank" data-k="4.2:v1" data-step="4.2" size="7" autocomplete="off" aria-label="value 4.2"> V, <em>the source less 0.3 to 0.8 V</em>. TP2: <input type="text" class="blank" data-k="4.2:v2" data-step="4.2" size="7" autocomplete="off" aria-label="value 4.2"> V, <em>3.1 to 3.37 V</em>. Lower: power off, unplug the ribbon, go back to 3.9 / 3.11.</li>
+<li class="task"><input type="checkbox" data-k="4.3:c1" data-step="4.3"> <strong>4.3</strong> Without the 66 Ω. VR at TB1 = <input type="text" class="blank" data-k="4.3:v1" data-step="4.3" size="7" autocomplete="off" aria-label="value 4.3"> V; TP1 = <input type="text" class="blank" data-k="4.3:v2" data-step="4.3" size="7" autocomplete="off" aria-label="value 4.3"> V, <em>within 0.02 V of VR</em>; TP2 = <input type="text" class="blank" data-k="4.3:v3" data-step="4.3" size="7" autocomplete="off" aria-label="value 4.3"> V, <em>3.235 to 3.365</em>; J9.1 = <input type="text" class="blank" data-k="4.3:v4" data-step="4.3" size="7" autocomplete="off" aria-label="value 4.3"> V, <em>within 0.01 V of TP2</em>.</li>
+<li class="task"><input type="checkbox" data-k="4.4:c1" data-step="4.4"> <strong>4.4</strong> Total current, mA DC in series in the + wire: <input type="text" class="blank" data-k="4.4:v1" data-step="4.4" size="7" autocomplete="off" aria-label="value 4.4"> mA. <em>Expected 6 to 11 mA</em> (U3 5 to 10, pull-ups 0.9). Over 30 mA: stop. Put the lead back in the V socket.</li>
+<li class="task"><input type="checkbox" data-k="4.5:c1" data-step="4.5"> <strong>4.5 The 23 pads of the XIAO: the most important table of this plan.</strong> V DC, black on TP3. <strong>No pad except 14 may be over 3.4 V</strong> (a GPIO stands 3.6 V at most, <em>spec</em>). "Float" = nothing drives it: a few hundred mV or less, drifting.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Pads</th>
+<th>Expected</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input type="checkbox" data-k="4.5:c2" data-step="4.5"></td>
+<td>14 (5V)</td>
+<td>a little under TP1</td>
+<td><input type="text" class="blank cell" data-k="4.5:v1" data-step="4.5" size="7" autocomplete="off" aria-label="value 4.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.5:c3" data-step="4.5"></td>
+<td>12 (3V3)</td>
+<td>0 V</td>
+<td><input type="text" class="blank cell" data-k="4.5:v2" data-step="4.5" size="7" autocomplete="off" aria-label="value 4.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.5:c4" data-step="4.5"></td>
+<td>13 (GND)</td>
+<td>0 V</td>
+<td><input type="text" class="blank cell" data-k="4.5:v3" data-step="4.5" size="7" autocomplete="off" aria-label="value 4.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.5:c5" data-step="4.5"></td>
+<td>17, 18 (SDA, SCL)</td>
+<td>3.3 V</td>
+<td><input type="text" class="blank cell" data-k="4.5:v4" data-step="4.5" size="7" autocomplete="off" aria-label="value 4.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.5:c6" data-step="4.5"></td>
+<td>3 (INT)</td>
+<td>3.3 V</td>
+<td><input type="text" class="blank cell" data-k="4.5:v5" data-step="4.5" size="7" autocomplete="off" aria-label="value 4.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.5:c7" data-step="4.5"></td>
+<td>8 (flow In, GPIO 44)</td>
+<td>2.75 V = VR x 18 / 32.7</td>
+<td><input type="text" class="blank cell" data-k="4.5:v6" data-step="4.5" size="7" autocomplete="off" aria-label="value 4.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.5:c8" data-step="4.5"></td>
+<td>16 (flow Out, GPIO 39)</td>
+<td><strong>3.10 V</strong> = VR x 18 / 29 (2.75 V = R9 is a 4.7 k)</td>
+<td><input type="text" class="blank cell" data-k="4.5:v7" data-step="4.5" size="7" autocomplete="off" aria-label="value 4.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.5:c9" data-step="4.5"></td>
+<td>6, 9, 10 (pump, boiler, valve)</td>
+<td>0 V</td>
+<td><input type="text" class="blank cell" data-k="4.5:v8" data-step="4.5" size="7" autocomplete="off" aria-label="value 4.5"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.5:c10" data-step="4.5"></td>
+<td>1, 2, 4, 5, 7, 11, 15, 19, 20, 21, 22, 23</td>
+<td>float</td>
+<td><input type="text" class="blank cell" data-k="4.5:v9" data-step="4.5" size="7" autocomplete="off" aria-label="value 4.5"></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li class="task"><input type="checkbox" data-k="4.6:c1" data-step="4.6"> <strong>4.6 SSR commands through R1 to R3 and the ribbon.</strong> 470 Ω across the output. Touch the pad with a wire from <strong>TP2 (3V3P, not TP1)</strong>. V DC across the 470 Ω: <em>0 V, then over VR − 0.3 V</em>. Pad 6 → TB2: <input type="text" class="blank" data-k="4.6:v1" data-step="4.6" size="7" autocomplete="off" aria-label="value 4.6">. Pad 9 → TB3: <input type="text" class="blank" data-k="4.6:v2" data-step="4.6" size="7" autocomplete="off" aria-label="value 4.6">. Pad 10 → TB4: <input type="text" class="blank" data-k="4.6:v3" data-step="4.6" size="7" autocomplete="off" aria-label="value 4.6">. Only that output may move.</li>
+<li class="task"><input type="checkbox" data-k="4.7:c1" data-step="4.7"> <strong>4.7 Every connector.</strong> Power on, no XIAO, no module. V DC, black on TB1.2. Resistances are for power off, ribbon plugged, to GND.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Connector</th>
+<th>Pin: net, volts</th>
+<th>Power off, to GND</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input type="checkbox" data-k="4.7:c2" data-step="4.7"></td>
+<td>TB1</td>
+<td>1: +5V <strong>VR</strong>; 2: GND 0</td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c3" data-step="4.7"></td>
+<td>TB2, TB3, TB4</td>
+<td>1: +5V <strong>VR</strong>; 2: collector, floats</td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c4" data-step="4.7"></td>
+<td>TB9, TB10</td>
+<td>1: +5V <strong>VR</strong>; 2: collector, floats</td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c5" data-step="4.7"></td>
+<td>TB5 to TB8</td>
+<td>1 (lower pad): SIG <strong>3.3</strong>; 2: GND 0</td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c6" data-step="4.7"></td>
+<td>J6 pressure</td>
+<td>1: +5V <strong>VR</strong>; 2: <strong>0</strong>; 3: GND 0</td>
+<td>pin 2: 22 kΩ</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c7" data-step="4.7"></td>
+<td>J7 flow In</td>
+<td>1: +5V <strong>VR</strong>; 2: <strong>4.28</strong>; 3: GND 0</td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c8" data-step="4.7"></td>
+<td>J8 flow Out</td>
+<td>1: +5V <strong>VR</strong>; 2: <strong>4.83</strong>; 3: GND 0</td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c9" data-step="4.7"></td>
+<td>J9 dimmer</td>
+<td>1: <strong>3.3</strong>; 2: GND 0; 3 SDA, 4 SCL: <strong>3.3</strong></td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c10" data-step="4.7"></td>
+<td>J10 I2C</td>
+<td>1: <strong>3.3</strong>; 2 SCL, 3 SDA: <strong>3.3</strong>; 4: GND 0</td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c11" data-step="4.7"></td>
+<td>J11 level</td>
+<td>1: <strong>3.3</strong> (<strong>VR here = JP1 wrong, stop</strong>); 2, 3: float; 4: GND 0</td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c12" data-step="4.7"></td>
+<td>J12 row A3</td>
+<td>1: <strong>+5V VR</strong>; 2: 0; 3: GND</td>
+<td>pin 2: 22 kΩ</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c13" data-step="4.7"></td>
+<td>J12 row A2</td>
+<td>4: <strong>3.3</strong>; 5: float; 6: GND</td>
+<td>pin 5: OL</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c14" data-step="4.7"></td>
+<td>J12 rows P0_7 to P1_7</td>
+<td>7, 10, 13, 16, 19, 22, 25: <strong>3.3</strong>; the next pin: 3.3; the third: GND</td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c15" data-step="4.7"></td>
+<td>J12 row PWR</td>
+<td>28: <strong>3.3</strong>; 29: <strong>+5V VR</strong>; 30: GND. Neighbours: one probe only, no slip</td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c16" data-step="4.7"></td>
+<td>J13, J14</td>
+<td>1: +5V <strong>VR</strong>; 2: <strong>4.28</strong>; 3: GND 0</td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c17" data-step="4.7"></td>
+<td>J15</td>
+<td>1: <strong>3.3</strong>; 2: <strong>3.3</strong>; 3: GND 0</td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c18" data-step="4.7"></td>
+<td>J3 encoder</td>
+<td>1, 2: float; 3: <strong>3.3</strong>; 4: GND 0</td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c19" data-step="4.7"></td>
+<td>J1 display</td>
+<td>7: <strong>3.3</strong>; 8: GND 0; 1 to 6: float</td>
+<td>–</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.7:c20" data-step="4.7"></td>
+<td>J2 MAX31865</td>
+<td>1: <strong>3.3</strong>; 2: GND 0; 3 to 8: float</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>GATE 4A:</strong> 4.5 passes without exception. Otherwise the XIAO is not soldered.</p>
+<h3 id="4b-the-xiao">4B. The XIAO</h3>
+<ul>
+<li class="task"><input type="checkbox" data-k="4.8:c1" data-step="4.8"> <strong>4.8</strong> Ribbon unplugged, power off, no USB. Solder one corner pad, align, then the others. Then BEEP from the <strong>half-hole on the module</strong> to its test point, <em>0 Ω</em>:</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pad → point</th>
+<th>Pad → point</th>
+<th>Pad → point</th>
+<th>Pad → point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14 → D1.1</td>
+<td>23 → J2.5</td>
+<td>1 → R13.2</td>
+<td>17 → R20.2</td>
+</tr>
+<tr>
+<td>13 → TP3</td>
+<td>10 → R3.2</td>
+<td>15 → J2.7</td>
+<td>4 → R4.1</td>
+</tr>
+<tr>
+<td>12 → C8.1</td>
+<td>22 → J2.4</td>
+<td>2 → R14.2</td>
+<td>18 → R21.2</td>
+</tr>
+<tr>
+<td>11 → J1.3</td>
+<td>9 → R2.2</td>
+<td>16 → R11.1</td>
+<td>5 → R5.1</td>
+</tr>
+<tr>
+<td></td>
+<td>21 → J2.6</td>
+<td>3 → R19.2</td>
+<td>19 → J1.2</td>
+</tr>
+<tr>
+<td></td>
+<td>8 → R8.1</td>
+<td>6 → R1.2</td>
+<td>20 → J1.1, 7 → R12.1</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li class="task"><input type="checkbox" data-k="4.8:c2" data-step="4.8"> Neighbours <strong>not</strong> joined (no beep). Back edge, in this order: 14, 13, 12, 11, 23, 10, 22, 9, 21, 8. Front edge: 1, 15, 2, 16, 3, 17, 4, 18, 5, 19, 6, 20, 7.</li>
+<li class="task"><input type="checkbox" data-k="4.9:c1" data-step="4.9"> <strong>4.9 USB alone</strong>, ribbon still unplugged. D1.1: <input type="text" class="blank" data-k="4.9:v1" data-step="4.9" size="7" autocomplete="off" aria-label="value 4.9"> V, <em>4.75 to 5.25</em>. C8.1: <input type="text" class="blank" data-k="4.9:v2" data-step="4.9" size="7" autocomplete="off" aria-label="value 4.9"> V, <em>3.2 to 3.4</em>. <strong>TP1: <input type="text" class="blank" data-k="4.9:v3" data-step="4.9" size="7" autocomplete="off" aria-label="value 4.9"> V and TP2: <input type="text" class="blank" data-k="4.9:v4" data-step="4.9" size="7" autocomplete="off" aria-label="value 4.9"> V, under 0.5 V</strong> (<em>estimate: D1 only leaks</em>). TP1 above 1 V: unplug, D1 is reversed, shorted or bridged. The page still opens.</li>
+<li class="task"><input type="checkbox" data-k="4.10:c1" data-step="4.10"> <strong>4.10 External 5 V alone:</strong> USB out, ribbon in, 5 V on TB1 (1 A source, no 66 Ω: the Wi-Fi peaks need it). TP1 = <input type="text" class="blank" data-k="4.10:v1" data-step="4.10" size="7" autocomplete="off" aria-label="value 4.10">, <em>VR less about 0.02 V</em>. TP2 = <input type="text" class="blank" data-k="4.10:v2" data-step="4.10" size="7" autocomplete="off" aria-label="value 4.10">, <em>3.235 to 3.365</em>. D1.1 = <input type="text" class="blank" data-k="4.10:v3" data-step="4.10" size="7" autocomplete="off" aria-label="value 4.10">, <em>4.6 to 4.7 V (spec)</em>. C8.1 = <input type="text" class="blank" data-k="4.10:v4" data-step="4.10" size="7" autocomplete="off" aria-label="value 4.10">, <em>3.2 to 3.4</em>. TB2.2, TB3.2, TB4.2 with the 470 Ω across: <em>0 V across the load</em> <input type="text" class="blank" data-k="4.10:v5" data-step="4.10" size="7" autocomplete="off" aria-label="value 4.10"> / <input type="text" class="blank" data-k="4.10:v6" data-step="4.10" size="7" autocomplete="off" aria-label="value 4.10"> / <input type="text" class="blank" data-k="4.10:v7" data-step="4.10" size="7" autocomplete="off" aria-label="value 4.10">.</li>
+<li class="task"><input type="checkbox" data-k="4.11:c1" data-step="4.11"> <strong>4.11 Both supplies</strong>, only if 4.9 and 4.10 passed: plug the USB in while the 5 V is on. TP1 and TP2 do not move: <input type="text" class="blank" data-k="4.11:v1" data-step="4.11" size="7" autocomplete="off" aria-label="value 4.11"> / <input type="text" class="blank" data-k="4.11:v2" data-step="4.11" size="7" autocomplete="off" aria-label="value 4.11">.</li>
+</ul>
+<h3 id="4c-the-modules-one-at-a-time">4C. The modules, one at a time</h3>
+<p>For each: <strong>power off, TP1 under 0.5 V</strong>, plug the module with its pin 1 on the square pad, power on, read TP2, touch the module and U3.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Step</th>
+<th>Module</th>
+<th>Check before power</th>
+<th>TP2 (3.235 to 3.365 V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input type="checkbox" data-k="4.12:c1" data-step="4.12"></td>
+<td>4.12</td>
+<td>U5 ADS1115</td>
+<td>VDD at the left (21.0, 36.0)</td>
+<td><input type="text" class="blank cell" data-k="4.12:v1" data-step="4.12" size="7" autocomplete="off" aria-label="value 4.12"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.13:c1" data-step="4.13"></td>
+<td>4.13</td>
+<td>U4 AW9523</td>
+<td>VIN at the lower left (26.4, 16.4)</td>
+<td><input type="text" class="blank cell" data-k="4.13:v1" data-step="4.13" size="7" autocomplete="off" aria-label="value 4.13"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.14:c1" data-step="4.14"></td>
+<td>4.14</td>
+<td>U2 MAX31865</td>
+<td>VIN at the right (51.6, 42.0)</td>
+<td><input type="text" class="blank cell" data-k="4.14:v1" data-step="4.14" size="7" autocomplete="off" aria-label="value 4.14"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.15:c1" data-step="4.15"></td>
+<td>4.15</td>
+<td>J3 encoder</td>
+<td>GA at the left</td>
+<td><input type="text" class="blank cell" data-k="4.15:v1" data-step="4.15" size="7" autocomplete="off" aria-label="value 4.15"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="4.16:c1" data-step="4.16"></td>
+<td>4.16</td>
+<td>J1 display</td>
+<td>pin 1 at the front right; 2.10 passed</td>
+<td><input type="text" class="blank cell" data-k="4.16:v1" data-step="4.16" size="7" autocomplete="off" aria-label="value 4.16"></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li class="task"><input type="checkbox" data-k="4.17:c1" data-step="4.17"> <strong>4.17</strong> I2C pull-ups with U4 and U5 plugged, <strong>power off</strong>, Ω J10.3 – J10.1 and J10.2 – J10.1: <input type="text" class="blank" data-k="4.17:v1" data-step="4.17" size="7" autocomplete="off" aria-label="value 4.17"> / <input type="text" class="blank" data-k="4.17:v2" data-step="4.17" size="7" autocomplete="off" aria-label="value 4.17">. <em>About 3.2 kΩ if the ADS1115 module has no pull-up, about 2.45 kΩ if it has 10 kΩ (calc). Under 1.5 kΩ: look for the cause.</em></li>
+<li class="task"><input type="checkbox" data-k="4.18:c1" data-step="4.18"> <strong>4.18</strong> After 10 minutes with everything on: U3 <em>barely warm</em> (at 100 mA: 1.7 V x 0.1 A x 50 °C/W = 9 °C above the air). <strong>Too hot to keep a finger on: power off</strong>, something overloads 3V3P. (The tab is 3.3 V, safe to touch, not to short.)</li>
+<li class="task"><input type="checkbox" data-k="4.19:c1" data-step="4.19"> <strong>4.19</strong> Total current with the page open: <input type="text" class="blank" data-k="4.19:v1" data-step="4.19" size="7" autocomplete="off" aria-label="value 4.19"> mA. <em>Under 600 mA (spec).</em></li>
+</ul>
+<p><strong>GATE 4:</strong> TP2 in range with every module, U3 barely warm, no output on.</p>
+<hr />
+<h2 id="stage-5-the-test-page-toolsboard_test-checked-with-the-multimeter">Stage 5: the test page (<code>tools/board_test/</code>), checked with the multimeter</h2>
+<p><strong>Before opening the page:</strong> gate 4 passed; no SSR, dimmer or sensor of the machine connected; 5 V on TB1; measured R33 to R36 in the program. At the start all outputs are off. They need the arm switch, and they go off by themselves when the page stops talking.</p>
+<h3 id="i2c-scan">I2C scan</h3>
+<ul>
+<li class="task"><input type="checkbox" data-k="5.1:c1" data-step="5.1"> <strong>5.1</strong> Found: <strong>0x48</strong> (ADS1115) and <strong>0x58</strong> (AW9523). 0x49: ADDR is on VDD. 0x59 to 0x5B: an address jumper of the AW9523 is closed; <strong>stop</strong>, some outputs would start high. (0x50 appears only with the dimmer.)</li>
+</ul>
+<h3 id="rails-adc">Rails &amp; ADC</h3>
+<p>"V at pin" is the voltage on the ADS1115, "V before divider" the one on the connector. <em>Expected: page and multimeter within 1.5 %.</em> <strong>Never more than 3.3 V on an ADS1115 pin</strong> (manual), so never more than 3.3 V on J12.5.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Step</th>
+<th>Do</th>
+<th>Multimeter</th>
+<th>Page should show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input type="checkbox" data-k="5.2:c1" data-step="5.2"></td>
+<td>5.2</td>
+<td>nothing</td>
+<td>TB1.1 – TB1.2 =</td>
+<td>A1: the same VR (2.73 V at the pin)</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.3:c1" data-step="5.3"></td>
+<td>5.3</td>
+<td>J6 empty</td>
+<td>J6.2 = 0 V</td>
+<td>A0 0 V; <strong>pressure = fault</strong>, no value in bar</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.4:c1" data-step="5.4"></td>
+<td>5.4</td>
+<td>1.5 V cell: + on J6.2, − on J6.3</td>
+<td>J6.2 – J6.3 =</td>
+<td>A0 the same. Pressure = (V / VR − 0.1) / 0.8 x 12: <strong>3.0 bar</strong> for 1.50 V and 5.00 V</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.5:c1" data-step="5.5"></td>
+<td>5.5</td>
+<td>two 1 kΩ in series from J6.1 to J6.3, middle on J6.2</td>
+<td>J6.2 – J6.3 = (2.44 V)</td>
+<td>A0 the same; <strong>5.8 bar</strong></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.6:c1" data-step="5.6"></td>
+<td>5.6</td>
+<td>wire J6.1 – J6.2</td>
+<td>VR</td>
+<td>A0 = VR (2.73 V at the pin); pressure = fault (ratio 1.0)</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.7:c1" data-step="5.7"></td>
+<td>5.7</td>
+<td>1.5 V cell: + on J12.5, − on J12.6</td>
+<td>=</td>
+<td>A2 the same</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.8:c1" data-step="5.8"></td>
+<td>5.8</td>
+<td>same cell: + on J12.2, − on J12.3</td>
+<td>=</td>
+<td>A3 the same</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pressure sensor itself gives 0.5 V (0 bar) to 4.5 V (12 bar), i.e. 0.27 to 2.45 V at the pin. At rest, plugged on J6 (red +, yellow signal, black −; check the crimping first): J6.2 = 10 % of VR, 0.50 V: <input type="text" class="blank" data-k="5.8:v1" data-step="5.8" size="7" autocomplete="off" aria-label="value 5.8">.</p>
+<h3 id="inputs">Inputs</h3>
+<p>Short SIG to GND with a wire and watch the page; release. V DC on the SIG pin.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Step</th>
+<th>Short</th>
+<th>Input</th>
+<th>Open</th>
+<th>Closed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input type="checkbox" data-k="5.9:c1" data-step="5.9"></td>
+<td>5.9</td>
+<td>TB6.1 – .2, TB7.1 – .2, TB8.1 – .2, TB5.1 – .2</td>
+<td>start, select, steam, ON/OFF</td>
+<td>3.3 V</td>
+<td>0 V (0.30 V at the U4 pin; it needs under 0.4 V, <em>AW</em>)</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.10:c1" data-step="5.10"></td>
+<td>5.10</td>
+<td>J13.2 – .3, J14.2 – .3</td>
+<td>spare 5 V, P0_4 and P0_5</td>
+<td>4.28 V</td>
+<td>0 V</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.11:c1" data-step="5.11"></td>
+<td>5.11</td>
+<td>J15.2 – .3</td>
+<td>spare 3.3 V, P0_6</td>
+<td>3.3 V</td>
+<td>0 V</td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.12:c1" data-step="5.12"></td>
+<td>5.12</td>
+<td>J12 pins 8–9, 11–12, 14–15, 17–18, 20–21, 23–24, 26–27</td>
+<td>P0_7, P1_0, P1_3 to P1_7</td>
+<td>3.3 V</td>
+<td>0 V</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each contact moves only its own line. An open input reading 0 V: U4 is not configured (its pins start as outputs at 0).</p>
+<h3 id="outputs">Outputs</h3>
+<ul>
+<li class="task"><input type="checkbox" data-k="5.13:c1" data-step="5.13"> <strong>5.13</strong> 470 Ω across the output under test, V DC across it. Not armed: a command does nothing. Then arm, one pulse at a time (up to 3 s for the boiler, 5 s for pump and valve, 10 s for TB9 / TB10; for the boiler tick "No PT100 on the bench"). <em>Expected: 0 V, then over VR − 0.3 V, then 0 V.</em></li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Output</th>
+<th>Off</th>
+<th>On</th>
+<th>Other outputs stay at 0 V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input type="checkbox" data-k="5.13:c2" data-step="5.13"></td>
+<td>TB2 pump</td>
+<td><input type="text" class="blank cell" data-k="5.13:v1" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+<td><input type="text" class="blank cell" data-k="5.13:v2" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+<td><input type="text" class="blank cell" data-k="5.13:v3" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.13:c3" data-step="5.13"></td>
+<td>TB3 boiler</td>
+<td><input type="text" class="blank cell" data-k="5.13:v4" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+<td><input type="text" class="blank cell" data-k="5.13:v5" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+<td><input type="text" class="blank cell" data-k="5.13:v6" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.13:c4" data-step="5.13"></td>
+<td>TB4 valve</td>
+<td><input type="text" class="blank cell" data-k="5.13:v7" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+<td><input type="text" class="blank cell" data-k="5.13:v8" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+<td><input type="text" class="blank cell" data-k="5.13:v9" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.13:c5" data-step="5.13"></td>
+<td>TB9 (P1_1)</td>
+<td><input type="text" class="blank cell" data-k="5.13:v10" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+<td><input type="text" class="blank cell" data-k="5.13:v11" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+<td><input type="text" class="blank cell" data-k="5.13:v12" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.13:c6" data-step="5.13"></td>
+<td>TB10 (P1_2)</td>
+<td><input type="text" class="blank cell" data-k="5.13:v13" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+<td><input type="text" class="blank cell" data-k="5.13:v14" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+<td><input type="text" class="blank cell" data-k="5.13:v15" data-step="5.13" size="7" autocomplete="off" aria-label="value 5.13"></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li class="task"><input type="checkbox" data-k="5.14:c1" data-step="5.14"> <strong>5.14 Safety, with the 470 Ω on TB2.</strong> During a long pulse: (a) close the browser tab: 0 V within about 1 s; (b) again, press RESET on the XIAO: 0 V at once; (c) again, "ALL OFF": 0 V at once. <strong>Any failure: no mains test.</strong></li>
+</ul>
+<h3 id="temperature">Temperature</h3>
+<p>Use a resistor in place of the PT100, on the PT100 plug of U2. Measure it first: 0.4 Ω of error is 1 °C.</p>
+<ul>
+<li class="task"><input type="checkbox" data-k="5.15:c1" data-step="5.15"> <strong>5.15</strong></li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Resistor</th>
+<th>PT100 law (Rref 430)</th>
+<th>Program as delivered (Rref 428)</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input type="checkbox" data-k="5.15:c2" data-step="5.15"></td>
+<td>nothing</td>
+<td>fault</td>
+<td>fault</td>
+<td><input type="text" class="blank cell" data-k="5.15:v1" data-step="5.15" size="7" autocomplete="off" aria-label="value 5.15"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.15:c3" data-step="5.15"></td>
+<td>wire (short)</td>
+<td>fault</td>
+<td>fault</td>
+<td><input type="text" class="blank cell" data-k="5.15:v2" data-step="5.15" size="7" autocomplete="off" aria-label="value 5.15"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.15:c4" data-step="5.15"></td>
+<td>100.0 Ω</td>
+<td>0.0 °C</td>
+<td>−1.2 °C</td>
+<td><input type="text" class="blank cell" data-k="5.15:v3" data-step="5.15" size="7" autocomplete="off" aria-label="value 5.15"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.15:c5" data-step="5.15"></td>
+<td>120.0 Ω</td>
+<td>51.6 °C</td>
+<td>50.1 °C</td>
+<td><input type="text" class="blank cell" data-k="5.15:v4" data-step="5.15" size="7" autocomplete="off" aria-label="value 5.15"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.15:c6" data-step="5.15"></td>
+<td>133 Ω (100 + 33, spares)</td>
+<td>85.5 °C</td>
+<td>83.9 °C</td>
+<td><input type="text" class="blank cell" data-k="5.15:v5" data-step="5.15" size="7" autocomplete="off" aria-label="value 5.15"></td>
+</tr>
+<tr>
+<td><input type="checkbox" data-k="5.15:c7" data-step="5.15"></td>
+<td>138.5 Ω</td>
+<td>100.0 °C</td>
+<td>98.3 °C</td>
+<td><input type="text" class="blank cell" data-k="5.15:v6" data-step="5.15" size="7" autocomplete="off" aria-label="value 5.15"></td>
+</tr>
+</tbody>
+</table></div>
+<p>R = 100 x (1 + 3.9083e-3 T − 5.775e-7 T²). A 1 % resistor of 100 Ω is worth ±2.6 °C: use its measured value (at 0 °C, 0.39 Ω per °C). The second column assumes that the module's resistor is exactly 430 Ω; 428 is the value your present firmware uses with this module.</p>
+<h3 id="flow">Flow</h3>
+<ul>
+<li class="task"><input type="checkbox" data-k="5.16:c1" data-step="5.16"> <strong>5.16</strong> J7 and J8 empty: J7.2 = <input type="text" class="blank" data-k="5.16:v1" data-step="5.16" size="7" autocomplete="off" aria-label="value 5.16">, <em>4.28 V</em>; J8.2 = <input type="text" class="blank" data-k="5.16:v2" data-step="5.16" size="7" autocomplete="off" aria-label="value 5.16">, <em>4.83 V</em>; both levels high on the page.</li>
+<li class="task"><input type="checkbox" data-k="5.17:c1" data-step="5.17"> <strong>5.17</strong> Tap a wire J7.2 – J7.3: "flow In" counts, "flow Out" does not. The same on J8.2 – J8.3 for "flow Out". One tap gives several counts (the wire bounces): normal. The wire carries 1 mA (J7) or 5 mA (J8).</li>
+<li class="task"><input type="checkbox" data-k="5.18:c1" data-step="5.18"> <strong>5.18</strong> Wire J7.2 – J7.1, then J8.2 – J8.1 (a 5 V push-pull sensor): level high, and V DC on R8.1 / R11.1 of the carrier = <input type="text" class="blank" data-k="5.18:v1" data-step="5.18" size="7" autocomplete="off" aria-label="value 5.18"> / <input type="text" class="blank" data-k="5.18:v2" data-step="5.18" size="7" autocomplete="off" aria-label="value 5.18">, <em><strong>3.21 V</strong> = VR x 18 / 28</em>. Over 3.5 V: stop.</li>
+<li class="task"><input type="checkbox" data-k="5.19:c1" data-step="5.19"> <strong>5.19</strong> Real sensors, wire order checked first (<strong>a wrong order destroys the Digmesa</strong>, its data sheet; the USN-HS06PD order varies by batch). J8, turbine still: GPIO side (R11.1) about 3.1 V or under 0.5 V, depending on its position. Do not blow compressed air into the Digmesa (data sheet).</li>
+</ul>
+<h3 id="encoder">Encoder</h3>
+<ul>
+<li class="task"><input type="checkbox" data-k="5.20:c1" data-step="5.20"> <strong>5.20</strong> J3.1 and J3.2, contacts open: <em>3.3 V</em>. Turn right, then left: the count goes up, then down. Push: the push is seen and J3.1 = <input type="text" class="blank" data-k="5.20:v1" data-step="5.20" size="7" autocomplete="off" aria-label="value 5.20"> V, <strong><em>under 0.8 V</em></strong> (about 1.6 V: the 0 Ω modification is missing, <em>spec</em> J3).</li>
+</ul>
+<h3 id="level">Level</h3>
+<ul>
+<li class="task"><input type="checkbox" data-k="5.21:c1" data-step="5.21"> <strong>5.21</strong> J11.1 = <input type="text" class="blank" data-k="5.21:v1" data-step="5.21" size="7" autocomplete="off" aria-label="value 5.21"> V, <em>3.3 V (JP1 2-3)</em>. Sensor not plugged: "no echo". Power off, plug the HC-SR04P, power on. A flat board at 20 cm, then 50 cm: <input type="text" class="blank" data-k="5.21:v2" data-step="5.21" size="7" autocomplete="off" aria-label="value 5.21"> / <input type="text" class="blank" data-k="5.21:v3" data-step="5.21" size="7" autocomplete="off" aria-label="value 5.21"> mm, <em>within 1 cm (estimate)</em>. Echo is a short pulse: the multimeter only shows a low average.</li>
+<li class="task"><input type="checkbox" data-k="5.22:c1" data-step="5.22"> <strong>5.22</strong> With the ribbon at its final length: 5 minutes of readings with no false input change (wires INT, TRIG and ECHO are side by side).</li>
+</ul>
+<h3 id="display">Display</h3>
+<ul>
+<li class="task"><input type="checkbox" data-k="5.23:c1" data-step="5.23"> <strong>5.23</strong> Each pattern: right colours, no line, no flicker. Backlight 0, 50, 100 %: J1.1 = <input type="text" class="blank" data-k="5.23:v1" data-step="5.23" size="7" autocomplete="off" aria-label="value 5.23"> / <input type="text" class="blank" data-k="5.23:v2" data-step="5.23" size="7" autocomplete="off" aria-label="value 5.23"> / <input type="text" class="blank" data-k="5.23:v3" data-step="5.23" size="7" autocomplete="off" aria-label="value 5.23"> V, <em>0 / about 1.65 / 3.3 V (average of the PWM)</em>. TP2 stays in range at 100 %.</li>
+</ul>
+<h3 id="dimmer">Dimmer</h3>
+<ul>
+<li class="task"><input type="checkbox" data-k="5.24:c1" data-step="5.24"> <strong>5.24</strong> J9 empty: pin 1 = 3.3 V, pins 3 and 4 = 3.3 V, pin 2 = GND. (Done in 4.7; repeat if the I2C bus was touched.)</li>
+<li class="task"><input type="checkbox" data-k="5.25:c1" data-step="5.25"> <strong>5.25</strong> Only if the dimmer is <strong>out of the machine, with nothing on its AC terminals</strong>: Ω between each of the 4 low-voltage pins and each AC terminal = <strong>OL</strong>. Then plug it on J9 (power off first): 0x50 answers, 0 Hz. Absent: it is probably still in UART mode (<em>spec</em>, J9). Its supply current is not documented; TP2 must stay in range: <input type="text" class="blank" data-k="5.25:v1" data-step="5.25" size="7" autocomplete="off" aria-label="value 5.25">.</li>
+</ul>
+<p><strong>GATE 5:</strong> every line above passes, and 5.14 passes three times in a row.</p>
+<hr />
+<h2 id="stage-6-in-the-machine">Stage 6: in the machine</h2>
+<p><strong>230 V can kill. For each step marked UNPLUGGED, the machine's plug is out of the wall and in your sight.</strong> Then wait 5 minutes and check V DC under 0.5 V between TB1.1 and TB1.2. If you have a doubt about a mains wire, stop and ask a qualified person.</p>
+<p><strong>Never measure live:</strong> SSR output terminals, dimmer AC terminals, pump, boiler, valve, ON/OFF switch, IRM-30 input. An SSR that is "off" still lets 230 V through on its output (measured, <em>dec</em>).</p>
+<h3 id="6a-unplugged-insulation-and-wiring">6A. UNPLUGGED: insulation and wiring</h3>
+<p>A multimeter only finds gross faults. It is not a 500 V insulation test.</p>
+<ul>
+<li class="task"><input type="checkbox" data-k="6.1:c1" data-step="6.1"> <strong>6.1</strong> Earth pin of the plug – metal body: <input type="text" class="blank" data-k="6.1:v1" data-step="6.1" size="7" autocomplete="off" aria-label="value 6.1"> Ω, <em>under 1 Ω</em>. Then, with the 5 V wires in place, – board GND (TB1.2 wire): <em>under 1 Ω</em>, the GND is tied to earth on purpose (<em>spec</em>, Ground).</li>
+<li class="task"><input type="checkbox" data-k="6.2:c1" data-step="6.2"> <strong>6.2</strong> Ω, 20 M range, ON/OFF switch in both positions. L pin, then N pin of the plug, to each of: earth, +5 V wire, GND wire. <em>OL, or a value that climbs to several MΩ (estimate).</em> A steady value under 1 MΩ: stop.</li>
+<li class="task"><input type="checkbox" data-k="6.3:c1" data-step="6.3"> <strong>6.3</strong> Low-voltage side of each SSR (both input wires, unplugged from the board) to each of its output terminals: <em>OL</em>. The same for the dimmer's 4 pins to its AC terminals: <em>OL</em> (measured OL on 2026-12-09, <em>spec</em>).</li>
+<li class="task"><input type="checkbox" data-k="6.4:c1" data-step="6.4"> <strong>6.4 Contacts for TB5 to TB8</strong>, wires unplugged from the board: each wire to L and to N, switch in both positions: <em>OL</em>. The steam switch was a 230 V switch: <strong>none of its former mains wires may remain</strong> (<em>spec</em>). Closed contact: <em>under 10 Ω</em>.</li>
+<li class="task"><input type="checkbox" data-k="6.5:c1" data-step="6.5"> <strong>6.5</strong> The original safety thermostat / thermal fuse is still in series with the boiler element: follow the wire. An SSR usually fails closed; nothing on these boards replaces it.</li>
+<li class="task"><input type="checkbox" data-k="6.6:c1" data-step="6.6"> <strong>6.6</strong> SSR input polarity: the wire of TBx.1 goes to <strong>+</strong>, TBx.2 to <strong>−</strong>. The pump uses the <strong>DC-DC</strong> SSR (an AC SSR does not work on it, <em>dec</em>). U3's tab, the boards and the spacers touch no metal.</li>
+<li class="task"><input type="checkbox" data-k="6.7:c1" data-step="6.7"> <strong>6.7</strong> Label every JST XH plug: all ten 2-pin plugs are identical.</li>
+</ul>
+<h3 id="6b-the-5-v-supply-alone">6B. The 5 V supply alone</h3>
+<ul>
+<li class="task"><input type="checkbox" data-k="6.8:c1" data-step="6.8"> <strong>6.8</strong> UNPLUGGED: clip the meter (V DC) on the free 5 V plug, insulate it, leave it off the board, close the machine. Plug in: <input type="text" class="blank" data-k="6.8:v1" data-step="6.8" size="7" autocomplete="off" aria-label="value 6.8"> V, <em>4.875 to 5.125 V (IRM); 5.01 V measured on 2026-12-09</em>. Check the sign: + on pin 1. Unplug, wait.</li>
+</ul>
+<h3 id="6c-first-start-no-load-can-run">6C. First start, no load can run</h3>
+<ul>
+<li class="task"><input type="checkbox" data-k="6.9:c1" data-step="6.9"> <strong>6.9</strong> UNPLUGGED. Connect in this order: 5 V (TB1), ribbon, contacts (TB5 to TB8), sensors (J6, J7, J8), encoder, display, PT100, level sensor. <strong>Leave unplugged: TB2, TB3, TB4 and J9.</strong> Close the machine so that no 230 V part can be touched. Use a socket behind a 30 mA differential breaker.</li>
+<li class="task"><input type="checkbox" data-k="6.10:c1" data-step="6.10"> <strong>6.10</strong> Plug in. Use the page over Wi-Fi, not a USB cable. Read on the page: rail <input type="text" class="blank" data-k="6.10:v1" data-step="6.10" size="7" autocomplete="off" aria-label="value 6.10"> V (<em>4.875 to 5.125</em>), temperature near the room's, pressure near 0 bar, ON/OFF, steam and buttons follow the hand. Nothing hums, nothing heats. Unplug.</li>
+</ul>
+<h3 id="6d-loads-one-at-a-time">6D. Loads, one at a time</h3>
+<p>Between two loads: UNPLUG, wait, connect the next one, close. <strong>One hand near the wall plug during each test.</strong> If anything stays on after the pulse: pull the plug.</p>
+<ul>
+<li class="task"><input type="checkbox" data-k="6.11:c1" data-step="6.11"> <strong>6.11 Valve</strong> (TB4 only): pulse 0.5 s: one click on, one off.</li>
+<li class="task"><input type="checkbox" data-k="6.12:c1" data-step="6.12"> <strong>6.12 Pump</strong> (TB2 and the dimmer on J9; they are in series). <strong>Water in the tank, portafilter off.</strong> First the dimmer: 0x50 answers, 50 Hz shown. Then dimmer + pump, 1 s, then 3 s: it pumps, "flow In" counts, silence afterwards. Repeat until water comes out of the group: the boiler is then full. Check the dimmer's and the pump's temperature by hand <strong>after unplugging</strong> (vibration pumps are not covered by the dimmer's documentation).</li>
+<li class="task"><input type="checkbox" data-k="6.13:c1" data-step="6.13"> <strong>6.13</strong> Unplugged, look for water near the boards; dry before going on.</li>
+<li class="task"><input type="checkbox" data-k="6.14:c1" data-step="6.14"> <strong>6.14 Boiler, last</strong> (TB3), only if 6.12 filled it, the page shows a plausible temperature and "No PT100 on the bench" is <strong>not</strong> ticked. One pulse of 0.5 s, then wait 1 minute. Then one of 3 s. Temperature before <input type="text" class="blank" data-k="6.14:v1" data-step="6.14" size="7" autocomplete="off" aria-label="value 6.14">, after 1 minute <input type="text" class="blank" data-k="6.14:v2" data-step="6.14" size="7" autocomplete="off" aria-label="value 6.14">. <em>It rises a little, then stops.</em> Rising for more than a minute after the pulse: treat the SSR as stuck closed: <strong>pull the plug</strong>. No long heating with the test page.</li>
+<li class="task"><input type="checkbox" data-k="6.15:c1" data-step="6.15"> <strong>6.15</strong> SSR input voltage, optional, only if TB2 to TB4 can be reached with <strong>no 230 V part within reach</strong>; otherwise skip it. V DC TBx.1 – TBx.2 during a pulse: <em>about 4.8 V (spec)</em>.</li>
+<li class="task"><input type="checkbox" data-k="6.16:c1" data-step="6.16"> <strong>6.16</strong> Pump running, 5 minutes of short pulses: no I2C error in the log, no false flow pulse with the pump off, the rail stays over 4.875 V.</li>
+</ul>
+<p><strong>GATE 6:</strong> every load goes off by itself, no I2C error, no leak. Only then install the real firmware.</p>
+<hr />
+<h2 id="appendix-known-traps-of-these-boards">Appendix: known traps of these boards</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Trap</th>
+<th>What it does</th>
+<th>Tested at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R9 = 1 kΩ</strong>, not the 4.7 kΩ of KiCad and the order list</td>
+<td>flow Out only 0.28 V above the threshold</td>
+<td>2.2, 3.12, 4.5</td>
+</tr>
+<tr>
+<td><strong>R64 not fitted, JP1 2-3</strong> with the HC-SR04P. JP1 1-2 and R64 go together</td>
+<td>JP1 1-2 without R64: 5 V towards GPIO 2. R64 with 2-3: 2.12 V, no reading</td>
+<td>3.3, 3.4, 4.7</td>
+</tr>
+<tr>
+<td>JP1: solder over all three pads</td>
+<td>+5 V on 3V3P: display, XIAO and U4 inputs at risk</td>
+<td>3.4, 3.9</td>
+</tr>
+<tr>
+<td><strong>J12: row A3 has +5 V</strong> on its V+ pin, all others 3V3P; row PWR has +5 V in the middle</td>
+<td>a 3.3 V sensor in the wrong row; a probe slip</td>
+<td>4.7</td>
+</tr>
+<tr>
+<td>J12.5 (A2) has no divider</td>
+<td>over 3.3 V there damages the ADS1115</td>
+<td>5.7</td>
+</tr>
+<tr>
+<td>PN2222A order C-B-E or E-B-C</td>
+<td>weak or no switching</td>
+<td>2.4, 3.8</td>
+</tr>
+<tr>
+<td><strong>U3 tab = VOUT</strong>, live 3.3 V</td>
+<td>any metal contact shorts 3V3P</td>
+<td>2.5, 6.6</td>
+</tr>
+<tr>
+<td>U3.2 / U3.3 side by side</td>
+<td>a probe slip puts 5 V on 3V3P: use TP1 to TP3</td>
+<td>stage 0</td>
+</tr>
+<tr>
+<td>Tantalums C6, C7, C13 reversed</td>
+<td>they can burn. + side: C6 front, C7 left, C13 left</td>
+<td>2.6, 3.3, 3.10</td>
+</tr>
+<tr>
+<td>AW9523 "5V Safe" on Adafruit's drawing</td>
+<td>wrong here: 3.3 V maximum</td>
+<td>3.9</td>
+</tr>
+<tr>
+<td>AW9523 board: inner row all VCC</td>
+<td>header in the wrong row shorts everything</td>
+<td>2.9</td>
+</tr>
+<tr>
+<td>AW9523 pins start as <strong>outputs at 0</strong></td>
+<td>inputs read 0 V until configured; TB9 / TB10 off</td>
+<td>5.9 to 5.12</td>
+</tr>
+<tr>
+<td>AW9523 reset is not wired</td>
+<td>TB9 / TB10 keep their state while the XIAO resets</td>
+<td>leave no load there</td>
+</tr>
+<tr>
+<td>MAX31865: GND is pin 2, 3V3 pin 3</td>
+<td>swapped in the <em>spec</em> until 2026-12-17</td>
+<td>2.8</td>
+</tr>
+<tr>
+<td>MAX31865 jumpers for 2 wires</td>
+<td>fault or false temperature</td>
+<td>2.8, 5.15</td>
+</tr>
+<tr>
+<td>Ribbon plug crimped the wrong way round</td>
+<td>+5 V to GND (wires 3 / 4)</td>
+<td>2.13</td>
+</tr>
+<tr>
+<td>All ten XH 2-pin plugs are identical</td>
+<td>5 V into a control input, or a short through a contact</td>
+<td>6.7</td>
+</tr>
+<tr>
+<td><strong>J15 is on 3.3 V</strong>, J6, J7, J8, J13, J14 on 5 V</td>
+<td>a 5 V output on J15 exceeds U4's limit through only 1 kΩ</td>
+<td>4.7</td>
+</tr>
+<tr>
+<td>J3, J9, J10, J11 take the same plug</td>
+<td>harmless according to the <em>spec</em>, but the bus stops</td>
+<td>mark the plugs</td>
+</tr>
+<tr>
+<td>No fuse on the 5 V side; the IRM-30 gives 6 A</td>
+<td>a short heats tracks and wires (it protects itself at 105 to 160 % only)</td>
+<td>stages 3 and 4 before 6</td>
+</tr>
+<tr>
+<td>D1 reversed or shorted</td>
+<td>the USB would feed the whole rail</td>
+<td>3.10, 4.9</td>
+</tr>
+<tr>
+<td>USB alone with a program that drives its pins high</td>
+<td>feeds the unpowered modules through their inputs. The test program releases them; another sketch may not</td>
+<td>4.9</td>
+</tr>
+<tr>
+<td>GPIO 6, 7, 8 at power-up</td>
+<td>expected low only (X5 of the <em>spec</em>; the test program's README confirms it from the ESP32-S3 data sheet, which is not in the repository)</td>
+<td>watch the 470 Ω in 4.10</td>
+</tr>
+<tr>
+<td>Dimmer ships in UART mode; it keeps its level through a reset</td>
+<td>absent at 0x50; the pump SSR stays the real cut-off</td>
+<td>5.25, 6.12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Not checked (no source found):</strong> polarity marks and size of the tantalums; CDIL transistor order; pull-ups of the ADS1115 module; FPC adapter pin mapping and ribbon type; resistance of U3 when unpowered; tolerance of the XIAO's 3.3 V; leakage of D1; GA to GND resistance with the knob pushed; input current and minimum voltage of your three SSRs; supply current of the DimmerLink; insulation values of the machine; time for the mains side to discharge after unplugging (5 minutes is a precaution, not a data sheet value).</p>
+<script>
+(function(){
+var T={"checked":"checked","confirm":"Erase every checkbox and value (both languages)?","copied":"Copied to the clipboard.","select":"Select the text and copy it.","header":"Multimeter test plan, results","value":"value","nostore":"This browser does not save: export before closing the page."}, P="testplan:", fields=[].slice.call(document.querySelectorAll("input[data-k]")), ok=true;
+function get(k){try{return localStorage.getItem(P+k)}catch(e){ok=false;return null}}
+function set(k,v){try{if(v)localStorage.setItem(P+k,v);else localStorage.removeItem(P+k)}catch(e){ok=false}}
+function count(){var b=fields.filter(function(e){return e.type=="checkbox"});
+ document.getElementById("count").textContent=b.filter(function(e){return e.checked}).length+" / "+b.length+" "+T.checked+(ok?"":" - "+T.nostore)}
+function load(){fields.forEach(function(e){var v=get(e.dataset.k);if(e.type=="checkbox")e.checked=v=="1";else e.value=v||""});count()}
+function save(ev){var e=ev.target;if(!e.dataset||!e.dataset.k)return;set(e.dataset.k,e.type=="checkbox"?(e.checked?"1":""):e.value);count()}
+document.addEventListener("input",save);document.addEventListener("change",save);
+addEventListener("storage",load);addEventListener("pageshow",load);
+function report(){var steps=[],by={};
+ fields.forEach(function(e){var s=e.dataset.step;if(!by[s]){by[s]={boxes:[],values:[]};steps.push(s)}
+  if(e.type=="checkbox")by[s].boxes.push(e.checked?"[x]":"[ ]");else by[s].values.push(e.value.trim()||"-")});
+ return T.header+" ("+new Date().toLocaleString()+")\n"+steps.map(function(s){
+  return s+"\t"+(by[s].boxes.join("")||"   ")+(by[s].values.length?"\t"+T.value+": "+by[s].values.join(" | "):"")}).join("\n")+"\n"}
+var panel=document.getElementById("panel"),area=panel.querySelector("textarea");
+document.getElementById("export").onclick=function(){area.value=report();panel.hidden=false;area.focus();area.select();
+ var done=false;try{done=document.execCommand("copy")}catch(e){}
+ document.getElementById("said").textContent=done?T.copied:T.select;
+ var a=document.getElementById("download");a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(area.value);
+ scrollTo(0,0)};
+document.getElementById("close").onclick=function(){panel.hidden=true};
+document.getElementById("clear").onclick=function(){if(!confirm(T.confirm))return;
+ fields.forEach(function(e){set(e.dataset.k,"")});load()};
+load();
+})();
+</script>
+</body></html>
