@@ -58,7 +58,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 | Mount for HC-SR04, plastic, swivel (other model) | | 1 | level sensor holder |
 | [Crimp terminal set 2.8 / 4.8 / 6.3 mm, 180 pieces](https://funduino.com/fr/products/jeu-de-cosses-de-cables-a-sertir-fiche-prise-manchon-2-8-4-8-6-3-mm-180-pieces) | | 1 | 6.35 mm terminals (chosen by Vivien, 2026-12-16, instead of the Reichelt ones). 4.54 EUR (given by Vivien). Contents and wire range **not read** (the page answered 429) |
 
-**Hardware store (not found at Reichelt nor Funduino):** self-tapping M2.5 screws 16 / 18 mm and 6 to 8 mm, plain M2.5 spacer 10 / 11 mm, one M2.5 hex spacer for the ADS1115, 10 mm (socket 8 + plastic of the module's male header 2.5, less the 0.5 washer: check on the assembled stack) with 2 screws and 2 M2.5 washers of 6 mm (the board hole is 5.2 mm), M2.5 nylon standoff of about 11 mm with 2 screws (MAX31865, measure on the assembled stack).
+**Hardware store (not found at Reichelt nor Funduino):** self-tapping M2.5 screws 16 / 18 mm and 4 to 5 mm, plain M2.5 spacer 10 / 11 mm, one M2.5 hex spacer for the ADS1115, 10 mm (socket 8 + plastic of the module's male header 2.5, less the 0.5 washer: check on the assembled stack) with 2 screws and 2 M2.5 washers of 6 mm (the board hole is 5.2 mm), M2.5 nylon standoff of about 11 mm with 2 screws (MAX31865, measure on the assembled stack).
 
 ---
 
@@ -115,7 +115,7 @@ Same split as below (Reichelt + Funduino), redone for the XIAO board, and for th
 | **plain nylon spacer for M2.5**, outside diameter 6 mm at most, **10 mm and 11 mm** (and one 12 mm if the stack turns out taller) | 2 to 3 | between the carrier and the FPC adapter at the post (6.5, 59); the length equals the real height from the carrier top to the underside of the adapter: **measure on the assembled header stack, then keep the right one** |
 | **self-tapping M2.5 screws, 16 mm and 18 mm** (plastic screws, pan head), 2 of each | 4 | into the plastic post (hole just under 2 mm, 3 to 3.5 mm deep, no thread): length = 1.5 + spacer + 1.6 + 2.5 to 3 mm; with an 11 mm spacer, 17 mm would be ideal, 16 mm enters only 1.9 mm and 18 mm 3.9 mm (would bottom out), so the choice depends on the measured spacer |
 | M2.5 nylon standoff 3 mm + 2 screws | 1 | MAX31865, front-left hole |
-| M2.5 self-tapping screws, 6 to 8 mm | 3 | carrier on the posts (6.5, 9), (51.5, 59); length: carrier 1.6 + 2.5 to 3 mm of hole; the one at (51.5, 59) goes **before** the MAX31865, head under 3 mm |
+| M2.5 self-tapping screws, 4 to 5 mm | 3 | carrier on the posts (6.5, 9), (51.5, 59); length: 5.1 mm at most (carrier 1.6 + 3 to 3.5 mm of usable depth in the post, measured 2026-12-15); 5 mm if the hole is 3.5 mm deep, 4 mm if it is 3 mm: measure it first (bare-board plan, B2.5); the one at (51.5, 59) goes **before** the MAX31865, head under 3 mm |
 
 Reichelt / Funduino references for the spacers and screws are **not checked** (names to look up: "Abstandshülse M2,5", plastic screws M2.5 self-tapping).
 

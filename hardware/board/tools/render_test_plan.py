@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Writes ../docs/test_plan.html and test_plan.fr.html from the two .md files (python -m pip install markdown).
-No argument. Re-run after any edit of a .md; the English test_plan.md is the reference."""
+"""Writes the pages ../docs/test_plan.html and bare_board_test_plan.html, with their .fr.html, from the .md files
+(python -m pip install markdown). No argument. Re-run after any edit of a .md; the English .md is the reference."""
+import base64
 import html
 import pathlib
 import re
@@ -25,9 +26,12 @@ PAGES = [
         "value": "valeur",
         "nostore": "Ce navigateur n'enregistre pas : exportez avant de fermer la page."}),
 ]
+# The bare board plan: same pages, its steps start with a B so that the storage keys of the two plans never meet
+PAGES += [("bare_board_" + s, "bare_board_" + o, lang, "bare_board_" + other, dict(t, header=header))
+          for (s, o, lang, other, t), header in zip(PAGES, ("Bare board test plan, results", "Plan de test des cartes nues, résultats"))]
 
-STEP = re.compile(r"\*\*(\d+\.\d+)\b")
-ROW_STEP = re.compile(r"^\|\s*\[ \]\s*\|\s*(\d+\.\d+)\s*\|")
+STEP = re.compile(r"\*\*(B?\d+\.\d+)\b")
+ROW_STEP = re.compile(r"^\|\s*\[ \]\s*\|\s*(B?\d+\.\d+)\s*\|")
 LIST_ITEM = re.compile(r"^\s*(-|\d+\.) ")
 
 
@@ -173,12 +177,20 @@ load();
 """
 
 
+def embed(m):
+    data = base64.b64encode((DOCS / m[2]).read_bytes()).decode("ascii")
+    return '%sdata:image/png;base64,%s" style="max-width:100%%"' % (m[1], data)
+
+
 def render(source, lang, other, t):
     text = (DOCS / source).read_text(encoding="utf-8")
     md = markdown.Markdown(extensions=["tables", "sane_lists", "toc"])
     body = md.convert(prepare(text)).replace("@VALUE@", t["value"])
     body = body.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
     body = re.sub(r'<li>(\s*(?:<p>)?<input type="checkbox")', r'<li class="task">\1', body)
+    body = re.sub(r'(<img [^>]*?src=")([^":]+)"', embed, body)                      # the page stays a single file
+    for md_name, html_name, *_ in PAGES:
+        body = body.replace('href="%s"' % md_name, 'href="%s"' % html_name)
     title = re.search(r"^# (.+)$", text, re.M).group(1)
     toc = "".join('<li><a href="#%s">%s</a></li>' % (s["id"], s["name"])
                   for top in md.toc_tokens for s in top["children"])
