@@ -28,7 +28,7 @@ Fichiers cités : *spec* = `carrier_spec.md` ; *commande* = `order_list.md` ; *d
 
 | Repère | Quoi | Quantité (dont réserve) | Où | Certitude |
 |---|---|---|---|---|
-| V1 | Vis autotaraudeuse pour plastique, **M2.5 (ou 2.5 mm) x 5 mm**, tête cylindrique bombée : diamètre 4.5 mm au plus, hauteur moins de 3 mm | 4 (dont 2) | porteuse, trous H1 (6.5, 9) et H3 (51.5, 59), dans les plots. H3 se visse **avant** de poser le MAX31865 | Nombre et diamètre : certain (*spec*). Longueur : déduit, carte 1.6 + trou 3.5 = 5.1 mm au plus. **La *spec* et la *commande* disent 6 à 8 mm : trop long.** À confirmer par B2.5 |
+| V1 | Vis autotaraudeuse pour plastique, **M2.5 (ou 2.5 mm) x 5 mm**, tête cylindrique bombée : diamètre 4.5 mm au plus, hauteur moins de 3 mm | 4 (dont 2) | porteuse, trous H1 (6.5, 9) et H3 (51.5, 59), dans les plots. H3 se visse **avant** de poser le MAX31865 | Nombre et diamètre : certain (*spec*). Longueur : déduit, carte 1.6 + trou 3.5 = 5.1 mm au plus. Si le trou ne fait que 3 mm, prendre 4 mm. À confirmer par B2.5 |
 | V1 bis | Si le 5 mm est introuvable : la même en **6 mm**, avec 2 rondelles R2 sous chaque tête | 4 (dont 2) | les mêmes trous | déduit : 6 − 1.6 − 1.0 = 3.4 mm dans le plot |
 | V2 | Vis autotaraudeuse pour plastique, **M2.5 x 18 mm**, tête comme V1 | 2 (dont 1) | porteuse, H2 (6.5, 59). De haut en bas : tête, rondelle R2, adaptateur FPC 1.5, entretoise E1, carte 1.6, plot | 16 et 18 mm : certain (*spec*, *commande*). Choix du 18 : déduit, 18 − 0.5 − 1.5 − 11 − 1.6 = 3.4 mm dans le plot. À confirmer par B2.5 et B2.8 |
 | V2 bis | La même en **16 mm** | 2 (dont 1) | le même trou, seulement si l'entretoise finale est de 10 mm ou moins | certain (*commande*). Avec 11 mm, elle ne prend que 1.9 mm |
