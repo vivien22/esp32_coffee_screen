@@ -18,6 +18,7 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
   The English file is the reference; `docs/test_plan.fr.md` is its French version. `tools/render_test_plan.py` writes both `.html` pages: re-run it after any edit of a `.md`.
 - `docs/bare_board_test_plan.md` (and `.fr.md`): test of the bare boards, before any component is soldered; replaces stage 1 of the plan above.
 - `docs/order_list.md`: parts list (Reichelt, Funduino for a few parts); the lists under "Older lists" are history.
+- `docs/liste_quincaillerie.fr.md`: hardware store list (screws, spacers, wire, consumables). Personal list, in French only on purpose.
 - Prevailing, in this order: `docs/decisions.md`, `tools/board_placement.py`, `tools/interconnect_placement.py`, then the spec,
   `docs/order_list.md`, `docs/enclosure_measurements.md`, `tools/board_schematic.py`, `tools/enclosure_overview.py`.
 
