@@ -16,6 +16,7 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
 - `docs/carrier_spec.md`: the specification of both boards.
 - `docs/test_plan.md`: multimeter test plan of the two boards (reception, assembly, first power-up, test page, machine).
   The English file is the reference; `docs/test_plan.fr.md` is its French version. `tools/render_test_plan.py` writes both `.html` pages: re-run it after any edit of a `.md`.
+- `docs/bare_board_test_plan.md` (and `.fr.md`): test of the bare boards, before any component is soldered; replaces stage 1 of the plan above.
 - `docs/order_list.md`: parts list (Reichelt, Funduino for a few parts); the lists under "Older lists" are history.
 - Prevailing, in this order: `docs/decisions.md`, `tools/board_placement.py`, `tools/interconnect_placement.py`, then the spec,
   `docs/order_list.md`, `docs/enclosure_measurements.md`, `tools/board_schematic.py`, `tools/enclosure_overview.py`.
@@ -31,6 +32,9 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
 - `tools/fpc_adapter_diagram.py`: writes `images/fpc_adapter_dimensions.svg` (FPC adapter measurements).
 - `hardware/display_mount/` (from the repository root): 3D-printed mount of the round screen; see its `README.md`.
 - `test/`: board test firmware (PlatformIO, web page); safety rules and times in its `README.md`.
+- `test_expander/`: small optional program, the AW9523 module alone on a breadboard (appendix of the bare board plan).
+- `tools/bare_board_tables.py`: writes the tables between the `BEGIN` / `END` comments of the bare board plan (both languages) and
+  `images/bare_board/`, from the `.kicad_pcb` files; `--check` compares only. Run it with the Python of KiCad 10.
 - Python dependencies: Pillow and numpy for the drawing scripts; numpy and scikit-image for `display_mount.py`.
 - `datasheets/`: data sheets by subject; `docs/reviews/`: past reviews.
 - The scripts load `C:/Windows/Fonts/arial.ttf` / `arialbd.ttf`. On Linux, run a copy with the font path replaced (for example
@@ -54,6 +58,8 @@ Three pieces that must stay in step: the test firmware, its preview, and the tes
   After any edit of a `.md`: `python hardware/board/tools/render_test_plan.py` (needs the `markdown` package), and commit the
   two `.html` with it. Stage 5 of the plan uses the section names and labels of `page.h`, and expected values that depend on
   `board_config.h` (for example the PT100 reference in step 5.15): change them together.
+- **Bare board plan** (`bare_board_test_plan.md`, `.fr.md`): same rules and same renderer. Its steps start with a `B`, so its saved
+  values never meet those of the other plan. Its tables are generated: edit `tools/bare_board_tables.py`, not the tables, then run the renderer.
 - Changing a safety time or limit touches four places: `safety_core.*`, `preview.py`, the firmware's `README.md`, and the
   plan (stage 5, both languages). Nothing here has run on hardware yet: see "Not verified" in the firmware's README.
 

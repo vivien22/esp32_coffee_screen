@@ -4,6 +4,8 @@
 
 Procédure d'établi, des cartes nues au premier démarrage dans la machine. Faites les étapes dans l'ordre, cochez la case, notez la valeur sur la ligne. **Chaque phase se termine par un point de contrôle : ne continuez pas tant qu'il n'est pas validé.** Rien de tout cela n'a encore été essayé sur les vraies cartes.
 
+**Les cartes sont là avant les composants ?** Commencez par le [plan de test des cartes nues](bare_board_test_plan.fr.md) : il teste chaque net avec des images des pastilles, et remplace la phase 1 ci-dessous (sauf 1.3 pour les modules que vous n'aviez pas, et 1.21). Revenez ensuite à la phase 0.
+
 **Sources** (noms courts utilisés plus bas) : *spec* = `carrier_spec.md` ; *dec* = `decisions.md` ; *net* = les tables de nets de `kicad/carrier/build_carrier.py` et `kicad/interconnect/build_interconnect.py`, relues pastille par pastille dans les deux fichiers `.kicad_pcb` ; *LD* = `datasheets/power/LD1117-DocID2572-Rev31.pdf` ; *AW* = fiche technique de l'AW9523B ; *IRM* = fiche technique de l'IRM-30 ; *Ada* = guide Adafruit du MAX31865 ; *calc* = calculé ici à partir des valeurs des résistances ; *estimation* = comportement habituel d'un tel composant, sans source dans le dépôt.
 
 **Notation**

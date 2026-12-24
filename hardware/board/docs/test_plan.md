@@ -2,6 +2,8 @@
 
 Bench procedure, from the bare boards to the first start in the machine. Do the steps in order, tick the box, write the value on the line. **Every stage ends with a gate: do not go on until it passes.** Nothing here has been tried on the real boards yet.
 
+**Boards here before the components?** Start with the [bare board test plan](bare_board_test_plan.md): it tests every net with pictures of the pads, and replaces stage 1 below (except 1.3 for the modules you did not have, and 1.21). Then come back to stage 0.
+
 **Sources** (short names used below): *spec* = `carrier_spec.md`; *dec* = `decisions.md`; *net* = the net tables of `kicad/carrier/build_carrier.py` and `kicad/interconnect/build_interconnect.py`, read again pad by pad in the two `.kicad_pcb` files; *LD* = `datasheets/power/LD1117-DocID2572-Rev31.pdf`; *AW* = AW9523B data sheet; *IRM* = IRM-30 data sheet; *Ada* = Adafruit MAX31865 guide; *calc* = computed here from the resistor values; *estimate* = usual behaviour of such a part, no source in the repository.
 
 **Notation**
