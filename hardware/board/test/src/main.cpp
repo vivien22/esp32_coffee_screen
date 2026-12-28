@@ -34,7 +34,7 @@ void setup() {
   webSetResetReason(resetReasonText());
   logf("Board test, built " __DATE__ " " __TIME__ ", reset: %s", resetReasonText());
 
-  esp_task_wdt_init(cfg::WATCHDOG_S, true);   // true: a restart, which lets go of the SSRs
+  esp_task_wdt_init(cfg::WATCHDOG_S, true);   // true: a panic, which switches the SSRs off (guard.cpp)
   guardStart();
   i2cTaskStart();       // AW9523 soft reset, dimmer to 0, as soon as 3V3P is seen
   netStart();

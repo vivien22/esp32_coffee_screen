@@ -62,7 +62,7 @@ tables of `build_carrier.py` and `build_interconnect.py`. The free pins of J12, 
 ## Outputs during a reset
 | Output | At power-up | During a reset of the ESP32, or in its bootloader |
 |---|---|---|
-| Pump, boiler, valve SSR (GPIO 6, 7, 8) | off: pins floating, 10 k base resistors to GND. The only glitch is low, about 60 us (ESP32-S3 data sheet, table 2-2) | off: pins floating |
+| Pump, boiler, valve SSR (GPIO 6, 7, 8) | off: pins floating, 10 k base resistors to GND. The only glitch is low, about 60 us (ESP32-S3 data sheet, table 2-2) | RESET button, bootloader, flashing over USB: off, pins floating. **Crash or restart by the program: the pins keep their level**, so `src/guard.cpp` puts them low first (shutdown handler, and `esp_panic_handler` wrapped at the link) |
 | TB9, TB10 (AW9523) | off: outputs at 0 at address 0x58 | **keep their state**: the AW9523 reset pin is not wired. The program resets the chip at its start |
 | Dimmer | 0 expected (not documented) | **keeps its level**; set to 0 at the start. The pump SSR in series is off |
 | Backlight (GPIO 10) | may glow | may glow |
@@ -77,6 +77,7 @@ dimmer)"). This program does not do that.
 ## Not verified
 **No hardware was available: nothing here has run on a board.** Verified: it builds, the safety rules pass their host test, and the page
 works in a browser with made-up data. Everything electrical is to be checked, first with no 230 V on the SSRs and the dimmer:
+- the SSRs going off at a crash (`guard.cpp`): force an `abort()` and a task watchdog during a pulse, with an LED on TB3;
 - the detection of 3V3P, the I2C bus and its recovery, every driver, the display, the times in practice;
 - `RTD_RREF` = 428 ohm (value used by `coffee_screen`; nominal 430) and the divider values: enter the measured R33 to R36 in
   `src/board_config.h`;

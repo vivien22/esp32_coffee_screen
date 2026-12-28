@@ -3,6 +3,7 @@
 #include <driver/gpio.h>
 #include <esp_system.h>
 #include <esp_task_wdt.h>
+#include <soc/gpio_reg.h>
 #include "board_config.h"
 #include "event_log.h"
 #include "pins.h"
@@ -27,6 +28,17 @@ static void ssrLow() {
   for (uint8_t i = 0; i < SSR_COUNT; i++) {
     gpio_set_level(SSR_PINS[i], 0);
   }
+}
+
+// A panic (crash, assert, task or interrupt watchdog) restarts the CPUs only: the GPIOs keep their level through the core dump and
+// the start of the program, and it does not call the shutdown handlers. So the SSRs go off here, before anything else is done. The other
+// core is already stopped, and cannot switch them on again. Linked in place of the original by -Wl,--wrap (platformio.ini).
+static constexpr uint32_t SSR_MASK = (1UL << pin::SSR_PUMP) | (1UL << pin::SSR_BOILER) | (1UL << pin::SSR_VALVE);
+static_assert(pin::SSR_PUMP < 32 && pin::SSR_BOILER < 32 && pin::SSR_VALVE < 32, "GPIO_OUT_W1TC_REG holds GPIO 0 to 31");
+extern "C" void __real_esp_panic_handler(void *info);
+extern "C" void IRAM_ATTR __wrap_esp_panic_handler(void *info) {
+  REG_WRITE(GPIO_OUT_W1TC_REG, SSR_MASK);
+  __real_esp_panic_handler(info);
 }
 
 // High = SSR on (spec "Circuits", SSR (x3): NPN stage, 10 k base to GND). The level is set before the direction: no high pulse.
