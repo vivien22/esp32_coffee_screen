@@ -84,7 +84,7 @@ Straight 1 x 4 male headers, all pins kept (no key).
 | **J10 "I2C"** | 3V3P | SCL | SDA | GND |
 | **J11 "LEVEL"** | VCC (JP1) | TRIG (ribbon 15, GPIO 1) | ECHO (R63, ribbon 16, GPIO 2) | GND |
 
-- **J10** is a spare I2C port, the same order as the sensor pins (a straight cable to an HC-SR04P-style module fits). Nothing is planned on it.
+- **J10** is a spare I2C port, the same order as the sensor pins (a straight cable to an HC-SR04P-style module fits). Nothing is planned on it. The level sensor could move there in its I2C mode: address 0x57 (free on this bus), 10 kΩ on pin 7 of its chip and pin 9 left open (`datasheets/sensors/RCWL-9610_V3.0_translated.pdf`, page 4); which pads of the module that is: not checked.
 - **J11** follows the HC-SR04P pin order (VCC, Trig, Echo, GND): a straight cable fits.
 - **JP1**, 3-pad solder jumper (pads 1.0 x 1.5 mm, pitch 1.3 mm), under the logo (2026-12-17, KiCad): pad 1 = +5V, pad 2 = J11 VCC, pad 3 = 3V3P. **C14** 100 nF from J11 VCC to GND, right of JP1.
 - **R63 10 kΩ is always fitted** in series between J11 ECHO and ribbon wire 16; **R64 18 kΩ** from that node to GND is fitted only for a 5 V sensor.
