@@ -368,7 +368,8 @@ None of these blocks the board order: the footprints keep margins for the parts 
   line along y, pin 1 towards the back, tab towards the right edge; clearances pass. Top about 25 mm above the floor (estimate):
   the legs can be bent to lean it towards -x.
 - **Q1 to Q5:** CDIL PN 2222A CD kept; the schematic pinout changes to **C-B-E**. Its datasheet contradicts itself: measure one
-  part before soldering.
+  part before soldering. **Measured on 2026-12-31: E-B-C** (flat side towards you, legs down), so Q1 to Q5 are soldered turned by
+  180 degrees, flat side to the right, opposite to the printed outline. KiCad does not change.
 - **Done in KiCad (step 2, 2026-12-17):** TO-220 vertical footprint and symbol with 1 GND, 2 VOUT, 3 VIN for U3; C-B-E for Q1 to Q5.
 - **Data sheet:** `datasheets/power/LD1117-DocID2572-Rev31.pdf` (ST, added 2026-12-23), figure 2, TO-220: 1 GND, 2 VOUT, 3 VIN,
   the tab is VOUT; absolute maximum input 15 V, dropout 1.1 V max at 100 mA, 10 µF minimum on the output.

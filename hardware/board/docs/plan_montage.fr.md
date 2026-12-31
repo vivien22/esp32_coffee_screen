@@ -40,7 +40,7 @@
 **Trier et mesurer**
 - [ ] **M0.6** Toutes les résistances au multimètre, pas aux anneaux. R33 à R36 : même calibre, même séance, étiquetées et notées dans `test/src/board_config.h` (test 2.1, 2.2). Mettez une **1 kΩ dans le sachet R9**.
 - [x] **M0.7** PN2222A (marquage CPN 2222A) : **E – B – C**, face plate vers soi, pattes en bas. Mesuré le 2026-12-31 au mode diode, 10 kΩ entre la base et la patte sous la pointe rouge : 0.826 V avec le rouge à droite, 1.577 V avec le rouge à gauche. Le collecteur est donc à droite.
-- [ ] **M0.8** 1N5819 au test diode ; LD1117V33 : languette reliée à la patte du milieu (test 2.3, 2.5).
+- [x] **M0.8** 1N5819 au test diode : 0.227 V, OL en inverse. LD1117V33 (marquage LD33V) : languette reliée à la patte du milieu, bip. Mesuré le 2026-12-31 (test 2.3, 2.5).
 - [ ] **M0.9** Tantales C6, C7, C13 : repérez le **+** sur le corps. Sans marque visible, ne les montez pas (test 2.6).
 - [ ] **M0.10** Modules et câbles : ADS1115, MAX31865, AW9523, chaîne de l'écran, encodeur (test 2.7 à 2.11).
 - [ ] **M0.11** XIAO seul sur USB, antenne branchée, programme de test flashé, page ouverte (test 2.14).

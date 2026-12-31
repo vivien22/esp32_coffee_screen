@@ -8,7 +8,7 @@ Rule (Vivien, 2026-12-16): order everything from Reichelt, Funduino only for wha
 
 | Reichelt article | Checked data | Qty | Unit price | Status and note |
 |---|---|---|---|---|
-| PN 2222A CD (CDIL, TO-92) | Product page: TO-92, 40 V, 0.6 A. Datasheet title says "CBE", pin list 1 Collector, 2 Base, 3 Emitter, but its package drawing labels read E B C | 6 | 0.07 | OK (decided 2026-12-16): keep it, the schematic pinout changes to C-B-E (step 2). The datasheet contradicts itself: measure one part before soldering (the two orders differ by a half turn of the part) |
+| PN 2222A CD (CDIL, TO-92) | Product page: TO-92, 40 V, 0.6 A. Datasheet title says "CBE", pin list 1 Collector, 2 Base, 3 Emitter, but its package drawing labels read E B C | 6 | 0.07 | OK (decided 2026-12-16): keep it, the schematic pinout changes to C-B-E (step 2). The datasheet contradicts itself; **measured E-B-C on 2026-12-31**: solder it turned by a half turn |
 | 1N 4148 (DO-35, FREI) | Datasheet (Olitech): DO-35, body about 4.5 x 2.0 mm, lead 0.5 mm | 2 | 0.02 | OK |
 | 1N 5819 (DO-41, LUNSURE) | Datasheet (LSCE): 40 V, 1 A Schottky; drawing body 5.2 x 2.7 mm, lead 0.5 to 0.75 mm | 1 | 0.05 | OK. Footprint: DO-41, pitch 7.62 mm |
 | METALL 33,0 (MF0207FTE52-33R) | 0207, 1 %, 0.6 W | 5 | 0.07 | OK: 2 + 3 spares |

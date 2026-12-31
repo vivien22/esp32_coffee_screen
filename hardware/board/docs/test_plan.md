@@ -19,7 +19,7 @@ Bench procedure, from the bare boards to the first start in the machine. Do the 
 | # | Where | Disagreement | Used in this plan |
 |---|---|---|---|
 | D1 | R9 | *Net*, bill of materials in KiCad and order list: 4.7 kΩ. *Spec* and *dec* (2026-12-21): **1 kΩ** | 1 kΩ. Steps 2.2, 3.12, 4.5 |
-| D2 | PN2222A pin order | The CDIL sheet says 1 C, 2 B, 3 E in its list and E B C on its drawing (*dec*, order list). Pads are 1 C, 2 B, 3 E | Measured in 2.4; turn the part by 180° if it is E-B-C |
+| D2 | PN2222A pin order | The CDIL sheet says 1 C, 2 B, 3 E in its list and E B C on its drawing (*dec*, order list). Pads are 1 C, 2 B, 3 E | **E-B-C, measured on 2026-12-31** (M0.7 of the assembly plan): turn the part by 180° |
 | D3 | AW9523 inputs | Adafruit's schematic: "IO: 5V Safe". *AW*, absolute maximum: −0.3 V to VCC, so **3.3 V here** | The data sheet. Never 5 V on a U4 pin |
 | D4 | MAX31865 pin order | Text of the Adafruit guide: Vin, 3Vo, GND. Its photo, the *net* and the *spec*: **VIN, GND, 3V3** | The photo. Checked on the module in 2.8 |
 | D5 | MAX31865 reference resistor | *Ada*: 430 Ω. Test program (`test/src/board_config.h`) and `coffee_screen`: 428 Ω | Both expected temperatures are given in 5.15 |
@@ -126,7 +126,7 @@ Steps 1.4 to 1.20 are ticked in advance: covered by PCBWay's electrical test ("P
   1. DIODE, red on b, black on a, then on c: *both 0.55 to 0.75 V (estimate)*: b is the base, NPN. Otherwise stop: not the expected part.
   2. Which one is the collector? 5 V source with its 66 Ω. **470 Ω** from + to leg a, leg c to −, **10 kΩ** from + to b. Read V DC across the 470 Ω: ______ V. Swap a and c: ______ V.
   3. The connection with the **higher** voltage (*estimate over 4 V*, against under 3 V the other way) has the collector on the 470 Ω. If the two values are close, repeat with another part; do not guess.
-  4. Write it down: a = ____, b = B, c = ____. On the board, C goes in the **square** pad, at the back / top (letters C, B, E are printed). An E-B-C part is only turned by 180° (*dec*).
+  4. Write it down: a = ____, b = B, c = ____. On the board, C goes in the **square** pad, at the back / top (letters C, B, E are printed). An E-B-C part is only turned by 180° (*dec*). **Result of 2026-12-31 (M0.7 of the assembly plan): a = E, b = B, c = C, so turn it: flat side to the right, opposite to the printed outline.**
 - [ ] **2.5 LD1117V33.** Printed side towards you, legs down: 1 GND, 2 VOUT, 3 VIN from left to right; tab = VOUT (*LD*, figure 2). BEEP tab – middle leg = 0 Ω. The tab is a **live 3.3 V** surface.
 - [ ] **2.6 Capacitors.** Electrolytics C1, C17: stripe = −, long leg = +. Tantalums C6, C7, C13: find the **+** mark on the body (polarity not given by the shop: not checked). No + mark visible: do not fit it. Mode Ω on each: rises towards OL, never stays near 0.
 - [ ] **2.7 Joy-it ADS1115.** Printed order VDD, GND, SCL, SDA, ADDR, ALRT, A0 to A3 (manual). Ω: VDD – GND = ______ (*not a short; value not checked*). **ADDR – VDD must not be 0 Ω**: the board ties ADDR to GND, so a link there would short 3V3P. SDA – VDD = ______, SCL – VDD = ______ (*10 kΩ assumed in dec, not checked*; needed in 4.17).

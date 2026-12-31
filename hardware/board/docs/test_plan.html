@@ -77,7 +77,7 @@ input.blank{border-bottom:1px solid #000}
 <td>D2</td>
 <td>PN2222A pin order</td>
 <td>The CDIL sheet says 1 C, 2 B, 3 E in its list and E B C on its drawing (<em>dec</em>, order list). Pads are 1 C, 2 B, 3 E</td>
-<td>Measured in 2.4; turn the part by 180° if it is E-B-C</td>
+<td><strong>E-B-C, measured on 2026-12-31</strong> (M0.7 of the assembly plan): turn the part by 180°</td>
 </tr>
 <tr>
 <td>D3</td>
@@ -365,7 +365,7 @@ input.blank{border-bottom:1px solid #000}
 <li>DIODE, red on b, black on a, then on c: <em>both 0.55 to 0.75 V (estimate)</em>: b is the base, NPN. Otherwise stop: not the expected part.</li>
 <li>Which one is the collector? 5 V source with its 66 Ω. <strong>470 Ω</strong> from + to leg a, leg c to −, <strong>10 kΩ</strong> from + to b. Read V DC across the 470 Ω: <input type="text" class="blank" data-k="2.4:v1" data-step="2.4" size="7" autocomplete="off" aria-label="value 2.4"> V. Swap a and c: <input type="text" class="blank" data-k="2.4:v2" data-step="2.4" size="7" autocomplete="off" aria-label="value 2.4"> V.</li>
 <li>The connection with the <strong>higher</strong> voltage (<em>estimate over 4 V</em>, against under 3 V the other way) has the collector on the 470 Ω. If the two values are close, repeat with another part; do not guess.</li>
-<li>Write it down: a = <input type="text" class="blank" data-k="2.4:v3" data-step="2.4" size="7" autocomplete="off" aria-label="value 2.4">, b = B, c = <input type="text" class="blank" data-k="2.4:v4" data-step="2.4" size="7" autocomplete="off" aria-label="value 2.4">. On the board, C goes in the <strong>square</strong> pad, at the back / top (letters C, B, E are printed). An E-B-C part is only turned by 180° (<em>dec</em>).</li>
+<li>Write it down: a = <input type="text" class="blank" data-k="2.4:v3" data-step="2.4" size="7" autocomplete="off" aria-label="value 2.4">, b = B, c = <input type="text" class="blank" data-k="2.4:v4" data-step="2.4" size="7" autocomplete="off" aria-label="value 2.4">. On the board, C goes in the <strong>square</strong> pad, at the back / top (letters C, B, E are printed). An E-B-C part is only turned by 180° (<em>dec</em>). <strong>Result of 2026-12-31 (M0.7 of the assembly plan): a = E, b = B, c = C, so turn it: flat side to the right, opposite to the printed outline.</strong></li>
 </ol>
 </li>
 <li class="task"><input type="checkbox" data-k="2.5:c1" data-step="2.5"> <strong>2.5 LD1117V33.</strong> Printed side towards you, legs down: 1 GND, 2 VOUT, 3 VIN from left to right; tab = VOUT (<em>LD</em>, figure 2). BEEP tab – middle leg = 0 Ω. The tab is a <strong>live 3.3 V</strong> surface.</li>

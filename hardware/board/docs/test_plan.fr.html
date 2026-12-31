@@ -80,7 +80,7 @@ input.blank{border-bottom:1px solid #000}
 <td>D2</td>
 <td>Brochage du PN2222A</td>
 <td>La fiche CDIL indique 1 C, 2 B, 3 E dans sa liste et E B C sur son dessin (<em>dec</em>, liste de commande). Les pastilles sont 1 C, 2 B, 3 E</td>
-<td>Mesuré en 2.4 ; tournez le composant de 180° s'il est E-B-C</td>
+<td><strong>E-B-C, mesuré le 2026-12-31</strong> (M0.7 du plan de montage) : tournez le composant de 180°</td>
 </tr>
 <tr>
 <td>D3</td>
@@ -368,7 +368,7 @@ input.blank{border-bottom:1px solid #000}
 <li>DIODE, rouge sur b, noir sur a, puis sur c : <em>les deux 0.55 à 0.75 V (estimation)</em> : b est la base, NPN. Sinon stop : ce n'est pas le composant attendu.</li>
 <li>Lequel est le collecteur ? Source 5 V avec ses 66 Ω. <strong>470 Ω</strong> du + à la patte a, patte c au −, <strong>10 kΩ</strong> du + à b. Lisez V DC aux bornes de la 470 Ω : <input type="text" class="blank" data-k="2.4:v1" data-step="2.4" size="7" autocomplete="off" aria-label="valeur 2.4"> V. Échangez a et c : <input type="text" class="blank" data-k="2.4:v2" data-step="2.4" size="7" autocomplete="off" aria-label="valeur 2.4"> V.</li>
 <li>Le montage qui donne la tension la <strong>plus élevée</strong> (<em>estimation plus de 4 V</em>, contre moins de 3 V dans l'autre sens) a le collecteur sur la 470 Ω. Si les deux valeurs sont proches, recommencez avec un autre composant ; ne devinez pas.</li>
-<li>Notez-le : a = <input type="text" class="blank" data-k="2.4:v3" data-step="2.4" size="7" autocomplete="off" aria-label="valeur 2.4">, b = B, c = <input type="text" class="blank" data-k="2.4:v4" data-step="2.4" size="7" autocomplete="off" aria-label="valeur 2.4">. Sur la carte, C va dans la pastille <strong>carrée</strong>, à l'arrière / en haut (les lettres C, B, E sont imprimées). Un composant E-B-C est simplement tourné de 180° (<em>dec</em>).</li>
+<li>Notez-le : a = <input type="text" class="blank" data-k="2.4:v3" data-step="2.4" size="7" autocomplete="off" aria-label="valeur 2.4">, b = B, c = <input type="text" class="blank" data-k="2.4:v4" data-step="2.4" size="7" autocomplete="off" aria-label="valeur 2.4">. Sur la carte, C va dans la pastille <strong>carrée</strong>, à l'arrière / en haut (les lettres C, B, E sont imprimées). Un composant E-B-C est simplement tourné de 180° (<em>dec</em>). <strong>Résultat du 2026-12-31 (M0.7 du plan de montage) : a = E, b = B, c = C, donc tournez-le : face plate vers la droite, à l'inverse du dessin imprimé.</strong></li>
 </ol>
 </li>
 <li class="task"><input type="checkbox" data-k="2.5:c1" data-step="2.5"> <strong>2.5 LD1117V33.</strong> Face imprimée vers vous, pattes en bas : 1 GND, 2 VOUT, 3 VIN de gauche à droite ; languette = VOUT (<em>LD</em>, figure 2). BEEP languette – patte du milieu = 0 Ω. La languette est une surface <strong>sous 3.3 V</strong>.</li>

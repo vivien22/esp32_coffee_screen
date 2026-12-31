@@ -98,7 +98,7 @@ def axial_h(cx, cy, pitch=7.62, label=None, name='R'):
 
 def to92(cx, cy, label, name='Q'):
     """In-line TO-92 footprint, 2.54 mm pitch, pins along y: C (square, top), B, E (KiCad TO-92_Inline_Wide). The part is a CDIL
-    PN2222A, whose data sheet contradicts itself (C-B-E or E-B-C): measure one; if E-B-C, solder it turned by 180 degrees (the base
+    PN2222A, measured E-B-C on 2026-12-31 (its data sheet contradicts itself): solder it turned by 180 degrees (the base
     stays in the middle). The outline therefore leaves room for the flat on either side."""
     body(cx - 2.3, cy - 3.35, cx + 2.3, cy + 3.35, name)
     rrect(d, X(cx - 2.3), Y(cy - 3.35), X(cx + 2.3), Y(cy + 3.35), 14, outline=SILK + (255,), width=2)

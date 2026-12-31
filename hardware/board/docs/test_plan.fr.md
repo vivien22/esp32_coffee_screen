@@ -21,7 +21,7 @@ Procédure d'établi, des cartes nues au premier démarrage dans la machine. Fai
 | # | Où | Désaccord | Retenu dans ce plan |
 |---|---|---|---|
 | D1 | R9 | *Net*, nomenclature KiCad et liste de commande : 4.7 kΩ. *Spec* et *dec* (2026-12-21) : **1 kΩ** | 1 kΩ. Étapes 2.2, 3.12, 4.5 |
-| D2 | Brochage du PN2222A | La fiche CDIL indique 1 C, 2 B, 3 E dans sa liste et E B C sur son dessin (*dec*, liste de commande). Les pastilles sont 1 C, 2 B, 3 E | Mesuré en 2.4 ; tournez le composant de 180° s'il est E-B-C |
+| D2 | Brochage du PN2222A | La fiche CDIL indique 1 C, 2 B, 3 E dans sa liste et E B C sur son dessin (*dec*, liste de commande). Les pastilles sont 1 C, 2 B, 3 E | **E-B-C, mesuré le 2026-12-31** (M0.7 du plan de montage) : tournez le composant de 180° |
 | D3 | Entrées de l'AW9523 | Schéma Adafruit : « IO: 5V Safe ». *AW*, valeur maximale absolue : −0.3 V à VCC, donc **3.3 V ici** | La fiche technique. Jamais 5 V sur une broche de U4 |
 | D4 | Ordre des broches du MAX31865 | Texte du guide Adafruit : Vin, 3Vo, GND. Sa photo, le *net* et la *spec* : **VIN, GND, 3V3** | La photo. Vérifié sur le module en 2.8 |
 | D5 | Résistance de référence du MAX31865 | *Ada* : 430 Ω. Programme de test (`test/src/board_config.h`) et `coffee_screen` : 428 Ω | Les deux températures attendues sont données en 5.15 |
@@ -128,7 +128,7 @@ Les étapes 1.4 à 1.20 sont cochées d'avance : couvertes par le test électriq
   1. DIODE, rouge sur b, noir sur a, puis sur c : *les deux 0.55 à 0.75 V (estimation)* : b est la base, NPN. Sinon stop : ce n'est pas le composant attendu.
   2. Lequel est le collecteur ? Source 5 V avec ses 66 Ω. **470 Ω** du + à la patte a, patte c au −, **10 kΩ** du + à b. Lisez V DC aux bornes de la 470 Ω : ______ V. Échangez a et c : ______ V.
   3. Le montage qui donne la tension la **plus élevée** (*estimation plus de 4 V*, contre moins de 3 V dans l'autre sens) a le collecteur sur la 470 Ω. Si les deux valeurs sont proches, recommencez avec un autre composant ; ne devinez pas.
-  4. Notez-le : a = ____, b = B, c = ____. Sur la carte, C va dans la pastille **carrée**, à l'arrière / en haut (les lettres C, B, E sont imprimées). Un composant E-B-C est simplement tourné de 180° (*dec*).
+  4. Notez-le : a = ____, b = B, c = ____. Sur la carte, C va dans la pastille **carrée**, à l'arrière / en haut (les lettres C, B, E sont imprimées). Un composant E-B-C est simplement tourné de 180° (*dec*). **Résultat du 2026-12-31 (M0.7 du plan de montage) : a = E, b = B, c = C, donc tournez-le : face plate vers la droite, à l'inverse du dessin imprimé.**
 - [ ] **2.5 LD1117V33.** Face imprimée vers vous, pattes en bas : 1 GND, 2 VOUT, 3 VIN de gauche à droite ; languette = VOUT (*LD*, figure 2). BEEP languette – patte du milieu = 0 Ω. La languette est une surface **sous 3.3 V**.
 - [ ] **2.6 Condensateurs.** Électrochimiques C1, C17 : bande = −, patte longue = +. Tantales C6, C7, C13 : trouvez la marque **+** sur le corps (polarité non indiquée par le vendeur : non vérifiée). Pas de marque + visible : ne le montez pas. Mode Ω sur chacun : la valeur monte vers OL, ne reste jamais près de 0.
 - [ ] **2.7 ADS1115 Joy-it.** Ordre imprimé VDD, GND, SCL, SDA, ADDR, ALRT, A0 à A3 (manuel). Ω : VDD – GND = ______ (*pas un court-circuit ; valeur non vérifiée*). **ADDR – VDD ne doit pas faire 0 Ω** : la carte relie ADDR à GND, une liaison à cet endroit mettrait donc 3V3P en court-circuit. SDA – VDD = ______, SCL – VDD = ______ (*10 kΩ supposés dans dec, non vérifiés* ; nécessaire en 4.17).
