@@ -39,7 +39,7 @@
 
 **Trier et mesurer**
 - [ ] **M0.6** Toutes les résistances au multimètre, pas aux anneaux. R33 à R36 : même calibre, même séance, étiquetées et notées dans `test/src/board_config.h` (test 2.1, 2.2). Mettez une **1 kΩ dans le sachet R9**.
-- [x] **M0.7** PN2222A : trouvez C, B et E (test 2.4). La fiche technique se contredit : sans cette mesure, un montage à l'envers est probable. **Mesuré le 2026-12-31 au mode diode (marquage CPN 2222A) : face plate vers soi, pattes en bas, E – B – C de gauche à droite.**
+- [ ] **M0.7** PN2222A : trouvez C, B et E (test 2.4). La fiche technique se contredit : sans cette mesure, un montage à l'envers est probable. Probable, **pas encore confirmé** : E – B – C, face plate vers soi, pattes en bas (marquage CPN 2222A). Test rapide, mode DIODE, **10 kΩ entre la patte du milieu et la patte testée** : rouge sur la patte testée, noir sur l'autre patte extérieure. Environ 0.7 à 0.9 V : la patte testée est C. Nettement plus, ou OL : c'est E (estimation). Faites les deux sens. Ordre trouvé : ______.
 - [ ] **M0.8** 1N5819 au test diode ; LD1117V33 : languette reliée à la patte du milieu (test 2.3, 2.5).
 - [ ] **M0.9** Tantales C6, C7, C13 : repérez le **+** sur le corps. Sans marque visible, ne les montez pas (test 2.6).
 - [ ] **M0.10** Modules et câbles : ADS1115, MAX31865, AW9523, chaîne de l'écran, encodeur (test 2.7 à 2.11).
@@ -104,7 +104,7 @@ Mesures sur les pastilles, en Ω :
 |---|---|---|---|
 | [ ] | M1.13 | C9, C10, C11, C12, C14, C18 : 100 nF | aucun |
 | [ ] | M1.14 | C13 : 10 µF tantale | **+ à gauche**, pastille carrée |
-| [ ] | M1.15 | Q1, Q2, Q3 : PN2222A | **face plate vers la droite, à l'inverse du dessin imprimé** : C tombe dans la pastille carrée (en haut), E en bas (M0.7) |
+| [ ] | M1.15 | Q1, Q2, Q3 : PN2222A | **C dans la pastille carrée** (en haut), E en bas, d'après M0.7. Si l'ordre est E – B – C : face plate **vers la droite**, à l'inverse du dessin imprimé |
 
 - [ ] **M1.16** DIODE, noir sur GND, rouge sur J5.6, J5.7, J5.8 : 0.55 à 0.75 V (estimation) ______ / ______ / ______.
 - [ ] **M1.17** J9.1 – TB1.2 : monte jusqu'à OL. Une valeur qui reste près de 0 : C13 ou un pont de soudure.
