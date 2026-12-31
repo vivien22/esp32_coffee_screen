@@ -3,7 +3,7 @@
 Electronics for an espresso machine (Ascaso Steel Uno Pro; firmware in the separate repository `vivien22/coffee_screen`): a
 **carrier board** with a Seeed **XIAO ESP32-S3 Plus**, in the machine's enclosure, and an **interconnect board** (100 x 70 mm,
 AW9523 + ADS1115) in the machine, joined by a keyed 20-wire ribbon. Both boards and all the components are ordered
-(stated by Vivien on 2026-12-23), not received yet. This repository holds the design documents. Branch `main` (the older ESP32-S3 Nano design ends at commit 6b4c49f in this history; its branch `old` was deleted on 2026-12-23).
+(stated by Vivien on 2026-12-23), received (bare boards and components, stated by Vivien on 2026-12-31). This repository holds the design documents. Branch `main` (the older ESP32-S3 Nano design ends at commit 6b4c49f in this history; its branch `old` was deleted on 2026-12-23).
 
 ## Layout
 Everything about the boards is in `hardware/board/`. **The paths below, and those inside `hardware/board/`, are relative to `hardware/board/`.**
@@ -17,6 +17,8 @@ The root folders `app/`, `machine/`, `tools/` and `web/` are for the ESP32 firmw
 - `docs/test_plan.md`: multimeter test plan of the two boards (reception, assembly, first power-up, test page, machine).
   The English file is the reference; `docs/test_plan.fr.md` is its French version. `tools/render_test_plan.py` writes both `.html` pages: re-run it after any edit of a `.md`.
 - `docs/bare_board_test_plan.md` (and `.fr.md`): test of the bare boards, before any component is soldered; replaces stage 1 of the plan above.
+- `docs/plan_montage.fr.md`: assembly plan (soldering order, spare parts left out, J10 and J11 both fitted for the level sensor), in French only.
+  Its steps start with an `M`; its pictures are written by `tools/assembly_pictures.py` (Python of KiCad 10), its page by `tools/render_test_plan.py`.
 - `docs/order_list.md`: parts list (Reichelt, Funduino for a few parts); the lists under "Older lists" are history.
 - `docs/liste_quincaillerie.fr.md`: hardware store list (screws, spacers, wire, consumables). Personal list, in French only on purpose.
 - Prevailing, in this order: `docs/decisions.md`, `tools/board_placement.py`, `tools/interconnect_placement.py`, then the spec,

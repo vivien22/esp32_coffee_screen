@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the pages ../docs/test_plan.html and bare_board_test_plan.html, with their .fr.html, from the .md files
+"""Writes the pages ../docs/test_plan.html and bare_board_test_plan.html, with their .fr.html, and plan_montage.fr.html, from the .md files
 (python -m pip install markdown). No argument. Re-run after any edit of a .md; the English .md is the reference."""
 import base64
 import html
@@ -29,9 +29,12 @@ PAGES = [
 # The bare board plan: same pages, its steps start with a B so that the storage keys of the two plans never meet
 PAGES += [("bare_board_" + s, "bare_board_" + o, lang, "bare_board_" + other, dict(t, header=header))
           for (s, o, lang, other, t), header in zip(PAGES, ("Bare board test plan, results", "Plan de test des cartes nues, résultats"))]
+# The assembly plan (French only, steps in M): its link goes to the test plan it refers to
+PAGES.append(("plan_montage.fr.md", "plan_montage.fr.html", "fr", "test_plan.fr.html",
+              dict(PAGES[1][4], other="Plan de test", header="Plan de montage, résultats")))
 
-STEP = re.compile(r"\*\*(B?\d+\.\d+)\b")
-ROW_STEP = re.compile(r"^\|\s*\[[ x]\]\s*\|\s*(B?\d+\.\d+)\s*\|")
+STEP = re.compile(r"\*\*([BM]?\d+\.\d+)\b")
+ROW_STEP = re.compile(r"^\|\s*\[[ x]\]\s*\|\s*([BM]?\d+\.\d+)\s*\|")
 LIST_ITEM = re.compile(r"^\s*(-|\d+\.) ")
 
 
