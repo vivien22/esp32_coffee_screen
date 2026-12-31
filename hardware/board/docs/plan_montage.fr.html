@@ -126,7 +126,7 @@ input.blank{border-bottom:1px solid #000}
 <p><strong>Trier et mesurer</strong></p>
 <ul>
 <li class="task"><input type="checkbox" data-k="M0.6:c1" data-step="M0.6"> <strong>M0.6</strong> Toutes les résistances au multimètre, pas aux anneaux. R33 à R36 : même calibre, même séance, étiquetées et notées dans <code>test/src/board_config.h</code> (test 2.1, 2.2). Mettez une <strong>1 kΩ dans le sachet R9</strong>.</li>
-<li class="task"><input type="checkbox" data-k="M0.7:c1" data-step="M0.7"> <strong>M0.7</strong> PN2222A : trouvez C, B et E (test 2.4). La fiche technique se contredit : sans cette mesure, un montage à l'envers est probable. Ordre trouvé : <input type="text" class="blank" data-k="M0.7:v1" data-step="M0.7" size="7" autocomplete="off" aria-label="valeur M0.7">.</li>
+<li class="task"><input type="checkbox" data-k="M0.7:c1" data-step="M0.7" checked> <strong>M0.7</strong> PN2222A : trouvez C, B et E (test 2.4). La fiche technique se contredit : sans cette mesure, un montage à l'envers est probable. <strong>Mesuré le 2026-12-31 au mode diode (marquage CPN 2222A) : face plate vers soi, pattes en bas, E – B – C de gauche à droite.</strong></li>
 <li class="task"><input type="checkbox" data-k="M0.8:c1" data-step="M0.8"> <strong>M0.8</strong> 1N5819 au test diode ; LD1117V33 : languette reliée à la patte du milieu (test 2.3, 2.5).</li>
 <li class="task"><input type="checkbox" data-k="M0.9:c1" data-step="M0.9"> <strong>M0.9</strong> Tantales C6, C7, C13 : repérez le <strong>+</strong> sur le corps. Sans marque visible, ne les montez pas (test 2.6).</li>
 <li class="task"><input type="checkbox" data-k="M0.10:c1" data-step="M0.10"> <strong>M0.10</strong> Modules et câbles : ADS1115, MAX31865, AW9523, chaîne de l'écran, encodeur (test 2.7 à 2.11).</li>
@@ -306,7 +306,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="checkbox" data-k="M1.15:c1" data-step="M1.15"></td>
 <td>M1.15</td>
 <td>Q1, Q2, Q3 : PN2222A</td>
-<td><strong>C dans la pastille carrée</strong> (en haut), d'après M0.7 et non d'après le dessin du corps</td>
+<td><strong>face plate vers la droite, à l'inverse du dessin imprimé</strong> : C tombe dans la pastille carrée (en haut), E en bas (M0.7)</td>
 </tr>
 </tbody>
 </table></div>
