@@ -685,7 +685,7 @@ input.blank{border-bottom:1px solid #000}
 </table></div>
 <ul>
 <li class="task"><input type="checkbox" data-k="M6.1:c1" data-step="M6.1"> <strong>M6.1</strong> Commencez par <strong>J11</strong>, sans toucher au module : « HC-SR04P » ou RCWL-9610A imprimé, ordre VCC, Trig, Echo, GND. Puis test 5.21. Si rien n'est lu : le programme de test envoie une impulsion d'environ 10 µs, alors que la fiche de la puce demande plus de 10 µs. Il faudra l'allonger à 20 µs. Finissez par le test 5.22, en ne regardant que les quatre entrées utilisées.</li>
-<li class="task"><input type="checkbox" data-k="M6.2:c1" data-step="M6.2"> <strong>M6.2</strong> Pour passer en I2C : <strong>la résistance d'abord, le câble ensuite.</strong> Quelles pastilles du module la reçoivent n'est pas vérifié : suivez la piste depuis la broche 7 de la puce.</li>
+<li class="task"><input type="checkbox" data-k="M6.2:c1" data-step="M6.2"> <strong>M6.2</strong> Pour passer en I2C : <strong>la résistance d'abord, le câble ensuite.</strong> L'emplacement sur le module est M1 selon la plupart des sources, R6 ou R8 selon d'autres : vérifiez à l'ohmmètre qu'il va à la broche 7 de la puce.</li>
 <li class="task"><input type="checkbox" data-k="M6.3:c1" data-step="M6.3"> <strong>M6.3</strong> Module sur J10, hors tension : refaites le test 4.17. Sous tension, le scan montre 0x57 <strong>et toujours</strong> 0x48 et 0x58.</li>
 </ul>
 <p><strong>Ne branchez jamais sur J10 un module encore en Trig/Echo.</strong> Sa sortie Echo bloque le bus I2C : plus de boutons, de variateur ni de pression.</p>

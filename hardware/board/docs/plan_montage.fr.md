@@ -264,7 +264,7 @@ Le même câble droit à 4 fils va sur J10 et sur J11, car les broches sont dans
 | Page de test | étape 5.21 | seulement 0x57 dans le scan I2C : la page ne lit pas la distance dans ce mode |
 
 - [ ] **M6.1** Commencez par **J11**, sans toucher au module : « HC-SR04P » ou RCWL-9610A imprimé, ordre VCC, Trig, Echo, GND. Puis test 5.21. Si rien n'est lu : le programme de test envoie une impulsion d'environ 10 µs, alors que la fiche de la puce demande plus de 10 µs. Il faudra l'allonger à 20 µs. Finissez par le test 5.22, en ne regardant que les quatre entrées utilisées.
-- [ ] **M6.2** Pour passer en I2C : **la résistance d'abord, le câble ensuite.** Quelles pastilles du module la reçoivent n'est pas vérifié : suivez la piste depuis la broche 7 de la puce.
+- [ ] **M6.2** Pour passer en I2C : **la résistance d'abord, le câble ensuite.** L'emplacement sur le module est M1 selon la plupart des sources, R6 ou R8 selon d'autres : vérifiez à l'ohmmètre qu'il va à la broche 7 de la puce.
 - [ ] **M6.3** Module sur J10, hors tension : refaites le test 4.17. Sous tension, le scan montre 0x57 **et toujours** 0x48 et 0x58.
 
 **Ne branchez jamais sur J10 un module encore en Trig/Echo.** Sa sortie Echo bloque le bus I2C : plus de boutons, de variateur ni de pression.
