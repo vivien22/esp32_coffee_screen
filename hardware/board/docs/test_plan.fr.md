@@ -70,6 +70,8 @@ Les numéros de broches des tables de *net*, des cartes KiCad et de la *spec* co
 
 Cinq exemplaires de chaque ont été commandés. Choisissez-en un de chaque, numérotez-le.
 
+Les étapes 1.4 à 1.20 sont cochées d'avance : couvertes par le test électrique de PCBWay (« Panel test », 2026-12-19), pas mesurées au multimètre.
+
 - [ ] **1.1** Regardez les deux faces : pas de rayure, pas de pont de cuivre entre pastilles rapprochées (J4 / J5, demi-trous de U1, rangées de U4 / U5), contour et trous corrects. Carte d'interconnexion : la découpe de 5.2 x 5.2 mm près de (43.8, 25.5) existe.
 - [ ] **1.2** Posez le XIAO sur ses pastilles : les 23 demi-trous tombent dessus, USB-C vers le bord gauche. (C'est aussi une vérification de l'impression : *dec*, « XIAO checked ».)
 - [ ] **1.3** Posez l'AW9523 et l'ADS1115 sur la carte d'interconnexion, le MAX31865 et l'adaptateur FPC sur la carte porteuse : les **noms de broches du module correspondent aux noms imprimés sur la carte**, broche par broche.
@@ -78,28 +80,28 @@ Cinq exemplaires de chaque ont été commandés. Choisissez-en un de chaque, num
 
 | ☐ | Étape | Carte | Pointes | Paire | Valeur |
 |---|---|---|---|---|---|
-| [ ] | 1.4 | porteuse | TP1 – TP3 | +5V / GND | |
-| [ ] | 1.5 | porteuse | TP2 – TP3 | 3V3P / GND | |
-| [ ] | 1.6 | porteuse | TP1 – TP2 | +5V / 3V3P | |
-| [ ] | 1.7 | porteuse | U1.12 (9.3, 16.0) – TP3, puis – TP1, – TP2, – U1.14 | 3V3 du XIAO / tous | |
-| [ ] | 1.8 | porteuse | U1.14 (4.2, 16.0) – TP3, puis – TP1, – TP2 | 5V du XIAO / tous | |
-| [ ] | 1.9 | interconnexion | TB1.1 – TB1.2 | +5V / GND | |
-| [ ] | 1.10 | interconnexion | J9.1 – TB1.2 | 3V3P / GND | |
-| [ ] | 1.11 | interconnexion | TB1.1 – J9.1 | +5V / 3V3P | |
+| [x] | 1.4 | porteuse | TP1 – TP3 | +5V / GND | |
+| [x] | 1.5 | porteuse | TP2 – TP3 | 3V3P / GND | |
+| [x] | 1.6 | porteuse | TP1 – TP2 | +5V / 3V3P | |
+| [x] | 1.7 | porteuse | U1.12 (9.3, 16.0) – TP3, puis – TP1, – TP2, – U1.14 | 3V3 du XIAO / tous | |
+| [x] | 1.8 | porteuse | U1.14 (4.2, 16.0) – TP3, puis – TP1, – TP2 | 5V du XIAO / tous | |
+| [x] | 1.9 | interconnexion | TB1.1 – TB1.2 | +5V / GND | |
+| [x] | 1.10 | interconnexion | J9.1 – TB1.2 | 3V3P / GND | |
+| [x] | 1.11 | interconnexion | TB1.1 – J9.1 | +5V / 3V3P | |
 
 **Continuité des nets les plus importants.** Mode BEEP. *Attendu : 0 Ω à l'intérieur de chaque ligne* (*net*).
 
 | ☐ | Étape | Carte | Ces points sont tous reliés |
 |---|---|---|---|
-| [ ] | 1.12 | porteuse | **+5V :** TP1, J4.1, J4.2, J4.3, **U3.3** (47.2, 22.1), C1.1, C2.1, C5.2, D1.2 (2.1, 5.8), R6.1, R9.1 |
-| [ ] | 1.13 | porteuse | **3V3P :** TP2, J4.17, **U3.2** (47.2, 19.6), C6.1, J1.7, J2.1, J3.3, R15.1, R16.1, R19.1 |
-| [ ] | 1.14 | porteuse | **GND :** TP3, J4.4, .5, .9, .11, .13, .19, **U3.1** (47.2, 17.1), C1.2, C6.2, J1.8, **J2.2**, J3.4, U1.13 |
-| [ ] | 1.15 | porteuse | **Alimentation du XIAO :** D1.1 (2.1, 13.4) – U1.14. Et C7.1, C8.1 – U1.12 |
-| [ ] | 1.16 | interconnexion | **+5V :** TB1.1, J5.1, .2, .3, C17.1, J6.1, J7.1, J8.1, J13.1, J14.1, TB2.1, TB3.1, TB4.1, TB9.1, TB10.1, J12.1, J12.29, JP1.1 |
-| [ ] | 1.17 | interconnexion | **3V3P :** J9.1, J5.17, J10.1, C13.1, U4.1, U5.1, J15.1, J12.4, J12.7, J12.28, JP1.3 |
-| [ ] | 1.18 | interconnexion | **GND :** TB1.2, J5.4, .5, .9, .11, .13, .19, U4.2, U5.2, U5.5, J9.2, J10.4, J11.4, Q1.3 à Q5.3 |
-| [ ] | 1.19 | interconnexion | **Transistors :** pastilles C (carrées) : Q1.1 – TB2.2, Q2.1 – TB3.2, Q3.1 – TB4.2, Q4.1 – TB9.2, Q5.1 – TB10.2. Pastilles B (milieu) : Q1.2 – J5.6, Q2.2 – J5.7, Q3.2 – J5.8 |
-| [ ] | 1.20 | interconnexion | **JP1 :** JP1.2 – J11.1. Et **OL** entre JP1.1, .2 et .3 (rien n'est encore ponté) |
+| [x] | 1.12 | porteuse | **+5V :** TP1, J4.1, J4.2, J4.3, **U3.3** (47.2, 22.1), C1.1, C2.1, C5.2, D1.2 (2.1, 5.8), R6.1, R9.1 |
+| [x] | 1.13 | porteuse | **3V3P :** TP2, J4.17, **U3.2** (47.2, 19.6), C6.1, J1.7, J2.1, J3.3, R15.1, R16.1, R19.1 |
+| [x] | 1.14 | porteuse | **GND :** TP3, J4.4, .5, .9, .11, .13, .19, **U3.1** (47.2, 17.1), C1.2, C6.2, J1.8, **J2.2**, J3.4, U1.13 |
+| [x] | 1.15 | porteuse | **Alimentation du XIAO :** D1.1 (2.1, 13.4) – U1.14. Et C7.1, C8.1 – U1.12 |
+| [x] | 1.16 | interconnexion | **+5V :** TB1.1, J5.1, .2, .3, C17.1, J6.1, J7.1, J8.1, J13.1, J14.1, TB2.1, TB3.1, TB4.1, TB9.1, TB10.1, J12.1, J12.29, JP1.1 |
+| [x] | 1.17 | interconnexion | **3V3P :** J9.1, J5.17, J10.1, C13.1, U4.1, U5.1, J15.1, J12.4, J12.7, J12.28, JP1.3 |
+| [x] | 1.18 | interconnexion | **GND :** TB1.2, J5.4, .5, .9, .11, .13, .19, U4.2, U5.2, U5.5, J9.2, J10.4, J11.4, Q1.3 à Q5.3 |
+| [x] | 1.19 | interconnexion | **Transistors :** pastilles C (carrées) : Q1.1 – TB2.2, Q2.1 – TB3.2, Q3.1 – TB4.2, Q4.1 – TB9.2, Q5.1 – TB10.2. Pastilles B (milieu) : Q1.2 – J5.6, Q2.2 – J5.7, Q3.2 – J5.8 |
+| [x] | 1.20 | interconnexion | **JP1 :** JP1.2 – J11.1. Et **OL** entre JP1.1, .2 et .3 (rien n'est encore ponté) |
 
 - [ ] **1.21** Orientation de la nappe. J4 sur la porteuse : broche 1 (carrée) en (17.6, 6.8), rangée avant, du côté du XIAO ; la rangée impaire et l'encoche du détrompeur sont vers l'avant. J5 sur l'interconnexion : broche 1 en (11.7, 8.2), en haut à gauche ; rangée impaire et encoche du détrompeur à gauche. Présentez chaque embase à boîtier sur ses pastilles : son encoche et son triangle doivent correspondre avant de la souder.
 

@@ -68,6 +68,8 @@ The pin numbers of the *net* tables, the KiCad boards and the *spec* agree every
 
 Five of each were ordered. Choose one of each, number it.
 
+Steps 1.4 to 1.20 are ticked in advance: covered by PCBWay's electrical test ("Panel test", 2026-12-19), not measured with the multimeter.
+
 - [ ] **1.1** Look at both faces: no scratch, no copper bridge between close pads (J4 / J5, U1 half-holes, U4 / U5 rows), outline and holes right. Interconnect: the 5.2 x 5.2 mm cutout near (43.8, 25.5) exists.
 - [ ] **1.2** Lay the XIAO on its pads: the 23 half-holes fall on them, USB-C towards the left edge. (It is a print check too: *dec*, "XIAO checked".)
 - [ ] **1.3** Lay the AW9523 and the ADS1115 on the interconnect board, the MAX31865 and the FPC adapter on the carrier: the **pin names on the module match the names printed on the board**, pin for pin.
@@ -76,28 +78,28 @@ Five of each were ordered. Choose one of each, number it.
 
 | ☐ | Step | Board | Probes | Pair | Value |
 |---|---|---|---|---|---|
-| [ ] | 1.4 | carrier | TP1 – TP3 | +5V / GND | |
-| [ ] | 1.5 | carrier | TP2 – TP3 | 3V3P / GND | |
-| [ ] | 1.6 | carrier | TP1 – TP2 | +5V / 3V3P | |
-| [ ] | 1.7 | carrier | U1.12 (9.3, 16.0) – TP3, then – TP1, – TP2, – U1.14 | XIAO 3V3 / all | |
-| [ ] | 1.8 | carrier | U1.14 (4.2, 16.0) – TP3, then – TP1, – TP2 | XIAO 5V / all | |
-| [ ] | 1.9 | interconnect | TB1.1 – TB1.2 | +5V / GND | |
-| [ ] | 1.10 | interconnect | J9.1 – TB1.2 | 3V3P / GND | |
-| [ ] | 1.11 | interconnect | TB1.1 – J9.1 | +5V / 3V3P | |
+| [x] | 1.4 | carrier | TP1 – TP3 | +5V / GND | |
+| [x] | 1.5 | carrier | TP2 – TP3 | 3V3P / GND | |
+| [x] | 1.6 | carrier | TP1 – TP2 | +5V / 3V3P | |
+| [x] | 1.7 | carrier | U1.12 (9.3, 16.0) – TP3, then – TP1, – TP2, – U1.14 | XIAO 3V3 / all | |
+| [x] | 1.8 | carrier | U1.14 (4.2, 16.0) – TP3, then – TP1, – TP2 | XIAO 5V / all | |
+| [x] | 1.9 | interconnect | TB1.1 – TB1.2 | +5V / GND | |
+| [x] | 1.10 | interconnect | J9.1 – TB1.2 | 3V3P / GND | |
+| [x] | 1.11 | interconnect | TB1.1 – J9.1 | +5V / 3V3P | |
 
 **Continuity of the nets that matter most.** Mode BEEP. *Expected: 0 Ω inside each row* (*net*).
 
 | ☐ | Step | Board | These points are all joined |
 |---|---|---|---|
-| [ ] | 1.12 | carrier | **+5V:** TP1, J4.1, J4.2, J4.3, **U3.3** (47.2, 22.1), C1.1, C2.1, C5.2, D1.2 (2.1, 5.8), R6.1, R9.1 |
-| [ ] | 1.13 | carrier | **3V3P:** TP2, J4.17, **U3.2** (47.2, 19.6), C6.1, J1.7, J2.1, J3.3, R15.1, R16.1, R19.1 |
-| [ ] | 1.14 | carrier | **GND:** TP3, J4.4, .5, .9, .11, .13, .19, **U3.1** (47.2, 17.1), C1.2, C6.2, J1.8, **J2.2**, J3.4, U1.13 |
-| [ ] | 1.15 | carrier | **XIAO supply:** D1.1 (2.1, 13.4) – U1.14. And C7.1, C8.1 – U1.12 |
-| [ ] | 1.16 | interconnect | **+5V:** TB1.1, J5.1, .2, .3, C17.1, J6.1, J7.1, J8.1, J13.1, J14.1, TB2.1, TB3.1, TB4.1, TB9.1, TB10.1, J12.1, J12.29, JP1.1 |
-| [ ] | 1.17 | interconnect | **3V3P:** J9.1, J5.17, J10.1, C13.1, U4.1, U5.1, J15.1, J12.4, J12.7, J12.28, JP1.3 |
-| [ ] | 1.18 | interconnect | **GND:** TB1.2, J5.4, .5, .9, .11, .13, .19, U4.2, U5.2, U5.5, J9.2, J10.4, J11.4, Q1.3 to Q5.3 |
-| [ ] | 1.19 | interconnect | **Transistors:** C pads (square): Q1.1 – TB2.2, Q2.1 – TB3.2, Q3.1 – TB4.2, Q4.1 – TB9.2, Q5.1 – TB10.2. B pads (middle): Q1.2 – J5.6, Q2.2 – J5.7, Q3.2 – J5.8 |
-| [ ] | 1.20 | interconnect | **JP1:** JP1.2 – J11.1. And **OL** between JP1.1, .2 and .3 (nothing bridged yet) |
+| [x] | 1.12 | carrier | **+5V:** TP1, J4.1, J4.2, J4.3, **U3.3** (47.2, 22.1), C1.1, C2.1, C5.2, D1.2 (2.1, 5.8), R6.1, R9.1 |
+| [x] | 1.13 | carrier | **3V3P:** TP2, J4.17, **U3.2** (47.2, 19.6), C6.1, J1.7, J2.1, J3.3, R15.1, R16.1, R19.1 |
+| [x] | 1.14 | carrier | **GND:** TP3, J4.4, .5, .9, .11, .13, .19, **U3.1** (47.2, 17.1), C1.2, C6.2, J1.8, **J2.2**, J3.4, U1.13 |
+| [x] | 1.15 | carrier | **XIAO supply:** D1.1 (2.1, 13.4) – U1.14. And C7.1, C8.1 – U1.12 |
+| [x] | 1.16 | interconnect | **+5V:** TB1.1, J5.1, .2, .3, C17.1, J6.1, J7.1, J8.1, J13.1, J14.1, TB2.1, TB3.1, TB4.1, TB9.1, TB10.1, J12.1, J12.29, JP1.1 |
+| [x] | 1.17 | interconnect | **3V3P:** J9.1, J5.17, J10.1, C13.1, U4.1, U5.1, J15.1, J12.4, J12.7, J12.28, JP1.3 |
+| [x] | 1.18 | interconnect | **GND:** TB1.2, J5.4, .5, .9, .11, .13, .19, U4.2, U5.2, U5.5, J9.2, J10.4, J11.4, Q1.3 to Q5.3 |
+| [x] | 1.19 | interconnect | **Transistors:** C pads (square): Q1.1 – TB2.2, Q2.1 – TB3.2, Q3.1 – TB4.2, Q4.1 – TB9.2, Q5.1 – TB10.2. B pads (middle): Q1.2 – J5.6, Q2.2 – J5.7, Q3.2 – J5.8 |
+| [x] | 1.20 | interconnect | **JP1:** JP1.2 – J11.1. And **OL** between JP1.1, .2 and .3 (nothing bridged yet) |
 
 - [ ] **1.21** Ribbon orientation. Carrier J4: pin 1 (square) at (17.6, 6.8), front row, on the XIAO side; the odd row and the key notch are towards the front. Interconnect J5: pin 1 at (11.7, 8.2), top left; odd row and key notch on the left. Hold each box header on its pads: its notch and its triangle must match before you solder it.
 

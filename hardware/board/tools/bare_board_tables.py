@@ -436,6 +436,8 @@ def main():
             if len(mark.findall(text)) != 1:
                 sys.exit("%s: block %s must be there once" % (path.name, name))
             text = mark.sub(lambda m: m[1] + "\n" + by[lang] + "\n\n" + m[2], text)
+        for step in re.findall(r"^\| \[x\] \| (B\d+\.\d+) \|", old, re.M):              # keep the steps already ticked
+            text = text.replace("| [ ] | %s |" % step, "| [x] | %s |" % step)
         if text != old:
             stale.append(path.name)
             if not check:

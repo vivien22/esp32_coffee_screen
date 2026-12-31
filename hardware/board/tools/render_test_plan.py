@@ -31,7 +31,7 @@ PAGES += [("bare_board_" + s, "bare_board_" + o, lang, "bare_board_" + other, di
           for (s, o, lang, other, t), header in zip(PAGES, ("Bare board test plan, results", "Plan de test des cartes nues, résultats"))]
 
 STEP = re.compile(r"\*\*(B?\d+\.\d+)\b")
-ROW_STEP = re.compile(r"^\|\s*\[ \]\s*\|\s*(B?\d+\.\d+)\s*\|")
+ROW_STEP = re.compile(r"^\|\s*\[[ x]\]\s*\|\s*(B?\d+\.\d+)\s*\|")
 LIST_ITEM = re.compile(r"^\s*(-|\d+\.) ")
 
 
@@ -46,8 +46,9 @@ class Fields:
         self.count[(self.step, kind)] = n
         return "%s:%s%d" % (self.step, kind, n)
 
-    def box(self, _=None):
-        return '<input type="checkbox" data-k="%s" data-step="%s">' % (self.key("c"), self.step)
+    def box(self, mark="[ ]"):
+        """[x] in the .md = ticked by default; the page only stores what differs from the default."""
+        return '<input type="checkbox" data-k="%s" data-step="%s"%s>' % (self.key("c"), self.step, " checked" if mark == "[x]" else "")
 
     def blank(self, _=None, extra=""):
         return ('<input type="text" class="blank%s" data-k="%s" data-step="%s" size="7" autocomplete="off" '
@@ -70,7 +71,7 @@ def prepare(text):
                     if not other.startswith("|"):
                         break
                     block.append(other)
-                table_values = (any("[ ]" in b for b in block)
+                table_values = (any("[ ]" in b or "[x]" in b for b in block)
                                 or cells(block[0])[-1] in ("Measured", "Mesuré"))
             elif not re.match(r"^\|[-| ]+\|$", line):
                 m = ROW_STEP.match(line)
@@ -78,8 +79,8 @@ def prepare(text):
                     f.step = m.group(1)
                 row = cells(line)
                 for n, cell in enumerate(row):
-                    if cell == "[ ]":
-                        row[n] = f.box()
+                    if cell in ("[ ]", "[x]"):
+                        row[n] = f.box(cell)
                     elif table_values and re.fullmatch(r"[/ ]*", cell):
                         row[n] = f.blank(extra=" cell")            # an empty cell is a value to write down
                     else:
@@ -90,7 +91,7 @@ def prepare(text):
             m = STEP.search(line)
             if m and LIST_ITEM.match(line):
                 f.step = m.group(1)
-            line = re.sub(r"^(\s*- )\[ \]", lambda m: m.group(1) + f.box(), line)
+            line = re.sub(r"^(\s*- )(\[[ x]\])", lambda m: m.group(1) + f.box(m.group(2)), line)
             line = re.sub(r"_{4,}", f.blank, line)
             indent = len(line) - len(line.lstrip(" "))
             if line.strip():
@@ -154,8 +155,8 @@ function get(k){try{return localStorage.getItem(P+k)}catch(e){ok=false;return nu
 function set(k,v){try{if(v)localStorage.setItem(P+k,v);else localStorage.removeItem(P+k)}catch(e){ok=false}}
 function count(){var b=fields.filter(function(e){return e.type=="checkbox"});
  document.getElementById("count").textContent=b.filter(function(e){return e.checked}).length+" / "+b.length+" "+T.checked+(ok?"":" - "+T.nostore)}
-function load(){fields.forEach(function(e){var v=get(e.dataset.k);if(e.type=="checkbox")e.checked=v=="1";else e.value=v||""});count()}
-function save(ev){var e=ev.target;if(!e.dataset||!e.dataset.k)return;set(e.dataset.k,e.type=="checkbox"?(e.checked?"1":""):e.value);count()}
+function load(){fields.forEach(function(e){var v=get(e.dataset.k);if(e.type=="checkbox")e.checked=v?v=="1":e.defaultChecked;else e.value=v||""});count()}
+function save(ev){var e=ev.target;if(!e.dataset||!e.dataset.k)return;set(e.dataset.k,e.type=="checkbox"?(e.checked==e.defaultChecked?"":e.checked?"1":"0"):e.value);count()}
 document.addEventListener("input",save);document.addEventListener("change",save);
 addEventListener("storage",load);addEventListener("pageshow",load);
 function report(){var steps=[],by={};
@@ -171,7 +172,7 @@ document.getElementById("export").onclick=function(){area.value=report();panel.h
  scrollTo(0,0)};
 document.getElementById("close").onclick=function(){panel.hidden=true};
 document.getElementById("clear").onclick=function(){if(!confirm(T.confirm))return;
- fields.forEach(function(e){set(e.dataset.k,"")});load()};
+ fields.forEach(function(e){set(e.dataset.k,e.defaultChecked?"0":"")});load()};
 load();
 })();
 """

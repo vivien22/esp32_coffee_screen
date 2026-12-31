@@ -49,7 +49,7 @@ input.blank{border-bottom:1px solid #000}
 <ul>
 <li>Two layers of copper, 1.6 mm thick. No inner layer, so nothing is hidden from the eye except what is under the solder mask.</li>
 <li><strong>No mains voltage and no 12 or 24 V on either board.</strong> The highest voltage is +5V. The 230 V stays on the SSRs, the dimmer and the supply, which are off the boards.</li>
-<li>The order sheet (<code>pcbway/commande.md</code>) says nothing about an electrical test at the factory: see B1.2.</li>
+<li><strong>Electrical test made at the factory by PCBWay</strong> ("Panel test" of 2026-12-19 in the order tracking). Steps B3 to B6 are therefore ticked in advance: taken as passed, <strong>not measured with the multimeter</strong>. Untick a step if you do it again.</li>
 </ul>
 <!-- BEGIN coverage -->
 
@@ -111,7 +111,7 @@ input.blank{border-bottom:1px solid #000}
 <h2 id="stage-b1-reception">Stage B1: reception</h2>
 <ul>
 <li class="task"><input type="checkbox" data-k="B1.1:c1" data-step="B1.1"> <strong>B1.1</strong> Count: carriers <input type="text" class="blank" data-k="B1.1:v1" data-step="B1.1" size="7" autocomplete="off" aria-label="value B1.1"> / 5, interconnects <input type="text" class="blank" data-k="B1.1:v2" data-step="B1.1" size="7" autocomplete="off" aria-label="value B1.1"> / 5. Write a number on each board with a marker, in a corner without copper pads.</li>
-<li class="task"><input type="checkbox" data-k="B1.2:c1" data-step="B1.2"> <strong>B1.2</strong> On the PCBWay order page, look for the electrical test (often written "E-test" or "flying probe"): <input type="text" class="blank" data-k="B1.2:v1" data-step="B1.2" size="7" autocomplete="off" aria-label="value B1.2">. The files of the repository do not say if it was made. Tested boards make stages B4 to B6 a confirmation; without the test, they are the only one.</li>
+<li class="task"><input type="checkbox" data-k="B1.2:c1" data-step="B1.2" checked> <strong>B1.2</strong> Electrical test at the factory: made, step "Panel test" of the PCBWay tracking, 2026-12-19 15:47 (GMT+8). Stages B3 to B6 are therefore only an optional confirmation.</li>
 <li class="task"><input type="checkbox" data-k="B1.3:c1" data-step="B1.3"> <strong>B1.3</strong> Both boards say <strong>Rev 1.0</strong>. Green mask, white printing on the front only (none was ordered on the back), pads silver-coloured (lead-free tin), no bare copper colour.</li>
 <li class="task"><input type="checkbox" data-k="B1.4:c1" data-step="B1.4"> <strong>B1.4</strong> Both faces, lit from the side: no scratch through the mask, no copper or tin bridge between close pads. Look closely at the two rows of U1, J4 / J5, the rows of U4 and U5, and JP1. The vias are covered with mask: this is wanted.</li>
 <li class="task"><input type="checkbox" data-k="B1.5:c1" data-step="B1.5"> <strong>B1.5</strong> The printing is readable, mostly the + of C1, C6, C7, C13 and C17, the bands of D1, D2 and D3, and the letters C, B, E of Q1 to Q5. A faint thin outline is only cosmetic.</li>
@@ -410,7 +410,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B3.1:c1" data-step="B3.1"></td>
+<td><input type="checkbox" data-k="B3.1:c1" data-step="B3.1" checked></td>
 <td>B3.1</td>
 <td>carrier</td>
 <td>TP1 (25.0, 50.0) – TP3 (25.0, 58.0)</td>
@@ -418,7 +418,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.1:v1" data-step="B3.1" size="7" autocomplete="off" aria-label="value B3.1"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.2:c1" data-step="B3.2"></td>
+<td><input type="checkbox" data-k="B3.2:c1" data-step="B3.2" checked></td>
 <td>B3.2</td>
 <td>carrier</td>
 <td>TP2 (25.0, 54.0) – TP3 (25.0, 58.0)</td>
@@ -426,7 +426,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.2:v1" data-step="B3.2" size="7" autocomplete="off" aria-label="value B3.2"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.3:c1" data-step="B3.3"></td>
+<td><input type="checkbox" data-k="B3.3:c1" data-step="B3.3" checked></td>
 <td>B3.3</td>
 <td>carrier</td>
 <td>U1.12 (9.3, 16.0) – TP3 (25.0, 58.0)</td>
@@ -434,7 +434,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.3:v1" data-step="B3.3" size="7" autocomplete="off" aria-label="value B3.3"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.4:c1" data-step="B3.4"></td>
+<td><input type="checkbox" data-k="B3.4:c1" data-step="B3.4" checked></td>
 <td>B3.4</td>
 <td>carrier</td>
 <td>U1.14 (4.2, 16.0) – TP3 (25.0, 58.0)</td>
@@ -442,7 +442,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.4:v1" data-step="B3.4" size="7" autocomplete="off" aria-label="value B3.4"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.5:c1" data-step="B3.5"></td>
+<td><input type="checkbox" data-k="B3.5:c1" data-step="B3.5" checked></td>
 <td>B3.5</td>
 <td>carrier</td>
 <td>TP2 (25.0, 54.0) – TP1 (25.0, 50.0)</td>
@@ -450,7 +450,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.5:v1" data-step="B3.5" size="7" autocomplete="off" aria-label="value B3.5"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.6:c1" data-step="B3.6"></td>
+<td><input type="checkbox" data-k="B3.6:c1" data-step="B3.6" checked></td>
 <td>B3.6</td>
 <td>carrier</td>
 <td>U1.12 (9.3, 16.0) – TP1 (25.0, 50.0)</td>
@@ -458,7 +458,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.6:v1" data-step="B3.6" size="7" autocomplete="off" aria-label="value B3.6"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.7:c1" data-step="B3.7"></td>
+<td><input type="checkbox" data-k="B3.7:c1" data-step="B3.7" checked></td>
 <td>B3.7</td>
 <td>carrier</td>
 <td>U1.14 (4.2, 16.0) – TP1 (25.0, 50.0)</td>
@@ -466,7 +466,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.7:v1" data-step="B3.7" size="7" autocomplete="off" aria-label="value B3.7"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.8:c1" data-step="B3.8"></td>
+<td><input type="checkbox" data-k="B3.8:c1" data-step="B3.8" checked></td>
 <td>B3.8</td>
 <td>carrier</td>
 <td>U1.12 (9.3, 16.0) – TP2 (25.0, 54.0)</td>
@@ -474,7 +474,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.8:v1" data-step="B3.8" size="7" autocomplete="off" aria-label="value B3.8"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.9:c1" data-step="B3.9"></td>
+<td><input type="checkbox" data-k="B3.9:c1" data-step="B3.9" checked></td>
 <td>B3.9</td>
 <td>carrier</td>
 <td>U1.14 (4.2, 16.0) – TP2 (25.0, 54.0)</td>
@@ -482,7 +482,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.9:v1" data-step="B3.9" size="7" autocomplete="off" aria-label="value B3.9"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.10:c1" data-step="B3.10"></td>
+<td><input type="checkbox" data-k="B3.10:c1" data-step="B3.10" checked></td>
 <td>B3.10</td>
 <td>carrier</td>
 <td>U1.14 (4.2, 16.0) – U1.12 (9.3, 16.0)</td>
@@ -490,7 +490,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.10:v1" data-step="B3.10" size="7" autocomplete="off" aria-label="value B3.10"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.11:c1" data-step="B3.11"></td>
+<td><input type="checkbox" data-k="B3.11:c1" data-step="B3.11" checked></td>
 <td>B3.11</td>
 <td>interconnect</td>
 <td>TB1.1 (9.8, 52.2) – TB1.2 (9.8, 54.8)</td>
@@ -498,7 +498,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.11:v1" data-step="B3.11" size="7" autocomplete="off" aria-label="value B3.11"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.12:c1" data-step="B3.12"></td>
+<td><input type="checkbox" data-k="B3.12:c1" data-step="B3.12" checked></td>
 <td>B3.12</td>
 <td>interconnect</td>
 <td>J9.1 (11.9, 39.1) – TB1.2 (9.8, 54.8)</td>
@@ -506,7 +506,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.12:v1" data-step="B3.12" size="7" autocomplete="off" aria-label="value B3.12"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.13:c1" data-step="B3.13"></td>
+<td><input type="checkbox" data-k="B3.13:c1" data-step="B3.13" checked></td>
 <td>B3.13</td>
 <td>interconnect</td>
 <td>J11.1 (61.5, 25.0) – TB1.2 (9.8, 54.8)</td>
@@ -514,7 +514,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.13:v1" data-step="B3.13" size="7" autocomplete="off" aria-label="value B3.13"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.14:c1" data-step="B3.14"></td>
+<td><input type="checkbox" data-k="B3.14:c1" data-step="B3.14" checked></td>
 <td>B3.14</td>
 <td>interconnect</td>
 <td>J9.1 (11.9, 39.1) – TB1.1 (9.8, 52.2)</td>
@@ -522,7 +522,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.14:v1" data-step="B3.14" size="7" autocomplete="off" aria-label="value B3.14"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.15:c1" data-step="B3.15"></td>
+<td><input type="checkbox" data-k="B3.15:c1" data-step="B3.15" checked></td>
 <td>B3.15</td>
 <td>interconnect</td>
 <td>J11.1 (61.5, 25.0) – TB1.1 (9.8, 52.2)</td>
@@ -530,7 +530,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B3.15:v1" data-step="B3.15" size="7" autocomplete="off" aria-label="value B3.15"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B3.16:c1" data-step="B3.16"></td>
+<td><input type="checkbox" data-k="B3.16:c1" data-step="B3.16" checked></td>
 <td>B3.16</td>
 <td>interconnect</td>
 <td>J11.1 (61.5, 25.0) – J9.1 (11.9, 39.1)</td>
@@ -562,7 +562,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B4.1:c1" data-step="B4.1"></td>
+<td><input type="checkbox" data-k="B4.1:c1" data-step="B4.1" checked></td>
 <td>B4.1</td>
 <td>+5V</td>
 <td>TP1 (25.0, 50.0)</td>
@@ -570,7 +570,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.1:v1" data-step="B4.1" size="7" autocomplete="off" aria-label="value B4.1"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.2:c1" data-step="B4.2"></td>
+<td><input type="checkbox" data-k="B4.2:c1" data-step="B4.2" checked></td>
 <td>B4.2</td>
 <td>+5V</td>
 <td>TP1 (25.0, 50.0)</td>
@@ -578,7 +578,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.2:v1" data-step="B4.2" size="7" autocomplete="off" aria-label="value B4.2"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.3:c1" data-step="B4.3"></td>
+<td><input type="checkbox" data-k="B4.3:c1" data-step="B4.3" checked></td>
 <td>B4.3</td>
 <td>3V3P</td>
 <td>TP2 (25.0, 54.0)</td>
@@ -586,7 +586,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.3:v1" data-step="B4.3" size="7" autocomplete="off" aria-label="value B4.3"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.4:c1" data-step="B4.4"></td>
+<td><input type="checkbox" data-k="B4.4:c1" data-step="B4.4" checked></td>
 <td>B4.4</td>
 <td>3V3P</td>
 <td>TP2 (25.0, 54.0)</td>
@@ -594,7 +594,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.4:v1" data-step="B4.4" size="7" autocomplete="off" aria-label="value B4.4"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.5:c1" data-step="B4.5"></td>
+<td><input type="checkbox" data-k="B4.5:c1" data-step="B4.5" checked></td>
 <td>B4.5</td>
 <td>GND</td>
 <td>TP3 (25.0, 58.0)</td>
@@ -602,7 +602,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.5:v1" data-step="B4.5" size="7" autocomplete="off" aria-label="value B4.5"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.6:c1" data-step="B4.6"></td>
+<td><input type="checkbox" data-k="B4.6:c1" data-step="B4.6" checked></td>
 <td>B4.6</td>
 <td>GND</td>
 <td>TP3 (25.0, 58.0)</td>
@@ -610,7 +610,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.6:v1" data-step="B4.6" size="7" autocomplete="off" aria-label="value B4.6"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.7:c1" data-step="B4.7"></td>
+<td><input type="checkbox" data-k="B4.7:c1" data-step="B4.7" checked></td>
 <td>B4.7</td>
 <td>5V_XIAO</td>
 <td>U1.14 (4.2, 16.0)</td>
@@ -618,7 +618,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.7:v1" data-step="B4.7" size="7" autocomplete="off" aria-label="value B4.7"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.8:c1" data-step="B4.8"></td>
+<td><input type="checkbox" data-k="B4.8:c1" data-step="B4.8" checked></td>
 <td>B4.8</td>
 <td>3V3</td>
 <td>U1.12 (9.3, 16.0)</td>
@@ -647,7 +647,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B4.9:c1" data-step="B4.9"></td>
+<td><input type="checkbox" data-k="B4.9:c1" data-step="B4.9" checked></td>
 <td>B4.9</td>
 <td>PUMP</td>
 <td>J4.6 (22.7, 4.2)</td>
@@ -655,7 +655,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.9:v1" data-step="B4.9" size="7" autocomplete="off" aria-label="value B4.9"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.10:c1" data-step="B4.10"></td>
+<td><input type="checkbox" data-k="B4.10:c1" data-step="B4.10" checked></td>
 <td>B4.10</td>
 <td>PUMP_IO</td>
 <td>U1.6 (16.9, 33.8)</td>
@@ -663,7 +663,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.10:v1" data-step="B4.10" size="7" autocomplete="off" aria-label="value B4.10"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.11:c1" data-step="B4.11"></td>
+<td><input type="checkbox" data-k="B4.11:c1" data-step="B4.11" checked></td>
 <td>B4.11</td>
 <td>BOIL</td>
 <td>J4.7 (25.2, 6.8)</td>
@@ -671,7 +671,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.11:v1" data-step="B4.11" size="7" autocomplete="off" aria-label="value B4.11"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.12:c1" data-step="B4.12"></td>
+<td><input type="checkbox" data-k="B4.12:c1" data-step="B4.12" checked></td>
 <td>B4.12</td>
 <td>BOIL_IO</td>
 <td>U1.9 (16.9, 16.0)</td>
@@ -679,7 +679,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.12:v1" data-step="B4.12" size="7" autocomplete="off" aria-label="value B4.12"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.13:c1" data-step="B4.13"></td>
+<td><input type="checkbox" data-k="B4.13:c1" data-step="B4.13" checked></td>
 <td>B4.13</td>
 <td>VALV</td>
 <td>J4.8 (25.2, 4.2)</td>
@@ -687,7 +687,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.13:v1" data-step="B4.13" size="7" autocomplete="off" aria-label="value B4.13"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.14:c1" data-step="B4.14"></td>
+<td><input type="checkbox" data-k="B4.14:c1" data-step="B4.14" checked></td>
 <td>B4.14</td>
 <td>VALV_IO</td>
 <td>U1.10 (14.4, 16.0)</td>
@@ -715,7 +715,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B4.15:c1" data-step="B4.15"></td>
+<td><input type="checkbox" data-k="B4.15:c1" data-step="B4.15" checked></td>
 <td>B4.15</td>
 <td>SDA</td>
 <td>J4.10 (27.7, 4.2)</td>
@@ -723,7 +723,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.15:v1" data-step="B4.15" size="7" autocomplete="off" aria-label="value B4.15"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.16:c1" data-step="B4.16"></td>
+<td><input type="checkbox" data-k="B4.16:c1" data-step="B4.16" checked></td>
 <td>B4.16</td>
 <td>SDA_IO</td>
 <td>U1.17 (10.6, 33.8)</td>
@@ -731,7 +731,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.16:v1" data-step="B4.16" size="7" autocomplete="off" aria-label="value B4.16"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.17:c1" data-step="B4.17"></td>
+<td><input type="checkbox" data-k="B4.17:c1" data-step="B4.17" checked></td>
 <td>B4.17</td>
 <td>SCL</td>
 <td>J4.12 (30.3, 4.2)</td>
@@ -739,7 +739,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.17:v1" data-step="B4.17" size="7" autocomplete="off" aria-label="value B4.17"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.18:c1" data-step="B4.18"></td>
+<td><input type="checkbox" data-k="B4.18:c1" data-step="B4.18" checked></td>
 <td>B4.18</td>
 <td>SCL_IO</td>
 <td>U1.18 (13.1, 33.8)</td>
@@ -747,7 +747,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.18:v1" data-step="B4.18" size="7" autocomplete="off" aria-label="value B4.18"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.19:c1" data-step="B4.19"></td>
+<td><input type="checkbox" data-k="B4.19:c1" data-step="B4.19" checked></td>
 <td>B4.19</td>
 <td>INT</td>
 <td>J4.14 (32.8, 4.2)</td>
@@ -775,7 +775,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B4.20:c1" data-step="B4.20"></td>
+<td><input type="checkbox" data-k="B4.20:c1" data-step="B4.20" checked></td>
 <td>B4.20</td>
 <td>FIN</td>
 <td>J4.18 (37.9, 4.2)</td>
@@ -783,7 +783,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.20:v1" data-step="B4.20" size="7" autocomplete="off" aria-label="value B4.20"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.21:c1" data-step="B4.21"></td>
+<td><input type="checkbox" data-k="B4.21:c1" data-step="B4.21" checked></td>
 <td>B4.21</td>
 <td>FIN_IO</td>
 <td>U1.8 (19.5, 16.0)</td>
@@ -791,7 +791,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.21:v1" data-step="B4.21" size="7" autocomplete="off" aria-label="value B4.21"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.22:c1" data-step="B4.22"></td>
+<td><input type="checkbox" data-k="B4.22:c1" data-step="B4.22" checked></td>
 <td>B4.22</td>
 <td>FOUT</td>
 <td>J4.20 (40.4, 4.2)</td>
@@ -799,7 +799,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.22:v1" data-step="B4.22" size="7" autocomplete="off" aria-label="value B4.22"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.23:c1" data-step="B4.23"></td>
+<td><input type="checkbox" data-k="B4.23:c1" data-step="B4.23" checked></td>
 <td>B4.23</td>
 <td>FOUT_IO</td>
 <td>U1.16 (8.1, 33.8)</td>
@@ -807,7 +807,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.23:v1" data-step="B4.23" size="7" autocomplete="off" aria-label="value B4.23"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.24:c1" data-step="B4.24"></td>
+<td><input type="checkbox" data-k="B4.24:c1" data-step="B4.24" checked></td>
 <td>B4.24</td>
 <td>TRIG</td>
 <td>J4.15 (35.3, 6.8)</td>
@@ -815,7 +815,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.24:v1" data-step="B4.24" size="7" autocomplete="off" aria-label="value B4.24"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.25:c1" data-step="B4.25"></td>
+<td><input type="checkbox" data-k="B4.25:c1" data-step="B4.25" checked></td>
 <td>B4.25</td>
 <td>TRIG_IO</td>
 <td>U1.1 (4.2, 33.8)</td>
@@ -823,7 +823,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.25:v1" data-step="B4.25" size="7" autocomplete="off" aria-label="value B4.25"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.26:c1" data-step="B4.26"></td>
+<td><input type="checkbox" data-k="B4.26:c1" data-step="B4.26" checked></td>
 <td>B4.26</td>
 <td>ECHO</td>
 <td>J4.16 (35.3, 4.2)</td>
@@ -831,7 +831,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.26:v1" data-step="B4.26" size="7" autocomplete="off" aria-label="value B4.26"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.27:c1" data-step="B4.27"></td>
+<td><input type="checkbox" data-k="B4.27:c1" data-step="B4.27" checked></td>
 <td>B4.27</td>
 <td>ECHO_IO</td>
 <td>U1.2 (6.8, 33.8)</td>
@@ -859,7 +859,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B4.28:c1" data-step="B4.28"></td>
+<td><input type="checkbox" data-k="B4.28:c1" data-step="B4.28" checked></td>
 <td>B4.28</td>
 <td>BLK</td>
 <td>J1.1 (17.6, 48.0)</td>
@@ -867,7 +867,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.28:v1" data-step="B4.28" size="7" autocomplete="off" aria-label="value B4.28"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.29:c1" data-step="B4.29"></td>
+<td><input type="checkbox" data-k="B4.29:c1" data-step="B4.29" checked></td>
 <td>B4.29</td>
 <td>LCD_CS</td>
 <td>J1.2 (17.6, 45.5)</td>
@@ -875,7 +875,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.29:v1" data-step="B4.29" size="7" autocomplete="off" aria-label="value B4.29"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.30:c1" data-step="B4.30"></td>
+<td><input type="checkbox" data-k="B4.30:c1" data-step="B4.30" checked></td>
 <td>B4.30</td>
 <td>DC</td>
 <td>J1.3 (15.0, 48.0)</td>
@@ -883,7 +883,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.30:v1" data-step="B4.30" size="7" autocomplete="off" aria-label="value B4.30"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.31:c1" data-step="B4.31"></td>
+<td><input type="checkbox" data-k="B4.31:c1" data-step="B4.31" checked></td>
 <td>B4.31</td>
 <td>RES</td>
 <td>J1.4 (15.0, 45.5)</td>
@@ -891,7 +891,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.31:v1" data-step="B4.31" size="7" autocomplete="off" aria-label="value B4.31"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.32:c1" data-step="B4.32"></td>
+<td><input type="checkbox" data-k="B4.32:c1" data-step="B4.32" checked></td>
 <td>B4.32</td>
 <td>RES_IO</td>
 <td>U1.7 (19.5, 33.8)</td>
@@ -899,7 +899,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.32:v1" data-step="B4.32" size="7" autocomplete="off" aria-label="value B4.32"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.33:c1" data-step="B4.33"></td>
+<td><input type="checkbox" data-k="B4.33:c1" data-step="B4.33" checked></td>
 <td>B4.33</td>
 <td>MOSI_LCD</td>
 <td>J1.5 (12.5, 48.0)</td>
@@ -907,7 +907,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.33:v1" data-step="B4.33" size="7" autocomplete="off" aria-label="value B4.33"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.34:c1" data-step="B4.34"></td>
+<td><input type="checkbox" data-k="B4.34:c1" data-step="B4.34" checked></td>
 <td>B4.34</td>
 <td>SCK_LCD</td>
 <td>J1.6 (12.5, 45.5)</td>
@@ -935,7 +935,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B4.35:c1" data-step="B4.35"></td>
+<td><input type="checkbox" data-k="B4.35:c1" data-step="B4.35" checked></td>
 <td>B4.35</td>
 <td>MOSI</td>
 <td>J2.6 (38.9, 42.0)</td>
@@ -943,7 +943,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.35:v1" data-step="B4.35" size="7" autocomplete="off" aria-label="value B4.35"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.36:c1" data-step="B4.36"></td>
+<td><input type="checkbox" data-k="B4.36:c1" data-step="B4.36" checked></td>
 <td>B4.36</td>
 <td>SCK</td>
 <td>J2.4 (44.0, 42.0)</td>
@@ -951,7 +951,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.36:v1" data-step="B4.36" size="7" autocomplete="off" aria-label="value B4.36"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.37:c1" data-step="B4.37"></td>
+<td><input type="checkbox" data-k="B4.37:c1" data-step="B4.37" checked></td>
 <td>B4.37</td>
 <td>MISO</td>
 <td>J2.5 (41.4, 42.0)</td>
@@ -959,7 +959,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.37:v1" data-step="B4.37" size="7" autocomplete="off" aria-label="value B4.37"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.38:c1" data-step="B4.38"></td>
+<td><input type="checkbox" data-k="B4.38:c1" data-step="B4.38" checked></td>
 <td>B4.38</td>
 <td>MAX_CS</td>
 <td>J2.7 (36.3, 42.0)</td>
@@ -967,7 +967,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.38:v1" data-step="B4.38" size="7" autocomplete="off" aria-label="value B4.38"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.39:c1" data-step="B4.39"></td>
+<td><input type="checkbox" data-k="B4.39:c1" data-step="B4.39" checked></td>
 <td>B4.39</td>
 <td>GA</td>
 <td>J3.1 (11.6, 59.5)</td>
@@ -975,7 +975,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.39:v1" data-step="B4.39" size="7" autocomplete="off" aria-label="value B4.39"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.40:c1" data-step="B4.40"></td>
+<td><input type="checkbox" data-k="B4.40:c1" data-step="B4.40" checked></td>
 <td>B4.40</td>
 <td>GA_IO</td>
 <td>U1.4 (11.9, 33.8)</td>
@@ -983,7 +983,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.40:v1" data-step="B4.40" size="7" autocomplete="off" aria-label="value B4.40"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.41:c1" data-step="B4.41"></td>
+<td><input type="checkbox" data-k="B4.41:c1" data-step="B4.41" checked></td>
 <td>B4.41</td>
 <td>GB</td>
 <td>J3.2 (14.1, 59.5)</td>
@@ -991,7 +991,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B4.41:v1" data-step="B4.41" size="7" autocomplete="off" aria-label="value B4.41"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B4.42:c1" data-step="B4.42"></td>
+<td><input type="checkbox" data-k="B4.42:c1" data-step="B4.42" checked></td>
 <td>B4.42</td>
 <td>GB_IO</td>
 <td>U1.5 (14.4, 33.8)</td>
@@ -1022,7 +1022,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B5.1:c1" data-step="B5.1"></td>
+<td><input type="checkbox" data-k="B5.1:c1" data-step="B5.1" checked></td>
 <td>B5.1</td>
 <td>+5V</td>
 <td>TB1.1 (9.8, 52.2)</td>
@@ -1030,7 +1030,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.1:v1" data-step="B5.1" size="7" autocomplete="off" aria-label="value B5.1"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.2:c1" data-step="B5.2"></td>
+<td><input type="checkbox" data-k="B5.2:c1" data-step="B5.2" checked></td>
 <td>B5.2</td>
 <td>+5V</td>
 <td>TB1.1 (9.8, 52.2)</td>
@@ -1038,7 +1038,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.2:v1" data-step="B5.2" size="7" autocomplete="off" aria-label="value B5.2"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.3:c1" data-step="B5.3"></td>
+<td><input type="checkbox" data-k="B5.3:c1" data-step="B5.3" checked></td>
 <td>B5.3</td>
 <td>3V3P</td>
 <td>J9.1 (11.9, 39.1)</td>
@@ -1046,7 +1046,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.3:v1" data-step="B5.3" size="7" autocomplete="off" aria-label="value B5.3"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.4:c1" data-step="B5.4"></td>
+<td><input type="checkbox" data-k="B5.4:c1" data-step="B5.4" checked></td>
 <td>B5.4</td>
 <td>3V3P</td>
 <td>J9.1 (11.9, 39.1)</td>
@@ -1054,7 +1054,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.4:v1" data-step="B5.4" size="7" autocomplete="off" aria-label="value B5.4"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.5:c1" data-step="B5.5"></td>
+<td><input type="checkbox" data-k="B5.5:c1" data-step="B5.5" checked></td>
 <td>B5.5</td>
 <td>GND</td>
 <td>TB1.2 (9.8, 54.8)</td>
@@ -1062,7 +1062,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.5:v1" data-step="B5.5" size="7" autocomplete="off" aria-label="value B5.5"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.6:c1" data-step="B5.6"></td>
+<td><input type="checkbox" data-k="B5.6:c1" data-step="B5.6" checked></td>
 <td>B5.6</td>
 <td>GND</td>
 <td>TB1.2 (9.8, 54.8)</td>
@@ -1090,7 +1090,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B5.7:c1" data-step="B5.7"></td>
+<td><input type="checkbox" data-k="B5.7:c1" data-step="B5.7" checked></td>
 <td>B5.7</td>
 <td>PUMP</td>
 <td>J5.6 (14.3, 13.2)</td>
@@ -1098,7 +1098,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.7:v1" data-step="B5.7" size="7" autocomplete="off" aria-label="value B5.7"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.8:c1" data-step="B5.8"></td>
+<td><input type="checkbox" data-k="B5.8:c1" data-step="B5.8" checked></td>
 <td>B5.8</td>
 <td>BOIL</td>
 <td>J5.7 (11.7, 15.8)</td>
@@ -1106,7 +1106,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.8:v1" data-step="B5.8" size="7" autocomplete="off" aria-label="value B5.8"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.9:c1" data-step="B5.9"></td>
+<td><input type="checkbox" data-k="B5.9:c1" data-step="B5.9" checked></td>
 <td>B5.9</td>
 <td>VALV</td>
 <td>J5.8 (14.3, 15.8)</td>
@@ -1114,7 +1114,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.9:v1" data-step="B5.9" size="7" autocomplete="off" aria-label="value B5.9"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.10:c1" data-step="B5.10"></td>
+<td><input type="checkbox" data-k="B5.10:c1" data-step="B5.10" checked></td>
 <td>B5.10</td>
 <td>PUMP_SSR</td>
 <td>TB2.2 (51.8, 46.0)</td>
@@ -1122,7 +1122,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.10:v1" data-step="B5.10" size="7" autocomplete="off" aria-label="value B5.10"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.11:c1" data-step="B5.11"></td>
+<td><input type="checkbox" data-k="B5.11:c1" data-step="B5.11" checked></td>
 <td>B5.11</td>
 <td>BOIL_SSR</td>
 <td>TB3.2 (60.8, 46.0)</td>
@@ -1130,7 +1130,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.11:v1" data-step="B5.11" size="7" autocomplete="off" aria-label="value B5.11"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.12:c1" data-step="B5.12"></td>
+<td><input type="checkbox" data-k="B5.12:c1" data-step="B5.12" checked></td>
 <td>B5.12</td>
 <td>VALV_SSR</td>
 <td>TB4.2 (69.8, 46.0)</td>
@@ -1158,7 +1158,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B5.13:c1" data-step="B5.13"></td>
+<td><input type="checkbox" data-k="B5.13:c1" data-step="B5.13" checked></td>
 <td>B5.13</td>
 <td>SDA</td>
 <td>J9.3 (11.9, 44.2)</td>
@@ -1166,7 +1166,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.13:v1" data-step="B5.13" size="7" autocomplete="off" aria-label="value B5.13"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.14:c1" data-step="B5.14"></td>
+<td><input type="checkbox" data-k="B5.14:c1" data-step="B5.14" checked></td>
 <td>B5.14</td>
 <td>SCL</td>
 <td>J9.4 (11.9, 46.7)</td>
@@ -1174,7 +1174,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.14:v1" data-step="B5.14" size="7" autocomplete="off" aria-label="value B5.14"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.15:c1" data-step="B5.15"></td>
+<td><input type="checkbox" data-k="B5.15:c1" data-step="B5.15" checked></td>
 <td>B5.15</td>
 <td>INT</td>
 <td>J5.14 (14.3, 23.4)</td>
@@ -1182,7 +1182,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.15:v1" data-step="B5.15" size="7" autocomplete="off" aria-label="value B5.15"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.16:c1" data-step="B5.16"></td>
+<td><input type="checkbox" data-k="B5.16:c1" data-step="B5.16" checked></td>
 <td>B5.16</td>
 <td>TRIG</td>
 <td>J5.15 (11.7, 26.0)</td>
@@ -1190,7 +1190,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.16:v1" data-step="B5.16" size="7" autocomplete="off" aria-label="value B5.16"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.17:c1" data-step="B5.17"></td>
+<td><input type="checkbox" data-k="B5.17:c1" data-step="B5.17" checked></td>
 <td>B5.17</td>
 <td>ECHO</td>
 <td>J5.16 (14.3, 26.0)</td>
@@ -1198,7 +1198,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.17:v1" data-step="B5.17" size="7" autocomplete="off" aria-label="value B5.17"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.18:c1" data-step="B5.18"></td>
+<td><input type="checkbox" data-k="B5.18:c1" data-step="B5.18" checked></td>
 <td>B5.18</td>
 <td>ECHO_S</td>
 <td>J11.3 (66.6, 25.0)</td>
@@ -1206,7 +1206,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.18:v1" data-step="B5.18" size="7" autocomplete="off" aria-label="value B5.18"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.19:c1" data-step="B5.19"></td>
+<td><input type="checkbox" data-k="B5.19:c1" data-step="B5.19" checked></td>
 <td>B5.19</td>
 <td>LVL_VCC</td>
 <td>J11.1 (61.5, 25.0)</td>
@@ -1234,7 +1234,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B5.20:c1" data-step="B5.20"></td>
+<td><input type="checkbox" data-k="B5.20:c1" data-step="B5.20" checked></td>
 <td>B5.20</td>
 <td>PRESS</td>
 <td>J6.2 (18.3, 46.0)</td>
@@ -1242,7 +1242,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.20:v1" data-step="B5.20" size="7" autocomplete="off" aria-label="value B5.20"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.21:c1" data-step="B5.21"></td>
+<td><input type="checkbox" data-k="B5.21:c1" data-step="B5.21" checked></td>
 <td>B5.21</td>
 <td>A0</td>
 <td>U5.7 (36.2, 36.0)</td>
@@ -1250,7 +1250,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.21:v1" data-step="B5.21" size="7" autocomplete="off" aria-label="value B5.21"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.22:c1" data-step="B5.22"></td>
+<td><input type="checkbox" data-k="B5.22:c1" data-step="B5.22" checked></td>
 <td>B5.22</td>
 <td>A1</td>
 <td>U5.8 (38.8, 36.0)</td>
@@ -1258,7 +1258,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.22:v1" data-step="B5.22" size="7" autocomplete="off" aria-label="value B5.22"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.23:c1" data-step="B5.23"></td>
+<td><input type="checkbox" data-k="B5.23:c1" data-step="B5.23" checked></td>
 <td>B5.23</td>
 <td>A2_IN</td>
 <td>J12.5 (78.1, 21.1)</td>
@@ -1266,7 +1266,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.23:v1" data-step="B5.23" size="7" autocomplete="off" aria-label="value B5.23"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.24:c1" data-step="B5.24"></td>
+<td><input type="checkbox" data-k="B5.24:c1" data-step="B5.24" checked></td>
 <td>B5.24</td>
 <td>A2</td>
 <td>U5.9 (41.3, 36.0)</td>
@@ -1274,7 +1274,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.24:v1" data-step="B5.24" size="7" autocomplete="off" aria-label="value B5.24"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.25:c1" data-step="B5.25"></td>
+<td><input type="checkbox" data-k="B5.25:c1" data-step="B5.25" checked></td>
 <td>B5.25</td>
 <td>A3_IN</td>
 <td>J12.2 (78.1, 18.5)</td>
@@ -1282,7 +1282,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.25:v1" data-step="B5.25" size="7" autocomplete="off" aria-label="value B5.25"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.26:c1" data-step="B5.26"></td>
+<td><input type="checkbox" data-k="B5.26:c1" data-step="B5.26" checked></td>
 <td>B5.26</td>
 <td>A3</td>
 <td>U5.10 (43.8, 36.0)</td>
@@ -1290,7 +1290,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.26:v1" data-step="B5.26" size="7" autocomplete="off" aria-label="value B5.26"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.27:c1" data-step="B5.27"></td>
+<td><input type="checkbox" data-k="B5.27:c1" data-step="B5.27" checked></td>
 <td>B5.27</td>
 <td>FIN</td>
 <td>J5.18 (14.3, 28.5)</td>
@@ -1298,7 +1298,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.27:v1" data-step="B5.27" size="7" autocomplete="off" aria-label="value B5.27"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.28:c1" data-step="B5.28"></td>
+<td><input type="checkbox" data-k="B5.28:c1" data-step="B5.28" checked></td>
 <td>B5.28</td>
 <td>FOUT</td>
 <td>J5.20 (14.3, 31.0)</td>
@@ -1326,7 +1326,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B5.29:c1" data-step="B5.29"></td>
+<td><input type="checkbox" data-k="B5.29:c1" data-step="B5.29" checked></td>
 <td>B5.29</td>
 <td>TB6_SIG</td>
 <td>TB6.1 (90.2, 13.5)</td>
@@ -1334,7 +1334,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.29:v1" data-step="B5.29" size="7" autocomplete="off" aria-label="value B5.29"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.30:c1" data-step="B5.30"></td>
+<td><input type="checkbox" data-k="B5.30:c1" data-step="B5.30" checked></td>
 <td>B5.30</td>
 <td>P0_0</td>
 <td>U4.11 (51.8, 16.4)</td>
@@ -1342,7 +1342,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.30:v1" data-step="B5.30" size="7" autocomplete="off" aria-label="value B5.30"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.31:c1" data-step="B5.31"></td>
+<td><input type="checkbox" data-k="B5.31:c1" data-step="B5.31" checked></td>
 <td>B5.31</td>
 <td>TB7_SIG</td>
 <td>TB7.1 (90.2, 59.0)</td>
@@ -1350,7 +1350,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.31:v1" data-step="B5.31" size="7" autocomplete="off" aria-label="value B5.31"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.32:c1" data-step="B5.32"></td>
+<td><input type="checkbox" data-k="B5.32:c1" data-step="B5.32" checked></td>
 <td>B5.32</td>
 <td>P0_1</td>
 <td>U4.12 (51.8, 3.7)</td>
@@ -1358,7 +1358,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.32:v1" data-step="B5.32" size="7" autocomplete="off" aria-label="value B5.32"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.33:c1" data-step="B5.33"></td>
+<td><input type="checkbox" data-k="B5.33:c1" data-step="B5.33" checked></td>
 <td>B5.33</td>
 <td>TB8_SIG</td>
 <td>TB8.1 (90.2, 43.8)</td>
@@ -1366,7 +1366,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.33:v1" data-step="B5.33" size="7" autocomplete="off" aria-label="value B5.33"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.34:c1" data-step="B5.34"></td>
+<td><input type="checkbox" data-k="B5.34:c1" data-step="B5.34" checked></td>
 <td>B5.34</td>
 <td>P0_2</td>
 <td>U4.13 (49.2, 3.7)</td>
@@ -1374,7 +1374,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.34:v1" data-step="B5.34" size="7" autocomplete="off" aria-label="value B5.34"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.35:c1" data-step="B5.35"></td>
+<td><input type="checkbox" data-k="B5.35:c1" data-step="B5.35" checked></td>
 <td>B5.35</td>
 <td>TB5_SIG</td>
 <td>TB5.1 (90.2, 28.7)</td>
@@ -1382,7 +1382,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.35:v1" data-step="B5.35" size="7" autocomplete="off" aria-label="value B5.35"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.36:c1" data-step="B5.36"></td>
+<td><input type="checkbox" data-k="B5.36:c1" data-step="B5.36" checked></td>
 <td>B5.36</td>
 <td>P0_3</td>
 <td>U4.14 (46.7, 3.7)</td>
@@ -1410,7 +1410,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B5.37:c1" data-step="B5.37"></td>
+<td><input type="checkbox" data-k="B5.37:c1" data-step="B5.37" checked></td>
 <td>B5.37</td>
 <td>J13_SIG</td>
 <td>J13.2 (23.8, 66.0)</td>
@@ -1418,7 +1418,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.37:v1" data-step="B5.37" size="7" autocomplete="off" aria-label="value B5.37"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.38:c1" data-step="B5.38"></td>
+<td><input type="checkbox" data-k="B5.38:c1" data-step="B5.38" checked></td>
 <td>B5.38</td>
 <td>P0_4</td>
 <td>U4.15 (44.1, 3.7)</td>
@@ -1426,7 +1426,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.38:v1" data-step="B5.38" size="7" autocomplete="off" aria-label="value B5.38"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.39:c1" data-step="B5.39"></td>
+<td><input type="checkbox" data-k="B5.39:c1" data-step="B5.39" checked></td>
 <td>B5.39</td>
 <td>J14_SIG</td>
 <td>J14.2 (37.0, 66.0)</td>
@@ -1434,7 +1434,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.39:v1" data-step="B5.39" size="7" autocomplete="off" aria-label="value B5.39"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.40:c1" data-step="B5.40"></td>
+<td><input type="checkbox" data-k="B5.40:c1" data-step="B5.40" checked></td>
 <td>B5.40</td>
 <td>P0_5</td>
 <td>U4.16 (41.6, 3.7)</td>
@@ -1442,7 +1442,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.40:v1" data-step="B5.40" size="7" autocomplete="off" aria-label="value B5.40"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.41:c1" data-step="B5.41"></td>
+<td><input type="checkbox" data-k="B5.41:c1" data-step="B5.41" checked></td>
 <td>B5.41</td>
 <td>J15_SIG</td>
 <td>J15.2 (49.0, 66.0)</td>
@@ -1450,7 +1450,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.41:v1" data-step="B5.41" size="7" autocomplete="off" aria-label="value B5.41"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.42:c1" data-step="B5.42"></td>
+<td><input type="checkbox" data-k="B5.42:c1" data-step="B5.42" checked></td>
 <td>B5.42</td>
 <td>P0_6</td>
 <td>U4.17 (39.0, 3.7)</td>
@@ -1478,7 +1478,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B5.43:c1" data-step="B5.43"></td>
+<td><input type="checkbox" data-k="B5.43:c1" data-step="B5.43" checked></td>
 <td>B5.43</td>
 <td>P1_1</td>
 <td>U4.8 (44.1, 16.4)</td>
@@ -1486,7 +1486,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.43:v1" data-step="B5.43" size="7" autocomplete="off" aria-label="value B5.43"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.44:c1" data-step="B5.44"></td>
+<td><input type="checkbox" data-k="B5.44:c1" data-step="B5.44" checked></td>
 <td>B5.44</td>
 <td>TB9_B</td>
 <td>Q4.2 (57.5, 56.3)</td>
@@ -1494,7 +1494,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.44:v1" data-step="B5.44" size="7" autocomplete="off" aria-label="value B5.44"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.45:c1" data-step="B5.45"></td>
+<td><input type="checkbox" data-k="B5.45:c1" data-step="B5.45" checked></td>
 <td>B5.45</td>
 <td>TB9_OUT</td>
 <td>TB9.2 (64.2, 66.0)</td>
@@ -1502,7 +1502,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.45:v1" data-step="B5.45" size="7" autocomplete="off" aria-label="value B5.45"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.46:c1" data-step="B5.46"></td>
+<td><input type="checkbox" data-k="B5.46:c1" data-step="B5.46" checked></td>
 <td>B5.46</td>
 <td>P1_2</td>
 <td>U4.9 (46.7, 16.4)</td>
@@ -1510,7 +1510,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.46:v1" data-step="B5.46" size="7" autocomplete="off" aria-label="value B5.46"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.47:c1" data-step="B5.47"></td>
+<td><input type="checkbox" data-k="B5.47:c1" data-step="B5.47" checked></td>
 <td>B5.47</td>
 <td>TB10_B</td>
 <td>Q5.2 (74.5, 56.3)</td>
@@ -1518,7 +1518,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.47:v1" data-step="B5.47" size="7" autocomplete="off" aria-label="value B5.47"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.48:c1" data-step="B5.48"></td>
+<td><input type="checkbox" data-k="B5.48:c1" data-step="B5.48" checked></td>
 <td>B5.48</td>
 <td>TB10_OUT</td>
 <td>TB10.2 (81.2, 66.0)</td>
@@ -1546,7 +1546,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B5.49:c1" data-step="B5.49"></td>
+<td><input type="checkbox" data-k="B5.49:c1" data-step="B5.49" checked></td>
 <td>B5.49</td>
 <td>J12_P0_7</td>
 <td>J12.8 (78.1, 23.6)</td>
@@ -1554,7 +1554,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.49:v1" data-step="B5.49" size="7" autocomplete="off" aria-label="value B5.49"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.50:c1" data-step="B5.50"></td>
+<td><input type="checkbox" data-k="B5.50:c1" data-step="B5.50" checked></td>
 <td>B5.50</td>
 <td>P0_7</td>
 <td>U4.18 (36.5, 3.7)</td>
@@ -1562,7 +1562,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.50:v1" data-step="B5.50" size="7" autocomplete="off" aria-label="value B5.50"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.51:c1" data-step="B5.51"></td>
+<td><input type="checkbox" data-k="B5.51:c1" data-step="B5.51" checked></td>
 <td>B5.51</td>
 <td>J12_P1_0</td>
 <td>J12.11 (78.1, 26.1)</td>
@@ -1570,7 +1570,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.51:v1" data-step="B5.51" size="7" autocomplete="off" aria-label="value B5.51"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.52:c1" data-step="B5.52"></td>
+<td><input type="checkbox" data-k="B5.52:c1" data-step="B5.52" checked></td>
 <td>B5.52</td>
 <td>P1_0</td>
 <td>U4.7 (41.6, 16.4)</td>
@@ -1578,7 +1578,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.52:v1" data-step="B5.52" size="7" autocomplete="off" aria-label="value B5.52"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.53:c1" data-step="B5.53"></td>
+<td><input type="checkbox" data-k="B5.53:c1" data-step="B5.53" checked></td>
 <td>B5.53</td>
 <td>J12_P1_3</td>
 <td>J12.14 (78.1, 28.7)</td>
@@ -1586,7 +1586,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.53:v1" data-step="B5.53" size="7" autocomplete="off" aria-label="value B5.53"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.54:c1" data-step="B5.54"></td>
+<td><input type="checkbox" data-k="B5.54:c1" data-step="B5.54" checked></td>
 <td>B5.54</td>
 <td>P1_3</td>
 <td>U4.10 (49.2, 16.4)</td>
@@ -1594,7 +1594,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.54:v1" data-step="B5.54" size="7" autocomplete="off" aria-label="value B5.54"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.55:c1" data-step="B5.55"></td>
+<td><input type="checkbox" data-k="B5.55:c1" data-step="B5.55" checked></td>
 <td>B5.55</td>
 <td>J12_P1_4</td>
 <td>J12.17 (78.1, 31.2)</td>
@@ -1602,7 +1602,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.55:v1" data-step="B5.55" size="7" autocomplete="off" aria-label="value B5.55"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.56:c1" data-step="B5.56"></td>
+<td><input type="checkbox" data-k="B5.56:c1" data-step="B5.56" checked></td>
 <td>B5.56</td>
 <td>P1_4</td>
 <td>U4.19 (34.0, 3.7)</td>
@@ -1629,7 +1629,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B5.57:c1" data-step="B5.57"></td>
+<td><input type="checkbox" data-k="B5.57:c1" data-step="B5.57" checked></td>
 <td>B5.57</td>
 <td>J12_P1_5</td>
 <td>J12.20 (78.1, 33.8)</td>
@@ -1637,7 +1637,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.57:v1" data-step="B5.57" size="7" autocomplete="off" aria-label="value B5.57"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.58:c1" data-step="B5.58"></td>
+<td><input type="checkbox" data-k="B5.58:c1" data-step="B5.58" checked></td>
 <td>B5.58</td>
 <td>P1_5</td>
 <td>U4.20 (31.4, 3.7)</td>
@@ -1645,7 +1645,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.58:v1" data-step="B5.58" size="7" autocomplete="off" aria-label="value B5.58"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.59:c1" data-step="B5.59"></td>
+<td><input type="checkbox" data-k="B5.59:c1" data-step="B5.59" checked></td>
 <td>B5.59</td>
 <td>J12_P1_6</td>
 <td>J12.23 (78.1, 36.3)</td>
@@ -1653,7 +1653,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.59:v1" data-step="B5.59" size="7" autocomplete="off" aria-label="value B5.59"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.60:c1" data-step="B5.60"></td>
+<td><input type="checkbox" data-k="B5.60:c1" data-step="B5.60" checked></td>
 <td>B5.60</td>
 <td>P1_6</td>
 <td>U4.21 (28.9, 3.7)</td>
@@ -1661,7 +1661,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.60:v1" data-step="B5.60" size="7" autocomplete="off" aria-label="value B5.60"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.61:c1" data-step="B5.61"></td>
+<td><input type="checkbox" data-k="B5.61:c1" data-step="B5.61" checked></td>
 <td>B5.61</td>
 <td>J12_P1_7</td>
 <td>J12.26 (78.1, 38.8)</td>
@@ -1669,7 +1669,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B5.61:v1" data-step="B5.61" size="7" autocomplete="off" aria-label="value B5.61"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B5.62:c1" data-step="B5.62"></td>
+<td><input type="checkbox" data-k="B5.62:c1" data-step="B5.62" checked></td>
 <td>B5.62</td>
 <td>P1_7</td>
 <td>U4.22 (26.3, 3.7)</td>
@@ -1701,21 +1701,21 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B6.1:c1" data-step="B6.1"></td>
+<td><input type="checkbox" data-k="B6.1:c1" data-step="B6.1" checked></td>
 <td>B6.1</td>
 <td>TP3 (25.0, 58.0) = GND</td>
 <td><strong>U1:</strong> 1–11, 15–23; <strong>J4:</strong> 6–8, 10, 12, 15, 16, 18, 20; <strong>J1:</strong> 4–6; <strong>J3:</strong> 1, 2; <strong>J2:</strong> 3, 8 (36 nets)</td>
 <td><input type="text" class="blank cell" data-k="B6.1:v1" data-step="B6.1" size="7" autocomplete="off" aria-label="value B6.1"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.2:c1" data-step="B6.2"></td>
+<td><input type="checkbox" data-k="B6.2:c1" data-step="B6.2" checked></td>
 <td>B6.2</td>
 <td>TP1 (25.0, 50.0) = +5V</td>
 <td><strong>J4:</strong> 6, 10, 14, 18, 20; <strong>U1:</strong> 6, 8, 9, 16; <strong>J1:</strong> 5, 6 (11 nets)</td>
 <td><input type="text" class="blank cell" data-k="B6.2:v1" data-step="B6.2" size="7" autocomplete="off" aria-label="value B6.2"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.3:c1" data-step="B6.3"></td>
+<td><input type="checkbox" data-k="B6.3:c1" data-step="B6.3" checked></td>
 <td>B6.3</td>
 <td>TP2 (25.0, 54.0) = 3V3P</td>
 <td><strong>U1:</strong> 3, 11, 17, 18; <strong>J4:</strong> 10, 20; J3.1, J1.4 (8 nets)</td>
@@ -1740,21 +1740,21 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B6.19:c1" data-step="B6.19"></td>
+<td><input type="checkbox" data-k="B6.19:c1" data-step="B6.19" checked></td>
 <td>B6.19</td>
 <td>TB1.2 (9.8, 54.8) = GND</td>
 <td><strong>U4:</strong> 3–22; <strong>J12:</strong> 2, 5, 8, 11, 14, 17, 20, 23, 26; <strong>J5:</strong> 6–8, 15, 16, 18, 20; <strong>U5:</strong> 6–10; <strong>Q5:</strong> 1, 2; <strong>Q4:</strong> 1, 2; TB8.1, TB7.1, TB6.1, TB5.1, TB4.2, TB3.2, TB2.2, J6.2, J15.2, J14.2, J13.2, J11.3 (57 nets)</td>
 <td><input type="text" class="blank cell" data-k="B6.19:v1" data-step="B6.19" size="7" autocomplete="off" aria-label="value B6.19"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.20:c1" data-step="B6.20"></td>
+<td><input type="checkbox" data-k="B6.20:c1" data-step="B6.20" checked></td>
 <td>B6.20</td>
 <td>TB1.1 (9.8, 52.2) = +5V</td>
 <td><strong>U4:</strong> 4–11, 15, 16; <strong>J5:</strong> 16, 20; TB9.2, TB4.2, TB3.2, TB2.2, J14.2, J13.2, J12.5 (19 nets)</td>
 <td><input type="text" class="blank cell" data-k="B6.20:v1" data-step="B6.20" size="7" autocomplete="off" aria-label="value B6.20"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.21:c1" data-step="B6.21"></td>
+<td><input type="checkbox" data-k="B6.21:c1" data-step="B6.21" checked></td>
 <td>B6.21</td>
 <td>J9.1 (11.9, 39.1) = 3V3P</td>
 <td><strong>U4:</strong> 3, 4, 7, 10, 12, 13, 15–17, 19–22; <strong>J12:</strong> 5, 8, 11, 14, 23, 26; <strong>J5:</strong> 6, 8, 16, 20; TB6.1, TB2.2, J15.2, J11.3 (27 nets)</td>
@@ -1783,7 +1783,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B6.4:c1" data-step="B6.4"></td>
+<td><input type="checkbox" data-k="B6.4:c1" data-step="B6.4" checked></td>
 <td>B6.4</td>
 <td>ECHO_IO / SCL_IO</td>
 <td>U1.2 (6.8, 33.8) – U1.18 (13.1, 33.8)</td>
@@ -1792,7 +1792,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.4:v1" data-step="B6.4" size="7" autocomplete="off" aria-label="value B6.4"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.5:c1" data-step="B6.5"></td>
+<td><input type="checkbox" data-k="B6.5:c1" data-step="B6.5" checked></td>
 <td>B6.5</td>
 <td>MAX_CS / SDA_IO</td>
 <td>U1.15 (5.5, 33.8) – U1.17 (10.6, 33.8)</td>
@@ -1801,7 +1801,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.5:v1" data-step="B6.5" size="7" autocomplete="off" aria-label="value B6.5"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.6:c1" data-step="B6.6"></td>
+<td><input type="checkbox" data-k="B6.6:c1" data-step="B6.6" checked></td>
 <td>B6.6</td>
 <td>SCK / SDA_IO</td>
 <td>J2.4 (44.0, 42.0) – R15.2 (47.8, 50.3)</td>
@@ -1810,7 +1810,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.6:v1" data-step="B6.6" size="7" autocomplete="off" aria-label="value B6.6"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.7:c1" data-step="B6.7"></td>
+<td><input type="checkbox" data-k="B6.7:c1" data-step="B6.7" checked></td>
 <td>B6.7</td>
 <td>ECHO_IO / FOUT_IO</td>
 <td>U1.2 (6.8, 33.8) – U1.16 (8.1, 33.8)</td>
@@ -1819,7 +1819,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.7:v1" data-step="B6.7" size="7" autocomplete="off" aria-label="value B6.7"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.8:c1" data-step="B6.8"></td>
+<td><input type="checkbox" data-k="B6.8:c1" data-step="B6.8" checked></td>
 <td>B6.8</td>
 <td>MISO / SCK</td>
 <td>J2.5 (41.4, 42.0) – J2.4 (44.0, 42.0)</td>
@@ -1828,7 +1828,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.8:v1" data-step="B6.8" size="7" autocomplete="off" aria-label="value B6.8"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.9:c1" data-step="B6.9"></td>
+<td><input type="checkbox" data-k="B6.9:c1" data-step="B6.9" checked></td>
 <td>B6.9</td>
 <td>INT / RES</td>
 <td>U1.3 (9.3, 33.8) – J1.4 (15.0, 45.5)</td>
@@ -1837,7 +1837,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.9:v1" data-step="B6.9" size="7" autocomplete="off" aria-label="value B6.9"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.10:c1" data-step="B6.10"></td>
+<td><input type="checkbox" data-k="B6.10:c1" data-step="B6.10" checked></td>
 <td>B6.10</td>
 <td>MAX_CS / RES_IO</td>
 <td>U1.15 (5.5, 33.8) – U1.7 (19.5, 33.8)</td>
@@ -1846,7 +1846,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.10:v1" data-step="B6.10" size="7" autocomplete="off" aria-label="value B6.10"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.11:c1" data-step="B6.11"></td>
+<td><input type="checkbox" data-k="B6.11:c1" data-step="B6.11" checked></td>
 <td>B6.11</td>
 <td>SCK / SCK_LCD</td>
 <td>R17.2 (25.4, 22.6) – J1.6 (12.5, 45.5)</td>
@@ -1855,7 +1855,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.11:v1" data-step="B6.11" size="7" autocomplete="off" aria-label="value B6.11"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.12:c1" data-step="B6.12"></td>
+<td><input type="checkbox" data-k="B6.12:c1" data-step="B6.12" checked></td>
 <td>B6.12</td>
 <td>BOIL_IO / MOSI</td>
 <td>U1.9 (16.9, 16.0) – U1.21 (18.2, 16.0)</td>
@@ -1864,7 +1864,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.12:v1" data-step="B6.12" size="7" autocomplete="off" aria-label="value B6.12"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.13:c1" data-step="B6.13"></td>
+<td><input type="checkbox" data-k="B6.13:c1" data-step="B6.13" checked></td>
 <td>B6.13</td>
 <td>ECHO / VALV</td>
 <td>J4.16 (35.3, 4.2) – J4.8 (25.2, 4.2)</td>
@@ -1873,7 +1873,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.13:v1" data-step="B6.13" size="7" autocomplete="off" aria-label="value B6.13"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.14:c1" data-step="B6.14"></td>
+<td><input type="checkbox" data-k="B6.14:c1" data-step="B6.14" checked></td>
 <td>B6.14</td>
 <td>INT / PUMP</td>
 <td>J4.14 (32.8, 4.2) – J4.6 (22.7, 4.2)</td>
@@ -1882,7 +1882,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.14:v1" data-step="B6.14" size="7" autocomplete="off" aria-label="value B6.14"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.15:c1" data-step="B6.15"></td>
+<td><input type="checkbox" data-k="B6.15:c1" data-step="B6.15" checked></td>
 <td>B6.15</td>
 <td>MAX_CS / TRIG_IO</td>
 <td>U1.15 (5.5, 33.8) – U1.1 (4.2, 33.8)</td>
@@ -1891,7 +1891,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.15:v1" data-step="B6.15" size="7" autocomplete="off" aria-label="value B6.15"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.16:c1" data-step="B6.16"></td>
+<td><input type="checkbox" data-k="B6.16:c1" data-step="B6.16" checked></td>
 <td>B6.16</td>
 <td>RES / SCK_LCD</td>
 <td>J1.4 (15.0, 45.5) – J1.6 (12.5, 45.5)</td>
@@ -1900,7 +1900,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.16:v1" data-step="B6.16" size="7" autocomplete="off" aria-label="value B6.16"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.17:c1" data-step="B6.17"></td>
+<td><input type="checkbox" data-k="B6.17:c1" data-step="B6.17" checked></td>
 <td>B6.17</td>
 <td>INT / SCL_IO</td>
 <td>U1.3 (9.3, 33.8) – U1.18 (13.1, 33.8)</td>
@@ -1909,7 +1909,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.17:v1" data-step="B6.17" size="7" autocomplete="off" aria-label="value B6.17"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.18:c1" data-step="B6.18"></td>
+<td><input type="checkbox" data-k="B6.18:c1" data-step="B6.18" checked></td>
 <td>B6.18</td>
 <td>ECHO / TRIG</td>
 <td>J4.16 (35.3, 4.2) – J4.15 (35.3, 6.8)</td>
@@ -1938,7 +1938,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B6.22:c1" data-step="B6.22"></td>
+<td><input type="checkbox" data-k="B6.22:c1" data-step="B6.22" checked></td>
 <td>B6.22</td>
 <td>J12_P0_7 / J12_P1_0</td>
 <td>J12.8 (78.1, 23.6) – J12.11 (78.1, 26.1)</td>
@@ -1947,7 +1947,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.22:v1" data-step="B6.22" size="7" autocomplete="off" aria-label="value B6.22"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.23:c1" data-step="B6.23"></td>
+<td><input type="checkbox" data-k="B6.23:c1" data-step="B6.23" checked></td>
 <td>B6.23</td>
 <td>J12_P1_5 / P0_3</td>
 <td>J12.20 (78.1, 33.8) – R26.1 (89.2, 21.5)</td>
@@ -1956,7 +1956,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.23:v1" data-step="B6.23" size="7" autocomplete="off" aria-label="value B6.23"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.24:c1" data-step="B6.24"></td>
+<td><input type="checkbox" data-k="B6.24:c1" data-step="B6.24" checked></td>
 <td>B6.24</td>
 <td>J12_P1_4 / J12_P1_5</td>
 <td>J12.17 (78.1, 31.2) – J12.20 (78.1, 33.8)</td>
@@ -1965,7 +1965,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.24:v1" data-step="B6.24" size="7" autocomplete="off" aria-label="value B6.24"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.25:c1" data-step="B6.25"></td>
+<td><input type="checkbox" data-k="B6.25:c1" data-step="B6.25" checked></td>
 <td>B6.25</td>
 <td>SDA / VALV</td>
 <td>J5.10 (14.3, 18.3) – J5.8 (14.3, 15.8)</td>
@@ -1974,7 +1974,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.25:v1" data-step="B6.25" size="7" autocomplete="off" aria-label="value B6.25"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.26:c1" data-step="B6.26"></td>
+<td><input type="checkbox" data-k="B6.26:c1" data-step="B6.26" checked></td>
 <td>B6.26</td>
 <td>SCL / SDA</td>
 <td>U4.3 (31.4, 16.4) – U4.4 (34.0, 16.4)</td>
@@ -1983,7 +1983,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.26:v1" data-step="B6.26" size="7" autocomplete="off" aria-label="value B6.26"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.27:c1" data-step="B6.27"></td>
+<td><input type="checkbox" data-k="B6.27:c1" data-step="B6.27" checked></td>
 <td>B6.27</td>
 <td>PUMP / SCL</td>
 <td>R22.1 (53.4, 32.2) – J10.2 (52.4, 25.0)</td>
@@ -1992,7 +1992,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.27:v1" data-step="B6.27" size="7" autocomplete="off" aria-label="value B6.27"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.28:c1" data-step="B6.28"></td>
+<td><input type="checkbox" data-k="B6.28:c1" data-step="B6.28" checked></td>
 <td>B6.28</td>
 <td>J12_P1_0 / P1_6</td>
 <td>J12.11 (78.1, 26.1) – R59.2 (49.2, 13.9)</td>
@@ -2001,7 +2001,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.28:v1" data-step="B6.28" size="7" autocomplete="off" aria-label="value B6.28"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.29:c1" data-step="B6.29"></td>
+<td><input type="checkbox" data-k="B6.29:c1" data-step="B6.29" checked></td>
 <td>B6.29</td>
 <td>BOIL / VALV</td>
 <td>J5.7 (11.7, 15.8) – J5.8 (14.3, 15.8)</td>
@@ -2010,7 +2010,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.29:v1" data-step="B6.29" size="7" autocomplete="off" aria-label="value B6.29"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.30:c1" data-step="B6.30"></td>
+<td><input type="checkbox" data-k="B6.30:c1" data-step="B6.30" checked></td>
 <td>B6.30</td>
 <td>ECHO / TRIG</td>
 <td>J5.16 (14.3, 26.0) – J5.15 (11.7, 26.0)</td>
@@ -2019,7 +2019,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.30:v1" data-step="B6.30" size="7" autocomplete="off" aria-label="value B6.30"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.31:c1" data-step="B6.31"></td>
+<td><input type="checkbox" data-k="B6.31:c1" data-step="B6.31" checked></td>
 <td>B6.31</td>
 <td>J12_P1_6 / J12_P1_7</td>
 <td>J12.23 (78.1, 36.3) – J12.26 (78.1, 38.8)</td>
@@ -2028,7 +2028,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.31:v1" data-step="B6.31" size="7" autocomplete="off" aria-label="value B6.31"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.32:c1" data-step="B6.32"></td>
+<td><input type="checkbox" data-k="B6.32:c1" data-step="B6.32" checked></td>
 <td>B6.32</td>
 <td>P0_5 / P1_0</td>
 <td>U4.16 (41.6, 3.7) – U4.7 (41.6, 16.4)</td>
@@ -2037,7 +2037,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.32:v1" data-step="B6.32" size="7" autocomplete="off" aria-label="value B6.32"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.33:c1" data-step="B6.33"></td>
+<td><input type="checkbox" data-k="B6.33:c1" data-step="B6.33" checked></td>
 <td>B6.33</td>
 <td>J12_P1_6 / P0_3</td>
 <td>J12.23 (78.1, 36.3) – R26.1 (89.2, 21.5)</td>
@@ -2046,7 +2046,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.33:v1" data-step="B6.33" size="7" autocomplete="off" aria-label="value B6.33"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.34:c1" data-step="B6.34"></td>
+<td><input type="checkbox" data-k="B6.34:c1" data-step="B6.34" checked></td>
 <td>B6.34</td>
 <td>P0_4 / P1_0</td>
 <td>U4.15 (44.1, 3.7) – U4.7 (41.6, 16.4)</td>
@@ -2055,7 +2055,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.34:v1" data-step="B6.34" size="7" autocomplete="off" aria-label="value B6.34"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.35:c1" data-step="B6.35"></td>
+<td><input type="checkbox" data-k="B6.35:c1" data-step="B6.35" checked></td>
 <td>B6.35</td>
 <td>P0_2 / P0_6</td>
 <td>U4.13 (49.2, 3.7) – U4.17 (39.0, 3.7)</td>
@@ -2064,7 +2064,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.35:v1" data-step="B6.35" size="7" autocomplete="off" aria-label="value B6.35"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.36:c1" data-step="B6.36"></td>
+<td><input type="checkbox" data-k="B6.36:c1" data-step="B6.36" checked></td>
 <td>B6.36</td>
 <td>PUMP / VALV</td>
 <td>J5.6 (14.3, 13.2) – J5.8 (14.3, 15.8)</td>
@@ -2073,7 +2073,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.36:v1" data-step="B6.36" size="7" autocomplete="off" aria-label="value B6.36"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.37:c1" data-step="B6.37"></td>
+<td><input type="checkbox" data-k="B6.37:c1" data-step="B6.37" checked></td>
 <td>B6.37</td>
 <td>A3_IN / P0_4</td>
 <td>J12.2 (78.1, 18.5) – U4.15 (44.1, 3.7)</td>
@@ -2082,7 +2082,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.37:v1" data-step="B6.37" size="7" autocomplete="off" aria-label="value B6.37"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.38:c1" data-step="B6.38"></td>
+<td><input type="checkbox" data-k="B6.38:c1" data-step="B6.38" checked></td>
 <td>B6.38</td>
 <td>J12_P1_3 / P0_5</td>
 <td>J12.14 (78.1, 28.7) – U4.16 (41.6, 3.7)</td>
@@ -2091,7 +2091,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.38:v1" data-step="B6.38" size="7" autocomplete="off" aria-label="value B6.38"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.39:c1" data-step="B6.39"></td>
+<td><input type="checkbox" data-k="B6.39:c1" data-step="B6.39" checked></td>
 <td>B6.39</td>
 <td>ECHO_S / TRIG</td>
 <td>J11.3 (66.6, 25.0) – J11.2 (64.0, 25.0)</td>
@@ -2100,7 +2100,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.39:v1" data-step="B6.39" size="7" autocomplete="off" aria-label="value B6.39"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.40:c1" data-step="B6.40"></td>
+<td><input type="checkbox" data-k="B6.40:c1" data-step="B6.40" checked></td>
 <td>B6.40</td>
 <td>J12_P1_0 / J12_P1_7</td>
 <td>J12.11 (78.1, 26.1) – J12.26 (78.1, 38.8)</td>
@@ -2109,7 +2109,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.40:v1" data-step="B6.40" size="7" autocomplete="off" aria-label="value B6.40"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.41:c1" data-step="B6.41"></td>
+<td><input type="checkbox" data-k="B6.41:c1" data-step="B6.41" checked></td>
 <td>B6.41</td>
 <td>A2_IN / P1_2</td>
 <td>J12.5 (78.1, 21.1) – R47.1 (79.9, 51.8)</td>
@@ -2118,7 +2118,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.41:v1" data-step="B6.41" size="7" autocomplete="off" aria-label="value B6.41"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.42:c1" data-step="B6.42"></td>
+<td><input type="checkbox" data-k="B6.42:c1" data-step="B6.42" checked></td>
 <td>B6.42</td>
 <td>P0_6 / P1_2</td>
 <td>U4.17 (39.0, 3.7) – U4.9 (46.7, 16.4)</td>
@@ -2127,7 +2127,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.42:v1" data-step="B6.42" size="7" autocomplete="off" aria-label="value B6.42"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.43:c1" data-step="B6.43"></td>
+<td><input type="checkbox" data-k="B6.43:c1" data-step="B6.43" checked></td>
 <td>B6.43</td>
 <td>J12_P1_3 / P1_2</td>
 <td>J12.14 (78.1, 28.7) – R47.1 (79.9, 51.8)</td>
@@ -2136,7 +2136,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.43:v1" data-step="B6.43" size="7" autocomplete="off" aria-label="value B6.43"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.44:c1" data-step="B6.44"></td>
+<td><input type="checkbox" data-k="B6.44:c1" data-step="B6.44" checked></td>
 <td>B6.44</td>
 <td>P1_2 / SCL</td>
 <td>U4.9 (46.7, 16.4) – J10.2 (52.4, 25.0)</td>
@@ -2145,7 +2145,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.44:v1" data-step="B6.44" size="7" autocomplete="off" aria-label="value B6.44"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.45:c1" data-step="B6.45"></td>
+<td><input type="checkbox" data-k="B6.45:c1" data-step="B6.45" checked></td>
 <td>B6.45</td>
 <td>A2_IN / ECHO_S</td>
 <td>J12.5 (78.1, 21.1) – J11.3 (66.6, 25.0)</td>
@@ -2154,7 +2154,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.45:v1" data-step="B6.45" size="7" autocomplete="off" aria-label="value B6.45"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.46:c1" data-step="B6.46"></td>
+<td><input type="checkbox" data-k="B6.46:c1" data-step="B6.46" checked></td>
 <td>B6.46</td>
 <td>FOUT / SCL</td>
 <td>J5.20 (14.3, 31.0) – J5.12 (14.3, 20.9)</td>
@@ -2163,7 +2163,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.46:v1" data-step="B6.46" size="7" autocomplete="off" aria-label="value B6.46"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.47:c1" data-step="B6.47"></td>
+<td><input type="checkbox" data-k="B6.47:c1" data-step="B6.47" checked></td>
 <td>B6.47</td>
 <td>BOIL_SSR / P1_1</td>
 <td>TB3.2 (60.8, 46.0) – R45.1 (62.9, 51.8)</td>
@@ -2172,7 +2172,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.47:v1" data-step="B6.47" size="7" autocomplete="off" aria-label="value B6.47"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.48:c1" data-step="B6.48"></td>
+<td><input type="checkbox" data-k="B6.48:c1" data-step="B6.48" checked></td>
 <td>B6.48</td>
 <td>A0 / A3</td>
 <td>U5.7 (36.2, 36.0) – U5.10 (43.8, 36.0)</td>
@@ -2181,7 +2181,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.48:v1" data-step="B6.48" size="7" autocomplete="off" aria-label="value B6.48"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.49:c1" data-step="B6.49"></td>
+<td><input type="checkbox" data-k="B6.49:c1" data-step="B6.49" checked></td>
 <td>B6.49</td>
 <td>A3 / SCL</td>
 <td>R67.1 (22.9, 22.0) – J5.12 (14.3, 20.9)</td>
@@ -2190,7 +2190,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.49:v1" data-step="B6.49" size="7" autocomplete="off" aria-label="value B6.49"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.50:c1" data-step="B6.50"></td>
+<td><input type="checkbox" data-k="B6.50:c1" data-step="B6.50" checked></td>
 <td>B6.50</td>
 <td>P1_5 / P1_6</td>
 <td>U4.20 (31.4, 3.7) – U4.21 (28.9, 3.7)</td>
@@ -2220,7 +2220,7 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="B6.51:c1" data-step="B6.51"></td>
+<td><input type="checkbox" data-k="B6.51:c1" data-step="B6.51" checked></td>
 <td>B6.51</td>
 <td>carrier</td>
 <td>U1, back edge, from the left</td>
@@ -2229,7 +2229,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.51:v1" data-step="B6.51" size="7" autocomplete="off" aria-label="value B6.51"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.52:c1" data-step="B6.52"></td>
+<td><input type="checkbox" data-k="B6.52:c1" data-step="B6.52" checked></td>
 <td>B6.52</td>
 <td>carrier</td>
 <td>U1, front edge, from the left</td>
@@ -2238,7 +2238,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.52:v1" data-step="B6.52" size="7" autocomplete="off" aria-label="value B6.52"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.53:c1" data-step="B6.53"></td>
+<td><input type="checkbox" data-k="B6.53:c1" data-step="B6.53" checked></td>
 <td>B6.53</td>
 <td>carrier</td>
 <td>J4</td>
@@ -2247,7 +2247,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.53:v1" data-step="B6.53" size="7" autocomplete="off" aria-label="value B6.53"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.54:c1" data-step="B6.54"></td>
+<td><input type="checkbox" data-k="B6.54:c1" data-step="B6.54" checked></td>
 <td>B6.54</td>
 <td>interconnect</td>
 <td>J5</td>
@@ -2256,7 +2256,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.54:v1" data-step="B6.54" size="7" autocomplete="off" aria-label="value B6.54"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.55:c1" data-step="B6.55"></td>
+<td><input type="checkbox" data-k="B6.55:c1" data-step="B6.55" checked></td>
 <td>B6.55</td>
 <td>interconnect</td>
 <td>U4</td>
@@ -2265,7 +2265,7 @@ input.blank{border-bottom:1px solid #000}
 <td><input type="text" class="blank cell" data-k="B6.55:v1" data-step="B6.55" size="7" autocomplete="off" aria-label="value B6.55"></td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="B6.56:c1" data-step="B6.56"></td>
+<td><input type="checkbox" data-k="B6.56:c1" data-step="B6.56" checked></td>
 <td>B6.56</td>
 <td>interconnect</td>
 <td>U5</td>
@@ -2492,8 +2492,8 @@ function get(k){try{return localStorage.getItem(P+k)}catch(e){ok=false;return nu
 function set(k,v){try{if(v)localStorage.setItem(P+k,v);else localStorage.removeItem(P+k)}catch(e){ok=false}}
 function count(){var b=fields.filter(function(e){return e.type=="checkbox"});
  document.getElementById("count").textContent=b.filter(function(e){return e.checked}).length+" / "+b.length+" "+T.checked+(ok?"":" - "+T.nostore)}
-function load(){fields.forEach(function(e){var v=get(e.dataset.k);if(e.type=="checkbox")e.checked=v=="1";else e.value=v||""});count()}
-function save(ev){var e=ev.target;if(!e.dataset||!e.dataset.k)return;set(e.dataset.k,e.type=="checkbox"?(e.checked?"1":""):e.value);count()}
+function load(){fields.forEach(function(e){var v=get(e.dataset.k);if(e.type=="checkbox")e.checked=v?v=="1":e.defaultChecked;else e.value=v||""});count()}
+function save(ev){var e=ev.target;if(!e.dataset||!e.dataset.k)return;set(e.dataset.k,e.type=="checkbox"?(e.checked==e.defaultChecked?"":e.checked?"1":"0"):e.value);count()}
 document.addEventListener("input",save);document.addEventListener("change",save);
 addEventListener("storage",load);addEventListener("pageshow",load);
 function report(){var steps=[],by={};
@@ -2509,7 +2509,7 @@ document.getElementById("export").onclick=function(){area.value=report();panel.h
  scrollTo(0,0)};
 document.getElementById("close").onclick=function(){panel.hidden=true};
 document.getElementById("clear").onclick=function(){if(!confirm(T.confirm))return;
- fields.forEach(function(e){set(e.dataset.k,"")});load()};
+ fields.forEach(function(e){set(e.dataset.k,e.defaultChecked?"0":"")});load()};
 load();
 })();
 </script>
