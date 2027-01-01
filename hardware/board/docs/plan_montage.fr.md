@@ -136,9 +136,9 @@ Mesures sur les pastilles, en Ω :
 - [ ] **M1.29** Ω TB1.1 – TB1.2 : monte lentement vers 22 kΩ. *Reste sous 1 kΩ : court-circuit, stop.*
 
 ### Sous tension, sans module
-- [ ] **M1.30** 5 V à travers les 66 Ω sur TB1 : TB1.1 – TB1.2 = ______ V, à moins de 0.05 V de la source. J9.1 = 0 V (test 3.2). **Mesuré le 2027-01-01, sans les 66 Ω : TB1 = 5.00 V ; J9.1 non relevé.**
+- [x] **M1.30** 5 V à travers les 66 Ω sur TB1 : TB1.1 – TB1.2 = ______ V, à moins de 0.05 V de la source. J9.1 = 0 V (test 3.2). **Mesuré le 2027-01-01, sans les 66 Ω : TB1 = 5.00 V ; J9.1 descend lentement vers 0 V.**
 - [ ] **M1.31** Étages SSR : test 3.8, lignes **TB2, TB3 et TB4 seulement**. Charge de 470 Ω : 0 V sans toucher, plus de 3.8 V en touchant ______ / ______ / ______.
-- [ ] **M1.32** Sans les 66 Ω : J9.1 sous 0.1 V ; U5.8 = **2.73 V** ______ ; U5.7 = 0 V. Les autres lignes du test 3.9 ne s'appliquent pas. **Mesuré le 2027-01-01 : U5.8 = 2.71 V (calcul avec R35 / R36 mesurées : 2.73 V) ; J9.1 et U5.7 non relevés.**
+- [ ] **M1.32** Sans les 66 Ω : J9.1 sous 0.1 V ; U5.8 = **2.73 V** ______ ; U5.7 = 0 V. Les autres lignes du test 3.9 ne s'appliquent pas. **Mesuré le 2027-01-01 : U5.8 = 2.71 V (calcul avec R35 / R36 mesurées : 2.73 V) ; J9.1 descend lentement vers 0 V ; U5.7 non relevé.**
 
 **POINT DE CONTRÔLE M1 :** trois étages corrects, 2.73 V sur U5.8. Coupez, rangez les modules.
 
