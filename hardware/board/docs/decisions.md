@@ -324,8 +324,9 @@ boards (sections "KiCad step 2: carrier board" and "KiCad step 2: interconnect b
 None of these blocks the board order: the footprints keep margins for the parts not yet received (2026-12-17).
 - **On arrival:** mated heights of the FIS BL1 20 Z socket (8 mm body on Fischer's drawing) and of the PFL 20 plug; ADS1115 size, pin row and holes (26.2 x 13.5 mm
   on Joy-it's drawing against the 28 x 18 reserved; row assumed 2.0 mm from the edge; module hole 2.7 mm against the 5.2 x 5.2 mm
-  board hole; **measured 2027-01-01: 26.5 x 16 mm, straight header, its right hole falls in the upper left corner of the
-  board hole**: the spacer fits off centre, with a washer on each side), its own I2C pull-ups; PSS 254 /4W and /4G geometry; PN2222A pin order (diode mode); tantalum polarity and size; C5 disc
+  board hole; **measured 2027-01-01: 26.5 x 16 mm, right-angle header soldered on it, its right hole falls in the upper left corner of
+  the board hole**. Open (Vivien): replace the header by a straight one (module flat, spacer off centre with a washer on each side) or
+  keep it (module upright in its socket, no spacer)), its own I2C pull-ups; PSS 254 /4W and /4G geometry; PN2222A pin order (diode mode); tantalum polarity and size; C5 disc
   size; C9 / C10 / C15 / C16 discs under U5 (lay them flat if needed).
 - **ADS1115 I2C pull-ups (2026-12-17): not checked.** The photo of the Joy-it COM-KY053ADC shows 4 SMD resistors; their values
   and whether two of them pull SDA / SCL up are not given in the manual (`datasheets/modules/Joy-it_COM-KY053ADC_manual_2024-04-09.pdf`).
