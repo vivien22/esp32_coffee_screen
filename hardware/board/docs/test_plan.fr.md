@@ -115,10 +115,10 @@ Les étapes 1.4 à 1.20 sont cochées d'avance : couvertes par le test électriq
 
 | Composant | Nominal | Attendu (1 %) | Mesuré |
 |---|---|---|---|
-| R33 | 10 kΩ | 9.90 à 10.10 | |
-| R34 | 12 kΩ | 11.88 à 12.12 | |
-| R35 | 10 kΩ | 9.90 à 10.10 | |
-| R36 | 12 kΩ | 11.88 à 12.12 | |
+| R33 | 10 kΩ | 9.90 à 10.10 | 9.98 kΩ (2026-12-31) |
+| R34 | 12 kΩ | 11.88 à 12.12 | 12.00 kΩ (2026-12-31) |
+| R35 | 10 kΩ | 9.90 à 10.10 | 9.97 kΩ (2026-12-31) |
+| R36 | 12 kΩ | 11.88 à 12.12 | 12.00 kΩ (2026-12-31) |
 | R66 / R67 | 10 / 12 kΩ | comme ci-dessus | / |
 
   Saisissez R33 à R36 dans `test/src/board_config.h` avant de compiler le programme.

@@ -73,8 +73,8 @@ Couleur = bloc de soudure. **Barré = spare, on ne soude pas.** Ne laissez pas d
 Pour les connecteurs, soudez une seule broche, vérifiez que la pièce est droite et plaquée, puis soudez le reste. Après chaque bloc : loupe, alcool, mesure **hors tension** sauf mention contraire.
 
 ### Bloc I1 : le cavalier JP1
-- [ ] **M1.1** Pontez à la soudure les pastilles **2-3** seulement (milieu et droite, côté « 3V3 »). **Jamais les trois** : cela mettrait 5 V sur le rail 3.3 V.
-- [ ] **M1.2** J11.1 – J9.1 = 0 Ω. J11.1 – TB1.1 = OL. J9.1 – TB1.1 = OL.
+- [x] **M1.1** Pontez à la soudure les pastilles **2-3** seulement (milieu et droite, côté « 3V3 »). **Jamais les trois** : cela mettrait 5 V sur le rail 3.3 V.
+- [x] **M1.2** J11.1 – J9.1 = 0 Ω. J11.1 – TB1.1 = OL. J9.1 – TB1.1 = OL.
 
 ### Bloc I2 : les résistances
 
@@ -82,52 +82,52 @@ Pour les connecteurs, soudez une seule broche, vérifiez que la pièce est droit
 
 | ☐ | Étape | Valeur | Composants | Nombre |
 |---|---|---|---|---|
-| [ ] | M1.3 | 1 kΩ | R25, R27, R29, R31 | 4 |
-| [ ] | M1.4 | 10 kΩ | R22, R23, R24, R26, R28, R30, R32, R33 (mesurée), R35 (mesurée), R63 | 10 |
-| [ ] | M1.5 | 12 kΩ | R34 (mesurée), R36 (mesurée) | 2 |
+| [x] | M1.3 | 1 kΩ | R25, R27, R29, R31 | 4 |
+| [x] | M1.4 | 10 kΩ | R22, R23, R24, R26, R28, R30, R32, R33 (mesurée), R35 (mesurée), R63 | 10 |
+| [x] | M1.5 | 12 kΩ | R34 (mesurée), R36 (mesurée) | 2 |
 
 Mesures sur les pastilles, en Ω :
 
 | ☐ | Étape | Pointes | Attendu | Valeur |
 |---|---|---|---|---|
-| [ ] | M1.6 | TB1.1 – TB1.2 (+5V – GND) | **22.0 kΩ** (R35 + R36 ; l'autre plan dit 9.4) | |
-| [ ] | M1.7 | J9.1 – TB1.2 (3V3P – GND) | OL | |
-| [ ] | M1.8 | J5.6, J5.7, J5.8 – GND | 10 kΩ chacune | / / |
-| [ ] | M1.9 | J6.2 – GND | 22.0 kΩ | |
-| [ ] | M1.10 | TB5.1, TB6.1, TB7.1, TB8.1 – J9.1 | 11.0 kΩ chacune | / / / |
-| [ ] | M1.11 | J11.3 – J5.16 | 10 kΩ (R63) | |
-| [ ] | M1.12 | J5.16 – GND | OL (R64 vide) | |
+| [x] | M1.6 | TB1.1 – TB1.2 (+5V – GND) | **22.0 kΩ** (R35 + R36 ; l'autre plan dit 9.4) | 22 kΩ |
+| [x] | M1.7 | J9.1 – TB1.2 (3V3P – GND) | OL | OL |
+| [x] | M1.8 | J5.6, J5.7, J5.8 – GND | 10 kΩ chacune | 10 kΩ |
+| [x] | M1.9 | J6.2 – GND | 22.0 kΩ | 22 kΩ |
+| [x] | M1.10 | TB5.1, TB6.1, TB7.1, TB8.1 – J9.1 | 11.0 kΩ chacune | 10.92 kΩ |
+| [x] | M1.11 | J11.3 – J5.16 | 10 kΩ (R63) | 10 kΩ |
+| [x] | M1.12 | J5.16 – GND | OL (R64 vide) | OL |
 
 ### Bloc I3 : condensateurs et transistors
 
 | ☐ | Étape | Composant | Sens |
 |---|---|---|---|
-| [ ] | M1.13 | C9, C10, C11, C12, C14, C18 : 100 nF | aucun |
-| [ ] | M1.14 | C13 : 10 µF tantale | **+ à gauche**, pastille carrée |
-| [ ] | M1.15 | Q1, Q2, Q3 : PN2222A | **face plate vers la droite, à l'inverse du dessin imprimé** : C tombe dans la pastille carrée (en haut), E en bas (M0.7) |
+| [x] | M1.13 | C9, C10, C11, C12, C14, C18 : 100 nF | aucun |
+| [x] | M1.14 | C13 : 10 µF tantale | **+ à gauche**, pastille carrée |
+| [x] | M1.15 | Q1, Q2, Q3 : PN2222A | **face plate vers la droite, à l'inverse du dessin imprimé** : C tombe dans la pastille carrée (en haut), E en bas (M0.7) |
 
-- [ ] **M1.16** DIODE, noir sur GND, rouge sur J5.6, J5.7, J5.8 : 0.55 à 0.75 V (estimation) ______ / ______ / ______.
-- [ ] **M1.17** J9.1 – TB1.2 : monte jusqu'à OL. Une valeur qui reste près de 0 : C13 ou un pont de soudure.
+- [x] **M1.16** DIODE, noir sur GND, rouge sur J5.6, J5.7, J5.8 : 0.55 à 0.75 V (estimation) **0.909 / 0.909 / 0.911 V** (2027-01-01), au-dessus de l'estimation : à confirmer par M1.31.
+- [x] **M1.17** J9.1 – TB1.2 : monte jusqu'à OL. Une valeur qui reste près de 0 : C13 ou un pont de soudure.
 
 ### Bloc I4 : les connecteurs
 
 | ☐ | Étape | Composants | Type | Ouverture |
 |---|---|---|---|---|
-| [ ] | M1.18 | TB1 | XH 2 broches coudé | bord gauche |
-| [ ] | M1.19 | TB5, TB6, TB7, TB8 | XH 2 broches coudé | bord droit |
-| [ ] | M1.20 | TB2, TB3, TB4 | XH 2 broches droit | **côté des fentes vers le haut** de la carte |
-| [ ] | M1.21 | J6, J7, J8 | XH 3 broches droit | **côté des fentes vers le haut** de la carte |
-| [ ] | M1.22 | J9 (variateur) | PSS 254/4W coudé | bord gauche |
-| [ ] | M1.23 | **J10 (I2C) et J11 (niveau)** | PSS 254/4G droit | **languette de verrouillage du même côté sur les deux**, vers le bas de la carte |
+| [x] | M1.18 | TB1 | XH 2 broches coudé | bord gauche |
+| [x] | M1.19 | TB5, TB6, TB7, TB8 | XH 2 broches coudé | bord droit |
+| [x] | M1.20 | TB2, TB3, TB4 | XH 2 broches droit | **côté des fentes vers le haut** de la carte |
+| [x] | M1.21 | J6, J7, J8 | XH 3 broches droit | **côté des fentes vers le haut** de la carte |
+| [x] | M1.22 | J9 (variateur) | PSS 254/4W coudé | bord gauche |
+| [x] | M1.23 | **J10 (I2C) et J11 (niveau)** | PSS 254/4G droit | **languette de verrouillage du même côté sur les deux**, vers le bas de la carte |
 
 **Le sens des connecteurs droits compte.**
 - **XH droits :** le corps dépasse de 3.5 mm d'un côté des broches et de 2.5 mm de l'autre. Le grand côté va vers le bas de la carte. À l'envers, +5V et GND sont échangés sur J6 à J8 : le débitmètre Digmesa n'y survit pas.
 - **J10 et J11 :** le contour imprimé est symétrique et ne montre pas le sens. S'ils sont montés tous les deux pareil, le même câble ira sur l'un et sur l'autre.
 
-- [ ] **M1.24** Refaites M1.6 et M1.7. Puis, pour J10 : J10.1 – J9.1, J10.2 – J5.12, J10.3 – J5.10, J10.4 – TB1.2 = 0 Ω chacune.
+- [x] **M1.24** Refaites M1.6 et M1.7. Puis, pour J10 : J10.1 – J9.1, J10.2 – J5.12, J10.3 – J5.10, J10.4 – TB1.2 = 0 Ω chacune.
 
 ### Bloc I5 : les supports
-- [ ] **M1.25** U5 (1 x 10), puis U4 (deux fois 1 x 11). Enfichez le module dans ses supports pour les tenir d'équerre, soudez une broche à chaque bout, **retirez le module**, finissez.
+- [x] **M1.25** U5 (1 x 10), puis U4 (deux fois 1 x 11). Enfichez le module dans ses supports pour les tenir d'équerre, soudez une broche à chaque bout, **retirez le module**, finissez.
 - [ ] **M1.26** BEEP : pas de pont entre broches voisines.
 
 ### Bloc I6 : les pièces hautes

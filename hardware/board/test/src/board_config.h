@@ -7,10 +7,10 @@ namespace cfg {
 
 constexpr const char *HOST_NAME = "coffee-board-test";   // http://coffee-board-test.local, and the name of the access point
 
-// ---------- Dividers in front of the ADS1115 (spec "ADS1115 (U5)" and "J12"). Nominal values: replace R33 to R36 by the values
-// measured with the multimeter before soldering.
-constexpr float R33 = 10000.0f, R34 = 12000.0f;   // A0, pressure
-constexpr float R35 = 10000.0f, R36 = 12000.0f;   // A1, +5 V rail
+// ---------- Dividers in front of the ADS1115 (spec "ADS1115 (U5)" and "J12"). R33 to R36: values measured with the multimeter before
+// soldering (2026-12-31); R66 and R67: nominal.
+constexpr float R33 = 9980.0f, R34 = 12000.0f;   // A0, pressure
+constexpr float R35 = 9970.0f, R36 = 12000.0f;   // A1, +5 V rail
 constexpr float R66 = 10000.0f, R67 = 12000.0f;   // A3, 5 V input of J12
 constexpr float DIVIDER_A0 = R34 / (R33 + R34);
 constexpr float DIVIDER_A1 = R36 / (R35 + R36);

@@ -113,10 +113,10 @@ Steps 1.4 to 1.20 are ticked in advance: covered by PCBWay's electrical test ("P
 
 | Part | Nominal | Expected (1 %) | Measured |
 |---|---|---|---|
-| R33 | 10 kΩ | 9.90 to 10.10 | |
-| R34 | 12 kΩ | 11.88 to 12.12 | |
-| R35 | 10 kΩ | 9.90 to 10.10 | |
-| R36 | 12 kΩ | 11.88 to 12.12 | |
+| R33 | 10 kΩ | 9.90 to 10.10 | 9.98 kΩ (2026-12-31) |
+| R34 | 12 kΩ | 11.88 to 12.12 | 12.00 kΩ (2026-12-31) |
+| R35 | 10 kΩ | 9.90 to 10.10 | 9.97 kΩ (2026-12-31) |
+| R36 | 12 kΩ | 11.88 to 12.12 | 12.00 kΩ (2026-12-31) |
 | R66 / R67 | 10 / 12 kΩ | as above | / |
 
   Enter R33 to R36 in `test/src/board_config.h` before you build the program.
