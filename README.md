@@ -8,6 +8,11 @@ to a **Seeed XIAO ESP32-S3 Plus**. Two boards joined by a keyed 20-wire ribbon:
   AW9523 I2C expander, the ADS1115 ADC (pressure and 5 V rail), the SSR transistor stages, the button and ON/OFF parts, the
   JST XH connectors of the machine wiring, the dimmer, I2C and water level ports, spare inputs and outputs.
 
+**Open the plans in the browser** (also from the GitHub app, which does not display HTML files):
+- [**Plan de montage** (assembly plan, in French)](https://vivien22.github.io/esp32_coffee_screen/hardware/board/docs/plan_montage.fr.html)
+- Test plan: [English](https://vivien22.github.io/esp32_coffee_screen/hardware/board/docs/test_plan.html), [French](https://vivien22.github.io/esp32_coffee_screen/hardware/board/docs/test_plan.fr.html)
+- Bare board test plan: [English](https://vivien22.github.io/esp32_coffee_screen/hardware/board/docs/bare_board_test_plan.html), [French](https://vivien22.github.io/esp32_coffee_screen/hardware/board/docs/bare_board_test_plan.fr.html)
+
 Status (2026-12-23): **both boards (PCBWay) and all the components are ordered (stated by Vivien on 2026-12-23), not received yet.** The two placements below are to scale and checked by
 script; both boards were rebuilt in KiCad on 2026-12-17 (ERC 0, DRC 0, nets checked pad by pad) and their Gerbers are in
 `hardware/board/pcbway/` with the order sheet `commande.md`. To check when the boards and parts arrive: the
