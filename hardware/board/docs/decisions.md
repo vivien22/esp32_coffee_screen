@@ -333,6 +333,9 @@ None of these blocks the board order: the footprints keep margins for the parts 
   continuous mode the old input is seen for 5.5 ms after a change of input at 860 SPS. Probably not a TI chip (not proven). `coffee_screen` starts one
   conversion every 2.5 ms (`BusSchedule.h`): it would never see a new value. Open (Vivien): another module with a real ADS1115 (advised),
   or a change of the firmware. The test program now waits for the OS bit, so it works with both.
+  **Continuous mode on one input (measured the same day):** a new value every 1.2 ms at 860 SPS, 2.5 ms at 475: fast enough for the pressure.
+  Only a change of input is slow (5.5 ms each way), so the rail could not be read inside a pressure window of 20 ms as today. Lag to a real
+  step of pressure: not measured.
 - **ADS1115 I2C pull-ups (2026-12-17): not checked.** The photo of the Joy-it COM-KY053ADC shows 4 SMD resistors; their values
   and whether two of them pull SDA / SCL up are not given in the manual (`datasheets/modules/Joy-it_COM-KY053ADC_manual_2024-04-09.pdf`).
   Read the 4 resistors of the received module and measure SDA / SCL to 3V3P with the ribbon plugged (the carrier pull-ups in
