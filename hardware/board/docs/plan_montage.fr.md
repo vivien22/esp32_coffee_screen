@@ -251,6 +251,8 @@ Bloc P5 sur l'image : le XIAO (M4.1 à M4.5). Bloc P6 : C7 et C8 (M4.6).
 
 **M5.3 à M5.5 reportés (2027-01-02) :** le MAX31865, l'encodeur et l'écran seront branchés au moment de la bascule (le MAX31865 sert aujourd'hui dans la machine). Avant l'écran : test 2.10 de la nappe.
 
+**Débitmètre Out sur J8, le 2027-01-02 :** lu par la page de test pendant que le R4 faisait tourner la pompe, vanne fermée, 70 %, 30 s, pic de 11.1 bar : 37 à 38 Hz stables, 1.23 ml/s (30.68 impulsions/ml). Pas pesé.
+
 - [ ] **M5.6** Résistances I2C, échauffement et courant (test 4.17 à 4.19, inchangés).
 - [ ] **M5.7** Page de test : phase 5 du plan de test. **Sautez 5.7, 5.8, 5.10, 5.11, 5.12**, et TB9 / TB10 dans 5.13. **5.21 et 5.22 se font en M6.**
 
