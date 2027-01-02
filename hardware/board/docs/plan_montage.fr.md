@@ -227,8 +227,8 @@ Bloc P5 sur l'image : le XIAO (M4.1 à M4.5). Bloc P6 : C7 et C8 (M4.6).
 - [x] **M4.3** Refondez-la en plaquant le module. Vérifiez l'alignement des 23 pastilles. Pointez le coin opposé, la **1** (en bas à gauche, « 1 TRIG »). Vérifiez encore : c'est le dernier moment pour corriger.
 - [x] **M4.4** Soudez les autres, panne fine. GND (13) demande plus de temps. Un pont : flux et tresse. L'écart n'est que de 0.47 mm.
 - [x] **M4.5** Loupe, puis BEEP de tout le tableau du test 4.8, voisines comprises. La pastille 12 se vérifie sur le trou encore vide C8.1. **Fait le 2027-01-02, soudé à 350 °C, étain 60 %, sans flux ajouté : les 23 pastilles sont bonnes. Entre voisines, normal : 2 – 39 et 11 – 44 = 1.3 MΩ, 3 – 40 = 14.58 kΩ (R19 + R15).**
-- [ ] **M4.6** C7 (tantale, **+ à gauche**) puis C8 (100 nF). C8.1 – TP3 : pas de court-circuit.
-- [ ] **M4.7** Antenne remise. **USB seul**, nappe débranchée : TP1 et TP2 sous 0.5 V (test 4.9).
+- [x] **M4.6** C7 (tantale, **+ à gauche**) puis C8 (100 nF). C8.1 – TP3 : pas de court-circuit.
+- [x] **M4.7** Antenne remise. **USB seul**, nappe débranchée : TP1 et TP2 sous 0.5 V (test 4.9). **Mesuré le 2027-01-02 : D1.1 = 4.96 V, 3V3 = 3.29 V, TP1 = 10 mV, TP2 = 0.01 mV.**
 - [ ] **M4.8** Débranchez l'USB. **Hors tension, rebranchez la nappe.** Puis **5 V seul** par TB1, **sans les 66 Ω**, avec une source d'au moins 1 A (test 4.10). Puis les deux ensemble (test 4.11).
 
 ---
