@@ -262,6 +262,8 @@ Bloc P5 sur l'image : le XIAO (M4.1 à M4.5). Bloc P6 : C7 et C8 (M4.6).
 
 ## Phase M6 : le module de niveau d'eau
 
+**Essai bref le 2027-01-02 :** capteur de niveau branché sur J11, la distance s'affiche sur la page de test (Trig / Echo). Valeur non notée, pas comparée à une règle.
+
 Le même câble droit à 4 fils va sur J10 et sur J11, car les broches sont dans le même ordre. **Un seul des deux est branché à la fois.** Avant d'y mettre le module, fiche en place sur J10 puis sur J11 : fil VCC – pastille carrée = 0 Ω, fil GND – broche 4 = 0 Ω. Le firmware de la machine cherche tout seul le mode utilisé.
 
 | | Trig/Echo : **J11** | I2C : **J10** |
