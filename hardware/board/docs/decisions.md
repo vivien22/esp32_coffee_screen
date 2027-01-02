@@ -328,6 +328,11 @@ None of these blocks the board order: the footprints keep margins for the parts 
   the board hole**. Open (Vivien): replace the header by a straight one (module flat, spacer off centre with a washer on each side) or
   keep it (module upright in its socket, no spacer)), its own I2C pull-ups; PSS 254 /4W and /4G geometry; PN2222A pin order (diode mode); tantalum polarity and size; C5 disc
   size; C9 / C10 / C15 / C16 discs under U5 (lay them flat if needed).
+- **ADS1115 module too slow (measured 2027-01-02, on the boards):** the module in U5 answers at 0x48 and reads right (rail 5.01 V), but a single
+  conversion, until its OS bit says done, takes 31.3 / 21.4 / 11.5 / 6.6 ms at 128 / 250 / 475 / 860 SPS (data sheet: 7.8 / 4 / 2.1 / 1.2); in
+  continuous mode the old input is seen for 5.5 ms after a change of input at 860 SPS. Probably not a TI chip (not proven). `coffee_screen` starts one
+  conversion every 2.5 ms (`BusSchedule.h`): it would never see a new value. Open (Vivien): another module with a real ADS1115 (advised),
+  or a change of the firmware. The test program now waits for the OS bit, so it works with both.
 - **ADS1115 I2C pull-ups (2026-12-17): not checked.** The photo of the Joy-it COM-KY053ADC shows 4 SMD resistors; their values
   and whether two of them pull SDA / SCL up are not given in the manual (`datasheets/modules/Joy-it_COM-KY053ADC_manual_2024-04-09.pdf`).
   Read the 4 resistors of the received module and measure SDA / SCL to 3V3P with the ribbon plugged (the carrier pull-ups in

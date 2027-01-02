@@ -239,11 +239,13 @@ Bloc P5 sur l'image : le XIAO (M4.1 à M4.5). Bloc P6 : C7 et C8 (M4.6).
 
 | ☐ | Étape | Module | Repère | TP2 |
 |---|---|---|---|---|
-| [ ] | M5.1 | ADS1115 sur U5 | VDD à gauche | |
+| [x] | M5.1 | ADS1115 sur U5 | VDD à gauche | 3.30 V |
 | [ ] | M5.2 | AW9523 sur U4 | VIN en bas à gauche | |
 | [ ] | M5.3 | MAX31865 sur J2 | VIN à droite | |
 | [ ] | M5.4 | Encodeur sur J3 | GA à gauche | |
 | [ ] | M5.5 | Écran sur J1 | broche 1 en avant à droite, test 2.10 réussi | |
+
+**M5.1, le 2027-01-02 :** vu en 0x48, rail lu à 5.01 V, A0 = 0 V. **Mais ce module est trop lent pour la machine : 6.6 ms par mesure à 860 SPS au lieu de 1.2 ms, alors que le firmware en lance une toutes les 2.5 ms. À remplacer avant d'y brancher la pression** (`decisions.md`).
 
 - [ ] **M5.6** Résistances I2C, échauffement et courant (test 4.17 à 4.19, inchangés).
 - [ ] **M5.7** Page de test : phase 5 du plan de test. **Sautez 5.7, 5.8, 5.10, 5.11, 5.12**, et TB9 / TB10 dans 5.13. **5.21 et 5.22 se font en M6.**

@@ -608,11 +608,11 @@ input.blank{border-bottom:1px solid #000}
 </thead>
 <tbody>
 <tr>
-<td><input type="checkbox" data-k="M5.1:c1" data-step="M5.1"></td>
+<td><input type="checkbox" data-k="M5.1:c1" data-step="M5.1" checked></td>
 <td>M5.1</td>
 <td>ADS1115 sur U5</td>
 <td>VDD à gauche</td>
-<td><input type="text" class="blank cell" data-k="M5.1:v1" data-step="M5.1" size="7" autocomplete="off" aria-label="valeur M5.1"></td>
+<td>3.30 V</td>
 </tr>
 <tr>
 <td><input type="checkbox" data-k="M5.2:c1" data-step="M5.2"></td>
@@ -644,6 +644,7 @@ input.blank{border-bottom:1px solid #000}
 </tr>
 </tbody>
 </table></div>
+<p><strong>M5.1, le 2027-01-02 :</strong> vu en 0x48, rail lu à 5.01 V, A0 = 0 V. <strong>Mais ce module est trop lent pour la machine : 6.6 ms par mesure à 860 SPS au lieu de 1.2 ms, alors que le firmware en lance une toutes les 2.5 ms. À remplacer avant d'y brancher la pression</strong> (<code>decisions.md</code>).</p>
 <ul>
 <li class="task"><input type="checkbox" data-k="M5.6:c1" data-step="M5.6"> <strong>M5.6</strong> Résistances I2C, échauffement et courant (test 4.17 à 4.19, inchangés).</li>
 <li class="task"><input type="checkbox" data-k="M5.7:c1" data-step="M5.7"> <strong>M5.7</strong> Page de test : phase 5 du plan de test. <strong>Sautez 5.7, 5.8, 5.10, 5.11, 5.12</strong>, et TB9 / TB10 dans 5.13. <strong>5.21 et 5.22 se font en M6.</strong></li>

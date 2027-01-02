@@ -5,7 +5,9 @@
 
 static const uint8_t REG_CONVERSION = 0x00;
 static const uint8_t REG_CONFIG = 0x01;
-static const uint32_t CONVERSION_MS = 10;   // 7.8 ms at 128 SPS, + 10 % (clock tolerance), + the wake-up
+static const uint32_t CONVERSION_MS = 10;   // 7.8 ms at 128 SPS, + 10 % (clock tolerance), + the wake-up: not asked before
+static const uint32_t GIVE_UP_MS = 100;     // the module of 2027-01-02 takes 31 ms (four times the data sheet): the chip says when it is done
+static const uint8_t DONE = 0x80;           // OS, in the first byte of the configuration: no conversion under way
 
 // OS = start, MUX = AINx against GND, PGA = +/- 4.096 V, single shot, 128 SPS, comparator off
 bool Ads1115::start() {
@@ -32,6 +34,12 @@ bool Ads1115::update(uint32_t now) {
     return true;
   }
   uint8_t data[2];
+  if (!busReadRegister(i2caddr::ADS1115, REG_CONFIG, data, 2)) {
+    return false;
+  }
+  if (!(data[0] & DONE)) {
+    return now - startedAt_ < GIVE_UP_MS;
+  }
   if (!busReadRegister(i2caddr::ADS1115, REG_CONVERSION, data, 2)) {
     return false;
   }

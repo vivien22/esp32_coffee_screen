@@ -6,7 +6,7 @@
 class Ads1115 {
   public:
     bool begin();                // false: no answer
-    bool update(uint32_t now);   // one transaction at most; false: bus error
+    bool update(uint32_t now);   // two transactions at most; false: bus error, or a conversion that never ends
     void setAbsent() { present_ = false; }
 
     bool present() const { return present_; }
