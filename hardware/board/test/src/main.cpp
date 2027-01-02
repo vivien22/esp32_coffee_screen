@@ -30,7 +30,9 @@ void setup() {
   modulesRelease();     // the other module pins: inputs until 3V3P is seen
 
   Serial.begin(115200);
-  Serial.setTxTimeoutMs(0);   // no computer on the USB: never wait for it
+  // 1 ms and not 0: with 0, HWCDC::write() of the core 2.0.17 counts its tries below zero and never ends, once its buffer is full because the
+  // computer is plugged in but reads nothing. The page then froze and the board restarted, about every 4 minutes (seen on 2027-01-02).
+  Serial.setTxTimeoutMs(1);
   webSetResetReason(resetReasonText());
   logf("Board test, built " __DATE__ " " __TIME__ ", reset: %s", resetReasonText());
 

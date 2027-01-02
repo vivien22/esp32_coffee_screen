@@ -334,8 +334,9 @@ None of these blocks the board order: the footprints keep margins for the parts 
   conversion every 2.5 ms (`BusSchedule.h`): it would never see a new value. Open (Vivien): another module with a real ADS1115 (advised),
   or a change of the firmware. The test program now waits for the OS bit, so it works with both.
   **Continuous mode on one input (measured the same day):** a new value every 1.2 ms at 860 SPS, 2.5 ms at 475: fast enough for the pressure.
-  Only a change of input is slow (5.5 ms each way), so the rail could not be read inside a pressure window of 20 ms as today. Lag to a real
-  step of pressure: not measured.
+  Only a change of input is slow (5.5 ms each way), so the rail could not be read inside a pressure window of 20 ms as today. Step
+  response (2027-01-02, J11 TRIG wired to J6 SIG, A0 from 0 to 1.718 V, 100 edges, the 0.6 ms of the divider and C9 included): 50 % after 4.2 ms,
+  98 % after 6.5 ms, 7.2 ms at worst at 860 SPS; 7.3, 10.7 and 11.9 ms at 475. So 860 SPS, under the limit of 10 ms set before the trial.
   **The Adafruit 1085 sold now does not fit U5** (read in their board file, 2027-01-02): since the STEMMA QT version it has two rows of 6 pins
   (VCC GND SCL SDA ADDR ALERT, and A3 to A0 on the other edge), 25.4 x 17.8 mm. Only the older one has the single row of 10 in the order of U5.
 - **ADS1115 I2C pull-ups (2026-12-17): not checked.** The photo of the Joy-it COM-KY053ADC shows 4 SMD resistors; their values
