@@ -128,12 +128,12 @@ Mesures sur les pastilles, en Ω :
 
 ### Bloc I5 : les supports
 - [x] **M1.25** U5 (1 x 10), puis U4 (deux fois 1 x 11). Enfichez le module dans ses supports pour les tenir d'équerre, soudez une broche à chaque bout, **retirez le module**, finissez.
-- [ ] **M1.26** BEEP : pas de pont entre broches voisines.
+- [x] **M1.26** BEEP : pas de pont entre broches voisines.
 
 ### Bloc I6 : les pièces hautes
-- [ ] **M1.27** J5 (nappe) : **encoche à gauche**, broche 1 en haut à gauche.
-- [ ] **M1.28** C17, 220 µF : **+ à gauche**, pastille carrée.
-- [ ] **M1.29** Ω TB1.1 – TB1.2 : monte lentement vers 22 kΩ. *Reste sous 1 kΩ : court-circuit, stop.*
+- [x] **M1.27** J5 (nappe) : **encoche à gauche**, broche 1 en haut à gauche.
+- [x] **M1.28** C17, 220 µF : **+ à gauche**, pastille carrée.
+- [x] **M1.29** Ω TB1.1 – TB1.2 : monte lentement vers 22 kΩ. *Reste sous 1 kΩ : court-circuit, stop.*
 
 ### Sous tension, sans module
 - [x] **M1.30** 5 V à travers les 66 Ω sur TB1 : TB1.1 – TB1.2 = ______ V, à moins de 0.05 V de la source. J9.1 = 0 V (test 3.2). **Mesuré le 2027-01-01, sans les 66 Ω : TB1 = 5.00 V ; J9.1 descend lentement vers 0 V.**
@@ -154,15 +154,15 @@ Mesures sur les pastilles, en Ω :
 
 | ☐ | Étape | Valeur | Composants | Nombre |
 |---|---|---|---|---|
-| [ ] | M2.1 | 1 kΩ | R1, R2, R3, R4, R5, **R9**, R12, R13, R14 | 9 |
-| [ ] | M2.2 | 4.7 kΩ | R6, R15, R16 | 3 |
-| [ ] | M2.3 | 10 kΩ | R7, R10, R19 | 3 |
-| [ ] | M2.4 | 18 kΩ | R8, R11 | 2 |
-| [ ] | M2.5 | 33 Ω | R17, R18 | 2 |
-| [ ] | M2.6 | 100 Ω | R20, R21 | 2 |
+| [x] | M2.1 | 1 kΩ | R1, R2, R3, R4, R5, **R9**, R12, R13, R14 | 9 |
+| [x] | M2.2 | 4.7 kΩ | R6, R15, R16 | 3 |
+| [x] | M2.3 | 10 kΩ | R7, R10, R19 | 3 |
+| [x] | M2.4 | 18 kΩ | R8, R11 | 2 |
+| [x] | M2.5 | 33 Ω | R17, R18 | 2 |
+| [x] | M2.6 | 100 Ω | R20, R21 | 2 |
 
 - [ ] **M2.7** TP1, TP2, TP3 : une petite boucle de patte coupée dans chacun, pour y accrocher une pince.
-- [ ] **M2.8** Le tableau complet du test 3.12, sur les pastilles nues. En particulier TP1 – J4.20 = **1.0 kΩ** (R9) : ______. Les valeurs sont inchangées.
+- [ ] **M2.8** Le tableau complet du test 3.12, sur les pastilles nues. En particulier TP1 – J4.20 = **1.0 kΩ** (R9) : ______. Les valeurs sont inchangées. **Mesuré le 2027-01-02 : TP1 – J4.20 = 0.982 kΩ ; le reste du tableau non relevé.**
 - [ ] **M2.9** TP1 – TP3 = environ 15.4 kΩ (calculé) : ______. TP2 – TP3 = OL. TP1 – TP2 = OL.
 
 ### Bloc P2 : diode et condensateurs
