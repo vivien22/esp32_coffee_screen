@@ -34,7 +34,7 @@
 - [ ] **M0.3** Matériel de test : source 5 V, **deux 33 Ω en série (66 Ω)** comme limiteur, 470 Ω, 10 kΩ, fiche XH 2 broches pour TB1, pile 1.5 V, fusible 500 mA, **puis 1 A à partir de M4.8** (test 0.1 à 0.5).
 
 **Deux pièces à ne pas prendre trop vite**
-- [ ] **M0.4 XIAO.** Une fois soudé à plat, il ne se retire plus. D'après nos notes, il n'y en a qu'un, et c'est la passerelle Wi-Fi actuelle de la machine : faites d'abord l'étape A de `mise_en_route_esp32_fr.html` (dépôt `coffee_screen`, dossier `docs`). Il n'est soudé qu'en M4.
+- [x] **M0.4 XIAO.** Une fois soudé à plat, il ne se retire plus. D'après nos notes, il n'y en a qu'un, et c'est la passerelle Wi-Fi actuelle de la machine : faites d'abord l'étape A de `mise_en_route_esp32_fr.html` (dépôt `coffee_screen`, dossier `docs`). Il n'est soudé qu'en M4. **Fait le 2027-01-02 : le NANO est la passerelle dans la machine (R4 relié, −61 dBm), mémoire du XIAO et réglages du R4 sauvegardés. Café avec le NANO pas encore fait.**
 - [ ] **M0.5 MAX31865.** On retire ses borniers. Vérifiez que ce n'est pas celui qui travaille aujourd'hui dans la machine.
 
 **Trier et mesurer**
@@ -43,7 +43,7 @@
 - [x] **M0.8** 1N5819 au test diode : 0.227 V, OL en inverse. LD1117V33 (marquage LD33V) : languette reliée à la patte du milieu, bip. Mesuré le 2026-12-31 (test 2.3, 2.5).
 - [ ] **M0.9** Tantales C6, C7, C13 : repérez le **+** sur le corps. Sans marque visible, ne les montez pas (test 2.6).
 - [ ] **M0.10** Modules et câbles : ADS1115, MAX31865, AW9523, chaîne de l'écran, encodeur (test 2.7 à 2.11).
-- [ ] **M0.11** XIAO seul sur USB, antenne branchée, programme de test flashé, page ouverte (test 2.14).
+- [x] **M0.11** XIAO seul sur USB, antenne branchée, programme de test flashé, page ouverte (test 2.14). **Fait le 2027-01-02 : page ouverte, −26 dBm sur le répéteur, 3V3P et modules absents ; 5V, 3V3, D5, D8, D9 bons, valeurs non notées.**
 - [ ] **M0.12** Essais à blanc sur les cartes nues, si ce n'est pas fait : phase B2 du [plan des cartes nues](bare_board_test_plan.fr.md). Présentez aussi U3 debout dans le boîtier, couvercle posé (environ 25 mm au-dessus du fond pour 28 mm, estimation). S'il faut l'incliner, pliez ses pattes avant de le souder.
 
 **Couper les supports.** Trois barrettes femelles FIS BL1 20 Z, un contact perdu à chaque coupe. Il n'y a **pas de rechange en 11 ni en 10**.
