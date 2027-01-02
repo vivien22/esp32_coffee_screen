@@ -619,7 +619,7 @@ input.blank{border-bottom:1px solid #000}
 <td>M5.2</td>
 <td>AW9523 sur U4</td>
 <td>VIN en bas à gauche</td>
-<td><input type="text" class="blank cell" data-k="M5.2:v1" data-step="M5.2" size="7" autocomplete="off" aria-label="valeur M5.2"></td>
+<td>3.30 V</td>
 </tr>
 <tr>
 <td><input type="checkbox" data-k="M5.3:c1" data-step="M5.3"></td>
@@ -645,7 +645,8 @@ input.blank{border-bottom:1px solid #000}
 </tbody>
 </table></div>
 <p><strong>M5.1, le 2027-01-02 :</strong> vu en 0x48, rail lu à 5.01 V, A0 = 0 V. <strong>Mais ce module est trop lent pour la machine : 6.6 ms par mesure à 860 SPS au lieu de 1.2 ms, alors que le firmware en lance une toutes les 2.5 ms. À remplacer avant d'y brancher la pression</strong> (<code>decisions.md</code>).</p>
-<p><strong>M5.2, le 2027-01-02 :</strong> vu en 0x58, les quatre contacts (TB5 à TB8) fonctionnent. INT restait bas à cause des entrées libres sans résistance : il remonte dès que seuls les quatre contacts le commandent, comme dans le firmware de la machine. Rien à souder. TP2 non relevé.</p>
+<p><strong>M5.2, le 2027-01-02 :</strong> vu en 0x58, les quatre contacts (TB5 à TB8) fonctionnent. INT restait bas à cause des entrées libres sans résistance : il remonte dès que seuls les quatre contacts le commandent, comme dans le firmware de la machine. Rien à souder.</p>
+<p><strong>M5.3 à M5.5 reportés (2027-01-02) :</strong> le MAX31865, l'encodeur et l'écran seront branchés au moment de la bascule (le MAX31865 sert aujourd'hui dans la machine). Avant l'écran : test 2.10 de la nappe.</p>
 <ul>
 <li class="task"><input type="checkbox" data-k="M5.6:c1" data-step="M5.6"> <strong>M5.6</strong> Résistances I2C, échauffement et courant (test 4.17 à 4.19, inchangés).</li>
 <li class="task"><input type="checkbox" data-k="M5.7:c1" data-step="M5.7"> <strong>M5.7</strong> Page de test : phase 5 du plan de test. <strong>Sautez 5.7, 5.8, 5.10, 5.11, 5.12</strong>, et TB9 / TB10 dans 5.13. <strong>5.21 et 5.22 se font en M6.</strong></li>
