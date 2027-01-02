@@ -615,7 +615,7 @@ input.blank{border-bottom:1px solid #000}
 <td>3.30 V</td>
 </tr>
 <tr>
-<td><input type="checkbox" data-k="M5.2:c1" data-step="M5.2"></td>
+<td><input type="checkbox" data-k="M5.2:c1" data-step="M5.2" checked></td>
 <td>M5.2</td>
 <td>AW9523 sur U4</td>
 <td>VIN en bas à gauche</td>
@@ -645,6 +645,7 @@ input.blank{border-bottom:1px solid #000}
 </tbody>
 </table></div>
 <p><strong>M5.1, le 2027-01-02 :</strong> vu en 0x48, rail lu à 5.01 V, A0 = 0 V. <strong>Mais ce module est trop lent pour la machine : 6.6 ms par mesure à 860 SPS au lieu de 1.2 ms, alors que le firmware en lance une toutes les 2.5 ms. À remplacer avant d'y brancher la pression</strong> (<code>decisions.md</code>).</p>
+<p><strong>M5.2, le 2027-01-02 :</strong> vu en 0x58, les quatre boutons au repos lus à 1. TP2 non relevé.</p>
 <ul>
 <li class="task"><input type="checkbox" data-k="M5.6:c1" data-step="M5.6"> <strong>M5.6</strong> Résistances I2C, échauffement et courant (test 4.17 à 4.19, inchangés).</li>
 <li class="task"><input type="checkbox" data-k="M5.7:c1" data-step="M5.7"> <strong>M5.7</strong> Page de test : phase 5 du plan de test. <strong>Sautez 5.7, 5.8, 5.10, 5.11, 5.12</strong>, et TB9 / TB10 dans 5.13. <strong>5.21 et 5.22 se font en M6.</strong></li>
