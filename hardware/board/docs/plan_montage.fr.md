@@ -229,7 +229,7 @@ Bloc P5 sur l'image : le XIAO (M4.1 à M4.5). Bloc P6 : C7 et C8 (M4.6).
 - [x] **M4.5** Loupe, puis BEEP de tout le tableau du test 4.8, voisines comprises. La pastille 12 se vérifie sur le trou encore vide C8.1. **Fait le 2027-01-02, soudé à 350 °C, étain 60 %, sans flux ajouté : les 23 pastilles sont bonnes. Entre voisines, normal : 2 – 39 et 11 – 44 = 1.3 MΩ, 3 – 40 = 14.58 kΩ (R19 + R15).**
 - [x] **M4.6** C7 (tantale, **+ à gauche**) puis C8 (100 nF). C8.1 – TP3 : pas de court-circuit.
 - [x] **M4.7** Antenne remise. **USB seul**, nappe débranchée : TP1 et TP2 sous 0.5 V (test 4.9). **Mesuré le 2027-01-02 : D1.1 = 4.96 V, 3V3 = 3.29 V, TP1 = 10 mV, TP2 = 0.01 mV.**
-- [ ] **M4.8** Débranchez l'USB. **Hors tension, rebranchez la nappe.** Puis **5 V seul** par TB1, **sans les 66 Ω**, avec une source d'au moins 1 A (test 4.10). Puis les deux ensemble (test 4.11).
+- [ ] **M4.8** Débranchez l'USB. **Hors tension, rebranchez la nappe.** Puis **5 V seul** par TB1, **sans les 66 Ω**, avec une source d'au moins 1 A (test 4.10). Puis les deux ensemble (test 4.11). **Mesuré le 2027-01-02, 5 V seul : TP1 = 5.00 V, TP2 = 3.30 V, D1.1 = 4.65 V, 3V3 = 3.29 V. Les deux ensemble : pas encore noté.**
 
 ---
 
