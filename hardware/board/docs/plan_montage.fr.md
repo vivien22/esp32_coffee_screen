@@ -253,7 +253,7 @@ Bloc P5 sur l'image : le XIAO (M4.1 à M4.5). Bloc P6 : C7 et C8 (M4.6).
 
 **Débitmètre Out sur J8, le 2027-01-02 :** lu par la page de test pendant que le R4 faisait tourner la pompe, vanne fermée, 70 %, 30 s, pic de 11.1 bar : 37 à 38 Hz stables, 1.23 ml/s (30.68 impulsions/ml). Pas pesé. **Même capteur sur J7, même essai (pic de 10.8 bar) :** 38 Hz aussi, et J8 reste à 0. Les deux entrées comptent. Le capteur In lui-même n'a pas été essayé.
 
-- [ ] **M5.6** Résistances I2C, échauffement et courant (test 4.17 à 4.19, inchangés).
+- [ ] **M5.6** Résistances I2C, échauffement et courant (test 4.17 à 4.19, inchangés). **Le 2027-01-02, avec l'ADS1115 et l'AW9523 seulement : U3 froid. À refaire avec l'écran et le MAX31865. Résistances I2C et courant non mesurés.**
 - [ ] **M5.7** Page de test : phase 5 du plan de test. **Sautez 5.7, 5.8, 5.10, 5.11, 5.12**, et TB9 / TB10 dans 5.13. **5.21 et 5.22 se font en M6.**
 
 **Normal sans les spares :** sur la page, A2, A3 et les entrées P0_4 à P0_7, P1_0 et P1_3 à P1_7 affichent n'importe quoi, et le compteur INT peut monter tout seul. Ces broches sont en l'air. Seules les lignes start, select, vapeur et ON/OFF comptent. Le firmware de la machine ignore déjà ces broches.
