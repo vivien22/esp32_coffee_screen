@@ -210,7 +210,7 @@ Avant de souder J4, posez J4 et le XIAO à blanc : votre panne doit atteindre le
 - [ ] **M3.3** Nappe branchée, hors tension, TB1.1 – TB1.2 : pas de court-circuit. Les résistances seules font environ 9 kΩ (l'autre plan dit 5.8) ; U3 en parallèle peut donner moins : ______.
 - [ ] **M3.4** Mise sous tension **par TB1**, à travers les 66 Ω puis sans (test 4.2, 4.3).
 - [ ] **M3.5** Courant total : ______ mA. *Attendu 5.5 à 10.5 mA environ ; plus de 30 mA : stop.*
-- [ ] **M3.6 Test 4.5, les 23 pastilles du XIAO. Le plus important de tous.** Aucune ne dépasse 3.4 V, sauf la 14. Toutes les valeurs du tableau restent valables.
+- [x] **M3.6 Test 4.5, les 23 pastilles du XIAO. Le plus important de tous.** Aucune ne dépasse 3.4 V, sauf la 14. Toutes les valeurs du tableau restent valables. **Fait le 2027-01-02 : les 23 pastilles sont bonnes, valeurs non notées.**
 - [ ] **M3.7** Commandes SSR à travers la nappe (test 4.6).
 - [ ] **M3.8** Connecteurs (test 4.7), **sans** les lignes TB9, TB10, J12, J13, J14 et J15. J11.1 = **3.3 V** : 5 V ici veut dire JP1 faux, stop. Les pastilles vides de J12, J13, J14, TB9 et TB10 portent quand même le 5 V : attention à la pointe.
 
