@@ -13,6 +13,9 @@ static const uint8_t REG_RESET = 0x7F;
 static const uint8_t ID = 0x23;
 
 static const uint32_t CHECK_MS = 500;
+// Only the four contacts pull INT, as in coffee_screen: the spare inputs float when their resistors are not fitted (the boards of 2027-01), and
+// held INT low. Their levels are read all the same.
+static const uint16_t INT_CONTACTS = (1u << pin::AW_START) | (1u << pin::AW_SELECT) | (1u << pin::AW_STEAM) | (1u << pin::AW_ONOFF);
 
 static bool write8(uint8_t reg, uint8_t value) {
   const uint8_t data[] = {reg, value};
@@ -45,7 +48,7 @@ Aw9523::Result Aw9523::begin() {
   }
   vTaskDelay(pdMS_TO_TICKS(2));
   // P0 stays open drain and has no output here; P1 is push-pull (needed by Q4 / Q5)
-  if (!write16(REG_OUTPUT, 0) || !write16(REG_CONFIG, static_cast<uint16_t>(~AW_OUTPUT_MASK)) || !write16(REG_INT, AW_OUTPUT_MASK) ||
+  if (!write16(REG_OUTPUT, 0) || !write16(REG_CONFIG, static_cast<uint16_t>(~AW_OUTPUT_MASK)) || !write16(REG_INT, static_cast<uint16_t>(~INT_CONTACTS)) ||
       !read16(REG_INPUT, levels_)) {
     return Result::BUS_ERROR;
   }

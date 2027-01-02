@@ -247,7 +247,7 @@ Bloc P5 sur l'image : le XIAO (M4.1 à M4.5). Bloc P6 : C7 et C8 (M4.6).
 
 **M5.1, le 2027-01-02 :** vu en 0x48, rail lu à 5.01 V, A0 = 0 V. **Mais ce module est trop lent pour la machine : 6.6 ms par mesure à 860 SPS au lieu de 1.2 ms, alors que le firmware en lance une toutes les 2.5 ms. À remplacer avant d'y brancher la pression** (`decisions.md`).
 
-**M5.2, le 2027-01-02 :** vu en 0x58, les quatre boutons au repos lus à 1. TP2 non relevé.
+**M5.2, le 2027-01-02 :** vu en 0x58, les quatre contacts (TB5 à TB8) fonctionnent. INT restait bas à cause des entrées libres sans résistance : il remonte dès que seuls les quatre contacts le commandent, comme dans le firmware de la machine. Rien à souder. TP2 non relevé.
 
 - [ ] **M5.6** Résistances I2C, échauffement et courant (test 4.17 à 4.19, inchangés).
 - [ ] **M5.7** Page de test : phase 5 du plan de test. **Sautez 5.7, 5.8, 5.10, 5.11, 5.12**, et TB9 / TB10 dans 5.13. **5.21 et 5.22 se font en M6.**
