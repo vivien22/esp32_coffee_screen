@@ -162,8 +162,8 @@ Mesures sur les pastilles, en Ω :
 | [x] | M2.6 | 100 Ω | R20, R21 | 2 |
 
 - [ ] **M2.7** TP1, TP2, TP3 : une petite boucle de patte coupée dans chacun, pour y accrocher une pince.
-- [ ] **M2.8** Le tableau complet du test 3.12, sur les pastilles nues. En particulier TP1 – J4.20 = **1.0 kΩ** (R9) : ______. Les valeurs sont inchangées. **Mesuré le 2027-01-02 : TP1 – J4.20 = 0.982 kΩ ; le reste du tableau non relevé.**
-- [ ] **M2.9** TP1 – TP3 = environ 15.4 kΩ (calculé) : ______. TP2 – TP3 = OL. TP1 – TP2 = OL.
+- [ ] **M2.8** Le tableau complet du test 3.12, sur les pastilles nues. En particulier TP1 – J4.20 = **1.0 kΩ** (R9) : ______. Les valeurs sont inchangées. **Mesuré le 2027-01-02 : TP1 – J4.20 = 0.982 kΩ ; J4.18 – U1.8 et J4.20 – U1.16 = 8.33 kΩ (calcul : 8.4) ; le reste du tableau non relevé.**
+- [x] **M2.9** TP1 – TP3 = environ 15.4 kΩ (calculé) : ______. TP2 – TP3 = OL. TP1 – TP2 = OL. **Mesuré le 2027-01-02 : 15.27 kΩ, OL, OL.**
 
 ### Bloc P2 : diode et condensateurs
 
