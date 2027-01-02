@@ -137,7 +137,7 @@ Mesures sur les pastilles, en Ω :
 
 ### Sous tension, sans module
 - [x] **M1.30** 5 V à travers les 66 Ω sur TB1 : TB1.1 – TB1.2 = ______ V, à moins de 0.05 V de la source. J9.1 = 0 V (test 3.2). **Mesuré le 2027-01-01, sans les 66 Ω : TB1 = 5.00 V ; J9.1 descend lentement vers 0 V.**
-- [ ] **M1.31** Étages SSR : test 3.8, lignes **TB2, TB3 et TB4 seulement**. Charge de 470 Ω : 0 V sans toucher, plus de 3.8 V en touchant ______ / ______ / ______.
+- [x] **M1.31** Étages SSR : test 3.8, lignes **TB2, TB3 et TB4 seulement**. Charge de 470 Ω : 0 V sans toucher, plus de 3.8 V en touchant ______ / ______ / ______. **Fait autrement le 2027-01-02, par la page de test du XIAO et sans charge : TB2, TB3 et TB4 passent de 0 à environ 5 V. Sous le courant réel : à voir avec les SSR.**
 - [x] **M1.32** Sans les 66 Ω : J9.1 sous 0.1 V ; U5.8 = **2.73 V** ______ ; U5.7 = 0 V. Les autres lignes du test 3.9 ne s'appliquent pas. **Mesuré le 2027-01-01 : U5.8 = 2.71 V (calcul avec R35 / R36 mesurées : 2.73 V) ; J9.1 descend lentement vers 0 V ; U5.7 = 0 V.**
 
 **POINT DE CONTRÔLE M1 :** trois étages corrects, 2.73 V sur U5.8. Coupez, rangez les modules.
@@ -211,7 +211,7 @@ Avant de souder J4, posez J4 et le XIAO à blanc : votre panne doit atteindre le
 - [ ] **M3.4** Mise sous tension **par TB1**, à travers les 66 Ω puis sans (test 4.2, 4.3).
 - [ ] **M3.5** Courant total : ______ mA. *Attendu 5.5 à 10.5 mA environ ; plus de 30 mA : stop.*
 - [x] **M3.6 Test 4.5, les 23 pastilles du XIAO. Le plus important de tous.** Aucune ne dépasse 3.4 V, sauf la 14. Toutes les valeurs du tableau restent valables. **Fait le 2027-01-02 : les 23 pastilles sont bonnes, valeurs non notées.**
-- [ ] **M3.7** Commandes SSR à travers la nappe (test 4.6).
+- [x] **M3.7** Commandes SSR à travers la nappe (test 4.6). **Fait le 2027-01-02 avec M1.31.**
 - [x] **M3.8** Connecteurs (test 4.7), **sans** les lignes TB9, TB10, J12, J13, J14 et J15. J11.1 = **3.3 V** : 5 V ici veut dire JP1 faux, stop. Les pastilles vides de J12, J13, J14, TB9 et TB10 portent quand même le 5 V : attention à la pointe. **Fait le 2027-01-02 : tous les connecteurs sont bons, valeurs non notées.**
 
 **POINT DE CONTRÔLE M3 :** M3.6 sans aucune exception. Sinon, on ne soude pas le XIAO.
@@ -229,7 +229,7 @@ Bloc P5 sur l'image : le XIAO (M4.1 à M4.5). Bloc P6 : C7 et C8 (M4.6).
 - [x] **M4.5** Loupe, puis BEEP de tout le tableau du test 4.8, voisines comprises. La pastille 12 se vérifie sur le trou encore vide C8.1. **Fait le 2027-01-02, soudé à 350 °C, étain 60 %, sans flux ajouté : les 23 pastilles sont bonnes. Entre voisines, normal : 2 – 39 et 11 – 44 = 1.3 MΩ, 3 – 40 = 14.58 kΩ (R19 + R15).**
 - [x] **M4.6** C7 (tantale, **+ à gauche**) puis C8 (100 nF). C8.1 – TP3 : pas de court-circuit.
 - [x] **M4.7** Antenne remise. **USB seul**, nappe débranchée : TP1 et TP2 sous 0.5 V (test 4.9). **Mesuré le 2027-01-02 : D1.1 = 4.96 V, 3V3 = 3.29 V, TP1 = 10 mV, TP2 = 0.01 mV.**
-- [ ] **M4.8** Débranchez l'USB. **Hors tension, rebranchez la nappe.** Puis **5 V seul** par TB1, **sans les 66 Ω**, avec une source d'au moins 1 A (test 4.10). Puis les deux ensemble (test 4.11). **Mesuré le 2027-01-02, 5 V seul : TP1 = 5.00 V, TP2 = 3.30 V, D1.1 = 4.65 V, 3V3 = 3.29 V. Les deux ensemble : pas encore noté.**
+- [ ] **M4.8** Débranchez l'USB. **Hors tension, rebranchez la nappe.** Puis **5 V seul** par TB1, **sans les 66 Ω**, avec une source d'au moins 1 A (test 4.10). Puis les deux ensemble (test 4.11). **Mesuré le 2027-01-02, 5 V seul : TP1 = 5.00 V, TP2 = 3.30 V, D1.1 = 4.65 V, 3V3 = 3.29 V. Les deux ensemble : le XIAO ne redémarre pas et voit 3V3P ; TP1 et TP2 non relevés.**
 
 ---
 
