@@ -212,7 +212,7 @@ Avant de souder J4, posez J4 et le XIAO à blanc : votre panne doit atteindre le
 - [ ] **M3.5** Courant total : ______ mA. *Attendu 5.5 à 10.5 mA environ ; plus de 30 mA : stop.*
 - [x] **M3.6 Test 4.5, les 23 pastilles du XIAO. Le plus important de tous.** Aucune ne dépasse 3.4 V, sauf la 14. Toutes les valeurs du tableau restent valables. **Fait le 2027-01-02 : les 23 pastilles sont bonnes, valeurs non notées.**
 - [ ] **M3.7** Commandes SSR à travers la nappe (test 4.6).
-- [ ] **M3.8** Connecteurs (test 4.7), **sans** les lignes TB9, TB10, J12, J13, J14 et J15. J11.1 = **3.3 V** : 5 V ici veut dire JP1 faux, stop. Les pastilles vides de J12, J13, J14, TB9 et TB10 portent quand même le 5 V : attention à la pointe.
+- [x] **M3.8** Connecteurs (test 4.7), **sans** les lignes TB9, TB10, J12, J13, J14 et J15. J11.1 = **3.3 V** : 5 V ici veut dire JP1 faux, stop. Les pastilles vides de J12, J13, J14, TB9 et TB10 portent quand même le 5 V : attention à la pointe. **Fait le 2027-01-02 : tous les connecteurs sont bons, valeurs non notées.**
 
 **POINT DE CONTRÔLE M3 :** M3.6 sans aucune exception. Sinon, on ne soude pas le XIAO.
 
